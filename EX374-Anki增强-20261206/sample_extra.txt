@@ -1,0 +1,7 @@
+来源：[`EX374-第二轮重做-20261206/第二轮完成报告`](obsidian://open?vault=374&file=EX374-%E7%AC%AC%E4%BA%8C%E8%BD%AE%E9%87%8D%E5%81%9A-20261206/%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%AE%8C%E6%88%90%E6%8A%A5%E5%91%8A)。
+
+**网页实跑截图：**
+
+![静态模板表单](ex374-t17-static-filled.png)
+
+![静态模板 Job Successful](ex374-t17-static-job.png)

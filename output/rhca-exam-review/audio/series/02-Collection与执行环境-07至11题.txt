@@ -1,0 +1,5 @@
+RHCA EX374 详细版第 2 集：07–11 题。
+
+覆盖 Collection 安装与自定义构建、Execution Environment 构建和推送、动态清单及剧本运行。重点解释组件依赖、命令参数、验证方法、常见错误与停顿回忆问题。
+
+来源：个人《题目-Obsidian》对应笔记，由 NotebookLM 生成。

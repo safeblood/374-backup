@@ -1,0 +1,5 @@
+{
+  "url": "https://controller.lab.example.com:18445/#/credentials/9/details",
+  "details": "0\nadmin\nViews\nDashboard\nJobs\nSchedules\nActivity Stream\nWorkflow Approvals\nResources\nTemplates\nCredentials\nProjects\nInventories\nHosts\nAccess\nOrganizations\nUsers\nTeams\nAdministration\nCredential Types\nNotifications\nManagement Jobs\nInstance Groups\nInstances\nApplications\nExecution Environments\nTopology View\nSettings\nCredentials\nhost credential\nDetails\nBack to Credentials\nDetails\nAccess\nJob Templates\nName\nhost credential\nOrganization\nDefault\nCredential Type\nMachine\nUsername\nstudent\nPassword\nEncrypted\nPrivilege Escalation Method\nsudo\nPrivilege Escalation Username\nroot\nPrivilege Escalation Password\nEncrypted\nCreated\n12/6/2026, 9:30:35 PM by admin\nLast Modified\n12/6/2026, 9:30:35 PM by admin\nEdit\nDelete"
+}
+TASK17_HOST_CREDENTIAL_VERIFIED

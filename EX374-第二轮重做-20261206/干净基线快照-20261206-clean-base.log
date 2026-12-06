@@ -1,0 +1,54 @@
+===== SAVE bastion 20261206-clean-base =====
+Stopping bastion..
+Saving bastion disk image.
+Starting bastion.
+Saves for do374-bastion-vda:
+   20261206-clean-base
+===== SAVE git 20261206-clean-base =====
+Stopping git....
+Saving git disk image.
+Starting git.
+Saves for do374-git-vda:
+   20261206-clean-base
+===== SAVE workstation 20261206-clean-base =====
+Stopping workstation....
+Saving workstation disk image.
+Starting workstation.
+Saves for do374-workstation-vda:
+   20261206-clean-base
+===== SAVE hub 20261206-clean-base =====
+Stopping hub.............
+Saving hub disk image.
+Starting hub.
+Saves for do374-hub-vda:
+   20261206-clean-base
+===== SAVE controller 20261206-clean-base =====
+Stopping controller.......
+Saving controller disk image.
+Starting controller.
+Saves for do374-controller-vda:
+   20261206-clean-base
+===== SAVE servera 20261206-clean-base =====
+Stopping servera...
+Saving servera disk image.
+Starting servera.
+Saves for do374-servera-vda:
+   20261206-clean-base
+===== SAVE serverb 20261206-clean-base =====
+Stopping serverb...
+Saving serverb disk image.
+Starting serverb.
+Saves for do374-serverb-vda:
+   20261206-clean-base
+===== SAVE serverc 20261206-clean-base =====
+Stopping serverc...
+Saving serverc disk image.
+Starting serverc.
+Saves for do374-serverc-vda:
+   20261206-clean-base
+===== SAVE serverf 20261206-clean-base =====
+Stopping serverf...
+Saving serverf disk image.
+Starting serverf.
+Saves for do374-serverf-vda:
+   20261206-clean-base

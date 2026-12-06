@@ -1,0 +1,21 @@
+{
+  "url": "https://controller.lab.example.com:18445/#/login",
+  "title": "Ansible Automation Platform",
+  "body": "Welcome to Ansible Automation Platform!\n\nPlease log in\n\nUsername *\nPassword *\nLog In",
+  "html": "<noscript>You need to enable JavaScript to run this app.</noscript><style nonce=\"0dksirtpwarTEW5/q9yUilADFR8gqPGpWqMtA+fB7SU=\">.app{height:100%}</style><div id=\"app\" class=\"app\"><div class=\"pf-c-background-image\" style=\"--pf-c-background-image--Filter: url(#patternfly-background-image-filter-overlay0);\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"pf-c-background-image__filter\" width=\"0\" height=\"0\"><filter id=\"patternfly-background-image-filter-overlay0\"><feColorMatrix type=\"matrix\" values=\"1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 1 0\"></feColorMatrix><feComponentTransfer color-interpolation-filters=\"sRGB\" result=\"duotone\"><feFuncR type=\"table\" tableValues=\"0.086274509803922 0.43921568627451\"></feFuncR><feFuncG type=\"table\" tableValues=\"0.086274509803922 0.43921568627451\"></feFuncG><feFuncB type=\"table\" tableValues=\"0.086274509803922 0.43921568627451\"></feFuncB><feFuncA type=\"table\" tableValues=\"0 1\"></feFuncA></feComponentTransfer></filter></svg></div><div class=\"pf-c-login sc-eCApnc iylGhi\"><div class=\"pf-c-login__container\"><header class=\"pf-c-login__header\"><img data-cy=\"brand-logo\" class=\"pf-c-brand\" src=\"static/media/logo-login.svg\" alt=\"Ansible Automation Platform\"></header><main class=\"pf-c-login__main\"><header class=\"pf-c-login__main-header\" data-cy=\"login-header\"><h2 data-ouia-component-type=\"PF4/Title\" data-ouia-safe=\"true\" data-ouia-component-id=\"OUIA-Generated-Title-1\" class=\"pf-c-title pf-m-3xl\">Welcome to Ansible Automation Platform!</h2><p class=\"pf-c-login__main-header-desc\">Please log in</p></header><div class=\"pf-c-login__main-body\"><form novalidate=\"\" data-cy=\"login-form\" class=\"pf-c-form\"><p class=\"pf-c-form__helper-text pf-m-hidden\">There was a problem logging in. Please try again.</p><div class=\"pf-c-form__group\"><div class=\"pf-c-form__group-label\"><label class=\"pf-c-form__label\" for=\"pf-login-username-id\"><span class=\"pf-c-form__label-text\">Username</span><span class=\"pf-c-form__label-required\" aria-hidden=\"true\"> *</span></label> </div><div cla",
+  "inputs": [
+    {
+      "id": "pf-login-username-id",
+      "name": "pf-login-username-id",
+      "type": "text"
+    },
+    {
+      "id": "pf-login-password-id",
+      "name": "pf-login-password-id",
+      "type": "password"
+    }
+  ],
+  "request_failures": [],
+  "http_errors": [],
+  "console": []
+}

@@ -1,0 +1,732 @@
+{
+  "name": "EX374 Ansible自动化运维考试指南",
+  "children": [
+    {
+      "name": "00. 环境准备与说明",
+      "children": [
+        {
+          "name": "VMware虚拟机配置",
+          "children": [
+            {
+              "name": "CPU: >= 12 个处理器内核"
+            },
+            {
+              "name": "MEM: 32768 MB"
+            }
+          ]
+        },
+        {
+          "name": "环境初始化命令",
+          "children": [
+            {
+              "name": "检查IP: ip a | grep -w inet"
+            },
+            {
+              "name": "复制脚本: scp pr374-setup.sh kiosk@192.168.8.130:"
+            },
+            {
+              "name": "执行初始化: bash pr374-setup.sh"
+            }
+          ]
+        },
+        {
+          "name": "核心系统与IP角色",
+          "children": [
+            {
+              "name": "classroom: 172.25.254.254 (content)"
+            },
+            {
+              "name": "bastion: 172.25.250.254 (gateway)"
+            },
+            {
+              "name": "utility: 172.25.250.220 (services)"
+            },
+            {
+              "name": "git: 172.25.250.5 (git server)"
+            },
+            {
+              "name": "hub: 172.25.250.6 (Ansible Hub)"
+            }
+          ]
+        },
+        {
+          "name": "受管与控制节点",
+          "children": [
+            {
+              "name": "workstation: 172.25.250.9 (Ansible control node)"
+            },
+            {
+              "name": "servera/b/c: 172.25.250.10-12 (Managed nodes)"
+            },
+            {
+              "name": "controller: 172.25.250.7 (Automation Controller)"
+            },
+            {
+              "name": "serverd/e/f: 172.25.250.13-15 (Controller nodes)"
+            }
+          ]
+        },
+        {
+          "name": "帐户凭据与默认配置",
+          "children": [
+            {
+              "name": "workstation登录: student/student"
+            },
+            {
+              "name": "Git凭据: student/Student@123"
+            },
+            {
+              "name": "Ansible远程用户: devops"
+            },
+            {
+              "name": "Execution Environment: ee-supported-rhel8:latest"
+            },
+            {
+              "name": "Controller登录: admin/redhat"
+            },
+            {
+              "name": "Hub登录: student/redhat123"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "01. 为用户配置Git",
+      "children": [
+        {
+          "name": "任务目标",
+          "children": [
+            {
+              "name": "配置全局Git用户名与推送策略"
+            }
+          ]
+        },
+        {
+          "name": "核心命令",
+          "children": [
+            {
+              "name": "git config --global user.name student"
+            },
+            {
+              "name": "git config --global user.email student@lab.example.com"
+            },
+            {
+              "name": "git config --global push.default simple"
+            }
+          ]
+        },
+        {
+          "name": "验证与建议操作",
+          "children": [
+            {
+              "name": "验证配置: git config --global -l"
+            },
+            {
+              "name": "缓存凭据: git config --global credential.helper cache --timeout=7200"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02. 创建用户",
+      "children": [
+        {
+          "name": "任务目标",
+          "children": [
+            {
+              "name": "在create_users项目中通过剧本添加用户与主机组"
+            }
+          ]
+        },
+        {
+          "name": "配置路径与文件",
+          "children": [
+            {
+              "name": "git仓库: https://git.lab.example.com/student/create_users.git"
+            },
+            {
+              "name": "剧本文件: create_users.yml"
+            },
+            {
+              "name": "用户列表: user_list.yml"
+            },
+            {
+              "name": "主机清单: inventory (dev组增加serverc)"
+            }
+          ]
+        },
+        {
+          "name": "核心命令",
+          "children": [
+            {
+              "name": "克隆项目: git clone https://git.lab.example.com/student/create_users.git"
+            },
+            {
+              "name": "运行剧本: ansible-navigator run create_users.yml -m stdout"
+            },
+            {
+              "name": "提交变更: git add/commit/push"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03. 管理 web 服务器",
+      "children": [
+        {
+          "name": "任务目标",
+          "children": [
+            {
+              "name": "通过Apache别名剧本管理web服务器，利用Handler实现仅在安装时重启"
+            }
+          ]
+        },
+        {
+          "name": "配置路径与文件",
+          "children": [
+            {
+              "name": "git仓库: https://git.lab.example.com/student/httpd_alias.git"
+            },
+            {
+              "name": "剧本文件: install_httpd_alias.yml"
+            },
+            {
+              "name": "配置文件目标: /etc/httpd/conf.d"
+            }
+          ]
+        },
+        {
+          "name": "核心命令与验证",
+          "children": [
+            {
+              "name": "运行剧本: ansible-navigator run install_httpd_alias.yml -m stdout"
+            },
+            {
+              "name": "验证幂等性: 第二次运行 changed=0"
+            },
+            {
+              "name": "提交变更: git add/commit/push"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04. 管理网站内容",
+      "children": [
+        {
+          "name": "任务目标",
+          "children": [
+            {
+              "name": "使用tags控制不同的网页内容部署"
+            }
+          ]
+        },
+        {
+          "name": "核心配置与命令",
+          "children": [
+            {
+              "name": "git仓库: https://git.lab.example.com/student/manage_content.git"
+            },
+            {
+              "name": "剧本文件: manage_content.yml"
+            },
+            {
+              "name": "标签alpha内容: Que Sera, Sera"
+            },
+            {
+              "name": "标签beta内容: Whatever will be, will be"
+            },
+            {
+              "name": "目标路径: /var/www/html/index.html"
+            },
+            {
+              "name": "运行命令: ansible-navigator run manage_content.yml -m stdout -t alpha/beta"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05. Ansible调优",
+      "children": [
+        {
+          "name": "任务目标",
+          "children": [
+            {
+              "name": "调整Ansible配置文件优化性能与行为"
+            }
+          ]
+        },
+        {
+          "name": "配置参数",
+          "children": [
+            {
+              "name": "gathering: explicit (默认禁用事实收集)"
+            },
+            {
+              "name": "forks: 45 (最大并发主机连接数)"
+            }
+          ]
+        },
+        {
+          "name": "核心命令",
+          "children": [
+            {
+              "name": "git仓库: https://git.lab.example.com/student/tune_ansible.git"
+            },
+            {
+              "name": "提交变更: 修改ansible.cfg后git add/commit/push"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06. 从列表创建用户",
+      "children": [
+        {
+          "name": "任务目标",
+          "children": [
+            {
+              "name": "基于多字段YAML列表批量创建用户并生成加密密码与salt文件"
+            }
+          ]
+        },
+        {
+          "name": "配置要求",
+          "children": [
+            {
+              "name": "变量文件: user_information.yml"
+            },
+            {
+              "name": "剧本文件: manage_accounts.yml"
+            },
+            {
+              "name": "GECOS格式: First Middle Last (大写首字母)"
+            },
+            {
+              "name": "密码加密: SHA-512 (sha512_crypt)"
+            },
+            {
+              "name": "密码存储: password-<username>"
+            }
+          ]
+        },
+        {
+          "name": "验证命令",
+          "children": [
+            {
+              "name": "验证passwd: ansible all -a 'tail -n 3 /etc/passwd'"
+            },
+            {
+              "name": "测试登录: sshpass测试登录"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07. 安装Collection",
+      "children": [
+        {
+          "name": "任务目标",
+          "children": [
+            {
+              "name": "从Automation Hub下载并安装指定Collection到自定义目录"
+            }
+          ]
+        },
+        {
+          "name": "前置条件与核心命令",
+          "children": [
+            {
+              "name": "下载tarball: redhat-rhel_system_roles-1.20.0.tar.gz"
+            },
+            {
+              "name": "传输到workstation: scp Downloads/... workstation:"
+            },
+            {
+              "name": "安装路径: /home/student/mycollections"
+            },
+            {
+              "name": "安装命令: ansible-galaxy collection install -p /home/student/mycollections redhat-rhel_system_roles-1.20.0.tar.gz"
+            },
+            {
+              "name": "验证命令: ansible-galaxy collection list -p /home/student/mycollections"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "08. 创建自定义Collection",
+      "children": [
+        {
+          "name": "任务目标",
+          "children": [
+            {
+              "name": "自定义Collection打包并上传至Hub的rhel命名空间"
+            }
+          ]
+        },
+        {
+          "name": "配置步骤与路径",
+          "children": [
+            {
+              "name": "git源: https://git.lab.example.com/student/custom_collection.git"
+            },
+            {
+              "name": "Collection名称: rhel.user"
+            },
+            {
+              "name": "角色名称: newuser"
+            },
+            {
+              "name": "文件存放: roles/newuser/tasks/main.yml 及 files/users.conf"
+            },
+            {
+              "name": "元数据配置: meta/runtime.yml"
+            },
+            {
+              "name": "构建命令: ansible-galaxy collection build"
+            },
+            {
+              "name": "Hub操作: 创建/审核命名空间rhel，上传tarball并Approve"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "09. 构建自定义执行环境1",
+      "children": [
+        {
+          "name": "任务目标",
+          "children": [
+            {
+              "name": "构建包含自定义Collection的容器执行环境并推送至Hub"
+            }
+          ]
+        },
+        {
+          "name": "配置参数",
+          "children": [
+            {
+              "name": "镜像名称: hub.lab.example.com/ee-user-supported:2.2"
+            },
+            {
+              "name": "基本镜像: ee-29-rhel8:latest"
+            },
+            {
+              "name": "构建镜像: ansible-builder-rhel8:latest"
+            }
+          ]
+        },
+        {
+          "name": "核心步骤",
+          "children": [
+            {
+              "name": "编写配置文件: execution-environment.yml与requirements.yml"
+            },
+            {
+              "name": "生成构建上下文: ansible-builder create"
+            },
+            {
+              "name": "复制归档包: cp tarball到context/_build/"
+            },
+            {
+              "name": "构建与推送: ansible-builder build 与 podman push"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "10. 构建自定义执行环境2",
+      "children": [
+        {
+          "name": "任务目标",
+          "children": [
+            {
+              "name": "构建包含Python系统包依赖的自定义执行环境"
+            }
+          ]
+        },
+        {
+          "name": "配置参数",
+          "children": [
+            {
+              "name": "镜像名称: ee-dyninventory:1.0"
+            },
+            {
+              "name": "系统依赖文件: bindep.txt (python36, python3-ldap)"
+            }
+          ]
+        },
+        {
+          "name": "核心命令",
+          "children": [
+            {
+              "name": "创建上下文: ansible-builder create"
+            },
+            {
+              "name": "构建镜像: ansible-builder build -t ee-dyninventory:1.0"
+            },
+            {
+              "name": "推送镜像: podman push hub.lab.example.com/ee-dyninventory:1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "11. 在执行环境中运行剧本",
+      "children": [
+        {
+          "name": "任务目标",
+          "children": [
+            {
+              "name": "在自定义执行环境中使用动态清单运行剧本部署文件"
+            }
+          ]
+        },
+        {
+          "name": "配置要求",
+          "children": [
+            {
+              "name": "git仓库: https://git.lab.example.com/student/dynamic_inventory.git"
+            },
+            {
+              "name": "动态清单: ldap-freeipa.py (依赖python36、python3-pip)"
+            },
+            {
+              "name": "运行脚本: main.sh"
+            },
+            {
+              "name": "目标主机组: testing"
+            },
+            {
+              "name": "部署内容: /etc/motd.d/banner"
+            }
+          ]
+        },
+        {
+          "name": "验证命令",
+          "children": [
+            {
+              "name": "验证banner: ansible -i ldap-freeipa.py testing -a 'cat /etc/motd.d/banner'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "12. 在剧本中使用变量",
+      "children": [
+        {
+          "name": "任务目标",
+          "children": [
+            {
+              "name": "编写带有多变量校验的灵活部署剧本"
+            }
+          ]
+        },
+        {
+          "name": "核心配置",
+          "children": [
+            {
+              "name": "git仓库: https://git.lab.example.com/student/master_playbook.git"
+            },
+            {
+              "name": "动态清单: inventory.py"
+            },
+            {
+              "name": "剧本文件: master_playbook.yml"
+            },
+            {
+              "name": "核心变量: content, directory, file"
+            },
+            {
+              "name": "条件判断: when: directory is defined 等校验机制"
+            }
+          ]
+        },
+        {
+          "name": "运行示例",
+          "children": [
+            {
+              "name": "ansible-navigator运行: ansible-navigator run master_playbook.yml -i inventory.py -e directory=/tmp/wjj -e content=\"nr\" -e file=wj --eei hub.lab.example.com/ee-dyninventory:1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "13. 创建剧本",
+      "children": [
+        {
+          "name": "任务目标",
+          "children": [
+            {
+              "name": "配置Galaxy源并创建调用自定义Collection角色的主剧本"
+            }
+          ]
+        },
+        {
+          "name": "配置路径与文件",
+          "children": [
+            {
+              "name": "git仓库: https://git.lab.example.com/student/master_user.git"
+            },
+            {
+              "name": "Ansible配置: ansible.cfg 增加 published_repo 及 Token"
+            },
+            {
+              "name": "剧本文件: main.yml (调用rhel.user.newuser角色)"
+            },
+            {
+              "name": "目标主机组: testing"
+            }
+          ]
+        },
+        {
+          "name": "核心命令",
+          "children": [
+            {
+              "name": "安装Collection: ansible-galaxy collection install rhel.user"
+            },
+            {
+              "name": "运行剧本: ansible-navigator run main.yml --ee false"
+            },
+            {
+              "name": "提交变更: git add/commit/push"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "14. 配置项目",
+      "children": [
+        {
+          "name": "任务目标",
+          "children": [
+            {
+              "name": "在Ansible Automation Controller中配置Git凭证与项目"
+            }
+          ]
+        },
+        {
+          "name": "核心配置项",
+          "children": [
+            {
+              "name": "Git Credential: Type=Git, Username=student, Password=Student@123"
+            },
+            {
+              "name": "Project 1: DO374 copy file project (URL: .../master_playbook)"
+            },
+            {
+              "name": "Project 2: DO374 user project (URL: .../master_user)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "15. 配置清单",
+      "children": [
+        {
+          "name": "任务目标",
+          "children": [
+            {
+              "name": "在Automation Controller中配置静态与动态清单源"
+            }
+          ]
+        },
+        {
+          "name": "配置项",
+          "children": [
+            {
+              "name": "静态清单: DO374 static inventory (包含development/serverb与testing/servera)"
+            },
+            {
+              "name": "动态清单: DO374 dynamic inventory (Source来自 DO374 copy file project 的 inventory.py，开启 Update on launch)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "16. 配置 Ansible 执行环境控制器执行环境",
+      "children": [
+        {
+          "name": "任务目标",
+          "children": [
+            {
+              "name": "在Automation Controller中添加自定义执行环境镜像"
+            }
+          ]
+        },
+        {
+          "name": "配置项",
+          "children": [
+            {
+              "name": "Name: DO374 custom user execution environment"
+            },
+            {
+              "name": "Image: hub.lab.example.com/ee-user-supported:2.2"
+            },
+            {
+              "name": "Pull Policy: Only pull the image if not present"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "17. 配置模板",
+      "children": [
+        {
+          "name": "任务目标",
+          "children": [
+            {
+              "name": "创建作业模板组合清单、项目、剧本与变量"
+            }
+          ]
+        },
+        {
+          "name": "模板清单",
+          "children": [
+            {
+              "name": "DO374 static copy project template (静态清单 + copy剧本 + 变量directory/file/content)"
+            },
+            {
+              "name": "DO374 dynamic copy project template (动态清单 + copy剧本 + 不同变量)"
+            },
+            {
+              "name": "DO374 user project template (静态清单 + user剧本 + 自定义执行环境)"
+            }
+          ]
+        },
+        {
+          "name": "依赖关系与复用",
+          "children": [
+            {
+              "name": "复用第14题创建的项目"
+            },
+            {
+              "name": "复用第15题配置的静态与动态清单"
+            },
+            {
+              "name": "复用第16题配置的自定义执行环境"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

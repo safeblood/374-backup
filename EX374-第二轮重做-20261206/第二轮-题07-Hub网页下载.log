@@ -1,0 +1,11 @@
+{
+  "url": "https://hub.lab.example.com:18444/ui/repo/rh-certified/redhat/rhel_system_roles",
+  "download_request": [
+    "https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/rh-certified/collections/artifacts/redhat-rhel_system_roles-1.20.0.tar.gz"
+  ],
+  "downloaded_file": "redhat-rhel_system_roles-1.20.0.tar",
+  "saved_to": "D:\\C_Moved\\Users\\83773\\Standard\\Downloads\\Compressed\\闲鱼在售-个人RHCA笔记-20261007\\374\\EX374-第二轮重做-20261206\\downloads\\redhat-rhel_system_roles-1.20.0.tar.gz",
+  "bytes": 944512,
+  "sha256": "ded72bcd98dff168ddc53d362cd48d1ef41361c40d1bfecf93d14d7623a570b0"
+}
+TASK7_WEB_DOWNLOAD_VERIFIED

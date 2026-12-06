@@ -1,0 +1,23 @@
+=== EX374 response-time launcher ===
+Profile: Tasks11To13
+Foundation is already running; no restart is needed.
+Foundation SSH is ready.
+Applying Tasks11To13. Unused VMs are stopped gracefully; no reset or restore is performed.
+Starting servera.
+Starting serverb.
+Starting serverc.
+Starting serverf.
+bastion
+git
+workstation
+hub
+servera
+serverb
+serverc
+serverf
+
+Waiting for GitLab at https://git.lab.example.com:18443
+GitLab is ready (HTTP 302).
+Waiting for Hub at https://hub.lab.example.com:18444
+Hub is ready (HTTP 302).
+EX374 launcher finished successfully. The clean baseline and snapshots were not changed.

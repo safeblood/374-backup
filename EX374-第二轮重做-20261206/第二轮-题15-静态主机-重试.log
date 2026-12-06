@@ -1,0 +1,43 @@
+Traceback (most recent call last):
+  File "C:\Users\83773\AppData\Local\Temp\ex374-task15-static-hosts.py", line 66, in <module>
+    serverb_url = add_host(page, development_url, "serverb.lab.example.com", "10-development")
+  File "C:\Users\83773\AppData\Local\Temp\ex374-task15-static-hosts.py", line 37, in add_host
+    raise RuntimeError(f"Group hosts page did not load: {page.url}: {page.locator('body').inner_text()[-1000:]}")
+RuntimeError: Group hosts page did not load: https://controller.lab.example.com:18445/#/inventories/inventory/2/groups/1/hosts: 0
+admin
+Views
+Dashboard
+Jobs
+Schedules
+Activity Stream
+Workflow Approvals
+Resources
+Templates
+Credentials
+Projects
+Inventories
+Hosts
+Access
+Organizations
+Users
+Teams
+Administration
+Credential Types
+Notifications
+Management Jobs
+Instance Groups
+Instances
+Applications
+Execution Environments
+Topology View
+Settings
+Inventories
+DO374 static inventory
+Groups
+development
+Back to Groups
+Details
+Related Groups
+Hosts
+Something went wrong...
+There was an error loading this content. Please reload the page. View Inventory Details

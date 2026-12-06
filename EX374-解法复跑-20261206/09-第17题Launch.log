@@ -1,0 +1,98 @@
+CONTROLLER_BROWSER_LOGIN_OK
+JOB_SUCCESS id=9 template=DO374 static copy project template
+JOB_SUCCESS id=10 template=DO374 dynamic copy project template
+JOB_SUCCESS id=13 template=DO374 user project template
+{
+  "projects": [
+    {
+      "name": "DO374 copy file project",
+      "status": "successful",
+      "url": "https://git.lab.example.com/student/master_playbook"
+    },
+    {
+      "name": "DO374 user project",
+      "status": "successful",
+      "url": "https://git.lab.example.com/student/master_user"
+    }
+  ],
+  "credentials": [
+    {
+      "name": "Git Credential",
+      "type": "Source Control",
+      "encrypted_password_fields": [
+        "password"
+      ]
+    },
+    {
+      "name": "host credential",
+      "type": "Machine",
+      "encrypted_password_fields": [
+        "password",
+        "become_password"
+      ]
+    }
+  ],
+  "inventories": [
+    {
+      "name": "DO374 static inventory",
+      "groups": [
+        "development",
+        "testing"
+      ],
+      "hosts": [
+        "servera.lab.example.com",
+        "serverb.lab.example.com"
+      ]
+    },
+    {
+      "name": "DO374 dynamic inventory",
+      "source": "DO374 custom source",
+      "inventory_file": "inventory.py",
+      "update_on_launch": true
+    }
+  ],
+  "execution_environment": {
+    "image": "hub.lab.example.com/ee-user-supported:2.2",
+    "pull": "missing",
+    "credential": "Default Execution Environment Registry Credential"
+  },
+  "templates": [
+    {
+      "name": "DO374 static copy project template",
+      "id": 11,
+      "verified": true
+    },
+    {
+      "name": "DO374 dynamic copy project template",
+      "id": 12,
+      "verified": true
+    },
+    {
+      "name": "DO374 user project template",
+      "id": 13,
+      "verified": true
+    }
+  ],
+  "jobs": [
+    {
+      "template": "DO374 static copy project template",
+      "id": 9,
+      "url": "https://controller.lab.example.com:18445/#/jobs/9/output",
+      "status": "Successful"
+    },
+    {
+      "template": "DO374 dynamic copy project template",
+      "id": 10,
+      "url": "https://controller.lab.example.com:18445/#/jobs/10/output",
+      "status": "Successful"
+    },
+    {
+      "template": "DO374 user project template",
+      "id": 13,
+      "url": "https://controller.lab.example.com:18445/#/jobs/13/output",
+      "status": "Successful"
+    }
+  ],
+  "verified": true,
+  "launched": true
+}

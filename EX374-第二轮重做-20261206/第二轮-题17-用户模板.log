@@ -1,0 +1,9 @@
+{
+  "template": "DO374 user project template",
+  "execution_environment": "DO374 custom user execution environment",
+  "job_url": "https://controller.lab.example.com:18445/#/jobs/7/output",
+  "status": "Successful",
+  "job_output_tail": "0\nadmin\nViews\nDashboard\nJobs\nSchedules\nActivity Stream\nWorkflow Approvals\nResources\nTemplates\nCredentials\nProjects\nInventories\nHosts\nAccess\nOrganizations\nUsers\nTeams\nAdministration\nCredential Types\nNotifications\nManagement Jobs\nInstance Groups\nInstances\nApplications\nExecution Environments\nTopology View\nSettings\nJobs\n7 - DO374 user project template\nOutput\nBack to Jobs\nDetails\nOutput\nDO374 user project template\nSuccessful\nPlays\n1\nTasks\n2\nHosts\n1\nElapsed\n00:00:47\nStdout\n0\nSSH password: \n1\nBECOME password[defaults to SSH password]: \n2\n3\nPLAY [testing] *****************************************************************21:52:46\n4\n5\nTASK [Gathering Facts] *********************************************************21:52:46\n6\nok: [servera.lab.example.com]\n7\n8\nTASK [rhel.user.newuser : Create User accounts] ********************************21:52:50\n9\nok: [servera.lab.example.com] => (item=jeff:present:1234)\n10\nok: [servera.lab.example.com] => (item=jane:present:3456)\n11\nok: [servera.lab.example.com] => (item=jack:present:7890)\n12\n13\nPLAY RECAP *********************************************************************21:52:53\n14\nservera.lab.example.com    : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   "
+}
+TASK17_USER_TEMPLATE_LAUNCH_VERIFIED
+TASK17_VERIFIED

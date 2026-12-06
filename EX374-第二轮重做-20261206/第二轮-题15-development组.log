@@ -1,0 +1,127 @@
+{
+  "group_url": "https://controller.lab.example.com:18445/#/inventories/inventory/2/groups/1/details",
+  "hosts_url": "https://controller.lab.example.com:18445/#/inventories/inventory/2/groups/1/hosts",
+  "body": "0\nadmin\nViews\nDashboard\nJobs\nSchedules\nActivity Stream\nWorkflow Approvals\nResources\nTemplates\nCredentials\nProjects\nInventories\nHosts\nAccess\nOrganizations\nUsers\nTeams\nAdministration\nCredential Types\nNotifications\nManagement Jobs\nInstance Groups\nInstances\nApplications\nExecution Environments\nTopology View\nSettings\nInventories\nDO374 static inventory\nGroups\ndevelopment\nBack to Groups\nDetails\nRelated Groups\nHosts\nSomething went wrong...\nThere was an error loading this content. Please reload the page. View Inventory Details",
+  "links": [
+    {
+      "text": "",
+      "href": "https://controller.lab.example.com:18445/"
+    },
+    {
+      "text": "0",
+      "href": "https://controller.lab.example.com:18445/#/workflow_approvals?workflow_approvals.status=pending"
+    },
+    {
+      "text": "Dashboard",
+      "href": "https://controller.lab.example.com:18445/#/home"
+    },
+    {
+      "text": "Jobs",
+      "href": "https://controller.lab.example.com:18445/#/jobs"
+    },
+    {
+      "text": "Schedules",
+      "href": "https://controller.lab.example.com:18445/#/schedules"
+    },
+    {
+      "text": "Activity Stream",
+      "href": "https://controller.lab.example.com:18445/#/activity_stream"
+    },
+    {
+      "text": "Workflow Approvals",
+      "href": "https://controller.lab.example.com:18445/#/workflow_approvals"
+    },
+    {
+      "text": "Templates",
+      "href": "https://controller.lab.example.com:18445/#/templates"
+    },
+    {
+      "text": "Credentials",
+      "href": "https://controller.lab.example.com:18445/#/credentials"
+    },
+    {
+      "text": "Projects",
+      "href": "https://controller.lab.example.com:18445/#/projects"
+    },
+    {
+      "text": "Inventories",
+      "href": "https://controller.lab.example.com:18445/#/inventories"
+    },
+    {
+      "text": "Hosts",
+      "href": "https://controller.lab.example.com:18445/#/hosts"
+    },
+    {
+      "text": "Organizations",
+      "href": "https://controller.lab.example.com:18445/#/organizations"
+    },
+    {
+      "text": "Users",
+      "href": "https://controller.lab.example.com:18445/#/users"
+    },
+    {
+      "text": "Teams",
+      "href": "https://controller.lab.example.com:18445/#/teams"
+    },
+    {
+      "text": "Credential Types",
+      "href": "https://controller.lab.example.com:18445/#/credential_types"
+    },
+    {
+      "text": "Notifications",
+      "href": "https://controller.lab.example.com:18445/#/notification_templates"
+    },
+    {
+      "text": "Management Jobs",
+      "href": "https://controller.lab.example.com:18445/#/management_jobs"
+    },
+    {
+      "text": "Instance Groups",
+      "href": "https://controller.lab.example.com:18445/#/instance_groups"
+    },
+    {
+      "text": "Instances",
+      "href": "https://controller.lab.example.com:18445/#/instances"
+    },
+    {
+      "text": "Applications",
+      "href": "https://controller.lab.example.com:18445/#/applications"
+    },
+    {
+      "text": "Execution Environments",
+      "href": "https://controller.lab.example.com:18445/#/execution_environments"
+    },
+    {
+      "text": "Topology View",
+      "href": "https://controller.lab.example.com:18445/#/topology_view"
+    },
+    {
+      "text": "Settings",
+      "href": "https://controller.lab.example.com:18445/#/settings"
+    },
+    {
+      "text": "Inventories",
+      "href": "https://controller.lab.example.com:18445/#/inventories"
+    },
+    {
+      "text": "DO374 static inventory",
+      "href": "https://controller.lab.example.com:18445/#/inventories/inventory/2"
+    },
+    {
+      "text": "Groups",
+      "href": "https://controller.lab.example.com:18445/#/inventories/inventory/2/groups"
+    },
+    {
+      "text": "development",
+      "href": "https://controller.lab.example.com:18445/#/inventories/inventory/2/groups/1"
+    },
+    {
+      "text": "",
+      "href": "https://controller.lab.example.com:18445/#/activity_stream?type=inventory"
+    },
+    {
+      "text": "View Inventory Details",
+      "href": "https://controller.lab.example.com:18445/#/inventories/inventory/2/details"
+    }
+  ]
+}

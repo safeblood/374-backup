@@ -1,0 +1,34 @@
++ cd /home/student
++ rm -rf /home/student/custom_collection
++ git clone https://git.lab.example.com/student/custom_collection.git
+Cloning into 'custom_collection'...
++ cd /home/student/custom_collection
++ sha256sum tasks_main.yml users.conf
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  tasks_main.yml
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  users.conf
++ ansible-galaxy collection init rhel.user --init-path .
+- Collection rhel.user was created successfully
++ cd /home/student/custom_collection/rhel/user
++ ansible-galaxy role init newuser --init-path roles
+- Role newuser was created successfully
++ cp /home/student/custom_collection/tasks_main.yml roles/newuser/tasks/main.yml
++ cp /home/student/custom_collection/users.conf roles/newuser/files/users.conf
++ mkdir -p meta
++ printf '%s\n' 'requires_ansible: ">=2.9.0"'
++ ansible-galaxy collection build
+Created collection for rhel.user at /home/student/custom_collection/rhel/user/rhel-user-1.0.0.tar.gz
++ sha256sum roles/newuser/tasks/main.yml /home/student/custom_collection/tasks_main.yml
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  roles/newuser/tasks/main.yml
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  /home/student/custom_collection/tasks_main.yml
++ sha256sum roles/newuser/files/users.conf /home/student/custom_collection/users.conf
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  roles/newuser/files/users.conf
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  /home/student/custom_collection/users.conf
++ tar -tzf rhel-user-1.0.0.tar.gz
++ grep -E '(roles/newuser/(tasks/main.yml|files/users.conf)|meta/runtime.yml)$'
+roles/newuser/files/users.conf
+roles/newuser/tasks/main.yml
+meta/runtime.yml
++ test -f /home/student/custom_collection/rhel/user/rhel-user-1.0.0.tar.gz
+
+TASK8_BUILD_READY_FOR_WEB_UPLOAD
++ printf '\nTASK8_BUILD_READY_FOR_WEB_UPLOAD\n'

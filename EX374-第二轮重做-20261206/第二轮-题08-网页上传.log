@@ -1,0 +1,39 @@
+{
+  "url": "https://hub.lab.example.com:18444/ui/approval-dashboard",
+  "body": "admin\nAutomation Hub\nCollections\nCollections\nNamespaces\nRepository Management\nAPI token management\nApproval\nExecution Environments\nTask Management\nDocumentation\nUser Access\nApproval dashboard\n Namespace\n0 - 0 of 0\nStatus\nNeeds Review\nClear all filters\nNo results found\nNo results match the filter criteria. Try changing your filter settings.\n0 - 0 of 0\nof 0",
+  "buttons": [
+    "",
+    "",
+    "admin",
+    "Collections",
+    "Execution Environments",
+    "User Access",
+    " Namespace",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Clear all filters",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "inputs": [
+    {
+      "name": "",
+      "id": "",
+      "type": "text",
+      "value": ""
+    },
+    {
+      "name": "",
+      "id": "",
+      "type": "number",
+      "value": "0"
+    }
+  ]
+}
+TASK8_WEB_UPLOAD_COMPLETED

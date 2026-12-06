@@ -1,0 +1,137 @@
+{
+  "url": "https://hub.lab.example.com:18444/ui/namespaces",
+  "title": "Automation Hub",
+  "body": "admin\nAutomation Hub\nCollections\nCollections\nNamespaces\nRepository Management\nAPI token management\nApproval\nExecution Environments\nTask Management\nDocumentation\nUser Access\nNamespaces\nAll\nMy namespaces\nCreate\n1 - 5 of 5\nansible\nansible\nView collections\ncommunity\ncommunity\nView collections\ncontainers\ncontainers\nView collections\nredhat\nredhat\nView collections\nredhat_cop\nredhat_cop\nView collections\n1 - 5 of 5\nof 1\nCreate a new namespace\nName * \nNamespace owners\n\n\nCreate\nCancel",
+  "links": [
+    {
+      "text": "",
+      "href": "https://hub.lab.example.com:18444/ui/repo/published"
+    },
+    {
+      "text": "Collections",
+      "href": "https://hub.lab.example.com:18444/ui/repo/published"
+    },
+    {
+      "text": "Namespaces",
+      "href": "https://hub.lab.example.com:18444/ui/namespaces"
+    },
+    {
+      "text": "Repository Management",
+      "href": "https://hub.lab.example.com:18444/ui/repositories"
+    },
+    {
+      "text": "API token management",
+      "href": "https://hub.lab.example.com:18444/ui/token"
+    },
+    {
+      "text": "Approval",
+      "href": "https://hub.lab.example.com:18444/ui/approval-dashboard"
+    },
+    {
+      "text": "Execution Environments",
+      "href": "https://hub.lab.example.com:18444/ui/containers"
+    },
+    {
+      "text": "Remote Registries",
+      "href": "https://hub.lab.example.com:18444/ui/registries"
+    },
+    {
+      "text": "Task Management",
+      "href": "https://hub.lab.example.com:18444/ui/tasks"
+    },
+    {
+      "text": "Documentation",
+      "href": "https://access.redhat.com/documentation/en-us/red_hat_ansible_automation_platform/"
+    },
+    {
+      "text": "Users",
+      "href": "https://hub.lab.example.com:18444/ui/users"
+    },
+    {
+      "text": "Groups",
+      "href": "https://hub.lab.example.com:18444/ui/group-list"
+    },
+    {
+      "text": "All",
+      "href": "https://hub.lab.example.com:18444/ui/namespaces"
+    },
+    {
+      "text": "My namespaces",
+      "href": "https://hub.lab.example.com:18444/ui/my-namespaces"
+    },
+    {
+      "text": "View collections",
+      "href": "https://hub.lab.example.com:18444/ui/repo/published/ansible"
+    },
+    {
+      "text": "View collections",
+      "href": "https://hub.lab.example.com:18444/ui/repo/published/community"
+    },
+    {
+      "text": "View collections",
+      "href": "https://hub.lab.example.com:18444/ui/repo/published/containers"
+    },
+    {
+      "text": "View collections",
+      "href": "https://hub.lab.example.com:18444/ui/repo/published/redhat"
+    },
+    {
+      "text": "View collections",
+      "href": "https://hub.lab.example.com:18444/ui/repo/published/redhat_cop"
+    }
+  ],
+  "buttons": [
+    "",
+    "",
+    "admin",
+    "Collections",
+    "Execution Environments",
+    "User Access",
+    "",
+    "Create",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Create",
+    "Cancel"
+  ],
+  "inputs": [
+    {
+      "name": "",
+      "id": "",
+      "type": "text",
+      "placeholder": "Filter by keywords",
+      "value": ""
+    },
+    {
+      "name": "",
+      "id": "",
+      "type": "number",
+      "placeholder": "",
+      "value": "1"
+    },
+    {
+      "name": "newNamespaceName",
+      "id": "newNamespaceName",
+      "type": "text",
+      "placeholder": "",
+      "value": ""
+    },
+    {
+      "name": "",
+      "id": "pf-select-toggle-id-2-select-typeahead",
+      "type": "text",
+      "placeholder": "Select a group",
+      "value": ""
+    }
+  ],
+  "selects": []
+}

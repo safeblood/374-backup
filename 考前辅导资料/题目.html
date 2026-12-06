@@ -1,0 +1,1381 @@
+<!DOCTYPE html><html><head>
+      <title>pr374-RHAAP2.2-QA</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:///c:\Users\Xiaohui\.vscode\extensions\shd101wyy.markdown-preview-enhanced-0.8.18\crossnote\dependencies\katex\katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <!-- The content below will be included at the end of the <head> element. --><script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script></head><body for="html-export">
+    
+    
+      <div class="crossnote markdown-preview  ">
+      <div>
+<div class="md-toc">
+<details style="padding:0;;padding-left:0px;" open="">
+        <summary class="md-toc-link-wrapper">
+          <a href="#配置练习环境" class="md-toc-link"><p>配置练习环境</p>
+</a>
+          </summary>
+        <div>
+          <div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#vmware虚拟机配置" class="md-toc-link">
+            <p>VMware虚拟机配置</p>
+
+          </a></div>
+        </div>
+      </details>
+    <details style="padding:0;;padding-left:0px;" open="">
+        <summary class="md-toc-link-wrapper">
+          <a href="#重要配置信息" class="md-toc-link"><p>重要配置信息</p>
+</a>
+          </summary>
+        <div>
+          <div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#系统信息" class="md-toc-link">
+            <p>系统信息</p>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#帐户信息" class="md-toc-link">
+            <p>帐户信息</p>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#其他信息" class="md-toc-link">
+            <p>其他信息</p>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#虚拟系统管理" class="md-toc-link">
+            <p>虚拟系统管理</p>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#重要评测信息" class="md-toc-link">
+            <p>重要评测信息</p>
+
+          </a></div>
+        </div>
+      </details>
+    <details style="padding:0;;padding-left:0px;" open="">
+        <summary class="md-toc-link-wrapper">
+          <a href="#考试要求" class="md-toc-link"><p>考试要求</p>
+</a>
+          </summary>
+        <div>
+          <div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#1-为用户配置git" class="md-toc-link">
+            <ol>
+<li>为用户配置Git</li>
+</ol>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#2-创建用户" class="md-toc-link">
+            <ol start="2">
+<li>创建用户</li>
+</ol>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#3-管理-web-服务器" class="md-toc-link">
+            <ol start="3">
+<li>管理 <strong>web</strong> 服务器</li>
+</ol>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#4-管理网站内容" class="md-toc-link">
+            <ol start="4">
+<li>管理网站内容</li>
+</ol>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#5-ansible调优" class="md-toc-link">
+            <ol start="5">
+<li>Ansible调优</li>
+</ol>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#6-从列表创建用户" class="md-toc-link">
+            <ol start="6">
+<li>从列表创建用户</li>
+</ol>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#7-安装collection" class="md-toc-link">
+            <ol start="7">
+<li>安装Collection</li>
+</ol>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#8-创建自定义collection" class="md-toc-link">
+            <ol start="8">
+<li>创建自定义Collection</li>
+</ol>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#9-构建自定义执行环境1" class="md-toc-link">
+            <ol start="9">
+<li>构建自定义执行环境1</li>
+</ol>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#10-构建自定义执行环境2" class="md-toc-link">
+            <ol start="10">
+<li>构建自定义执行环境2</li>
+</ol>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#11-在执行环境中运行剧本" class="md-toc-link">
+            <ol start="11">
+<li>在执行环境中运行剧本</li>
+</ol>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#12-在剧本中使用变量" class="md-toc-link">
+            <ol start="12">
+<li>在剧本中使用变量</li>
+</ol>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#13-创建剧本" class="md-toc-link">
+            <ol start="13">
+<li>创建剧本</li>
+</ol>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#14-配置项目" class="md-toc-link">
+            <ol start="14">
+<li>配置项目</li>
+</ol>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#15-配置清单" class="md-toc-link">
+            <ol start="15">
+<li>配置清单</li>
+</ol>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#16-配置-ansible-执行环境控制器执行环境" class="md-toc-link">
+            <ol start="16">
+<li>配置 <strong>Ansible</strong> 执行环境控制器执行环境</li>
+</ol>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#17-配置模板" class="md-toc-link">
+            <ol start="17">
+<li>配置模板</li>
+</ol>
+
+          </a></div>
+        </div>
+      </details>
+    
+</div>
+<h1 id="配置练习环境">配置练习环境 </h1>
+<h2 id="vmware虚拟机配置">VMware虚拟机配置 </h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:center"></th>
+<th style="text-align:center">最小</th>
+<th style="text-align:center">建议</th>
+<th style="text-align:center">原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">CPU</td>
+<td style="text-align:center">&gt;= <mark>12</mark> 个处理器内核</td>
+<td style="text-align:center">直接配置最大</td>
+<td style="text-align:center">内核太少，KVM有2-3个无法启动</td>
+</tr>
+<tr>
+<td style="text-align:center">MEM</td>
+<td style="text-align:center">不确定</td>
+<td style="text-align:center"><strong>32768</strong> MB</td>
+<td style="text-align:center">内存太小，KVM启动慢</td>
+</tr>
+</tbody>
+</table>
+<p><strong>[kiosk@foundation ]$</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">ip</span> a <span class="token operator">|</span> <span class="token function">grep</span> <span class="token parameter variable">-w</span> inet
+</code></pre><p>物理机</p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">scp</span> pr374-setup.sh kiosk@192.168.8.130:
+</code></pre><p><strong>[kiosk@foundation ]$</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token function">bash</span> pr374-setup.sh
+</code></pre><h1 id="重要配置信息">重要配置信息 </h1>
+<p>在考试期间，除了您就坐位置的台式机之外，还将使用多个虚拟系统。您不具有台式机系统的根访问权，但具有对虚拟系统的完全 root 访问权。</p>
+<h2 id="系统信息">系统信息 </h2>
+<p><img src="http://k8s.ruitong.cn:8080/Redhat/DO374-RHAAP2.0-en-1-20220126/images/courseintro/Ansible-Classroom-Architecture.svg" alt="AnsibleTower-Classroom-Architecture"></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">系统</th>
+<th style="text-align:center">IP地址</th>
+<th style="text-align:center">角色</th>
+<th style="text-align:center">ID</th>
+<th style="text-align:center">开启</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">classroom</td>
+<td style="text-align:center">172.25.254.254</td>
+<td style="text-align:center">content, materials</td>
+<td style="text-align:center">1</td>
+<td style="text-align:center">Y</td>
+</tr>
+<tr>
+<td style="text-align:center">bastion</td>
+<td style="text-align:center">172.25.250.254</td>
+<td style="text-align:center">gateway 服务器</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">Y</td>
+</tr>
+<tr>
+<td style="text-align:center">utility</td>
+<td style="text-align:center">172.25.250.220</td>
+<td style="text-align:center">提供其他服务的服务器</td>
+<td style="text-align:center">3</td>
+<td style="text-align:center">Y</td>
+</tr>
+<tr>
+<td style="text-align:center">git</td>
+<td style="text-align:center">172.25.250.5</td>
+<td style="text-align:center">git 服务器</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">Y</td>
+</tr>
+<tr>
+<td style="text-align:center">hub</td>
+<td style="text-align:center">172.25.250.6</td>
+<td style="text-align:center">Ansible 私有自动化中心</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">Y</td>
+</tr>
+</tbody>
+</table>
+<p>LAN</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">系统</th>
+<th style="text-align:center">IP地址</th>
+<th style="text-align:center">角色</th>
+<th style="text-align:center">ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><a href="http://workstation.lab.example.com">workstation.lab.example.com</a></td>
+<td style="text-align:center">172.25.250.9</td>
+<td style="text-align:center">Ansible control node</td>
+<td style="text-align:center">1</td>
+</tr>
+<tr>
+<td style="text-align:center"><a href="http://servera.lab.example.com">servera.lab.example.com</a></td>
+<td style="text-align:center">172.25.250.10</td>
+<td style="text-align:center">Ansible managed node</td>
+<td style="text-align:center">2</td>
+</tr>
+<tr>
+<td style="text-align:center"><a href="http://serverb.lab.example.com">serverb.lab.example.com</a></td>
+<td style="text-align:center">172.25.250.11</td>
+<td style="text-align:center">Ansible managed node</td>
+<td style="text-align:center">3</td>
+</tr>
+<tr>
+<td style="text-align:center"><a href="http://serverc.lab.example.com">serverc.lab.example.com</a></td>
+<td style="text-align:center">172.25.250.12</td>
+<td style="text-align:center">Ansible managed node</td>
+<td style="text-align:center">4</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">系统</th>
+<th style="text-align:center">IP地址</th>
+<th style="text-align:center">角色</th>
+<th style="text-align:center">ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><a href="http://controller.lab.example.com">controller.lab.example.com</a></td>
+<td style="text-align:center">172.25.250.7</td>
+<td style="text-align:center">Ansible Automation Controller control node</td>
+<td style="text-align:center">5</td>
+</tr>
+<tr>
+<td style="text-align:center"><a href="http://serverd.lab.example.com">serverd.lab.example.com</a></td>
+<td style="text-align:center">172.25.250.13</td>
+<td style="text-align:center">Ansible Automation Controller managed node</td>
+<td style="text-align:center">6</td>
+</tr>
+<tr>
+<td style="text-align:center"><a href="http://servere.lab.example.com">servere.lab.example.com</a></td>
+<td style="text-align:center">172.25.250.14</td>
+<td style="text-align:center">Ansible Automation Controller managed node</td>
+<td style="text-align:center">7</td>
+</tr>
+<tr>
+<td style="text-align:center"><a href="http://serverf.lab.example.com">serverf.lab.example.com</a></td>
+<td style="text-align:center">172.25.250.15</td>
+<td style="text-align:center">Ansible Automation Controller managed node</td>
+<td style="text-align:center">8</td>
+</tr>
+</tbody>
+</table>
+<p>这些系统的IP地址采用静态设置。请勿更改这些设置。主机名称解析已配置为解析上方列出的完全限定主机名，同时也解析主机短名称。</p>
+<h2 id="帐户信息">帐户信息 </h2>
+<ul>
+<li>登录 workstation 用户名/密码：<br>
+<code>student</code>/<code>student</code></li>
+<li>Git 仓库地址：<a href="https://git.lab.example.com">https://git.lab.example.com</a><br>
+用户名 <code>student</code>，密码 <code>Student@123</code></li>
+<li>Ansible 项目<br>
+默认使用 <code>devops</code> 作为远程登录用户</li>
+<li>Execution Environment 使用 <code>ee-supported-rhel8:latest</code> 镜像</li>
+<li>Ansible Automation Controller 地址：<br>
+<a href="https://controller.lab.example.com">https://controller.lab.example.com</a><br>
+用户名<code>admin</code>，密码 <code>redhat</code></li>
+<li>Ansible Hub 地址：<br>
+<a href="https://hub.lab.example.com">https://hub.lab.example.com</a><br>
+用户名 <code>student</code>，密码 <code>redhat123</code></li>
+</ul>
+<h2 id="其他信息">其他信息 </h2>
+<ul>
+<li>一些考试项目可能需要修改 Ansible 主机清单。您要负责确保所有以前的清单组和项目保留下来，与任何其他更改共存。您还要有确保清单中所有默认的组和主机保留您进行的任何更改。</li>
+<li>考试系统上的防火墙默认为不启用，SELinux 则处于 Disabled 模式。</li>
+<li>所有节点，yum存储库已正确配置。</li>
+<li>有些考试项目会将项目特定信息存储在 Git 存储库中。这些 Git 存储库已在 <a href="https://git.lab.example.com">https://git.lab.example.com</a> 上进行了配置。考试项目 Git 存储库的确切位置将在使用 Git 存储库的考试项目中指定。每个项目 Git 存储库都独立于任何其他考试项目  Git 存储库，且与它们无关。除非另有指定，否则您在 Ansible 控制节点上为管理 Ansible 托管节点所做的所有工作（包括  Ansible playbook、配置文件、主机清单等）都应上传到相应的项目 Git 存储库中，具体由各考试项目指定。</li>
+<li>一些项目需要额外的文件，这些文件已在以下位置提供：<a href="http://materials/classroom/ansible/">http://materials/classroom/ansible/</a></li>
+<li>产品文档可从以下位置找到：<a href="http://materilas/docs/">http://materilas/docs/</a></li>
+<li>其他资源也进行了配置，供您在考试期间使用。关于这些资源的具体信息将在需要这些资源的项目中提供。</li>
+</ul>
+<h2 id="虚拟系统管理">虚拟系统管理 </h2>
+<p>考试期间，您可以随时关闭或重新引导虚拟机系统。您可以从虚拟系统本身进行这项操作，也可以从物理系统控制虚拟系统。要从物理系统访问或控制考试系统，单击桌面上VM控制台图标。这会显示一个表格，包含每个虚拟机系统的对应按钮，单击特定虚拟机系统的按钮将弹出一个菜单，包含用来控制该系统选项：</p>
+<ul>
+<li>启动节点点VM-如果指定的虚拟系统未在运行，该选项将启动指定系统。如果系统已经在运行-则该选项无任何作用。</li>
+<li>重新引导节点VM-正常关闭考试虚拟系统，然后重启。</li>
+<li>关闭节点VM-正常关闭指定虚拟系统。</li>
+<li>关闭节点VM电源-立即关闭指定虚拟系统。</li>
+<li>VM控制台节点-这将打开一个窗口，用于连接到指定虚拟系统的控制台。请注意，如果将焦点移动到此窗口，控制台将抓住您的鼠标。要恢复鼠标，同时键入Ctrl+Alt。</li>
+<li>重建节点VM-将当前VM还原为原始状态。系统将弹出一个单独的窗口，要求您确认操作。警告！！！您在VM上完成的所有操作都将丢失。仅当系统无法使用时才应使用这个功能。在使用这个功能之前，确保关闭VM。</li>
+</ul>
+<h2 id="重要评测信息">重要评测信息 </h2>
+<p>请注意，在评分之前，您的 Ansible 托管节点系统 将重置为考试开始时的初始状态，您编写的 Ansible playbook 将通过以 <strong>student</strong> 用户身份在控制节点上运行来加以应用。在 playbook 运行后，系统会重新启动您的托管节点，然后进行评估，以判断它们是否按照规定进行了配置。</p>
+<p>请注意，在评分之前，您的 Ansible 托管节点系统 将重置为考试开始时的初始状态，您创建的 Ansible Tower  作业将通过以指定的用户身份运行来加以应用。在作业运行后，系统会重新启动 Ansible Tower  托管节点，然后进行评估，以判断它们是否按照规定进行了配置。</p>
+<h1 id="考试要求">考试要求 </h1>
+<h2 id="1-为用户配置git">1. 为用户配置Git </h2>
+<blockquote>
+<p>在 <a href="http://workstation.lab.example.com">workstation.lab.example.com</a> 节点上为用户管理员配置Git:</p>
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Git user name: <code>student</code></li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Git 用户电子邮箱: <code>student@lab.example.com</code></li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Default push method: <code>simple</code></li>
+</ul>
+<p>除上述要求外，请勿做任何更改</p>
+</blockquote>
+<p><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/virt-viewer.png"><strong>[student@workstation]</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">git</span> config <span class="token parameter variable">--global</span> user.name student
+*$ <span class="token function">git</span> config <span class="token parameter variable">--global</span> user.email student@lab.example.com
+*$ <span class="token function">git</span> config <span class="token parameter variable">--global</span> push.default simple
+
+$ <span class="token function">git</span> config <span class="token parameter variable">--global</span> <span class="token parameter variable">-l</span>
+<span class="token assign-left variable">user.name</span><span class="token operator">=</span>student
+<span class="token assign-left variable">user.email</span><span class="token operator">=</span>student@lab.example.com
+<span class="token assign-left variable">push.default</span><span class="token operator">=</span>simple
+
+建议操作
+$ <span class="token function">man</span> <span class="token parameter variable">-k</span> <span class="token function">git</span> <span class="token operator">|</span> <span class="token function">grep</span> cache
+$ <span class="token function">man</span> git-credential-cache <span class="token operator">|</span> <span class="token function">grep</span> cache
+$ <span class="token function">git</span> config <span class="token punctuation">\</span>
+  <span class="token parameter variable">--global</span> <span class="token punctuation">\</span>
+  credential.helper cache <span class="token parameter variable">--timeout</span><span class="token operator">=</span><span class="token number">7200</span>
+</code></pre><h2 id="2-创建用户">2. 创建用户 </h2>
+<blockquote>
+<p>在 <a href="https://git.lab.example.com/student/create_users.git">https://git.lab.example.com/student/create_users.git</a> 找到 <code>create_users</code> 的 git 项目</p>
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> <code>create_users.yml</code> 是该项目的剧本文件名</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 在 <code>developer</code> 组中添加用户 <code>greg</code></li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 在 <code>dev</code> 组中添加 <code>serverc</code> 节点</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> commit 并 push 变更到 git 仓库</li>
+</ul>
+<p>除上面列出的以外，请勿进行任何其他更改</p>
+</blockquote>
+<p><strong><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/virt-viewer.png">[student@workstation]</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">sudo</span> dnf <span class="token parameter variable">-y</span> <span class="token function">install</span> ansible-navigator
+
+*$ <span class="token function">podman</span> login hub.lab.example.com <span class="token parameter variable">-u</span> student <span class="token parameter variable">-p</span> student123
+
+$ <span class="token function">cat</span> <span class="token operator">&gt;</span> ~/.vimrc <span class="token operator">&lt;&lt;</span><span class="token string">EOF
+set nu ts=2 et sw=2 cuc paste
+EOF</span>
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">git</span> clone https://git.lab.example.com/student/create_users.git
+
+*$ <span class="token builtin class-name">cd</span> create_users
+
+*$ <span class="token function">vim</span> user_list.yml
+</code></pre><pre data-role="codeBlock" data-info="yaml" class="language-yaml yaml"><code><span class="token key atrule">users</span><span class="token punctuation">:</span>
+  <span class="token comment"># 增加 2 行</span>
+  <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> greg
+    <span class="token key atrule">group</span><span class="token punctuation">:</span> developer
+  <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> david
+    <span class="token key atrule">group</span><span class="token punctuation">:</span> developer
+  <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> fred
+    <span class="token key atrule">group</span><span class="token punctuation">:</span> manager
+  <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> sally
+    <span class="token key atrule">group</span><span class="token punctuation">:</span> developer
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">vim</span> inventory
+</code></pre><pre data-role="codeBlock" data-info="ini" class="language-ini ini"><code><span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">dev</span><span class="token punctuation">]</span></span>
+<span class="token comment"># 增加 1 行</span>
+serverc
+servera
+<span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">prod</span><span class="token punctuation">]</span></span>
+serverb
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ ansible-navigator run create_users.yml <span class="token parameter variable">-m</span> stdout
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span>
+*$ <span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token number">2</span>
+*$ <span class="token function">git</span> push
+
+*$ <span class="token builtin class-name">cd</span>
+</code></pre><h2 id="3-管理-web-服务器">3. 管理 <strong>web</strong> 服务器 </h2>
+<blockquote>
+<p>在 Git 仓库 <code>httpd_alias</code> 中管理的 Web 服务器，添加别名：</p>
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Git 项目在 <a href="https://git.lab.example.com/student/httpd_alias.git">https://git.lab.example.com/student/httpd_alias.git</a></li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 部署新别名的剧本文件是 <code>install_httpd_alias.yml</code></li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 只有在安装别名时，才会重启 <code>httpd</code> 服务器。也就是说，如果已经安装了别名，再运行剧本，则不会重新启动 httpd 服务</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> commit 并 push 变更到 git 仓库</li>
+</ul>
+<p>除上面列出的以外，请勿进行任何其他更改</p>
+</blockquote>
+<p><strong><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/virt-viewer.png">[student@workstation ~]</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">git</span> clone http://git.lab.example.com/student/httpd_alias.git
+
+*$ <span class="token builtin class-name">cd</span> httpd_alias
+$ <span class="token function">ls</span>
+alias.conf  ansible.cfg  install_httpd_alias.yml  inventory
+
+*$ <span class="token function">vim</span> install_httpd_alias.yml
+</code></pre><pre data-role="codeBlock" data-info="yaml" class="language-yaml yaml"><code><span class="token punctuation">---</span>
+<span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> Add Apache alias
+  <span class="token key atrule">hosts</span><span class="token punctuation">:</span> prod
+  <span class="token key atrule">become</span><span class="token punctuation">:</span> yes
+  
+  <span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+    <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> copy alias file
+      <span class="token key atrule">copy</span><span class="token punctuation">:</span>
+        <span class="token key atrule">src</span><span class="token punctuation">:</span> alias.conf
+        <span class="token key atrule">dest</span><span class="token punctuation">:</span> /etc/httpd/conf.d
+      <span class="token comment"># 增加 7 行</span>
+      <span class="token key atrule">notify</span><span class="token punctuation">:</span> Restart apache
+  <span class="token key atrule">handlers</span><span class="token punctuation">:</span>
+    <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> Restart apache
+      <span class="token key atrule">ansible.builtin.service</span><span class="token punctuation">:</span>
+        <span class="token key atrule">name</span><span class="token punctuation">:</span> httpd
+        <span class="token key atrule">state</span><span class="token punctuation">:</span> restarted
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ ansible-navigator run install_httpd_alias.yml <span class="token parameter variable">-m</span> stdout
+<span class="token punctuation">..</span>.
+serverb <span class="token builtin class-name">:</span> <span class="token assign-left variable">ok</span><span class="token operator">=</span><span class="token number">3</span> <span class="token assign-left variable">changed</span><span class="token operator">=</span><span class="token variable"><span class="token variable">`</span><span class="token number">2</span><span class="token variable">`</span></span>    <span class="token punctuation">..</span>.
+
+*$ ansible-navigator run install_httpd_alias.yml <span class="token parameter variable">-m</span> stdout
+<span class="token punctuation">..</span>.
+serverb <span class="token builtin class-name">:</span> <span class="token assign-left variable">ok</span><span class="token operator">=</span><span class="token number">2</span> <span class="token assign-left variable">changed</span><span class="token operator">=</span><span class="token variable"><span class="token variable">`</span><span class="token number">0</span><span class="token variable">`</span></span>    <span class="token punctuation">..</span>.
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span>
+*$ <span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token number">3</span>
+*$ <span class="token function">git</span> push
+
+*$ <span class="token builtin class-name">cd</span>
+</code></pre><h2 id="4-管理网站内容">4. 管理网站内容 </h2>
+<blockquote>
+<p>在部署到生产之前，<code>dev</code> web 服务器用于测试网站内容</p>
+<p>Git 项目 <code>manage_content</code> 包含一个不完整的剧本，名为 <code>manage_content.yml</code> ，用于管理 dev web 服务器的内容。在 Git 仓库中（<a href="https://git.lab.example.com/student/manage_content.git%EF%BC%89%E5%AE%8C%E5%96%84%E8%AF%A5%E5%89%A7%E6%9C%AC%EF%BC%8C%E5%AE%9E%E7%8E%B0:">https://git.lab.example.com/student/manage_content.git）完善该剧本，实现:</a></p>
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 当使用标签 <code>alpha</code> 来运行该剧本时，将生成内容<code>Que Sera, Sera</code>并部署到 dev 主机上的 <code>/var/www/html/index.html</code> 文件中</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 当使用标签 <code>beta</code> 来运行该剧本时，将生成内容<code>Whatever will be, will be</code>，并且部署到<code>dev</code> 主机的 <code>/var/www/html/index.html</code> 文件中</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 如果没有使用以上任何一个标签运行剧本，则在受管主机上既不产生也不保存任何信息</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> commit 并 push 变更到 git 仓库</li>
+</ul>
+<p>除上面列出的以外，请勿进行任何其他更改</p>
+</blockquote>
+<p><strong><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/virt-viewer.png">[student@workstation ~]</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">git</span> clone https://git.lab.example.com/student/manage_content.git
+
+*$ <span class="token builtin class-name">cd</span> manage_content
+
+*$ <span class="token function">vim</span> manage_content.yml
+</code></pre><pre data-role="codeBlock" data-info="ini" class="language-ini ini"><code>---
+- name: Deploy content
+  hosts: dev
+  become: yes
+  <span class="token comment"># 增加 11 行</span>
+  tasks:
+  - name: Copy file
+    copy: 
+      content: "Que Sera, Sera"
+      dest: /var/www/html/index.html
+    tags: [ never, alpha ]
+  - name: Copy file
+    copy: 
+      content: "Whatever will be, will be"
+      dest: /var/www/html/index.html
+    tags: [ never, beta ]
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ ansible-navigator run manage_content.yml <span class="token parameter variable">-m</span> stdout
+
+*$ ansible-navigator run manage_content.yml <span class="token parameter variable">-m</span> stdout <span class="token parameter variable">-t</span> alpha
+*$ <span class="token function">curl</span> servera
+Que Sera, Sera
+
+*$ ansible-navigator run manage_content.yml <span class="token parameter variable">-m</span> stdout <span class="token parameter variable">-t</span> beta
+*$ <span class="token function">curl</span> servera
+Whatever will be, will be
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span>
+*$ <span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token number">4</span>
+*$ <span class="token function">git</span> push
+
+*$ <span class="token builtin class-name">cd</span>
+</code></pre><h2 id="5-ansible调优">5. Ansible调优 </h2>
+<blockquote>
+<p>按照以下要求更新Git仓库（ <a href="https://git.lab.example.com/student/tune_ansible.git">https://git.lab.example.com/student/tune_ansible.git</a> ）中的Ansible配置文件:</p>
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 默认情况下，<code>禁用</code>事实收集</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 最大并发主机连接数为 <code>45</code></li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> commit 并 push 变更到 git 仓库</li>
+</ul>
+<p>除上面列出的以外，请勿进行任何其他更改</p>
+</blockquote>
+<p><strong><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/virt-viewer.png">[student@workstation]</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>$ <span class="token function">rpm</span> <span class="token parameter variable">-qa</span> <span class="token operator">|</span> <span class="token function">grep</span> ansible
+$ <span class="token function">rpm</span> <span class="token parameter variable">-qc</span> ansible-core
+$ <span class="token function">head</span> /etc/ansible/ansible.cfg
+$ ansible-config init <span class="token parameter variable">--disabled</span> <span class="token operator">|</span> <span class="token function">less</span>
+/forks
+/gather
+<span class="token operator">&lt;</span>q<span class="token operator">&gt;</span>
+
+*$ <span class="token function">git</span> clone https://git.lab.example.com/student/tune_ansible.git 
+
+*$ <span class="token builtin class-name">cd</span> tune_ansible
+$ <span class="token function">ls</span>
+ansible.cfg  inventory
+
+*$ <span class="token function">vim</span> ansible.cfg
+</code></pre><pre data-role="codeBlock" data-info="ini" class="language-ini ini"><code><span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">defaults</span><span class="token punctuation">]</span></span>
+<span class="token comment"># 增加 2 行</span>
+<span class="token key attr-name">gathering</span> <span class="token punctuation">=</span> <span class="token value attr-value">explicit</span>
+<span class="token key attr-name">forks</span> <span class="token punctuation">=</span> <span class="token value attr-value">45</span>
+<span class="token key attr-name">collections_paths</span> <span class="token punctuation">=</span> <span class="token value attr-value">/home/student/mycollections</span>
+<span class="token key attr-name">inventory</span> <span class="token punctuation">=</span> <span class="token value attr-value">./inventory</span>
+<span class="token key attr-name">remote_user</span> <span class="token punctuation">=</span> <span class="token value attr-value">devops</span>
+<span class="token key attr-name">ask_pass</span> <span class="token punctuation">=</span> <span class="token value attr-value">false</span>
+
+<span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">privilege_escalation</span><span class="token punctuation">]</span></span>
+<span class="token key attr-name">become</span> <span class="token punctuation">=</span> <span class="token value attr-value">false</span>
+<span class="token key attr-name">become_method</span> <span class="token punctuation">=</span> <span class="token value attr-value">sudo</span>
+<span class="token key attr-name">become_user</span> <span class="token punctuation">=</span> <span class="token value attr-value">root</span>
+<span class="token key attr-name">become_ask_pass</span> <span class="token punctuation">=</span> <span class="token value attr-value">false</span>
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span>
+*$ <span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token number">5</span>
+*$ <span class="token function">git</span> push
+
+*$ <span class="token builtin class-name">cd</span>
+</code></pre><h2 id="6-从列表创建用户">6. 从列表创建用户 </h2>
+<blockquote>
+<p>Git 仓库(<a href="https://git.lab.example.com/student/create_users_complex.git">https://git.lab.example.com/student/create_users_complex.git</a> )包含以下资源：</p>
+<ul>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> <code>user_information.yml</code> 是一个用户账户清单，该文件包含多字段：</p>
+<ul>
+<li><code>name</code> 字段指定账户的用户名和登录ID</li>
+<li><code>first</code> 字段指定用户的 first name</li>
+<li><code>middle</code> 字段指定用户的 middle name</li>
+<li><code>last</code> 字段指定用户的 last name</li>
+<li><code>uid</code> 字段指定账户关联的 用户 ID</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> inventory 是主机清单文件<br>
+不要对以上文件做任何修改</p>
+</li>
+</ul>
+<p>创建剧本，使用以上的文件，实现以下操作：</p>
+<ul>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> 剧本文件名为 <code>manage_accounts.yml</code>，在 inventory 规定的主机上运行时，该剧本会根据 <code>user_information.yml</code> 文件内容，使用指定的用户 ID 创建用户账户</p>
+<ul>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> 针对每个账户，该剧本会按照以下要求生成随机的 <code>6</code> 位数字密码</p>
+<ul>
+<li>必须使用 <code>SHA-512</code> 对密码进行加密</li>
+<li>密码的纯文本版本和用于生成密码的随机值“salt”必须存储在名为<code>password-</code>的文件中，其中是与该帐户关联的用户名。<br>
+例如，针对名为“frederick”用户，密码和“salt”存储在文件password-frederick 中</li>
+<li>剧本需要在其运行的目录中生成 password-文件</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> 针对每个账户，user comment (GECOS)字段需要按照以下格式要求为用户设置恰当的名字：First Middle Last(中间有单空格符)，如上所示，名字的每个组成部分都必须大写</p>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> commit 并 push 变更到 git 仓库</p>
+</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+<p><strong><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/virt-viewer.png">[student@workstation ~]</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">git</span> clone https://git.lab.example.com/student/create_users_complex.git
+
+*$ <span class="token builtin class-name">cd</span> create_users_complex
+$ <span class="token function">ls</span>
+ansible.cfg  inventory  user_information.yml
+
+*$ <span class="token function">vim</span> manage_accounts.yml
+</code></pre><pre data-role="codeBlock" data-info="ini" class="language-ini ini"><code>---
+- hosts: all
+  become: true
+  vars_files:
+  - user_information.yml
+  tasks:
+  - name: Add the user
+    user:
+      name: "{{ item.name }}"
+      uid: "{{ item.uid }}"
+      comment: "{{ item.first | capitalize }} {{ item.middle | capitalize }} {{ item.last | capitalize }}"
+      <span class="token key attr-name">password: "{{ lookup('ansible.builtin.password', 'password-{{ item.name }}', chars</span><span class="token punctuation">=</span><span class="token value attr-value">'digits', length=6, encrypt='sha512_crypt') }}"</span>
+    loop: "{{ users }}"
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ ansible-navigator run manage_accounts.yml <span class="token parameter variable">-m</span> stdout
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>$ ansible all <span class="token parameter variable">-a</span> <span class="token string">'tail -n 3 /etc/passwd'</span>
+<span class="token punctuation">..</span>.
+servera <span class="token operator">|</span> CHANGED <span class="token operator">|</span> <span class="token assign-left variable">rc</span><span class="token operator">=</span><span class="token number">0</span> <span class="token operator">&gt;&gt;</span>
+bach:x:2000:2000:Johann Sebastian Bach:/home/bach:/bin/bash
+handel:x:2001:2001:George Frideric Handel:/home/handel:/bin/bash
+mozart:x:2002:2002:Wolfgang Amadeus Mozart:/home/mozart:/bin/bash
+
+$ <span class="token function">ls</span> password-*
+password-bach  password-handel  password-mozart
+
+$ <span class="token function">cat</span> password-bach
+<span class="token number">621689</span> <span class="token assign-left variable">salt</span><span class="token operator">=</span>LVAHjSPFnG3/7Y9d
+
+$ sshpass <span class="token parameter variable">-p</span> <span class="token number">621689</span> <span class="token function">ssh</span> bach@servera <span class="token function">whoami</span>
+bach
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span>
+*$ <span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token number">6</span>
+*$ <span class="token function">git</span> push
+
+*$ <span class="token builtin class-name">cd</span>
+</code></pre><h2 id="7-安装collection">7. 安装Collection </h2>
+<blockquote>
+<p>安装 <a href="http://hub.lab.example.com">hub.lab.example.com</a> 上的 <code>redhat-rhel_system_roles</code> Collection，</p>
+<p>使用 admin 用户，</p>
+<p>Collection 安装在 <code>/home/student/mycollections</code> 目录中</p>
+</blockquote>
+<p><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/fusion.png"><strong>[foundation]</strong> / <kbd>🦊firefox</kbd></p>
+<p>​		🌐 <a href="http://hub.lab.example.com">http://hub.lab.example.com</a><br>
+​			Username   <code>admin</code><br>
+​			Password    <code>redhat</code></p>
+<hr>
+<p>​		<kbd>Collections</kbd> / <kbd>Collections</kbd> /<br>
+​                 <kbd>Red Hat Certified</kbd> /<br>
+​                     <a href="">rhel_system_roles</a> / <kbd>Download tarball</kbd></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">scp</span> Downloads/redhat-rhel_system_roles-1.20.0.tar.gz workstation:
+</code></pre><p><strong><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/virt-viewer.png">[student@workstation]</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">mkdir</span> <span class="token parameter variable">-p</span> /home/student/mycollections
+
+*$ ansible-galaxy collection <span class="token function">install</span> <span class="token punctuation">\</span>
+     <span class="token parameter variable">-p</span> /home/student/mycollections <span class="token punctuation">\</span>
+     redhat-rhel_system_roles-1.20.0.tar.gz
+
+$ ansible-galaxy collection list <span class="token parameter variable">-p</span> /home/student/mycollections
+<span class="token comment"># /home/student/mycollections/ansible_collections</span>
+Collection               Version
+------------------------ -------
+<span class="token variable"><span class="token variable">`</span>redhat.rhel_system_roles <span class="token number">1.20</span>.0<span class="token variable">`</span></span>
+<span class="token comment"># /usr/share/ansible/collections/ansible_collections</span>
+Collection               Version
+------------------------ -------
+redhat.rhel_system_roles <span class="token number">1.16</span>.2
+</code></pre><h2 id="8-创建自定义collection">8. 创建自定义Collection </h2>
+<blockquote>
+<p>使用 <a href="https://git.lab.example.com/student/custom_collection.git">https://git.lab.example.com/student/custom_collection.git</a> 完成以下要求：</p>
+<p>在项目中包含以下资源</p>
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> <code>tasks_main.yml</code></li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> <code>users.conf</code></li>
+</ul>
+<p>不要对以上文件做任何修改</p>
+<p>在控制节点创建自定义 Collection 并满足以下要求：</p>
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Collection 名称叫做 <code>rhel.user</code></li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> Collection 包含一个角色叫做 <code>newuser</code></li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 文件 <code>tasks_main.yml</code> 存放在 roles/newuser/tasks/main.yml</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 文件 <code>users.conf</code> 存放在 roles/newuser/files/users.conf</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 上传 Collection <code>rhel.user</code> 到 <a href="http://hub.lab.example.com">hub.lab.example.com</a> 的 rhel 命名空间下</li>
+</ul>
+<p>（如果 Collection 未显示在 Content Hub，且已按照正确流程上传，递增 Collection 的版本并再次上传）</p>
+</blockquote>
+<p><strong><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/virt-viewer.png">[student@workstation]</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">git</span> clone https://git.lab.example.com/student/custom_collection.git
+
+*$ <span class="token builtin class-name">cd</span> custom_collection
+$ tree
+<span class="token builtin class-name">.</span>
+├── tasks_main.yml
+└── users.conf
+
+*$ ansible-galaxy collection init rhel.user
+*$ <span class="token builtin class-name">cd</span> rhel/user/
+$ tree
+<span class="token builtin class-name">.</span>
+├── docs
+├── galaxy.yml
+├── plugins
+│   └── README.md
+├── README.md
+└── roles
+
+*$ ansible-galaxy role init newuser --init-path roles
+<span class="token builtin class-name">.</span>
+├── docs
+├── galaxy.yml
+├── plugins
+│   └── README.md
+├── README.md
+└── roles
+    └── newuser
+        ├── defaults
+        │   └── main.yml
+        ├── files
+        ├── handlers
+        │   └── main.yml
+        ├── meta
+        │   └── main.yml
+        ├── README.md
+        ├── tasks
+        │   └── main.yml
+        ├── templates
+        ├── tests
+        │   ├── inventory
+        │   └── test.yml
+        └── vars
+            └── main.yml
+
+*$ <span class="token function">cp</span> <span class="token punctuation">..</span>/<span class="token punctuation">..</span>/tasks_main.yml roles/newuser/tasks/main.yml
+*$ <span class="token function">cp</span> <span class="token punctuation">..</span>/<span class="token punctuation">..</span>/users.conf roles/newuser/files/
+
+*$ <span class="token function">mkdir</span> meta
+*$ <span class="token function">vim</span> meta/runtime.yml
+</code></pre><pre data-role="codeBlock" data-info="yaml" class="language-yaml yaml"><code><span class="token key atrule">requires_ansible</span><span class="token punctuation">:</span> <span class="token string">"&gt;=2.90"</span>
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>$ tree
+<span class="token builtin class-name">.</span>
+├── docs
+├── galaxy.yml
+├── meta
+│   └── runtime.yml
+├── plugins
+│   └── README.md
+├── README.md
+└── roles
+    └── newuser
+        ├── defaults
+        │   └── main.yml
+        ├── files
+        │   └── users.conf
+        ├── handlers
+        │   └── main.yml
+        ├── meta
+        │   └── main.yml
+        ├── README.md
+        ├── tasks
+        │   └── main.yml
+        ├── templates
+        ├── tests
+        │   ├── inventory
+        │   └── test.yml
+        └── vars
+            └── main.yml
+
+*$ ansible-galaxy collection build
+</code></pre><p><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/fusion.png"><strong>[kiosk@foundation]</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">scp</span> student@workstation:custom_collection/rhel/user/rhel-user-1.0.0.tar.gz <span class="token builtin class-name">.</span>
+</code></pre><p><kbd>🦊firefox</kbd> 🌐 <a href="http://hub.lab.example.com">http://hub.lab.example.com</a><br>
+Username   <code>admin</code><br>
+Password    <code>redhat</code></p>
+<ol start="0">
+<li>
+<p><kbd>Collections</kbd> / <kbd>Namespaces</kbd> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Create&nbsp;</kbd> /</p>
+<p>​	Name：<code>rhel</code><br>
+​	Namespace owners：<code>Content Developers</code> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Create </kbd><br>
+PS: 考试时，名字空间已存在</p>
+</li>
+<li>
+<p><kbd>Collections</kbd> / <kbd>Namespaces</kbd> / <a href="">rhel</a> / <kbd>Upload collection</kbd> /</p>
+<p>​	<kbd>Select file</kbd> / 📂 rhel-user-1.0.0.tar.gz /  <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Upload </kbd></p>
+</li>
+<li>
+<p><kbd>Collections</kbd> / <kbd>Approval</kbd> /</p>
+<p>rhel	user	1.0.0	a few seconds ago	<span alt="modern">Needs review</span>	<kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Approve </kbd></p>
+</li>
+</ol>
+<h2 id="9-构建自定义执行环境1">9. 构建自定义执行环境1 </h2>
+<blockquote>
+<p>根据下列要求构建自定义执行环境：</p>
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 自定义执行环境命名为 <code>ee-user-supported:2.2</code></li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 执行环境基本镜像为 <code>ee-29-rhel8:latest</code></li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 执行环境的构建镜像为 <code>ansible-builder-rhel8:latest</code></li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 自定义执行环境包含 <code>rhel.user</code> 的自定义 Collection</li>
+</ul>
+<p>上传新的执行环境到 <a href="http://hub.lab.example.com">hub.lab.example.com</a> 中</p>
+</blockquote>
+<p><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/virt-viewer.png"><strong>[student@workstation ~]</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>$ ansible-navigator images
+  Image       Tag     Execution Created    Size
+<span class="token number">0</span>│ee-support  latest  True      <span class="token number">17</span> months  <span class="token number">1.68</span> GB
+
+$ ansible-builder build <span class="token parameter variable">-h</span>
+<span class="token punctuation">..</span>.
+  <span class="token parameter variable">-t</span> TAG <span class="token punctuation">[</span>TAG <span class="token punctuation">..</span>.<span class="token punctuation">]</span>, <span class="token parameter variable">--tag</span> TAG <span class="token punctuation">[</span>TAG <span class="token punctuation">..</span>.<span class="token punctuation">]</span>
+  --build-arg BUILD_ARGS
+    Build-time variables to pass to any <span class="token function">podman</span> or <span class="token function">docker</span> calls. Internally ansible-builder makes use of ANSIBLE_GALAXY_CLI_COLLECTION_OPTS, <span class="token variable"><span class="token variable">`</span>EE_BASE_IMAGE<span class="token variable">`</span></span>, <span class="token variable"><span class="token variable">`</span>EE_BUILDER_IMAGE<span class="token variable">`</span></span>
+  <span class="token parameter variable">-f</span> FILENAME, <span class="token parameter variable">--file</span> FILENAME
+    The definition of the execution environment <span class="token punctuation">(</span>default: <span class="token variable"><span class="token variable">`</span>execution-environment.yml<span class="token variable">`</span></span>
+<span class="token punctuation">..</span>.
+
+*$ <span class="token function">mkdir</span> b1
+*$ <span class="token builtin class-name">cd</span> b1
+
+*$ <span class="token function">vim</span> execution-environment.yml
+</code></pre><pre data-role="codeBlock" data-info="yaml" class="language-yaml yaml"><code><span class="token punctuation">---</span>
+<span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token number">1</span> 
+<span class="token key atrule">build_arg_defaults</span><span class="token punctuation">:</span>
+  <span class="token key atrule">EE_BASE_IMAGE</span><span class="token punctuation">:</span> ee<span class="token punctuation">-</span>29<span class="token punctuation">-</span>rhel8<span class="token punctuation">:</span>latest
+  <span class="token key atrule">EE_BUILDER_IMAGE</span><span class="token punctuation">:</span> ansible<span class="token punctuation">-</span>builder<span class="token punctuation">-</span>rhel8<span class="token punctuation">:</span>latest
+<span class="token key atrule">dependencies</span><span class="token punctuation">:</span>
+  <span class="token key atrule">galaxy</span><span class="token punctuation">:</span> requirements.yml
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">vim</span> requirements.yml
+</code></pre><pre data-role="codeBlock" data-info="yaml" class="language-yaml yaml"><code><span class="token key atrule">collections</span><span class="token punctuation">:</span>
+<span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> /build/rhel<span class="token punctuation">-</span>user<span class="token punctuation">-</span>1.0.0.tar.gz
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ ansible-builder create
+Complete<span class="token operator">!</span> The build context can be found at: /home/student/b1/context
+
+*$ tree
+<span class="token builtin class-name">.</span>
+├── context
+│   ├── _build
+│   │   └── requirements.yml
+│   └── Containerfile
+├── execution-environment.yml
+└── requirements.yml
+
+*$ <span class="token function">cp</span> ~/custom_collection/rhel/user/rhel-user-1.0.0.tar.gz <span class="token punctuation">\</span>
+     context/_build/
+
+*$ <span class="token function">podman</span> login <span class="token parameter variable">-u</span> admin <span class="token parameter variable">-p</span> redhat
+Login Succeeded<span class="token operator">!</span>
+
+*$ ansible-builder build <span class="token parameter variable">-t</span> hub.lab.example.com/ee-user-supported:2.2
+
+*$ <span class="token function">podman</span> push hub.lab.example.com/ee-user-supported:2.2
+
+*$ <span class="token builtin class-name">cd</span>
+</code></pre><h2 id="10-构建自定义执行环境2">10. 构建自定义执行环境2 </h2>
+<blockquote>
+<p>按照下列要求创建自定义执行环境：</p>
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 执行环境叫做 <code>ee-dyninventory:1.0</code></li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 执行环境使用的基本镜像为 <code>ee-29-rhel8:latest</code></li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 执行环境使用的构建镜像为 <code>ansible-builder-rhel8:latest</code></li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 执行环境包含 Python36 软件包：<code>python3-ldap</code> 和 <code>python36</code></li>
+</ul>
+<p>上传执行环境到 <a href="http://hub.lab.example.com">hub.lab.example.com</a></p>
+</blockquote>
+<p><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/virt-viewer.png"><strong>[student@workstation ~]</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">cp</span> <span class="token parameter variable">-r</span> b1 b2
+*$ <span class="token builtin class-name">cd</span> b2
+
+*$ <span class="token function">vim</span> execution-environment.yml
+</code></pre><pre data-role="codeBlock" data-info="yaml" class="language-yaml yaml"><code><span class="token punctuation">---</span>
+<span class="token key atrule">version</span><span class="token punctuation">:</span> <span class="token number">1</span>
+<span class="token key atrule">build_arg_defaults</span><span class="token punctuation">:</span>
+  <span class="token key atrule">EE_BASE_IMAGE</span><span class="token punctuation">:</span> ee<span class="token punctuation">-</span>29<span class="token punctuation">-</span>rhel8<span class="token punctuation">:</span>latest
+  <span class="token key atrule">EE_BUILDER_IMAGE</span><span class="token punctuation">:</span> ansible<span class="token punctuation">-</span>builder<span class="token punctuation">-</span>rhel8<span class="token punctuation">:</span>latest
+<span class="token key atrule">dependencies</span><span class="token punctuation">:</span>
+  <span class="token key atrule">system</span><span class="token punctuation">:</span> bindep.txt
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">vim</span> bindep.txt
+</code></pre><pre data-role="codeBlock" data-info="ini" class="language-ini ini"><code>python36 [platform:rpm]
+python3-ldap [platform:rpm]
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ ansible-builder create
+Complete<span class="token operator">!</span> The build context can be found at: /home/student/b2/context
+
+*$ ansible-builder build <span class="token parameter variable">-t</span> ee-dyninventory:1.0
+Running command:
+  <span class="token function">podman</span> build <span class="token parameter variable">-f</span> context/Containerfile <span class="token parameter variable">-t</span> ee-dyninventory:1.0 context
+<span class="token variable"><span class="token variable">`</span>Complete<span class="token variable">`</span></span><span class="token operator">!</span> The build context can be found at: /home/student/b2/context
+
+*$ <span class="token function">podman</span> push hub.lab.example.com/ee-dyninventory:1.0
+
+*$ <span class="token builtin class-name">cd</span>
+</code></pre><h2 id="11-在执行环境中运行剧本">11. 在执行环境中运行剧本 </h2>
+<blockquote>
+<p>使用 <a href="https://git.lab.example.com/student/dynamic_inventory.git">https://git.lab.example.com/student/dynamic_inventory.git</a> 完成下列要求:</p>
+<p>该仓库中包含以下资源:</p>
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> ansible 默认配置文件 <code>ansible.cfg</code></li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 动态清单脚本 <code>ldap-freeipa.py</code></li>
+</ul>
+<p>注意：<a href="http://ldap-freeipa.py">ldap-freeipa.py</a> 要求包含 python36 和 python3-pip</p>
+<p>创建一个脚本命名为 <code>main.sh</code> ，用于在执行环境中运行 main.yml 的剧本，满足以下要求:</p>
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 使用 <code>ldap-freeipa.py</code> 作为清单</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 剧本叫做 <code>main.yml</code> 用于部署<code>/etc/motd.d/banner</code> 文件，<br>
+内容为 <code>The Sun comes up and then it goes down</code></li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 剧本 main.yml 用在主机组 <code>testing</code>，除此之外其他主机不应接受该文件</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> commit 并 push 变更到 git 仓库</li>
+</ul>
+</blockquote>
+<p><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/virt-viewer.png"><strong>[student@workstation ~]</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">git</span> clone https://git.lab.example.com/student/dynamic_inventory.git
+
+*$ <span class="token builtin class-name">cd</span> dynamic_inventory
+$ <span class="token function">ls</span>
+ansible.cfg  ldap-freeipa.py
+
+*$ <span class="token function">vim</span> main.yml
+</code></pre><pre data-role="codeBlock" data-info="yaml" class="language-yaml yaml"><code><span class="token punctuation">---</span>
+<span class="token punctuation">-</span> <span class="token key atrule">hosts</span><span class="token punctuation">:</span> testing
+  <span class="token key atrule">become</span><span class="token punctuation">:</span> yes
+  <span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> Create a directory if it does not exist
+    <span class="token key atrule">ansible.builtin.file</span><span class="token punctuation">:</span>
+      <span class="token key atrule">path</span><span class="token punctuation">:</span> /etc/motd.d
+      <span class="token key atrule">state</span><span class="token punctuation">:</span> directory
+  <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> Copy using inline content
+    <span class="token key atrule">ansible.builtin.copy</span><span class="token punctuation">:</span>
+      <span class="token key atrule">content</span><span class="token punctuation">:</span> <span class="token string">'The Sun comes up and then it goes down'</span>
+      <span class="token key atrule">dest</span><span class="token punctuation">:</span> /etc/motd.d/banner
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">vim</span> main.sh
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code><span class="token shebang important">#!/bin/bash</span>
+
+ansible-navigator run main.yml <span class="token punctuation">\</span>
+  <span class="token parameter variable">-i</span> ldap-freeipa.py <span class="token punctuation">\</span>
+  <span class="token parameter variable">--eei</span> hub.lab.example.com/ee-dyninventory:1.0
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">chmod</span> +x main.sh ldap-freeipa.py
+
+*$ ./main.sh
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>$ ansible <span class="token parameter variable">-i</span> ldap-freeipa.py testing <span class="token parameter variable">-a</span> <span class="token string">'cat /etc/motd.d/banner'</span>
+serverf <span class="token operator">|</span> CHANGED <span class="token operator">|</span> <span class="token assign-left variable">rc</span><span class="token operator">=</span><span class="token number">0</span> <span class="token operator">&gt;&gt;</span>
+<span class="token variable"><span class="token variable">`</span>The Sun comes up and <span class="token keyword keyword-then">then</span> it goes down<span class="token variable">`</span></span>
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span>
+*$ <span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token number">11</span>
+*$ <span class="token function">git</span> push
+
+*$ <span class="token builtin class-name">cd</span>
+</code></pre><h2 id="12-在剧本中使用变量">12. 在剧本中使用变量 </h2>
+<blockquote>
+<p>使用 <a href="https://git.lab.example.com/student/master_playbook.git">https://git.lab.example.com/student/master_playbook.git</a> 完成以下要求:</p>
+<p>仓库内容包含以下资源:</p>
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> ansible 默认配置文件 <code>ansible.cfg</code></li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 动态清单脚本 <code>inventory.py</code></li>
+</ul>
+<p>创建剧本用于部署文件并且使用下列变量:</p>
+<ul>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> 剧本命名为 <code>master_playbook.yml</code></p>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> 剧本运行在主机组 <code>testing</code> 上</p>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> 剧本有 3 个变量</p>
+<ul>
+<li><code>content</code></li>
+<li><code>directory</code></li>
+<li><code>file</code></li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> 剧本部署在 directory 目录下的包含有 content 内容的 file 文件</p>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> 其他主机不应接受该文件</p>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> commit 并 push 变更到 git 仓库</p>
+</li>
+</ul>
+</blockquote>
+<p><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/virt-viewer.png"><strong>[student@workstation ~]</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">git</span> clone https://git.lab.example.com/student/master_playbook.git
+
+*$ <span class="token builtin class-name">cd</span> master_playbook
+$ <span class="token function">ls</span>
+ansible.cfg  inventory.py
+
+*$ <span class="token function">chmod</span> +x inventory.py
+
+*$ <span class="token function">vim</span> master_playbook.yml
+</code></pre><pre data-role="codeBlock" data-info="yaml" class="language-yaml yaml"><code><span class="token punctuation">---</span>
+<span class="token punctuation">-</span> <span class="token key atrule">hosts</span><span class="token punctuation">:</span> testing
+  <span class="token key atrule">become</span><span class="token punctuation">:</span> yes
+  <span class="token key atrule">tasks</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> Create a directory
+    <span class="token key atrule">ansible.builtin.file</span><span class="token punctuation">:</span>
+      <span class="token key atrule">path</span><span class="token punctuation">:</span> <span class="token string">"{{ directory }}"</span>
+      <span class="token key atrule">state</span><span class="token punctuation">:</span> directory
+    <span class="token key atrule">when</span><span class="token punctuation">:</span> directory is defined
+  <span class="token punctuation">-</span> <span class="token key atrule">ansible.builtin.debug</span><span class="token punctuation">:</span>
+      <span class="token key atrule">msg</span><span class="token punctuation">:</span> please define directory variable
+    <span class="token key atrule">when</span><span class="token punctuation">:</span> directory is undefined
+
+  <span class="token punctuation">-</span> <span class="token key atrule">name</span><span class="token punctuation">:</span> Copy using inline content
+    <span class="token key atrule">ansible.builtin.copy</span><span class="token punctuation">:</span>
+      <span class="token key atrule">content</span><span class="token punctuation">:</span> <span class="token string">"{{ content }}"</span>
+      <span class="token key atrule">dest</span><span class="token punctuation">:</span> <span class="token string">"{{ directory }}/{{ file }}"</span>
+    <span class="token key atrule">when</span><span class="token punctuation">:</span>
+    <span class="token punctuation">-</span> directory is defined
+    <span class="token punctuation">-</span> file is defined
+    <span class="token punctuation">-</span> content is defined
+
+  <span class="token punctuation">-</span> <span class="token key atrule">ansible.builtin.debug</span><span class="token punctuation">:</span>
+      <span class="token key atrule">msg</span><span class="token punctuation">:</span> please define file variable
+    <span class="token key atrule">when</span><span class="token punctuation">:</span>
+    <span class="token punctuation">-</span> directory is defined
+    <span class="token punctuation">-</span> file is undefined
+    <span class="token punctuation">-</span> content is defined  
+
+  <span class="token punctuation">-</span> <span class="token key atrule">ansible.builtin.debug</span><span class="token punctuation">:</span>
+      <span class="token key atrule">msg</span><span class="token punctuation">:</span> please define content variable
+    <span class="token key atrule">when</span><span class="token punctuation">:</span>
+    <span class="token punctuation">-</span> directory is defined
+    <span class="token punctuation">-</span> file is defined
+    <span class="token punctuation">-</span> content is undefined
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ ansible-navigator run master_playbook.yml <span class="token punctuation">\</span>
+	   <span class="token parameter variable">-i</span> inventory.py <span class="token punctuation">\</span>
+     <span class="token parameter variable">-e</span> <span class="token assign-left variable">directory</span><span class="token operator">=</span>/tmp/wjj <span class="token punctuation">\</span>
+     <span class="token parameter variable">-e</span> <span class="token assign-left variable">content</span><span class="token operator">=</span><span class="token string">"nr"</span> <span class="token punctuation">\</span>
+     <span class="token parameter variable">-e</span> <span class="token assign-left variable">file</span><span class="token operator">=</span>wj <span class="token punctuation">\</span>
+     <span class="token parameter variable">--eei</span> hub.lab.example.com/ee-dyninventory:1.0
+
+$ ansible testing <span class="token parameter variable">-i</span> inventory.py <span class="token parameter variable">-a</span> <span class="token string">'cat /tmp/wjj/wj'</span>
+servera <span class="token operator">|</span> CHANGED <span class="token operator">|</span> <span class="token assign-left variable">rc</span><span class="token operator">=</span><span class="token number">0</span> <span class="token operator">&gt;&gt;</span>
+nr
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span>
+*$ <span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token number">12</span>
+*$ <span class="token function">git</span> push
+
+*$ <span class="token builtin class-name">cd</span>
+</code></pre><h2 id="13-创建剧本">13. 创建剧本 </h2>
+<blockquote>
+<p>使用 git 仓库 <a href="https://git.lab.example.com/student/master_user.git">https://git.lab.example.com/student/master_user.git</a> 完成以下内容:</p>
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 创建叫做 <code>main.yml</code> 的剧本</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 剧本使用 <code>rhel.user</code> Collection</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 当剧本运行时，使用 <code>newuser</code> 角色创建用户</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 用户仅在清单 <code>testing</code> 主机组中创建</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> commit 并 push 变更到 git 仓库</li>
+</ul>
+</blockquote>
+<p><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/fusion.png"><strong>[kiosk@foundation]</strong></p>
+<p>​	<kbd>🦊firefox</kbd> 🌐 <a href="http://hub.lab.example.com">http://hub.lab.example.com</a><br>
+​		Username	<code>admin</code><br>
+​		Password	<code>redhat</code></p>
+<hr>
+<p>​		<kbd>Collections</kbd> / <kbd>API token management</kbd> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Load token </kbd></p>
+<p><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/virt-viewer.png"><strong>[student@workstation ~]</strong></p>
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">git</span> clone https://git.lab.example.com/student/master_user.git
+
+*$ <span class="token builtin class-name">cd</span> master_user
+$ <span class="token function">ls</span>
+ansible.cfg
+
+*$ <span class="token function">vim</span> inventory
+</code></pre><pre data-role="codeBlock" data-info="ini" class="language-ini ini"><code><span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">testing</span><span class="token punctuation">]</span></span>
+servera
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">vim</span> ansible.cfg
+</code></pre><pre data-role="codeBlock" data-info="ini" class="language-ini ini"><code><span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">defaults</span><span class="token punctuation">]</span></span>
+<span class="token key attr-name">collections_paths</span> <span class="token punctuation">=</span> <span class="token value attr-value">/home/student/mycollections</span>
+<span class="token key attr-name">inventory</span> <span class="token punctuation">=</span> <span class="token value attr-value">./inventory</span>
+<span class="token key attr-name">remote_user</span> <span class="token punctuation">=</span> <span class="token value attr-value">devops</span>
+<span class="token key attr-name">ask_pass</span> <span class="token punctuation">=</span> <span class="token value attr-value">false</span>
+
+<span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">privilege_escalation</span><span class="token punctuation">]</span></span>
+<span class="token key attr-name">become</span> <span class="token punctuation">=</span> <span class="token value attr-value">false</span>
+<span class="token key attr-name">become_method</span> <span class="token punctuation">=</span> <span class="token value attr-value">sudo</span>
+<span class="token key attr-name">become_user</span> <span class="token punctuation">=</span> <span class="token value attr-value">root</span>
+<span class="token key attr-name">become_ask_pass</span> <span class="token punctuation">=</span> <span class="token value attr-value">false</span>
+
+<span class="token comment"># 增加 5 行</span>
+<span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">galaxy</span><span class="token punctuation">]</span></span>
+<span class="token key attr-name">server_list</span> <span class="token punctuation">=</span> <span class="token value attr-value">published_repo</span>
+<span class="token section"><span class="token punctuation">[</span><span class="token section-name selector">galaxy_server.published_repo</span><span class="token punctuation">]</span></span>
+<span class="token key attr-name">url</span><span class="token punctuation">=</span><span class="token value attr-value">https://hub.lab.example.com/api/galaxy/content/published/</span>
+<span class="token key attr-name">token</span><span class="token punctuation">=</span><span class="token value attr-value">0b50e610a514deb941f88035c7bcc1ae60b396f8</span>
+</code></pre><details>
+    <summary>Tips: 上面增加的 5 行，应该这么查</summary>
+    https://hub.lab.example.com / <kbd>Collections</kbd> /<br>
+  <li> <kbd>Repo Management</kbd> /<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;published * CLI configuration <kbd>Copy to Clipboard</kbd><br>
+  </li><li> <kbd>API token management</kbd> /<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<kbd>Load token</kbd> / <kbd>Copy to Clipboard</kbd><br>
+</li></details> 
+<pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ ansible-galaxy collection <span class="token function">install</span> rhel.user
+
+$ ansible-galaxy  collection list
+<span class="token comment"># /home/student/mycollections/ansible_collections</span>
+Collection Version
+---------- -------
+rhel.user  <span class="token number">1.0</span>.0
+
+*$ <span class="token function">vim</span> main.yml
+</code></pre><pre data-role="codeBlock" data-info="yaml" class="language-yaml yaml"><code><span class="token punctuation">---</span>
+<span class="token punctuation">-</span> <span class="token key atrule">hosts</span><span class="token punctuation">:</span> testing
+  <span class="token key atrule">become</span><span class="token punctuation">:</span> yes
+  <span class="token key atrule">roles</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> rhel.user.newuser
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ ansible-navigator run main.yml <span class="token punctuation">\</span>
+     <span class="token parameter variable">--ee</span> <span class="token boolean">false</span>
+
+*$ <span class="token function">rm</span> <span class="token parameter variable">-f</span> inventory
+</code></pre><pre data-role="codeBlock" data-info="bash" class="language-bash bash"><code>*$ <span class="token function">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span>
+*$ <span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token number">13</span>
+*$ <span class="token function">git</span> push
+
+*$ <span class="token builtin class-name">cd</span>
+</code></pre><h2 id="14-配置项目">14. 配置项目 </h2>
+<blockquote>
+<p>创建 Ansible automation controller 项目:</p>
+<ul>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> Name: <code>DO374 copy file project</code></p>
+<ul>
+<li>
+<p>Organization: <code>Default</code></p>
+</li>
+<li>
+<p>Credential Type: <code>Git</code></p>
+</li>
+<li>
+<p>URL: <a href="https://git.lab.example.com/student/master_playbook">https://git.lab.example.com/student/master_playbook</a></p>
+</li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> Name: <code>DO374 user project</code></p>
+<ul>
+<li>
+<p>Orgnization: <code>Default</code></p>
+</li>
+<li>
+<p>Credential Type: <code>Git</code></p>
+</li>
+<li>
+<p>URL: <a href="https://git.lab.example.com/student/master_user">https://git.lab.example.com/student/master_user</a></p>
+</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+<p><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/fusion.png"><strong>[kiosk@foundation]</strong></p>
+<p>​	<kbd>🦊firefox</kbd> 🌐 <a href="https://controller.lab.example.com">https://controller.lab.example.com</a><br>
+​		Username	<code>admin</code><br>
+​		Password	<code>redhat</code></p>
+<hr>
+<ol>
+<li><kbd>Resources</kbd> / <kbd>Credentials</kbd> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Add&nbsp;</kbd> /<br>
+​	Name: <code>Git Credential</code><br>
+​	Organization: <code>Default</code><br>
+​	Credential Type: <code>Source Control</code><br>
+​	Username: <code>student</code><br>
+​	Password: <code>Student@123</code> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Save&nbsp;</kbd></li>
+<li><kbd>Resources</kbd> / <kbd>Projects</kbd> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Add </kbd> /<br>
+​	Name: <code>DO374 copy file project</code><br>
+​	Organization: <code>Default</code><br>
+​	Source Control Type: <code>Git</code><br>
+​	Source Control URL: <a href="https://git.lab.example.com/student/master_playbook">https://git.lab.example.com/student/master_playbook</a><br>
+​	Source Control Credential: <code>Git Credential</code> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Save </kbd></li>
+<li><kbd>Resources</kbd> / <kbd>Projects</kbd> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Add </kbd> /<br>
+​	Name: <code>DO374 user project</code><br>
+​	Organization: <code>Default</code><br>
+​	Source Control Type: <code>Git</code><br>
+​	Source Control URL: <a href="https://git.lab.example.com/student/master_user">https://git.lab.example.com/student/master_user</a><br>
+​	Source Control Credential: <code>Git Credential</code> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Save </kbd></li>
+</ol>
+<h2 id="15-配置清单">15. 配置清单 </h2>
+<blockquote>
+<p>按照下列要求配置 Ansible automation controller 清单：</p>
+<ul>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> <code>DO374 static inventory</code> 包含下列主机组:</p>
+<ul>
+<li>主机组 <code>development</code> 包含 <code>serverb.lab.example.com</code></li>
+<li>主机组 <code>testing</code> 包含 <code>servera.lab.example.com</code></li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> <code>DO374 dynamic inventory</code> 包含 <code>DO374 custom source</code>，<br>
+其中包含项目 <code>DO374 copy file project</code> 中的清单脚本 <code>inventory.py</code></p>
+</li>
+</ul>
+<p><strong>注意</strong>：在启动前清单源会自动更新</p>
+<p>除了上面提到的资源外，不要创建任何其他资源</p>
+</blockquote>
+<p><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/fusion.png"><strong>[kiosk@foundation]</strong></p>
+<p>​	<kbd>🦊firefox</kbd> 🌐 <a href="https://controller.lab.example.com">https://controller.lab.example.com</a><br>
+​		Username     <code>admin</code><br>
+​		Password      <code>redhat</code></p>
+<hr>
+<ol>
+<li><kbd>Resources</kbd> / <kbd>Inventories</kbd> / <kbd>Add</kbd> / <kbd>Add inventory</kbd><br>
+Name: <code>DO374 static inventory</code><br>
+Organization: <code>Default</code> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Save </kbd><br>
+<kbd>Groups</kbd> / <kbd>Add</kbd><br>
+Name: <code>development</code> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Save </kbd><br>
+<kbd>Hosts</kbd> / <kbd>Add</kbd> / <kbd>Add new host</kbd><br>
+Name: <code>serverb.lab.example.com</code> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Save </kbd><br>
+<kbd>Groups</kbd> / <kbd>Add</kbd><br>
+Name: <code>testing</code> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Save </kbd><br>
+<kbd>Hosts</kbd> / <kbd>Add</kbd> / <kbd>Add new host</kbd><br>
+Name: <code>servera.lab.example.com</code> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Save </kbd></li>
+<li><kbd>Resources</kbd> /<kbd>Inventories</kbd> / <kbd>Add</kbd> / <kbd>Add inventory</kbd><br>
+Name: <code>DO374 dynamic inventory</code><br>
+Organization: <code>Default</code> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Save </kbd><br>
+<kbd>Sources</kbd> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Add </kbd><br>
+Name: <code>DO374 custom source</code><br>
+Source: <code>Sourced from a project</code><br>
+Project: <code>DO374 copy file project</code><br>
+Inventory file: <code>inventory.py</code><br>
+✅ <mark>Update on launch</mark> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Save </kbd></li>
+</ol>
+<h2 id="16-配置-ansible-执行环境控制器执行环境">16. 配置 <strong>Ansible</strong> 执行环境控制器执行环境 </h2>
+<blockquote>
+<ul>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> 在 Ansible automation controller 中使用 <code>hub.lab.example.com/ee-user-supported:2.2</code> 执行镜像</p>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> 创建一个名为 <code>DO374 custom user execution environment</code> 的执行环境</p>
+<p>如果在运行前镜像不存在，请先下载</p>
+</li>
+</ul>
+</blockquote>
+<p><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/fusion.png"><strong>[kiosk@foundation]</strong></p>
+<p>​	<kbd>🦊firefox</kbd> 🌐 <a href="https://controller.lab.example.com">https://controller.lab.example.com</a></p>
+<p>​		<kbd>Administration</kbd> / <kbd>Execution Environments</kbd> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Add&nbsp;</kbd></p>
+<p>​			Name: <code>DO374 custom user execution environment</code><br>
+​			Image: <code>hub.lab.example.com/ee-user-supported:2.2</code><br>
+​			Pull: <code>Only pull the image if not present</code><br>
+​			Organization: <code>Default</code><br>
+​			Registry credential: <code>Default Execution Environment Registry credential</code><br>
+​			<kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Save&nbsp;</kbd></p>
+<h2 id="17-配置模板">17. 配置模板 </h2>
+<blockquote>
+<p>按照下列要求创建 Ansible automation controller 作业模板：</p>
+<ul>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> 模板 <code>DO374 static copy project  template</code></p>
+<ul>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> 当启动模板，则会以 <code>DO374 static inventory</code> 为清单中主机运行在项目 <code>DO374 copy file project</code> 中的 <code>master_playbook.yml</code></p>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> 设置 DO374 static copy project 模板的变量</p>
+<pre data-role="codeBlock" data-info="yaml" class="language-yaml yaml"><code><span class="token punctuation">---</span>
+<span class="token key atrule">directory</span><span class="token punctuation">:</span> <span class="token string">"/etc/motd.d"</span>
+<span class="token key atrule">file</span><span class="token punctuation">:</span> <span class="token string">"todays_message"</span>
+<span class="token key atrule">content</span><span class="token punctuation">:</span> <span class="token string">"Where there is a will, there is a way"</span>
+</code></pre></li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> 模板 <code>DO374 dynamic copy project  template</code></p>
+<ul>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> 当启动模板，则以 <code>DO374 dynamic inventory</code> 为清单中主机运行在项目 <code>DO374 copy file project</code> 中的<code>master_playbook.yml</code></p>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> 设置 DO374 dynamic copy project 模板的变量</p>
+<pre data-role="codeBlock" data-info="yaml" class="language-yaml yaml"><code><span class="token punctuation">---</span>
+<span class="token key atrule">directory</span><span class="token punctuation">:</span> <span class="token string">"/etc/issue.d"</span>
+<span class="token key atrule">file</span><span class="token punctuation">:</span> <span class="token string">"todays_issue"</span>
+<span class="token key atrule">content</span><span class="token punctuation">:</span> <span class="token string">"Experience is the mother of wisdom."</span>
+</code></pre></li>
+</ul>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox" class="task-list-item-checkbox"> 模板 <code>DO374 user project template</code></p>
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 当启动模板，则以 <code>DO374 static inventory</code> 为清单主机运行在项目 <code>DO374 user project</code> 中的 <code>main.yml</code> 剧本</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox"> 模板使用 <code>DO374 custom user execution execution environment</code> 执行环境</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+<p><img width="35" src="http://k8s.ruitong.cn:8080/Redhat/apps/fusion.png"><strong>[kiosk@foundation]</strong></p>
+<p>​	<kbd>🦊firefox</kbd> 🌐 <a href="https://controller.lab.example.com">https://controller.lab.example.com</a></p>
+<ol>
+<li><kbd>Resources</kbd> / <kbd>Credential</kbd> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Add </kbd> /<br>
+Name: <code>host credential</code><br>
+Organizaiton: <code>Default</code><br>
+Credential Type: <code>Machine</code><br>
+Username: <code>student</code><br>
+Password: <code>student</code><br>
+Privilege Escalation Method: <code>sudo</code><br>
+Privilege Escalation Username: <code>root</code><br>
+Privilege Escalation Password: <code>student</code> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Save </kbd></li>
+<li><kbd>Resources</kbd> / <kbd>Templates</kbd> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Add </kbd> / <kbd>Add job template</kbd> /<br>
+Name: <code>DO374 static copy project template</code><br>
+Inventory: <code>DO374 static inventory</code><br>
+Project: <code>DO374 copy file project</code><br>
+Playbook: <code>master_playbook.yml</code><br>
+Credentials: <code>host credential</code><br>
+Variables:<br>
+<code>directory: "/etc/motd.d"</code><br>
+<code>file: "todays_message"</code><br>
+<code>content: "The sun goes down, and then the moon comes  up"</code> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Save </kbd> / <kbd>Launch</kbd></li>
+<li><kbd>Resources</kbd> / <kbd>Templates</kbd> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Add </kbd> / <kbd>Add job template</kbd><br>
+Name: <code>DO374 dynamic copy project template</code><br>
+Inventory: <code>DO374 dynamic inventory</code><br>
+Project: <code>DO374 copy file project</code><br>
+Playbook: <code>master_playbook.yml</code><br>
+Credentials: <code>host credential</code><br>
+Variables:<br>
+<code>directory: "/etc/issue.d"</code><br>
+<code>file: "todays_issue"</code><br>
+<code>content: "After the moon goes down, the sun comes up"</code> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Save </kbd> / <kbd>Launch</kbd></li>
+<li><kbd>Resources</kbd> / <kbd>Templates</kbd> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Add </kbd> / <kbd>Add job template</kbd><br>
+Name: <code>DO374 user project template</code><br>
+Inventory: <code>DO374 static inventory</code><br>
+Project: <code>DO374 user project</code><br>
+Playbook: <code>main.yml</code><br>
+Execution Environment: <code>DO374 custom user execution environment</code><br>
+Credentials: <code>host credential</code> / <kbd style="background: #0066CC; padding: 4px; color: #ffffff; font-weight: bold;"> Save </kbd> / <kbd>Launch</kbd></li>
+</ol>
+</div>
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>

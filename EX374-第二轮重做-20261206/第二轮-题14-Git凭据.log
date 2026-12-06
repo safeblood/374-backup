@@ -1,0 +1,5 @@
+{
+  "url": "https://controller.lab.example.com:18445/#/credentials/8/details",
+  "body": "0\nadmin\nViews\nDashboard\nJobs\nSchedules\nActivity Stream\nWorkflow Approvals\nResources\nTemplates\nCredentials\nProjects\nInventories\nHosts\nAccess\nOrganizations\nUsers\nTeams\nAdministration\nCredential Types\nNotifications\nManagement Jobs\nInstance Groups\nInstances\nApplications\nExecution Environments\nTopology View\nSettings\nCredentials\nGit Credential\nDetails\nBack to Credentials\nDetails\nAccess\nJob Templates\nName\nGit Credential\nOrganization\nDefault\nCredential Type\nSource Control\nUsername\nstudent\nPassword\nEncrypted\nCreated\n12/6/2026, 8:41:19 PM by admin\nLast Modified\n12/6/2026, 8:41:19 PM by admin\nEdit\nDelete"
+}
+TASK14_GIT_CREDENTIAL_CREATED

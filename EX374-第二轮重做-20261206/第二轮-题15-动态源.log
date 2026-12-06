@@ -1,0 +1,9 @@
+{
+  "source": "DO374 custom source",
+  "project": "DO374 copy file project",
+  "inventory_file": "inventory.py",
+  "update_on_launch": true,
+  "details": "0\nadmin\nViews\nDashboard\nJobs\nSchedules\nActivity Stream\nWorkflow Approvals\nResources\nTemplates\nCredentials\nProjects\nInventories\nHosts\nAccess\nOrganizations\nUsers\nTeams\nAdministration\nCredential Types\nNotifications\nManagement Jobs\nInstance Groups\nInstances\nApplications\nExecution Environments\nTopology View\nSettings\nInventories\nDO374 dynamic inventory\nSources\nDO374 custom source\nDetails\nBack to Sources\nDetails\nSchedules\nNotifications\nName\nDO374 custom source\nSource\nSourced from a Project\nOrganization\nDefault\nProject\nDO374 copy file project\nInventory file\ninventory.py\nVerbosity\n1 (Info)\nCache timeout\n0 seconds\nEnabled Options\nUpdate on launch\nSource variables\nYAML\nJSON\n1\n---\nCreated\n12/6/2026, 9:27:37 PM by admin\nLast modified\n12/6/2026, 9:27:37 PM by admin\nEdit\nSync\nDelete"
+}
+TASK15_DYNAMIC_SOURCE_VERIFIED
+TASK15_VERIFIED

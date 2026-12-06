@@ -1,0 +1,542 @@
+++ date +%s
++ START=1796573609
+++ date --iso-8601=seconds
+RERUN_TASKS_7_10_START=2026-12-06T16:13:29+00:00
+
+===== TASK 7: install certified collection =====
++ printf 'RERUN_TASKS_7_10_START=%s\n' 2026-12-06T16:13:29+00:00
++ printf '\n===== TASK 7: install certified collection =====\n'
++ cd /home/student
++ mkdir -p /home/student/mycollections
++ archive=/tmp/redhat-rhel_system_roles-1.20.0.tar.gz
++ test -s /tmp/redhat-rhel_system_roles-1.20.0.tar.gz
++ sha256sum -c -
++ printf '%s  %s\n' ded72bcd98dff168ddc53d362cd48d1ef41361c40d1bfecf93d14d7623a570b0 /tmp/redhat-rhel_system_roles-1.20.0.tar.gz
+/tmp/redhat-rhel_system_roles-1.20.0.tar.gz: OK
++ /usr/bin/time -f TASK7_INSTALL_ELAPSED=%E ansible-galaxy collection install -p /home/student/mycollections /tmp/redhat-rhel_system_roles-1.20.0.tar.gz --force
+Starting galaxy collection install process
+[WARNING]: The specified collections path '/home/student/mycollections' is not
+part of the configured Ansible collections paths
+'/home/student/.ansible/collections:/usr/share/ansible/collections'. The
+installed collection won't be picked up in an Ansible run.
+Process install dependency map
+Starting collection install process
+Installing 'redhat.rhel_system_roles:1.20.0' to '/home/student/mycollections/ansible_collections/redhat/rhel_system_roles'
+redhat.rhel_system_roles:1.20.0 was installed successfully
+TASK7_INSTALL_ELAPSED=0:05.13
++ grep -E 'redhat\.rhel_system_roles[[:space:]]+1\.20\.0'
++ ansible-galaxy collection list -p /home/student/mycollections
+redhat.rhel_system_roles 1.20.0 
++ python3 -c 'import json; p="/home/student/mycollections/ansible_collections/redhat/rhel_system_roles/MANIFEST.json"; d=json.load(open(p)); assert d["collection_info"]["version"] == "1.20.0"; print("TASK7_MANIFEST_VERSION=1.20.0")'
+TASK7_MANIFEST_VERSION=1.20.0
++ rm -f /tmp/redhat-rhel_system_roles-1.20.0.tar.gz
+
+===== TASK 8: build custom collection; existing published object retained =====
++ printf '\n===== TASK 8: build custom collection; existing published object retained =====\n'
++ cd /home/student/custom_collection/rhel/user
++ sha256sum roles/newuser/tasks/main.yml /home/student/custom_collection/tasks_main.yml
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  roles/newuser/tasks/main.yml
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  /home/student/custom_collection/tasks_main.yml
++ sha256sum roles/newuser/files/users.conf /home/student/custom_collection/users.conf
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  roles/newuser/files/users.conf
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  /home/student/custom_collection/users.conf
++ /usr/bin/time -f TASK8_BUILD_ELAPSED=%E ansible-galaxy collection build --force
+Created collection for rhel.user at /home/student/custom_collection/rhel/user/rhel-user-1.0.0.tar.gz
+TASK8_BUILD_ELAPSED=0:01.25
++ test -s rhel-user-1.0.0.tar.gz
++ tar -tzf rhel-user-1.0.0.tar.gz
++ grep -E '(roles/newuser/(tasks/main.yml|files/users.conf)|meta/runtime.yml)$'
+roles/newuser/files/users.conf
+roles/newuser/tasks/main.yml
+meta/runtime.yml
+TASK8_REBUILT_EXISTING_PUBLISHED_COLLECTION_NOT_REUPLOADED
+
+===== TASK 9: rebuild and verify ee-user-supported:2.2 =====
++ printf 'TASK8_REBUILT_EXISTING_PUBLISHED_COLLECTION_NOT_REUPLOADED\n'
++ printf '\n===== TASK 9: rebuild and verify ee-user-supported:2.2 =====\n'
++ podman tag hub.lab.example.com/ee-29-rhel8:latest ee-29-rhel8:latest
++ podman tag hub.lab.example.com/ansible-builder-rhel8:latest ansible-builder-rhel8:latest
++ cd /home/student/b1
++ grep -E '^(version: 1|  EE_BASE_IMAGE: ee-29-rhel8:latest|  EE_BUILDER_IMAGE: ansible-builder-rhel8:latest)$' execution-environment.yml
+version: 1
++ grep -F -- '- name: /build/rhel-user-1.0.0.tar.gz' requirements.yml
+  - name: /build/rhel-user-1.0.0.tar.gz
++ ansible-builder create
+[92mComplete! The build context can be found at: /home/student/b1/context[0m
++ cp /etc/yum.repos.d/rhel-dvd.repo /etc/yum.repos.d/additional.repo context/
++ cp /home/student/custom_collection/rhel/user/rhel-user-1.0.0.tar.gz context/_build/
++ awk 'BEGIN{inserted=0} /^FROM /{print; print "USER root"; print "RUN rm -f /etc/yum.repos.d/*.repo"; print "COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo"; print "COPY additional.repo /etc/yum.repos.d/additional.repo"; inserted=1; next} /^USER root$|^RUN rm -f \/etc\/yum.repos.d\/\*\.repo$|^COPY (rhel-dvd|additional)\.repo \/etc\/yum.repos.d\//{next} {print}' context/Containerfile
++ mv context/Containerfile.internal context/Containerfile
++ /usr/bin/time -f TASK9_BUILD_ELAPSED=%E podman build -f context/Containerfile -t hub.lab.example.com/ee-user-supported:2.2 context
+[1/3] STEP 1/10: FROM ee-29-rhel8:latest AS galaxy
+[1/3] STEP 2/10: USER root
+--> Using cache 33eedb48ba86f637d63f7b47598ca8012a147622d261c8679087c0fd6fafc7cd
+--> 33eedb48ba8
+[1/3] STEP 3/10: RUN rm -f /etc/yum.repos.d/*.repo
+--> Using cache 4f268e25523b5d13da4871348a13baf4d3055db733b09d79d664b7ca398e247f
+--> 4f268e25523
+[1/3] STEP 4/10: COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo
+--> Using cache c196d77b0e4c8763683f541c3a32201a5f7161a8ab887774411cb08cddcfb655
+--> c196d77b0e4
+[1/3] STEP 5/10: COPY additional.repo /etc/yum.repos.d/additional.repo
+--> Using cache def840df49662edf099b568138a0c6a6503eec9d59e3f68d4090e2234d2e4dba
+--> def840df496
+[1/3] STEP 6/10: ARG ANSIBLE_GALAXY_CLI_COLLECTION_OPTS=
+--> Using cache 3232aa40f86ec92b8904eafdb6a259c63f20a8f0a1d35d7c792ed433effed5a7
+--> 3232aa40f86
+[1/3] STEP 7/10: ADD _build /build
+--> 3bb4b272823
+[1/3] STEP 8/10: WORKDIR /build
+--> 41c2b2311e0
+[1/3] STEP 9/10: RUN ansible-galaxy role install -r requirements.yml --roles-path "/usr/share/ansible/roles"
+--> 08c929830a1
+[1/3] STEP 10/10: RUN ANSIBLE_GALAXY_DISABLE_GPG_VERIFY=1 ansible-galaxy collection install $ANSIBLE_GALAXY_CLI_COLLECTION_OPTS -r requirements.yml --collections-path "/usr/share/ansible/collections"
+Process install dependency map
+|Starting collection install process
+|Installing 'rhel.user:1.0.0' to '/usr/share/ansible/collections/ansible_collections/rhel/user'
+--> 40f9d972d61
+[2/3] STEP 1/8: FROM ansible-builder-rhel8:latest AS builder
+[2/3] STEP 2/8: USER root
+--> Using cache c682b2d0f37912f33dc630e54323c40da0c70a2d6db0b0dbb3f998bc12bdbd55
+--> c682b2d0f37
+[2/3] STEP 3/8: RUN rm -f /etc/yum.repos.d/*.repo
+--> Using cache acd7edf9865407d86b0f9a51280466fc743cb6f72b86dc60091ac3907e52de89
+--> acd7edf9865
+[2/3] STEP 4/8: COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo
+--> Using cache d3c6a6ba56e3dfe16e2fd5b9ec4d702d757b613bd4153ac0fb4e44030c8ffc9c
+--> d3c6a6ba56e
+[2/3] STEP 5/8: COPY additional.repo /etc/yum.repos.d/additional.repo
+--> Using cache 0cc648fa966c7d5b978c5456f0bc1fe7c39afa3b61a7a997038cd3cb69870bf1
+--> 0cc648fa966
+[2/3] STEP 6/8: COPY --from=galaxy /usr/share/ansible /usr/share/ansible
+--> Using cache 625676a6703d77062ba584e941e54401e9e23f632e4cc7c8ca6fb3904095f23b
+--> 625676a6703
+[2/3] STEP 7/8: RUN ansible-builder introspect --sanitize --write-bindep=/tmp/src/bindep.txt --write-pip=/tmp/src/requirements.txt
+--> Using cache 63a14cc3b7982da217c02a31f61bcf2edabaca55d536f5c9dafb53496f0e7bc5
+--> 63a14cc3b79
+[2/3] STEP 8/8: RUN assemble
+--> Using cache a418c18ed315b7687b06303203898629ef454080ab254615aaea4893c3167c97
+--> a418c18ed31
+[3/3] STEP 1/8: FROM ee-29-rhel8:latest
+[3/3] STEP 2/8: USER root
+--> Using cache 33eedb48ba86f637d63f7b47598ca8012a147622d261c8679087c0fd6fafc7cd
+--> 33eedb48ba8
+[3/3] STEP 3/8: RUN rm -f /etc/yum.repos.d/*.repo
+--> Using cache 4f268e25523b5d13da4871348a13baf4d3055db733b09d79d664b7ca398e247f
+--> 4f268e25523
+[3/3] STEP 4/8: COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo
+--> Using cache c196d77b0e4c8763683f541c3a32201a5f7161a8ab887774411cb08cddcfb655
+--> c196d77b0e4
+[3/3] STEP 5/8: COPY additional.repo /etc/yum.repos.d/additional.repo
+--> Using cache def840df49662edf099b568138a0c6a6503eec9d59e3f68d4090e2234d2e4dba
+--> def840df496
+[3/3] STEP 6/8: COPY --from=galaxy /usr/share/ansible /usr/share/ansible
+--> 240263593a0
+[3/3] STEP 7/8: COPY --from=builder /output/ /output/
+--> 31fe218d046
+[3/3] STEP 8/8: RUN /output/install-from-bindep && rm -rf /output/wheels
++ PKGMGR=
++ PKGMGR_OPTS=
++ '[' -z ']'
++ PKGMGR=/usr/bin/dnf
++ '[' -f /usr/bin/microdnf ']'
++ PKGMGR=/usr/bin/microdnf
++ '[' -z ']'
++ PKGMGR_OPTS='--nodocs --setopt install_weak_deps=0'
++ /usr/bin/microdnf update -y --nodocs --setopt install_weak_deps=0
+
+(microdnf:8): librhsm-WARNING **: 16:14:29.701: Found 0 entitlement certificates
+
+(microdnf:8): librhsm-WARNING **: 16:14:29.710: Found 0 entitlement certificates
+Downloading metadata...
+Downloading metadata...
+Downloading metadata...
+Downloading metadata...
+Downloading metadata...
+Package                                                                  Repository                                                 Size
+Installing:                                                                                                                             
+ ansible-core-2.13.4-2.el8ap.x86_64                                      ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   2.6 MB
+  replacing ansible-2.9.27-1.el8ap.noarch                                                                                               
+ python39-3.9.7-1.module+el8.6.0+12577+62b8d0a1.x86_64                   rhel-8-for-x86_64-appstream-rpms                        33.5 kB
+ python39-ansible-runner-2.2.1-1.el8ap.noarch                            ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 127.5 kB
+  replacing python38-ansible-runner-2.1.4-1.el8ap.noarch                                                                                
+ python39-cffi-1.14.3-2.module+el8.4.0+9822+20bf1249.x86_64              rhel-8-for-x86_64-appstream-rpms                       256.0 kB
+ python39-cryptography-3.3.1-2.module+el8.4.0+9822+20bf1249.x86_64       rhel-8-for-x86_64-appstream-rpms                       568.9 kB
+ python39-daemon-2.3.0-4.el8ap.noarch                                    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  42.4 kB
+ python39-docutils-0.16-4.el8ap.noarch                                   ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   1.7 MB
+ python39-idna-2.10-3.module+el8.4.0+9822+20bf1249.noarch                rhel-8-for-x86_64-appstream-rpms                        90.1 kB
+ python39-jinja2-3.0.3-2.el8pc.noarch                                    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 252.6 kB
+ python39-libs-3.9.7-1.module+el8.6.0+12577+62b8d0a1.x86_64              rhel-8-for-x86_64-appstream-rpms                         8.6 MB
+ python39-lockfile-1:0.12.2-1.el8ap.noarch                               ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  38.2 kB
+ python39-markupsafe-2.1.0-2.el8ap.x86_64                                ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  28.0 kB
+ python39-packaging-21.3-1.el8pc.noarch                                  ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  73.2 kB
+ python39-pbr-5.8.1-2.el8ap.noarch                                       ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 151.4 kB
+  replacing python38-pbr-5.5.1-7.el8ap.noarch                                                                                           
+ python39-pexpect-4.8.0-1.el8ap.noarch                                   ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 149.3 kB
+ python39-pip-wheel-20.2.4-7.module+el8.6.0+13003+6bb2c488.noarch        rhel-8-for-x86_64-appstream-rpms                         1.1 MB
+ python39-ply-3.11-10.module+el8.4.0+9822+20bf1249.noarch                rhel-8-for-x86_64-appstream-rpms                       114.1 kB
+ python39-ptyprocess-0.6.0-1.el8ap.noarch                                ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  32.0 kB
+ python39-pycparser-2.20-3.module+el8.4.0+9822+20bf1249.noarch           rhel-8-for-x86_64-appstream-rpms                       133.7 kB
+ python39-pyparsing-2.4.7-1.el8ap.noarch                                 ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 161.2 kB
+ python39-pyyaml-5.4.1-1.module+el8.5.0+10613+59a13ec4.x86_64            rhel-8-for-x86_64-appstream-rpms                       205.5 kB
+ python39-resolvelib-0.5.4-6.el8ap.noarch                                ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  31.1 kB
+ python39-setuptools-50.3.2-4.module+el8.5.0+12204+54860423.noarch       rhel-8-for-x86_64-appstream-rpms                       892.0 kB
+ python39-setuptools-wheel-50.3.2-4.module+el8.5.0+12204+54860423.noarch rhel-8-for-x86_64-appstream-rpms                       508.7 kB
+ python39-six-1.15.0-3.module+el8.4.0+9822+20bf1249.noarch               rhel-8-for-x86_64-appstream-rpms                        42.0 kB
+Upgrading:                                                                                                                              
+ ansible-runner-2.2.1-1.el8ap.noarch                                     ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   8.6 kB
+  replacing ansible-runner-2.1.4-1.el8ap.noarch                                                                                         
+ expat-2.2.5-8.el8_6.3.x86_64                                            rhel-8-for-x86_64-baseos-rpms-updates                  116.2 kB
+  replacing expat-2.2.5-8.el8_6.2.x86_64                                                                                                
+ libksba-1.3.5-8.el8_6.x86_64                                            rhel-8-for-x86_64-baseos-rpms-updates                  137.4 kB
+  replacing libksba-1.3.5-7.el8.x86_64                                                                                                  
+ tzdata-2022e-1.el8.noarch                                               rhel-8-for-x86_64-baseos-rpms-updates                  482.2 kB
+   replacing tzdata-2022d-1.el8.noarch                                                                                                  
+Transaction Summary:
+ Installing:       25 packages
+ Reinstalling:      0 packages
+ Upgrading:         4 packages
+ Obsoleting:        3 packages
+ Removing:          0 packages
+ Downgrading:       0 packages
+Enabling module streams:
+    python39:3.9
+
+
+Downloading packages...
+Running transaction test...
+Updating: tzdata;2022e-1.el8;noarch;rhel-8-for-x86_64-baseos-rpms-updates
+Updating: expat;2.2.5-8.el8_6.3;x86_64;rhel-8-for-x86_64-baseos-rpms-updates
+Installing: python39-setuptools-wheel;50.3.2-4.module+el8.5.0+12204+54860423;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-pip-wheel;20.2.4-7.module+el8.6.0+13003+6bb2c488;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-libs;3.9.7-1.module+el8.6.0+12577+62b8d0a1;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python39;3.9.7-1.module+el8.6.0+12577+62b8d0a1;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-setuptools;50.3.2-4.module+el8.5.0+12204+54860423;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-six;1.15.0-3.module+el8.4.0+9822+20bf1249;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-pyyaml;5.4.1-1.module+el8.5.0+10613+59a13ec4;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-docutils;0.16-4.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-lockfile;1:0.12.2-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-daemon;2.3.0-4.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-markupsafe;2.1.0-2.el8ap;x86_64;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-jinja2;3.0.3-2.el8pc;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-ptyprocess;0.6.0-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-pexpect;4.8.0-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-pyparsing;2.4.7-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-packaging;21.3-1.el8pc;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-ansible-runner;2.2.1-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-resolvelib;0.5.4-6.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-idna;2.10-3.module+el8.4.0+9822+20bf1249;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-ply;3.11-10.module+el8.4.0+9822+20bf1249;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-pycparser;2.20-3.module+el8.4.0+9822+20bf1249;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-cffi;1.14.3-2.module+el8.4.0+9822+20bf1249;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-cryptography;3.3.1-2.module+el8.4.0+9822+20bf1249;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: ansible-core;2.13.4-2.el8ap;x86_64;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Updating: ansible-runner;2.2.1-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-pbr;5.8.1-2.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Updating: libksba;1.3.5-8.el8_6;x86_64;rhel-8-for-x86_64-baseos-rpms-updates
+Cleanup: ansible-runner;2.1.4-1.el8ap;noarch;installed
+Obsoleting: python38-ansible-runner;2.1.4-1.el8ap;noarch;installed
+Obsoleting: python38-pbr;5.5.1-7.el8ap;noarch;installed
+Obsoleting: ansible;2.9.27-1.el8ap;noarch;installed
+Cleanup: tzdata;2022d-1.el8;noarch;installed
+Cleanup: libksba;1.3.5-7.el8;x86_64;installed
+Cleanup: expat;2.2.5-8.el8_6.2;x86_64;installed
+Complete.
++ '[' -f /output/bindep/run.txt ']'
++ '[' -f /output/bindep/epel.txt ']'
++ '[' -f /output/upper-constraints.txt ']'
++ '[' -f /output/requirements.txt ']'
++ EXTRAS=
++ '[' -f /output/packages.txt ']'
+++ wc -l
+++ ls -1 '/output/wheels/*whl'
++ '[' 0 -gt 0 ']'
++ '[' '!' -z '' ']'
++ /usr/bin/microdnf clean all
+
+(microdnf:51): librhsm-WARNING **: 16:15:25.239: Found 0 entitlement certificates
+
+(microdnf:51): librhsm-WARNING **: 16:15:25.251: Found 0 entitlement certificates
+Complete.
++ rm -rf /var/cache/dnf /var/cache/yum
++ rm -rf /var/lib/dnf/history.sqlite /var/lib/dnf/history.sqlite-shm /var/lib/dnf/history.sqlite-wal
++ rm -rf '/var/log/dnf.*' /var/log/hawkey.log
+[3/3] COMMIT hub.lab.example.com/ee-user-supported:2.2
+--> 6ce3382d483
+Successfully tagged hub.lab.example.com/ee-user-supported:2.2
+6ce3382d4832a3e80c71a5c84eb5472ee72e611b9ec5da380f5f9c1f8010e0a5
+TASK9_BUILD_ELAPSED=2:13.70
++ podman run --rm hub.lab.example.com/ee-user-supported:2.2 ansible-galaxy collection list
++ grep -E 'rhel\.user[[:space:]]+1\.0\.0'
+rhel.user  1.0.0  
++ podman image exists hub.lab.example.com/ee-user-supported:2.2
+TASK9_LOCAL_REBUILD_VERIFIED_REMOTE_IMAGE_LEFT_UNCHANGED
+
+===== TASK 10: rebuild and verify ee-dyninventory:1.0 =====
++ printf 'TASK9_LOCAL_REBUILD_VERIFIED_REMOTE_IMAGE_LEFT_UNCHANGED\n'
++ printf '\n===== TASK 10: rebuild and verify ee-dyninventory:1.0 =====\n'
++ cd /home/student/b2
++ grep -E '^(version: 1|  EE_BASE_IMAGE: ee-29-rhel8:latest|  EE_BUILDER_IMAGE: ansible-builder-rhel8:latest)$' execution-environment.yml
+version: 1
++ grep -E '^python(36|3-ldap) \[platform:rpm\]$' bindep.txt
+python36 [platform:rpm]
+python3-ldap [platform:rpm]
++ ansible-builder create
+[92mComplete! The build context can be found at: /home/student/b2/context[0m
++ cp /etc/yum.repos.d/rhel-dvd.repo /etc/yum.repos.d/additional.repo context/
++ awk '/^FROM /{print; print "USER root"; print "RUN rm -f /etc/yum.repos.d/*.repo"; print "COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo"; print "COPY additional.repo /etc/yum.repos.d/additional.repo"; next} /^USER root$|^RUN rm -f \/etc\/yum.repos.d\/\*\.repo$|^COPY (rhel-dvd|additional)\.repo \/etc\/yum.repos.d\//{next} {print}' context/Containerfile
++ mv context/Containerfile.internal context/Containerfile
++ /usr/bin/time -f TASK10_BUILD_ELAPSED=%E podman build -f context/Containerfile -t hub.lab.example.com/ee-dyninventory:1.0 context
+[1/3] STEP 1/8: FROM ee-29-rhel8:latest AS galaxy
+[1/3] STEP 2/8: USER root
+--> Using cache 33eedb48ba86f637d63f7b47598ca8012a147622d261c8679087c0fd6fafc7cd
+--> 33eedb48ba8
+[1/3] STEP 3/8: RUN rm -f /etc/yum.repos.d/*.repo
+--> Using cache 4f268e25523b5d13da4871348a13baf4d3055db733b09d79d664b7ca398e247f
+--> 4f268e25523
+[1/3] STEP 4/8: COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo
+--> Using cache c196d77b0e4c8763683f541c3a32201a5f7161a8ab887774411cb08cddcfb655
+--> c196d77b0e4
+[1/3] STEP 5/8: COPY additional.repo /etc/yum.repos.d/additional.repo
+--> Using cache def840df49662edf099b568138a0c6a6503eec9d59e3f68d4090e2234d2e4dba
+--> def840df496
+[1/3] STEP 6/8: ARG ANSIBLE_GALAXY_CLI_COLLECTION_OPTS=
+--> Using cache 3232aa40f86ec92b8904eafdb6a259c63f20a8f0a1d35d7c792ed433effed5a7
+--> 3232aa40f86
+[1/3] STEP 7/8: ADD _build /build
+--> cc9e07476f3
+[1/3] STEP 8/8: WORKDIR /build
+--> 6d900a63538
+[2/3] STEP 1/8: FROM ansible-builder-rhel8:latest AS builder
+[2/3] STEP 2/8: USER root
+--> Using cache c682b2d0f37912f33dc630e54323c40da0c70a2d6db0b0dbb3f998bc12bdbd55
+--> c682b2d0f37
+[2/3] STEP 3/8: RUN rm -f /etc/yum.repos.d/*.repo
+--> Using cache acd7edf9865407d86b0f9a51280466fc743cb6f72b86dc60091ac3907e52de89
+--> acd7edf9865
+[2/3] STEP 4/8: COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo
+--> Using cache d3c6a6ba56e3dfe16e2fd5b9ec4d702d757b613bd4153ac0fb4e44030c8ffc9c
+--> d3c6a6ba56e
+[2/3] STEP 5/8: COPY additional.repo /etc/yum.repos.d/additional.repo
+--> Using cache 0cc648fa966c7d5b978c5456f0bc1fe7c39afa3b61a7a997038cd3cb69870bf1
+--> 0cc648fa966
+[2/3] STEP 6/8: ADD _build/bindep.txt bindep.txt
+--> Using cache fa6e3e224336ec9a74385eb6b6a1d17570af4f9d083f27cd393f2b0c525db8e7
+--> fa6e3e22433
+[2/3] STEP 7/8: RUN ansible-builder introspect --sanitize --user-bindep=bindep.txt --write-bindep=/tmp/src/bindep.txt --write-pip=/tmp/src/requirements.txt
+--> Using cache 52c688789eb180128485a75246d85d7f4eb9a775ebfc885cb8ed21b4fa2a1ebf
+--> 52c688789eb
+[2/3] STEP 8/8: RUN assemble
+--> Using cache 4cd8614cde58f3f783433091d08fa0e8e85b135a70a49b006cc6cae50a7322d4
+--> 4cd8614cde5
+[3/3] STEP 1/7: FROM ee-29-rhel8:latest
+[3/3] STEP 2/7: USER root
+--> Using cache 33eedb48ba86f637d63f7b47598ca8012a147622d261c8679087c0fd6fafc7cd
+--> 33eedb48ba8
+[3/3] STEP 3/7: RUN rm -f /etc/yum.repos.d/*.repo
+--> Using cache 4f268e25523b5d13da4871348a13baf4d3055db733b09d79d664b7ca398e247f
+--> 4f268e25523
+[3/3] STEP 4/7: COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo
+--> Using cache c196d77b0e4c8763683f541c3a32201a5f7161a8ab887774411cb08cddcfb655
+--> c196d77b0e4
+[3/3] STEP 5/7: COPY additional.repo /etc/yum.repos.d/additional.repo
+--> Using cache def840df49662edf099b568138a0c6a6503eec9d59e3f68d4090e2234d2e4dba
+--> def840df496
+[3/3] STEP 6/7: COPY --from=builder /output/ /output/
+--> 06638d30782
+[3/3] STEP 7/7: RUN /output/install-from-bindep && rm -rf /output/wheels
++ PKGMGR=
++ PKGMGR_OPTS=
++ '[' -z ']'
++ PKGMGR=/usr/bin/dnf
++ '[' -f /usr/bin/microdnf ']'
++ PKGMGR=/usr/bin/microdnf
++ '[' -z ']'
++ PKGMGR_OPTS='--nodocs --setopt install_weak_deps=0'
++ /usr/bin/microdnf update -y --nodocs --setopt install_weak_deps=0
+
+(microdnf:8): librhsm-WARNING **: 16:16:46.661: Found 0 entitlement certificates
+
+(microdnf:8): librhsm-WARNING **: 16:16:46.667: Found 0 entitlement certificates
+Downloading metadata...
+Downloading metadata...
+Downloading metadata...
+Downloading metadata...
+Downloading metadata...
+Package                                                                  Repository                                                 Size
+Installing:                                                                                                                             
+ ansible-core-2.13.4-2.el8ap.x86_64                                      ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   2.6 MB
+  replacing ansible-2.9.27-1.el8ap.noarch                                                                                               
+ python39-3.9.7-1.module+el8.6.0+12577+62b8d0a1.x86_64                   rhel-8-for-x86_64-appstream-rpms                        33.5 kB
+ python39-ansible-runner-2.2.1-1.el8ap.noarch                            ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 127.5 kB
+  replacing python38-ansible-runner-2.1.4-1.el8ap.noarch                                                                                
+ python39-cffi-1.14.3-2.module+el8.4.0+9822+20bf1249.x86_64              rhel-8-for-x86_64-appstream-rpms                       256.0 kB
+ python39-cryptography-3.3.1-2.module+el8.4.0+9822+20bf1249.x86_64       rhel-8-for-x86_64-appstream-rpms                       568.9 kB
+ python39-daemon-2.3.0-4.el8ap.noarch                                    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  42.4 kB
+ python39-docutils-0.16-4.el8ap.noarch                                   ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   1.7 MB
+ python39-idna-2.10-3.module+el8.4.0+9822+20bf1249.noarch                rhel-8-for-x86_64-appstream-rpms                        90.1 kB
+ python39-jinja2-3.0.3-2.el8pc.noarch                                    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 252.6 kB
+ python39-libs-3.9.7-1.module+el8.6.0+12577+62b8d0a1.x86_64              rhel-8-for-x86_64-appstream-rpms                         8.6 MB
+ python39-lockfile-1:0.12.2-1.el8ap.noarch                               ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  38.2 kB
+ python39-markupsafe-2.1.0-2.el8ap.x86_64                                ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  28.0 kB
+ python39-packaging-21.3-1.el8pc.noarch                                  ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  73.2 kB
+ python39-pbr-5.8.1-2.el8ap.noarch                                       ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 151.4 kB
+  replacing python38-pbr-5.5.1-7.el8ap.noarch                                                                                           
+ python39-pexpect-4.8.0-1.el8ap.noarch                                   ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 149.3 kB
+ python39-pip-wheel-20.2.4-7.module+el8.6.0+13003+6bb2c488.noarch        rhel-8-for-x86_64-appstream-rpms                         1.1 MB
+ python39-ply-3.11-10.module+el8.4.0+9822+20bf1249.noarch                rhel-8-for-x86_64-appstream-rpms                       114.1 kB
+ python39-ptyprocess-0.6.0-1.el8ap.noarch                                ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  32.0 kB
+ python39-pycparser-2.20-3.module+el8.4.0+9822+20bf1249.noarch           rhel-8-for-x86_64-appstream-rpms                       133.7 kB
+ python39-pyparsing-2.4.7-1.el8ap.noarch                                 ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 161.2 kB
+ python39-pyyaml-5.4.1-1.module+el8.5.0+10613+59a13ec4.x86_64            rhel-8-for-x86_64-appstream-rpms                       205.5 kB
+ python39-resolvelib-0.5.4-6.el8ap.noarch                                ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  31.1 kB
+ python39-setuptools-50.3.2-4.module+el8.5.0+12204+54860423.noarch       rhel-8-for-x86_64-appstream-rpms                       892.0 kB
+ python39-setuptools-wheel-50.3.2-4.module+el8.5.0+12204+54860423.noarch rhel-8-for-x86_64-appstream-rpms                       508.7 kB
+ python39-six-1.15.0-3.module+el8.4.0+9822+20bf1249.noarch               rhel-8-for-x86_64-appstream-rpms                        42.0 kB
+Upgrading:                                                                                                                              
+ ansible-runner-2.2.1-1.el8ap.noarch                                     ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   8.6 kB
+  replacing ansible-runner-2.1.4-1.el8ap.noarch                                                                                         
+ expat-2.2.5-8.el8_6.3.x86_64                                            rhel-8-for-x86_64-baseos-rpms-updates                  116.2 kB
+  replacing expat-2.2.5-8.el8_6.2.x86_64                                                                                                
+ libksba-1.3.5-8.el8_6.x86_64                                            rhel-8-for-x86_64-baseos-rpms-updates                  137.4 kB
+  replacing libksba-1.3.5-7.el8.x86_64                                                                                                  
+ tzdata-2022e-1.el8.noarch                                               rhel-8-for-x86_64-baseos-rpms-updates                  482.2 kB
+   replacing tzdata-2022d-1.el8.noarch                                                                                                  
+Transaction Summary:
+ Installing:       25 packages
+ Reinstalling:      0 packages
+ Upgrading:         4 packages
+ Obsoleting:        3 packages
+ Removing:          0 packages
+ Downgrading:       0 packages
+Enabling module streams:
+    python39:3.9
+
+
+Downloading packages...
+Running transaction test...
+Updating: tzdata;2022e-1.el8;noarch;rhel-8-for-x86_64-baseos-rpms-updates
+Updating: expat;2.2.5-8.el8_6.3;x86_64;rhel-8-for-x86_64-baseos-rpms-updates
+Installing: python39-setuptools-wheel;50.3.2-4.module+el8.5.0+12204+54860423;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-pip-wheel;20.2.4-7.module+el8.6.0+13003+6bb2c488;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-libs;3.9.7-1.module+el8.6.0+12577+62b8d0a1;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python39;3.9.7-1.module+el8.6.0+12577+62b8d0a1;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-setuptools;50.3.2-4.module+el8.5.0+12204+54860423;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-six;1.15.0-3.module+el8.4.0+9822+20bf1249;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-pyyaml;5.4.1-1.module+el8.5.0+10613+59a13ec4;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-docutils;0.16-4.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-lockfile;1:0.12.2-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-daemon;2.3.0-4.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-markupsafe;2.1.0-2.el8ap;x86_64;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-jinja2;3.0.3-2.el8pc;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-ptyprocess;0.6.0-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-pexpect;4.8.0-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-pyparsing;2.4.7-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-packaging;21.3-1.el8pc;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-ansible-runner;2.2.1-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-resolvelib;0.5.4-6.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-idna;2.10-3.module+el8.4.0+9822+20bf1249;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-ply;3.11-10.module+el8.4.0+9822+20bf1249;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-pycparser;2.20-3.module+el8.4.0+9822+20bf1249;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-cffi;1.14.3-2.module+el8.4.0+9822+20bf1249;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-cryptography;3.3.1-2.module+el8.4.0+9822+20bf1249;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: ansible-core;2.13.4-2.el8ap;x86_64;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Updating: ansible-runner;2.2.1-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-pbr;5.8.1-2.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Updating: libksba;1.3.5-8.el8_6;x86_64;rhel-8-for-x86_64-baseos-rpms-updates
+Cleanup: ansible-runner;2.1.4-1.el8ap;noarch;installed
+Obsoleting: python38-ansible-runner;2.1.4-1.el8ap;noarch;installed
+Obsoleting: python38-pbr;5.5.1-7.el8ap;noarch;installed
+Obsoleting: ansible;2.9.27-1.el8ap;noarch;installed
+Cleanup: tzdata;2022d-1.el8;noarch;installed
+Cleanup: libksba;1.3.5-7.el8;x86_64;installed
+Cleanup: expat;2.2.5-8.el8_6.2;x86_64;installed
+Complete.
++ '[' -f /output/bindep/run.txt ']'
+++ cat /output/bindep/run.txt
++ PACKAGES='python3-ldap
+python36'
++ '[' '!' -z 'python3-ldap
+python36' ']'
++ /usr/bin/microdnf install -y --nodocs --setopt install_weak_deps=0 python3-ldap python36
+
+(microdnf:49): librhsm-WARNING **: 16:18:04.230: Found 0 entitlement certificates
+
+(microdnf:49): librhsm-WARNING **: 16:18:04.235: Found 0 entitlement certificates
+Package                                                 Repository                                Size
+Installing:                                                                                           
+ gdbm-1:1.18-1.el8.x86_64                               rhel-8-for-x86_64-baseos-rpms         132.9 kB
+ platform-python-3.6.8-47.el8_6.x86_64                  rhel-8-for-x86_64-baseos-rpms-updates  87.9 kB
+ platform-python-pip-9.0.3-22.el8.noarch                rhel-8-for-x86_64-baseos-rpms           1.7 MB
+ platform-python-setuptools-39.2.0-6.el8.noarch         rhel-8-for-x86_64-baseos-rpms         647.5 kB
+ python3-ldap-3.3.1-2.el8.x86_64                        rhel-8-for-x86_64-appstream-rpms      236.0 kB
+ python3-libs-3.6.8-47.el8_6.x86_64                     rhel-8-for-x86_64-baseos-rpms-updates   8.2 MB
+ python3-pip-9.0.3-22.el8.noarch                        rhel-8-for-x86_64-appstream-rpms       20.6 kB
+ python3-pip-wheel-9.0.3-22.el8.noarch                  rhel-8-for-x86_64-baseos-rpms         916.3 kB
+ python3-pyasn1-0.3.7-6.el8.noarch                      rhel-8-for-x86_64-appstream-rpms      129.4 kB
+ python3-pyasn1-modules-0.3.7-6.el8.noarch              rhel-8-for-x86_64-appstream-rpms      112.7 kB
+ python3-setuptools-39.2.0-6.el8.noarch                 rhel-8-for-x86_64-baseos-rpms         166.5 kB
+ python3-setuptools-wheel-39.2.0-6.el8.noarch           rhel-8-for-x86_64-baseos-rpms         295.8 kB
+ python36-3.6.8-38.module+el8.5.0+12207+5c5719bc.x86_64 rhel-8-for-x86_64-appstream-rpms       19.9 kB
+Transaction Summary:
+ Installing:       13 packages
+ Reinstalling:      0 packages
+ Upgrading:         0 packages
+ Obsoleting:        0 packages
+ Removing:          0 packages
+ Downgrading:       0 packages
+Enabling module streams:
+    python36:3.6
+
+
+Downloading packages...
+Running transaction test...
+Installing: python3-setuptools-wheel;39.2.0-6.el8;noarch;rhel-8-for-x86_64-baseos-rpms
+Installing: python3-pip-wheel;9.0.3-22.el8;noarch;rhel-8-for-x86_64-baseos-rpms
+Installing: gdbm;1:1.18-1.el8;x86_64;rhel-8-for-x86_64-baseos-rpms
+Installing: python3-libs;3.6.8-47.el8_6;x86_64;rhel-8-for-x86_64-baseos-rpms-updates
+Installing: platform-python-pip;9.0.3-22.el8;noarch;rhel-8-for-x86_64-baseos-rpms
+Installing: platform-python-setuptools;39.2.0-6.el8;noarch;rhel-8-for-x86_64-baseos-rpms
+Installing: platform-python;3.6.8-47.el8_6;x86_64;rhel-8-for-x86_64-baseos-rpms-updates
+Installing: python3-pyasn1;0.3.7-6.el8;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python3-pyasn1-modules;0.3.7-6.el8;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python3-setuptools;39.2.0-6.el8;noarch;rhel-8-for-x86_64-baseos-rpms
+Installing: python3-pip;9.0.3-22.el8;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python36;3.6.8-38.module+el8.5.0+12207+5c5719bc;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python3-ldap;3.3.1-2.el8;x86_64;rhel-8-for-x86_64-appstream-rpms
+Complete.
++ '[' -f /output/bindep/epel.txt ']'
++ '[' -f /output/upper-constraints.txt ']'
++ '[' -f /output/requirements.txt ']'
++ EXTRAS=
++ '[' -f /output/packages.txt ']'
+++ ls -1 '/output/wheels/*whl'
+++ wc -l
++ '[' 0 -gt 0 ']'
++ '[' '!' -z '' ']'
++ /usr/bin/microdnf clean all
+
+(microdnf:72): librhsm-WARNING **: 16:18:21.098: Found 0 entitlement certificates
+
+(microdnf:72): librhsm-WARNING **: 16:18:21.106: Found 0 entitlement certificates
+Complete.
++ rm -rf /var/cache/dnf /var/cache/yum
++ rm -rf /var/lib/dnf/history.sqlite /var/lib/dnf/history.sqlite-shm /var/lib/dnf/history.sqlite-wal
++ rm -rf '/var/log/dnf.*' /var/log/hawkey.log
+[3/3] COMMIT hub.lab.example.com/ee-dyninventory:1.0
+--> 33bc774d695
+Successfully tagged hub.lab.example.com/ee-dyninventory:1.0
+33bc774d695d645294c3461ef129915d96b06e60e35d991534fbd843928765df
+TASK10_BUILD_ELAPSED=3:10.90
++ podman run --rm hub.lab.example.com/ee-dyninventory:1.0 rpm -q python36 python3-ldap
+python36-3.6.8-38.module+el8.5.0+12207+5c5719bc.x86_64
+python3-ldap-3.3.1-2.el8.x86_64
++ podman run --rm hub.lab.example.com/ee-dyninventory:1.0 python3.6 -c 'import ldap; print("TASK10_PYTHON36_LDAP_IMPORT_OK")'
+TASK10_PYTHON36_LDAP_IMPORT_OK
++ podman image exists hub.lab.example.com/ee-dyninventory:1.0
+TASK10_LOCAL_REBUILD_VERIFIED_REMOTE_IMAGE_LEFT_UNCHANGED
++ printf 'TASK10_LOCAL_REBUILD_VERIFIED_REMOTE_IMAGE_LEFT_UNCHANGED\n'
+++ date +%s
+RERUN_TASKS_7_10_VERIFIED
+TOTAL_ELAPSED_SECONDS=347
++ printf 'RERUN_TASKS_7_10_VERIFIED\nTOTAL_ELAPSED_SECONDS=%s\n' 347

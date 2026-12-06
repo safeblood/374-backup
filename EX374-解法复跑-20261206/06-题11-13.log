@@ -1,0 +1,816 @@
+++ date +%s
+RERUN_TASKS_11_13_START=2026-12-06T16:25:00+00:00
+
+===== TASK 11: dynamic inventory and execution environment =====
++ START=1796574300
+++ date --iso-8601=seconds
++ printf 'RERUN_TASKS_11_13_START=%s\n' 2026-12-06T16:25:00+00:00
++ printf '\n===== TASK 11: dynamic inventory and execution environment =====\n'
++ cd /home/student/dynamic_inventory
++ test -x main.sh
++ test -x ldap-freeipa.py
++ /usr/bin/time -f TASK11_ELAPSED=%E ./main.sh
+
+PLAY [testing] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+[0;32mok: [serverf.lab.example.com][0m
+[0;32mok: [serverf][0m
+
+TASK [Create a directory if it does not exist] *********************************
+[0;32mok: [serverf.lab.example.com][0m
+[0;32mok: [serverf][0m
+
+TASK [Copy using inline content] ***********************************************
+[0;32mok: [serverf][0m
+[0;32mok: [serverf.lab.example.com][0m
+
+PLAY RECAP *********************************************************************
+[0;32mserverf[0m                    : [0;32mok=3   [0m changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+[0;32mserverf.lab.example.com[0m    : [0;32mok=3   [0m changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+TASK11_ELAPSED=1:56.23
++ cat
++ ansible-navigator run /tmp/ex374-verify-task11.yml -i ldap-freeipa.py --eei hub.lab.example.com/ee-dyninventory:1.0
+
+PLAY [testing:apps:web] ********************************************************
+
+TASK [ansible.builtin.stat] ****************************************************
+[0;32mok: [serverf][0m
+[0;32mok: [serverf.lab.example.com][0m
+[0;32mok: [serverc][0m
+[0;32mok: [servera][0m
+[0;32mok: [servera.lab.example.com][0m
+[0;32mok: [serverc.lab.example.com][0m
+
+TASK [ansible.builtin.assert] **************************************************
+[0;32mok: [serverf] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;36mskipping: [servera][0m
+[0;32mok: [serverf.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;36mskipping: [servera.lab.example.com][0m
+[0;36mskipping: [serverc][0m
+[0;36mskipping: [serverc.lab.example.com][0m
+
+TASK [ansible.builtin.assert] **************************************************
+[0;36mskipping: [serverf][0m
+[0;36mskipping: [serverf.lab.example.com][0m
+[0;32mok: [servera] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;32mok: [servera.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;32mok: [serverc] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;32mok: [serverc.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+
+TASK [ansible.builtin.slurp] ***************************************************
+[0;36mskipping: [servera.lab.example.com][0m
+[0;36mskipping: [servera][0m
+[0;36mskipping: [serverc][0m
+[0;36mskipping: [serverc.lab.example.com][0m
+[0;32mok: [serverf][0m
+[0;32mok: [serverf.lab.example.com][0m
+
+TASK [ansible.builtin.assert] **************************************************
+[0;36mskipping: [servera][0m
+[0;32mok: [serverf] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;36mskipping: [servera.lab.example.com][0m
+[0;32mok: [serverf.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;36mskipping: [serverc][0m
+[0;36mskipping: [serverc.lab.example.com][0m
+
+PLAY RECAP *********************************************************************
+[0;32mservera[0m                    : [0;32mok=2   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+[0;32mservera.lab.example.com[0m    : [0;32mok=2   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+[0;32mserverc[0m                    : [0;32mok=2   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+[0;32mserverc.lab.example.com[0m    : [0;32mok=2   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+[0;32mserverf[0m                    : [0;32mok=4   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=1   [0m rescued=0    ignored=0   
+[0;32mserverf.lab.example.com[0m    : [0;32mok=4   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=1   [0m rescued=0    ignored=0   
++ rm -f /tmp/ex374-verify-task11.yml
++ git diff --check
+++ git status --porcelain --untracked-files=no
++ test -z ''
++ git log -1 --oneline
+98ac837 11
+
+===== TASK 12: pass content, directory and file variables =====
++ printf '\n===== TASK 12: pass content, directory and file variables =====\n'
++ cd /home/student/master_playbook
++ test -x inventory.py
++ /usr/bin/time -f TASK12_ELAPSED=%E ansible-navigator run master_playbook.yml -i inventory.py -e directory=/tmp/wjj -e content=nr -e file=wj --eei hub.lab.example.com/ee-dyninventory:1.0
+
+PLAY [testing] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+[0;32mok: [serverf.lab.example.com][0m
+
+TASK [Create a directory] ******************************************************
+[0;32mok: [serverf.lab.example.com][0m
+
+TASK [ansible.builtin.debug] ***************************************************
+[0;36mskipping: [serverf.lab.example.com][0m
+
+TASK [Copy using inline content] ***********************************************
+[0;32mok: [serverf.lab.example.com][0m
+
+TASK [ansible.builtin.debug] ***************************************************
+[0;36mskipping: [serverf.lab.example.com][0m
+
+TASK [ansible.builtin.debug] ***************************************************
+[0;36mskipping: [serverf.lab.example.com][0m
+
+PLAY RECAP *********************************************************************
+[0;32mserverf.lab.example.com[0m    : [0;32mok=3   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+TASK12_ELAPSED=0:19.75
++ cat
++ ansible-navigator run /tmp/ex374-verify-task12.yml -i inventory.py --eei hub.lab.example.com/ee-dyninventory:1.0
+
+PLAY [testing:apps:web] ********************************************************
+
+TASK [ansible.builtin.stat] ****************************************************
+[0;32mok: [serverf.lab.example.com][0m
+[0;32mok: [servera.lab.example.com][0m
+[0;32mok: [serverc.lab.example.com][0m
+
+TASK [ansible.builtin.assert] **************************************************
+[0;32mok: [serverf.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;36mskipping: [serverc.lab.example.com][0m
+[0;36mskipping: [servera.lab.example.com][0m
+
+TASK [ansible.builtin.assert] **************************************************
+[0;36mskipping: [serverf.lab.example.com][0m
+[0;32mok: [servera.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;32mok: [serverc.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+
+TASK [ansible.builtin.slurp] ***************************************************
+[0;36mskipping: [servera.lab.example.com][0m
+[0;36mskipping: [serverc.lab.example.com][0m
+[0;32mok: [serverf.lab.example.com][0m
+
+TASK [ansible.builtin.assert] **************************************************
+[0;36mskipping: [servera.lab.example.com][0m
+[0;36mskipping: [serverc.lab.example.com][0m
+[0;32mok: [serverf.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+
+PLAY RECAP *********************************************************************
+[0;32mservera.lab.example.com[0m    : [0;32mok=2   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+[0;32mserverc.lab.example.com[0m    : [0;32mok=2   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+[0;32mserverf.lab.example.com[0m    : [0;32mok=4   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=1   [0m rescued=0    ignored=0   
++ rm -f /tmp/ex374-verify-task12.yml
++ git diff --check
+++ git status --porcelain --untracked-files=no
++ test -z ''
++ git log -1 --oneline
+3510f26 12
+
+===== TASK 13: run rhel.user.newuser only on testing =====
++ printf '\n===== TASK 13: run rhel.user.newuser only on testing =====\n'
++ cd /home/student/master_user
++ grep -E 'rhel\.user[[:space:]]+1\.0\.0'
++ ansible-galaxy collection list -p /home/student/mycollections
+rhel.user                1.0.0  
+    - rhel.user.newuser
++ grep -F -- '- rhel.user.newuser' main.yml
++ /usr/bin/time -f TASK13_ELAPSED=%E ansible-navigator run main.yml --ee false
+
+PLAY [testing] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [servera]
+
+TASK [rhel.user.newuser : Create User accounts] ********************************
+ok: [servera] => (item=jeff:present:1234)
+ok: [servera] => (item=jane:present:3456)
+ok: [servera] => (item=jack:present:7890)
+
+PLAY RECAP *********************************************************************
+servera                    : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+TASK13_ELAPSED=0:26.83
++ cat
++ cat
++ ansible-navigator run /tmp/ex374-verify-task13.yml -i /tmp/ex374-task13-inventory --ee false
+
+PLAY [testing:other] ***********************************************************
+
+TASK [ansible.builtin.command] *************************************************
+ok: [servera] => (item={'name': 'jeff', 'uid': 1234})
+ok: [servera] => (item={'name': 'jane', 'uid': 3456})
+ok: [servera] => (item={'name': 'jack', 'uid': 7890})
+ok: [serverc] => (item={'name': 'jeff', 'uid': 1234})
+ok: [serverf] => (item={'name': 'jeff', 'uid': 1234})
+ok: [serverc] => (item={'name': 'jane', 'uid': 3456})
+ok: [serverb] => (item={'name': 'jeff', 'uid': 1234})
+ok: [serverf] => (item={'name': 'jane', 'uid': 3456})
+ok: [serverc] => (item={'name': 'jack', 'uid': 7890})
+ok: [serverf] => (item={'name': 'jack', 'uid': 7890})
+ok: [serverb] => (item={'name': 'jane', 'uid': 3456})
+ok: [serverb] => (item={'name': 'jack', 'uid': 7890})
+
+TASK [ansible.builtin.assert] **************************************************
+skipping: [serverb] => (item=jeff) 
+skipping: [serverb] => (item=jane) 
+skipping: [serverb] => (item=jack) 
+skipping: [serverc] => (item=jeff) 
+skipping: [serverc] => (item=jane) 
+skipping: [serverc] => (item=jack) 
+skipping: [serverf] => (item=jeff) 
+skipping: [serverf] => (item=jane) 
+skipping: [serverf] => (item=jack) 
+ok: [servera] => (item=jeff) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_facts": {
+            "discovered_interpreter_python": "/usr/libexec/platform-python"
+        },
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jeff"
+        ],
+        "delta": "0:00:00.286961",
+        "end": "2026-12-06 16:29:32.022013",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jeff",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": {
+            "name": "jeff",
+            "uid": 1234
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-12-06 16:29:31.735052",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "jeff:x:1234:1234::/home/jeff:/bin/bash",
+        "stdout_lines": [
+            "jeff:x:1234:1234::/home/jeff:/bin/bash"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+ok: [servera] => (item=jane) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jane"
+        ],
+        "delta": "0:00:00.007732",
+        "end": "2026-12-06 16:29:34.796747",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jane",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": {
+            "name": "jane",
+            "uid": 3456
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-12-06 16:29:34.789015",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "jane:x:3456:3456::/home/jane:/bin/bash",
+        "stdout_lines": [
+            "jane:x:3456:3456::/home/jane:/bin/bash"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+ok: [servera] => (item=jack) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jack"
+        ],
+        "delta": "0:00:00.011221",
+        "end": "2026-12-06 16:29:36.860143",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jack",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": {
+            "name": "jack",
+            "uid": 7890
+        },
+        "msg": "",
+        "rc": 0,
+        "start": "2026-12-06 16:29:36.848922",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "jack:x:7890:7890::/home/jack:/bin/bash",
+        "stdout_lines": [
+            "jack:x:7890:7890::/home/jack:/bin/bash"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+
+TASK [ansible.builtin.assert] **************************************************
+skipping: [servera] => (item=jeff) 
+skipping: [servera] => (item=jane) 
+skipping: [servera] => (item=jack) 
+ok: [serverb] => (item=jeff) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_facts": {
+            "discovered_interpreter_python": "/usr/libexec/platform-python"
+        },
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jeff"
+        ],
+        "delta": "0:00:00.136702",
+        "end": "2026-12-06 16:29:39.374716",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jeff",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": {
+            "name": "jeff",
+            "uid": 1234
+        },
+        "msg": "non-zero return code",
+        "rc": 2,
+        "start": "2026-12-06 16:29:39.238014",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+ok: [serverb] => (item=jane) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jane"
+        ],
+        "delta": "0:00:00.020549",
+        "end": "2026-12-06 16:29:41.015536",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jane",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": {
+            "name": "jane",
+            "uid": 3456
+        },
+        "msg": "non-zero return code",
+        "rc": 2,
+        "start": "2026-12-06 16:29:40.994987",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+ok: [serverc] => (item=jeff) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_facts": {
+            "discovered_interpreter_python": "/usr/libexec/platform-python"
+        },
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jeff"
+        ],
+        "delta": "0:00:00.136545",
+        "end": "2026-12-06 16:29:37.698251",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jeff",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": {
+            "name": "jeff",
+            "uid": 1234
+        },
+        "msg": "non-zero return code",
+        "rc": 2,
+        "start": "2026-12-06 16:29:37.561706",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+ok: [serverf] => (item=jeff) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_facts": {
+            "discovered_interpreter_python": "/usr/libexec/platform-python"
+        },
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jeff"
+        ],
+        "delta": "0:00:00.113421",
+        "end": "2026-12-06 16:29:37.642922",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jeff",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": {
+            "name": "jeff",
+            "uid": 1234
+        },
+        "msg": "non-zero return code",
+        "rc": 2,
+        "start": "2026-12-06 16:29:37.529501",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+ok: [serverb] => (item=jack) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jack"
+        ],
+        "delta": "0:00:00.019816",
+        "end": "2026-12-06 16:29:42.108741",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jack",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": {
+            "name": "jack",
+            "uid": 7890
+        },
+        "msg": "non-zero return code",
+        "rc": 2,
+        "start": "2026-12-06 16:29:42.088925",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+ok: [serverc] => (item=jane) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jane"
+        ],
+        "delta": "0:00:00.015782",
+        "end": "2026-12-06 16:29:39.455732",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jane",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": {
+            "name": "jane",
+            "uid": 3456
+        },
+        "msg": "non-zero return code",
+        "rc": 2,
+        "start": "2026-12-06 16:29:39.439950",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+ok: [serverf] => (item=jane) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jane"
+        ],
+        "delta": "0:00:00.015521",
+        "end": "2026-12-06 16:29:39.638247",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jane",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": {
+            "name": "jane",
+            "uid": 3456
+        },
+        "msg": "non-zero return code",
+        "rc": 2,
+        "start": "2026-12-06 16:29:39.622726",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+ok: [serverc] => (item=jack) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jack"
+        ],
+        "delta": "0:00:00.011587",
+        "end": "2026-12-06 16:29:40.686600",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jack",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": {
+            "name": "jack",
+            "uid": 7890
+        },
+        "msg": "non-zero return code",
+        "rc": 2,
+        "start": "2026-12-06 16:29:40.675013",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+ok: [serverf] => (item=jack) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jack"
+        ],
+        "delta": "0:00:00.013292",
+        "end": "2026-12-06 16:29:40.888491",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jack",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": {
+            "name": "jack",
+            "uid": 7890
+        },
+        "msg": "non-zero return code",
+        "rc": 2,
+        "start": "2026-12-06 16:29:40.875199",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+
+PLAY RECAP *********************************************************************
+servera                    : ok=2    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+serverb                    : ok=2    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+serverc                    : ok=2    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+serverf                    : ok=2    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
++ rm -f /tmp/ex374-task13-inventory /tmp/ex374-verify-task13.yml
++ git diff --check
+++ git status --porcelain --untracked-files=no
++ test -z ''
++ git log -1 --oneline
+b1c0457 13
+RERUN_TASKS_11_13_VERIFIED
+TOTAL_ELAPSED_SECONDS=284
+++ date +%s
++ printf 'RERUN_TASKS_11_13_VERIFIED\nTOTAL_ELAPSED_SECONDS=%s\n' 284

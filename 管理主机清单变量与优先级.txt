@@ -1,0 +1,94 @@
+单选题
+
+在 Ansible 中，变量的主要作用是什么？
+A. 增加任务的复杂性
+B. 让任务、角色和 playbook 更灵活、可重复使用
+C. 限制 playbook 的功能
+D. 替代配置文件
+答案：B
+
+变量管理的基本原则中，哪一项是推荐的做法？
+A. 将变量分散在多个地方
+B. 在每个任务中重复定义变量
+C. 将变量集中定义在一个地方
+D. 随意定义变量，不考虑位置
+答案：C
+
+在 Ansible 中，主机变量和组变量的优先级关系是什么？
+A. 主机变量优先级低于组变量
+B. 主机变量优先级高于组变量
+C. 主机变量和组变量优先级相同
+D. 优先级由变量的名称决定
+答案：B
+
+在 Ansible 中，命令行中 -e 参数传递的变量的优先级如何？
+A. 最低
+B. 最高
+C. 与角色的 defaults/main.yml 文件中设置的变量优先级相同
+D. 与主机变量优先级相同
+答案：B
+
+在 Ansible 中，group_vars/all 中设置的变量的优先级如何？
+A. 最低
+B. 最高
+C. 低于直接在清单文件中设置的变量
+D. 与主机变量优先级相同
+答案：C
+
+在 Ansible 中，ansible_host 变量的作用是什么？
+A. 指定连接到受管主机的实际 IP 地址或主机名
+B. 指定连接到受管主机的端口
+C. 指定连接到受管主机的用户
+D. 指定连接到受管主机的 Python 解释器路径
+答案：A
+
+在 Ansible 中，inventory_hostname 变量的作用是什么？
+A. 指定当前正在处理的受管主机的实际 IP 地址
+B. 指定当前正在处理的受管主机的名称
+C. 指定当前正在处理的受管主机的端口
+D. 指定当前正在处理的受管主机的用户
+答案：B
+
+多选题
+
+在 Ansible 中，变量可以定义在哪些地方？
+A. 角色的 defaults/main.yml 和 vars/main.yml 文件
+B. 清单文件中，作为主机变量或组变量
+C. 在 playbook 或清单的 group_vars/ 或 host_vars/ 目录下的变量文件
+D. 直接在 play、角色或任务中定义变量
+答案：A, B, C, D
+
+变量管理的基本原则有哪些？
+A. 保持简单
+B. 不要重复
+C. 在可读的小文件中组织变量
+D. 随意定义变量
+答案：A, B, C
+
+在 Ansible 中，哪些变量的优先级高于组变量？
+A. 主机变量
+B. Play 变量
+C. 角色的 defaults/main.yml 文件中设置的变量
+D. 命令行中 -e 参数传递的变量
+答案：A, B, D
+
+在 Ansible 中，哪些变量的优先级高于角色的 defaults/main.yml 文件中设置的变量？
+A. 主机变量
+B. 组变量
+C. Play 变量
+D. 命令行中 -e 参数传递的变量
+答案：A, B, C, D
+
+在 Ansible 中，哪些特殊清单变量用于连接受管主机？
+A. ansible_connection
+B. ansible_host
+C. ansible_port
+D. ansible_user
+答案：A, B, C, D
+
+在 Ansible 中，哪些变量和事实可以用于识别当前正在执行任务的受管主机的名称？
+A. inventory_hostname
+B. ansible_host
+C. ansible_facts['hostname']
+D. ansible_facts['fqdn']
+答案：A, B, C, D

@@ -1,0 +1,24 @@
+{
+  "url": "https://hub.lab.example.com:18444/ui/login?next=%2F",
+  "status": 200,
+  "title": "Automation Hub",
+  "screenshot": "EX374-第二轮重做-20261206\\screenshots\\07-hub-download\\01-hub-login.png",
+  "body_text": "登录到您的帐户\n用户名 *\n密码 *\n登录",
+  "inputs": [
+    {
+      "name": "pf-login-username-id",
+      "id": "pf-login-username-id",
+      "type": "text",
+      "placeholder": ""
+    },
+    {
+      "name": "pf-login-password-id",
+      "id": "pf-login-password-id",
+      "type": "password",
+      "placeholder": ""
+    }
+  ],
+  "buttons": [
+    "登录"
+  ]
+}

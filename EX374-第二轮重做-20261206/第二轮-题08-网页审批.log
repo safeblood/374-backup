@@ -1,0 +1,10 @@
+{
+  "import_status": [
+    "Status: completed in 8 hours",
+    "Status: ",
+    "Approval status: waiting for approval"
+  ],
+  "published_url": "https://hub.lab.example.com:18444/ui/repo/published/rhel/user",
+  "published_excerpt": "admin\nAutomation Hub\nCollections\nCollections\nNamespaces\nRepository Management\nAPI token management\nApproval\nExecution Environments\nTask Management\nDocumentation\nUser Access\nFilter by repository\nPublished\nNamespaces\nrhel\nuser\nuser\nVersion\n1.0.0 updated in 8 hours (latest)\nLast updated in 8 hours\nInstall\nDocumentation\nContents\nImport log\nDependencies\nDocs site\nWebsite\nIssue tracker\nRepo\nInstall\nyour collection description\nLicense\nGPL-2.0-or-later\nInstallation\nNote: Installing collections with ansible-galaxy is only supported in ansible 2.9+\nDownload tarball\nRequires Ansible\n>=2.9.0\nAnsible Collection - rhel.user\n\nDocumentation for the collection.\n\nGo to documentation"
+}
+TASK8_WEB_APPROVAL_AND_PUBLISH_VERIFIED

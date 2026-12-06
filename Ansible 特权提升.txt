@@ -1,0 +1,88 @@
+单选题
+
+Ansible 特权提升的主要作用是什么？
+A. 限制任务的执行权限
+B. 允许任务以管理员权限执行
+C. 配置服务器的网络设置
+D. 管理用户权限
+答案：B
+
+在 ansible.cfg 文件中，become=true 的含义是什么？
+A. 禁用特权提升功能
+B. 启用特权提升功能
+C. 设置默认的特权提升用户
+D. 设置特权提升的方法
+答案：B
+
+在 Play 中定义 become: true 的作用是什么？
+A. 仅当前任务使用特权提升
+B. 所有任务默认使用特权提升
+C. 禁用特权提升
+D. 提示输入密码
+答案：B
+
+在任务中定义 become: true 的作用是什么？
+A. 仅当前任务使用特权提升
+B. 所有任务默认使用特权提升
+C. 禁用特权提升
+D. 提示输入密码
+答案：A
+
+在 block 中定义 become: true 的作用是什么？
+A. 仅当前任务使用特权提升
+B. 所有任务默认使用特权提升
+C. block 内的任务使用特权提升
+D. 禁用特权提升
+答案：C
+
+在角色中定义 become: true 的作用是什么？
+A. 仅当前任务使用特权提升
+B. 所有任务默认使用特权提升
+C. 角色中的所有任务使用特权提升
+D. 禁用特权提升
+答案：C
+
+连接变量 ansible_become 的优先级如何？
+A. 最低
+B. 最高
+C. 与 ansible.cfg 中的设置相同
+D. 与 Play 中的设置相同
+答案：B
+
+多选题
+
+Ansible 提供了哪些特权提升相关的选项？
+A. become
+B. become_user
+C. become_method
+D. become_ask_pass
+答案：A, B, C, D
+
+在哪些层级可以定义特权提升？
+A. ansible.cfg 文件
+B. Play
+C. Task
+D. Block
+E. 角色
+答案：A, B, C, D, E
+
+哪些情况下需要使用特权提升？
+A. 安装系统级软件包
+B. 修改系统配置文件
+C. 启动系统服务
+D. 读取文件内容
+答案：A, B, C
+
+在 Playbook 中，如何为特定任务启用特权提升？
+A. 在 Play 级别设置 become: true
+B. 在 Task 级别设置 become: true
+C. 在 Block 级别设置 become: true
+D. 在角色中设置 become: true
+答案：A, B, C, D
+
+连接变量 ansible_become 的作用是什么？
+A. 覆盖 ansible.cfg 中的 become 设置
+B. 覆盖 Play 中的 become 设置
+C. 覆盖 Task 中的 become 设置
+D. 覆盖 Block 中的 become 设置
+答案：A, B, C, D

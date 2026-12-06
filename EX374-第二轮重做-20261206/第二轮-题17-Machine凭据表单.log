@@ -1,0 +1,108 @@
+{
+  "body": "0\nadmin\nViews\nDashboard\nJobs\nSchedules\nActivity Stream\nWorkflow Approvals\nResources\nTemplates\nCredentials\nProjects\nInventories\nHosts\nAccess\nOrganizations\nUsers\nTeams\nAdministration\nCredential Types\nNotifications\nManagement Jobs\nInstance Groups\nInstances\nApplications\nExecution Environments\nTopology View\nSettings\nCredentials\nCreate New Credential\nName *\nDescription\nOrganization\nCredential Type *\nType Details\nUsername\nPassword\nPrompt on launch\u00a0\nSSH Private Key\nBrowse\u2026\nClear\nSigned SSH Certificate\nBrowse\u2026\nClear\nPrivate Key Passphrase\nPrompt on launch\u00a0\nPrivilege Escalation Method \nPrivilege Escalation Username\nPrivilege Escalation Password\nPrompt on launch\u00a0\nSave\nCancel",
+  "inputs": [
+    {
+      "id": "credential-name",
+      "name": "name",
+      "type": "text",
+      "value": ""
+    },
+    {
+      "id": "credential-description",
+      "name": "description",
+      "type": "text",
+      "value": ""
+    },
+    {
+      "id": "organization",
+      "name": "",
+      "type": "text",
+      "value": ""
+    },
+    {
+      "id": "pf-select-toggle-id-49-select-typeahead",
+      "name": "",
+      "type": "text",
+      "value": "Machine"
+    },
+    {
+      "id": "credential-username",
+      "name": "inputs.username",
+      "type": "text",
+      "value": ""
+    },
+    {
+      "id": "credential-prompt-password",
+      "name": "passwordPrompts.password",
+      "type": "checkbox",
+      "value": "false"
+    },
+    {
+      "id": "credential-password",
+      "name": "inputs.password",
+      "type": "password",
+      "value": ""
+    },
+    {
+      "id": "credential-ssh_key_data-filename",
+      "name": "credential-ssh_key_data-filename",
+      "type": "text",
+      "value": ""
+    },
+    {
+      "id": "",
+      "name": "",
+      "type": "file",
+      "value": ""
+    },
+    {
+      "id": "credential-ssh_public_key_data-filename",
+      "name": "credential-ssh_public_key_data-filename",
+      "type": "text",
+      "value": ""
+    },
+    {
+      "id": "",
+      "name": "",
+      "type": "file",
+      "value": ""
+    },
+    {
+      "id": "credential-prompt-ssh_key_unlock",
+      "name": "passwordPrompts.ssh_key_unlock",
+      "type": "checkbox",
+      "value": "false"
+    },
+    {
+      "id": "credential-ssh_key_unlock",
+      "name": "inputs.ssh_key_unlock",
+      "type": "password",
+      "value": ""
+    },
+    {
+      "id": "pf-select-toggle-id-50-select-typeahead",
+      "name": "",
+      "type": "text",
+      "value": ""
+    },
+    {
+      "id": "credential-become_username",
+      "name": "inputs.become_username",
+      "type": "text",
+      "value": ""
+    },
+    {
+      "id": "credential-prompt-become_password",
+      "name": "passwordPrompts.become_password",
+      "type": "checkbox",
+      "value": "false"
+    },
+    {
+      "id": "credential-become_password",
+      "name": "inputs.become_password",
+      "type": "password",
+      "value": ""
+    }
+  ],
+  "selects": []
+}

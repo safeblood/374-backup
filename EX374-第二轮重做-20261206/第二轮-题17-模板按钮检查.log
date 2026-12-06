@@ -1,0 +1,475 @@
+{
+  "url": "https://controller.lab.example.com:18445/#/templates/job_template/add",
+  "body": "0\nadmin\nViews\nDashboard\nJobs\nSchedules\nActivity Stream\nWorkflow Approvals\nResources\nTemplates\nCredentials\nProjects\nInventories\nHosts\nAccess\nOrganizations\nUsers\nTeams\nAdministration\nCredential Types\nNotifications\nManagement Jobs\nInstance Groups\nInstances\nApplications\nExecution Environments\nTopology View\nSettings\nTemplates\nCreate New Job Template\nName *\nDescription\nJob Type*\nPrompt on launch\u00a0\nChoose a job type\nRun\nCheck\nInventory*\nPrompt on launch\u00a0\nProject * \nExecution Environment \nPlaybook * \nCredentials\nPrompt on launch\u00a0\nLabels \nVariables\nYAML\nJSON\nPrompt on launch\u00a0\n1\n2\n---\nPress Enter to edit. Press ESC to stop editing.\nForks \nLimit\nPrompt on launch\u00a0\nVerbosity\nPrompt on launch\u00a0\n0 (Normal)\n1 (Verbose)\n2 (More Verbose)\n3 (Debug)\n4 (Connection Debug)\nJob Slicing \nTimeout \nShow Changes\nPrompt on launch\u00a0\nOff\nInstance Groups \nJob Tags\nPrompt on launch\u00a0\nSkip Tags\nPrompt on launch\u00a0\nOptions\nPrivilege Escalation\u00a0\nProvisioning Callbacks\u00a0\nEnable Webhook\u00a0\nConcurrent Jobs\u00a0\nEnable Fact Storage\u00a0\nSave\nCancel",
+  "buttons": [
+    {
+      "id": "nav-toggle",
+      "text": "",
+      "aria": "Global navigation"
+    },
+    {
+      "id": "pf-dropdown-toggle-id-40",
+      "text": "",
+      "aria": "Info"
+    },
+    {
+      "id": "pf-dropdown-toggle-id-41",
+      "text": "admin",
+      "aria": null
+    },
+    {
+      "id": "pf-1796535510662qzixa5py4bm",
+      "text": "Views",
+      "aria": null
+    },
+    {
+      "id": "pf-1796535510662m03cpc36fb",
+      "text": "Resources",
+      "aria": null
+    },
+    {
+      "id": "pf-1796535510662qofzc22g8j",
+      "text": "Access",
+      "aria": null
+    },
+    {
+      "id": "pf-17965355106628fvpjbnok9m",
+      "text": "Administration",
+      "aria": null
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "inventory-lookup-open",
+      "text": "",
+      "aria": "Search"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "project-open",
+      "text": "",
+      "aria": "Search"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "execution-environments-open",
+      "text": "",
+      "aria": "Search"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "pf-select-toggle-id-43",
+      "text": "",
+      "aria": "Options menu"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "multiCredential-open",
+      "text": "",
+      "aria": "Search"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "pf-select-toggle-id-44",
+      "text": "",
+      "aria": "Options menu"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "",
+      "text": "YAML",
+      "aria": "YAML"
+    },
+    {
+      "id": "",
+      "text": "JSON",
+      "aria": "JSON"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "Expand input"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "org-instance-groups-open",
+      "text": "",
+      "aria": "Search"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "pf-select-toggle-id-45",
+      "text": "",
+      "aria": "Options menu"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "pf-select-toggle-id-46",
+      "text": "",
+      "aria": "Options menu"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "",
+      "text": "",
+      "aria": "More information"
+    },
+    {
+      "id": "",
+      "text": "Save",
+      "aria": "Save"
+    },
+    {
+      "id": "",
+      "text": "Cancel",
+      "aria": "Cancel"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "template-name",
+      "name": "name",
+      "type": "text",
+      "value": "",
+      "checked": false
+    },
+    {
+      "id": "template-description",
+      "name": "description",
+      "type": "text",
+      "value": "",
+      "checked": false
+    },
+    {
+      "id": "template-ask-job-type-on-launch",
+      "name": "ask_job_type_on_launch",
+      "type": "checkbox",
+      "value": "false",
+      "checked": false
+    },
+    {
+      "id": "template-ask-inventory-on-launch",
+      "name": "ask_inventory_on_launch",
+      "type": "checkbox",
+      "value": "false",
+      "checked": false
+    },
+    {
+      "id": "inventory-lookup",
+      "name": "",
+      "type": "text",
+      "value": "",
+      "checked": false
+    },
+    {
+      "id": "project",
+      "name": "",
+      "type": "text",
+      "value": "",
+      "checked": false
+    },
+    {
+      "id": "execution-environments",
+      "name": "",
+      "type": "text",
+      "value": "",
+      "checked": false
+    },
+    {
+      "id": "pf-select-toggle-id-43-select-typeahead",
+      "name": "",
+      "type": "text",
+      "value": "",
+      "checked": false
+    },
+    {
+      "id": "template-ask-credential-on-launch",
+      "name": "ask_credential_on_launch",
+      "type": "checkbox",
+      "value": "false",
+      "checked": false
+    },
+    {
+      "id": "pf-select-toggle-id-44-select-multi-typeahead-typeahead",
+      "name": "",
+      "type": "text",
+      "value": "",
+      "checked": false
+    },
+    {
+      "id": "template-ask-variables-on-launch",
+      "name": "ask_variables_on_launch",
+      "type": "checkbox",
+      "value": "false",
+      "checked": false
+    },
+    {
+      "id": "template-forks",
+      "name": "forks",
+      "type": "number",
+      "value": "0",
+      "checked": false
+    },
+    {
+      "id": "template-ask-limit-on-launch",
+      "name": "ask_limit_on_launch",
+      "type": "checkbox",
+      "value": "false",
+      "checked": false
+    },
+    {
+      "id": "template-limit",
+      "name": "limit",
+      "type": "text",
+      "value": "",
+      "checked": false
+    },
+    {
+      "id": "template-ask-verbosity-on-launch",
+      "name": "ask_verbosity_on_launch",
+      "type": "checkbox",
+      "value": "false",
+      "checked": false
+    },
+    {
+      "id": "template-job-slicing",
+      "name": "job_slice_count",
+      "type": "number",
+      "value": "1",
+      "checked": false
+    },
+    {
+      "id": "template-timeout",
+      "name": "timeout",
+      "type": "number",
+      "value": "0",
+      "checked": false
+    },
+    {
+      "id": "template-ask-diff-mode-on-launch",
+      "name": "ask_diff_mode_on_launch",
+      "type": "checkbox",
+      "value": "false",
+      "checked": false
+    },
+    {
+      "id": "template-show-changes",
+      "name": "",
+      "type": "checkbox",
+      "value": "on",
+      "checked": false
+    },
+    {
+      "id": "template-ask-tags-on-launch",
+      "name": "ask_tags_on_launch",
+      "type": "checkbox",
+      "value": "false",
+      "checked": false
+    },
+    {
+      "id": "pf-select-toggle-id-45-select-multi-typeahead-typeahead",
+      "name": "",
+      "type": "text",
+      "value": "",
+      "checked": false
+    },
+    {
+      "id": "template-ask-skip-tags-on-launch",
+      "name": "ask_skip_tags_on_launch",
+      "type": "checkbox",
+      "value": "false",
+      "checked": false
+    },
+    {
+      "id": "pf-select-toggle-id-46-select-multi-typeahead-typeahead",
+      "name": "",
+      "type": "text",
+      "value": "",
+      "checked": false
+    },
+    {
+      "id": "option-privilege-escalation",
+      "name": "become_enabled",
+      "type": "checkbox",
+      "value": "false",
+      "checked": false
+    },
+    {
+      "id": "option-callbacks",
+      "name": "",
+      "type": "checkbox",
+      "value": "on",
+      "checked": false
+    },
+    {
+      "id": "wfjt-enabled-webhooks",
+      "name": "",
+      "type": "checkbox",
+      "value": "on",
+      "checked": false
+    },
+    {
+      "id": "option-concurrent",
+      "name": "allow_simultaneous",
+      "type": "checkbox",
+      "value": "false",
+      "checked": false
+    },
+    {
+      "id": "option-fact-cache",
+      "name": "use_fact_cache",
+      "type": "checkbox",
+      "value": "false",
+      "checked": false
+    }
+  ],
+  "selects": [
+    {
+      "id": "template-job-type",
+      "name": "",
+      "value": "run",
+      "options": [
+        {
+          "value": "",
+          "text": "Choose a job type"
+        },
+        {
+          "value": "run",
+          "text": "Run"
+        },
+        {
+          "value": "check",
+          "text": "Check"
+        }
+      ]
+    },
+    {
+      "id": "template-verbosity",
+      "name": "",
+      "value": "0",
+      "options": [
+        {
+          "value": "0",
+          "text": "0 (Normal)"
+        },
+        {
+          "value": "1",
+          "text": "1 (Verbose)"
+        },
+        {
+          "value": "2",
+          "text": "2 (More Verbose)"
+        },
+        {
+          "value": "3",
+          "text": "3 (Debug)"
+        },
+        {
+          "value": "4",
+          "text": "4 (Connection Debug)"
+        }
+      ]
+    }
+  ],
+  "textareas": [
+    {
+      "id": "template-variables",
+      "name": ""
+    }
+  ],
+  "page_errors": [],
+  "http_errors": []
+}

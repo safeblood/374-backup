@@ -1,0 +1,1314 @@
+===== EX374 TASKS 12-17 / 2026-12-06 =====
+
+===== PREFLIGHT =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+controller_http=200
+Cloning into 'master_playbook'...
+Cloning into 'master_user'...
+MASTER_PLAYBOOK_FILES
+5aab925 Initial EX374 task state
+total 8
+-rw-rw-r--. 1 student student  224 Dec  6 08:46 ansible.cfg
+-rw-rw-r--. 1 student student 1212 Dec  6 08:46 inventory.py
+[defaults]
+collections_paths = /home/student/mycollections
+inventory = ./inventory
+remote_user = devops
+ask_pass = false
+
+[privilege_escalation]
+become = false
+become_method = sudo
+become_user = root
+become_ask_pass = false
+#!/usr/bin/python3
+
+from subprocess import Popen,PIPE
+import sys
+import json
+
+result = {}
+result['testing'] = {}
+result['testing']['hosts'] = ['serverf.lab.example.com']
+result['testing']['vars'] = {}
+result['development'] = {}
+result['development']['hosts'] = ['serverd.lab.example.com']
+result['development']['vars'] = {}
+result['apps'] = {}
+result['apps']['hosts'] = ['servera.lab.example.com']
+result['apps']['vars'] = {}
+result['web'] = {}
+result['web']['hosts'] = ['serverc.lab.example.com']
+result['web']['vars'] = {}
+
+
+pipe = Popen(['getent', 'hosts'], stdout=PIPE, universal_newlines=True)
+
+for line in pipe.stdout.readlines():
+   s = line.split()
+   if s[1].startswith('serverf'):
+      result['testing']['hosts'].append(s[1])
+   if s[1].startswith('serverd'):
+      result['development']['hosts'].append(s[1])
+   if s[1].startswith('servera'):
+      result['apps']['hosts'].append(s[1])
+   if s[1].startswith('serverc'):
+      result['web']['hosts'].append(s[1])
+
+
+if len(sys.argv) == 2 and sys.argv[1] == '--list':
+    print(json.dumps(result))
+elif len(sys.argv) == 3 and sys.argv[1] == '--host':
+    print(json.dumps({}))
+else:
+    print("Requires an argument, please use --list or --host <host>")
+MASTER_USER_FILES
+70bc7e5 Initial EX374 task state
+total 4
+-rw-rw-r--. 1 student student 224 Dec  6 08:46 ansible.cfg
+[defaults]
+collections_paths = /home/student/mycollections
+inventory = ./inventory
+remote_user = devops
+ask_pass = false
+
+[privilege_escalation]
+become = false
+become_method = sudo
+become_user = root
+become_ask_pass = false
+
+===== TASK 12: Variable-driven playbook =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
++ cd /home/student/master_playbook
++ chmod +x inventory.py
++ cat
++ ansible-navigator run master_playbook.yml -i inventory.py -e directory=/tmp/wjj -e content=nr -e file=wj --eei hub.lab.example.com/ee-dyninventory:1.0
+
+PLAY [testing] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+[0;32mok: [serverf.lab.example.com][0m
+
+TASK [Create a directory] ******************************************************
+[0;33mchanged: [serverf.lab.example.com][0m
+
+TASK [ansible.builtin.debug] ***************************************************
+[0;36mskipping: [serverf.lab.example.com][0m
+
+TASK [Copy using inline content] ***********************************************
+[0;33mchanged: [serverf.lab.example.com][0m
+
+TASK [ansible.builtin.debug] ***************************************************
+[0;36mskipping: [serverf.lab.example.com][0m
+
+TASK [ansible.builtin.debug] ***************************************************
+[0;36mskipping: [serverf.lab.example.com][0m
+
+PLAY RECAP *********************************************************************
+[0;33mserverf.lab.example.com[0m    : [0;32mok=3   [0m [0;33mchanged=2   [0m unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
++ cat
++ ansible-navigator run verify-task12.yml -i inventory.py --eei hub.lab.example.com/ee-dyninventory:1.0
+
+PLAY [testing:apps:web] ********************************************************
+
+TASK [ansible.builtin.stat] ****************************************************
+[0;32mok: [serverf.lab.example.com][0m
+[0;32mok: [serverc.lab.example.com][0m
+[0;32mok: [servera.lab.example.com][0m
+
+TASK [ansible.builtin.assert] **************************************************
+[0;36mskipping: [servera.lab.example.com][0m
+[0;32mok: [serverf.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;36mskipping: [serverc.lab.example.com][0m
+
+TASK [ansible.builtin.assert] **************************************************
+[0;36mskipping: [serverf.lab.example.com][0m
+[0;32mok: [servera.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;32mok: [serverc.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+
+TASK [ansible.builtin.slurp] ***************************************************
+[0;36mskipping: [servera.lab.example.com][0m
+[0;36mskipping: [serverc.lab.example.com][0m
+[0;32mok: [serverf.lab.example.com][0m
+
+TASK [ansible.builtin.assert] **************************************************
+[0;36mskipping: [servera.lab.example.com][0m
+[0;36mskipping: [serverc.lab.example.com][0m
+[0;32mok: [serverf.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+
+PLAY RECAP *********************************************************************
+[0;32mservera.lab.example.com[0m    : [0;32mok=2   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+[0;32mserverc.lab.example.com[0m    : [0;32mok=2   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+[0;32mserverf.lab.example.com[0m    : [0;32mok=4   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=1   [0m rescued=0    ignored=0   
++ rm -f verify-task12.yml
++ git diff --check
++ git diff -- master_playbook.yml inventory.py
+diff --git a/inventory.py b/inventory.py
+old mode 100644
+new mode 100755
++ git add master_playbook.yml inventory.py
++ git commit -m 12 -m 'Co-Authored-By: Claude Code <noreply@anthropic.com>'
+[master 95a4ff4] 12
+ 2 files changed, 36 insertions(+)
+ mode change 100644 => 100755 inventory.py
+ create mode 100644 master_playbook.yml
++ git push
+To https://git.lab.example.com/student/master_playbook.git
+   5aab925..95a4ff4  master -> master
++ git log -1 --oneline
+95a4ff4 12
+
+TASK12_VERIFIED
++ printf '\nTASK12_VERIFIED\n'
+
+===== TASK 13: rhel.user role playbook =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
++ ANSIBLE_CONFIG=/tmp/ex374-task13-galaxy.WH50ZW.cfg
++ ansible-galaxy collection install rhel.user
+Starting galaxy collection install process
+Process install dependency map
+Starting collection install process
+Downloading https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/published/collections/artifacts/rhel-user-1.0.0.tar.gz to /home/student/.ansible/tmp/ansible-local-39790d7wo1c0w/tmp244n27pv/rhel-user-1.0.0-out5po10
+Installing 'rhel.user:1.0.0' to '/home/student/mycollections/ansible_collections/rhel/user'
+rhel.user:1.0.0 was installed successfully
++ ansible-galaxy collection list -p /home/student/mycollections
++ grep -E 'rhel\.user[[:space:]]+1\.0\.0'
+rhel.user                1.0.0  
++ cd /home/student/master_user
++ cat
++ cat
++ ansible-navigator run main.yml --ee false
+
+PLAY [testing] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [servera]
+
+TASK [rhel.user.newuser : Create User accounts] ********************************
+changed: [servera] => (item=jeff:present:1234)
+changed: [servera] => (item=jane:present:3456)
+changed: [servera] => (item=jack:present:7890)
+
+PLAY RECAP *********************************************************************
+servera                    : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
++ cat
++ cat
++ ansible-navigator run verify-task13.yml -i verify-inventory --ee false
+
+PLAY [testing:other] ***********************************************************
+
+TASK [ansible.builtin.command] *************************************************
+ok: [servera] => (item=jeff)
+ok: [servera] => (item=jane)
+ok: [servera] => (item=jack)
+ok: [serverc] => (item=jeff)
+ok: [serverb] => (item=jeff)
+ok: [serverf] => (item=jeff)
+ok: [serverc] => (item=jane)
+ok: [serverb] => (item=jane)
+ok: [serverf] => (item=jane)
+ok: [serverc] => (item=jack)
+ok: [serverb] => (item=jack)
+ok: [serverf] => (item=jack)
+
+TASK [ansible.builtin.assert] **************************************************
+ok: [servera] => (item={'changed': False, 'stdout': 'jeff:x:1234:1234::/home/jeff:/bin/bash', 'stderr': '', 'rc': 0, 'cmd': ['getent', 'passwd', 'jeff'], 'start': '2026-12-06 08:52:42.964327', 'end': '2026-12-06 08:52:42.979742', 'delta': '0:00:00.015415', 'msg': '', 'invocation': {'module_args': {'_raw_params': 'getent passwd jeff', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['jeff:x:1234:1234::/home/jeff:/bin/bash'], 'stderr_lines': [], 'ansible_facts': {'discovered_interpreter_python': '/usr/libexec/platform-python'}, 'failed': False, 'failed_when_result': False, 'item': 'jeff', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_facts": {
+            "discovered_interpreter_python": "/usr/libexec/platform-python"
+        },
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jeff"
+        ],
+        "delta": "0:00:00.015415",
+        "end": "2026-12-06 08:52:42.979742",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jeff",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": "jeff",
+        "msg": "",
+        "rc": 0,
+        "start": "2026-12-06 08:52:42.964327",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "jeff:x:1234:1234::/home/jeff:/bin/bash",
+        "stdout_lines": [
+            "jeff:x:1234:1234::/home/jeff:/bin/bash"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+ok: [servera] => (item={'changed': False, 'stdout': 'jane:x:3456:3456::/home/jane:/bin/bash', 'stderr': '', 'rc': 0, 'cmd': ['getent', 'passwd', 'jane'], 'start': '2026-12-06 08:52:44.662244', 'end': '2026-12-06 08:52:44.670299', 'delta': '0:00:00.008055', 'msg': '', 'invocation': {'module_args': {'_raw_params': 'getent passwd jane', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['jane:x:3456:3456::/home/jane:/bin/bash'], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': 'jane', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jane"
+        ],
+        "delta": "0:00:00.008055",
+        "end": "2026-12-06 08:52:44.670299",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jane",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": "jane",
+        "msg": "",
+        "rc": 0,
+        "start": "2026-12-06 08:52:44.662244",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "jane:x:3456:3456::/home/jane:/bin/bash",
+        "stdout_lines": [
+            "jane:x:3456:3456::/home/jane:/bin/bash"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+ok: [servera] => (item={'changed': False, 'stdout': 'jack:x:7890:7890::/home/jack:/bin/bash', 'stderr': '', 'rc': 0, 'cmd': ['getent', 'passwd', 'jack'], 'start': '2026-12-06 08:52:46.144285', 'end': '2026-12-06 08:52:46.157418', 'delta': '0:00:00.013133', 'msg': '', 'invocation': {'module_args': {'_raw_params': 'getent passwd jack', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['jack:x:7890:7890::/home/jack:/bin/bash'], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': 'jack', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jack"
+        ],
+        "delta": "0:00:00.013133",
+        "end": "2026-12-06 08:52:46.157418",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jack",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": "jack",
+        "msg": "",
+        "rc": 0,
+        "start": "2026-12-06 08:52:46.144285",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "jack:x:7890:7890::/home/jack:/bin/bash",
+        "stdout_lines": [
+            "jack:x:7890:7890::/home/jack:/bin/bash"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+ok: [serverc] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 2, 'cmd': ['getent', 'passwd', 'jeff'], 'start': '2026-12-06 08:52:46.498152', 'end': '2026-12-06 08:52:46.591203', 'delta': '0:00:00.093051', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'_raw_params': 'getent passwd jeff', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'ansible_facts': {'discovered_interpreter_python': '/usr/libexec/platform-python'}, 'failed_when_result': False, 'item': 'jeff', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_facts": {
+            "discovered_interpreter_python": "/usr/libexec/platform-python"
+        },
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jeff"
+        ],
+        "delta": "0:00:00.093051",
+        "end": "2026-12-06 08:52:46.591203",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jeff",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": "jeff",
+        "msg": "non-zero return code",
+        "rc": 2,
+        "start": "2026-12-06 08:52:46.498152",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+ok: [serverf] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 2, 'cmd': ['getent', 'passwd', 'jeff'], 'start': '2026-12-06 08:52:46.896766', 'end': '2026-12-06 08:52:46.944072', 'delta': '0:00:00.047306', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'_raw_params': 'getent passwd jeff', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'ansible_facts': {'discovered_interpreter_python': '/usr/libexec/platform-python'}, 'failed_when_result': False, 'item': 'jeff', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_facts": {
+            "discovered_interpreter_python": "/usr/libexec/platform-python"
+        },
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jeff"
+        ],
+        "delta": "0:00:00.047306",
+        "end": "2026-12-06 08:52:46.944072",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jeff",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": "jeff",
+        "msg": "non-zero return code",
+        "rc": 2,
+        "start": "2026-12-06 08:52:46.896766",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+ok: [serverb] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 2, 'cmd': ['getent', 'passwd', 'jeff'], 'start': '2026-12-06 08:52:46.893128', 'end': '2026-12-06 08:52:46.940834', 'delta': '0:00:00.047706', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'_raw_params': 'getent passwd jeff', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'ansible_facts': {'discovered_interpreter_python': '/usr/libexec/platform-python'}, 'failed_when_result': False, 'item': 'jeff', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_facts": {
+            "discovered_interpreter_python": "/usr/libexec/platform-python"
+        },
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jeff"
+        ],
+        "delta": "0:00:00.047706",
+        "end": "2026-12-06 08:52:46.940834",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jeff",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": "jeff",
+        "msg": "non-zero return code",
+        "rc": 2,
+        "start": "2026-12-06 08:52:46.893128",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+ok: [serverc] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 2, 'cmd': ['getent', 'passwd', 'jane'], 'start': '2026-12-06 08:52:47.566106', 'end': '2026-12-06 08:52:47.595484', 'delta': '0:00:00.029378', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'_raw_params': 'getent passwd jane', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': 'jane', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jane"
+        ],
+        "delta": "0:00:00.029378",
+        "end": "2026-12-06 08:52:47.595484",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jane",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": "jane",
+        "msg": "non-zero return code",
+        "rc": 2,
+        "start": "2026-12-06 08:52:47.566106",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+ok: [serverc] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 2, 'cmd': ['getent', 'passwd', 'jack'], 'start': '2026-12-06 08:52:48.910442', 'end': '2026-12-06 08:52:48.927052', 'delta': '0:00:00.016610', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'_raw_params': 'getent passwd jack', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': 'jack', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jack"
+        ],
+        "delta": "0:00:00.016610",
+        "end": "2026-12-06 08:52:48.927052",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jack",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": "jack",
+        "msg": "non-zero return code",
+        "rc": 2,
+        "start": "2026-12-06 08:52:48.910442",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+ok: [serverb] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 2, 'cmd': ['getent', 'passwd', 'jane'], 'start': '2026-12-06 08:52:47.962431', 'end': '2026-12-06 08:52:47.997510', 'delta': '0:00:00.035079', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'_raw_params': 'getent passwd jane', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': 'jane', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jane"
+        ],
+        "delta": "0:00:00.035079",
+        "end": "2026-12-06 08:52:47.997510",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jane",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": "jane",
+        "msg": "non-zero return code",
+        "rc": 2,
+        "start": "2026-12-06 08:52:47.962431",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+ok: [serverf] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 2, 'cmd': ['getent', 'passwd', 'jane'], 'start': '2026-12-06 08:52:48.142006', 'end': '2026-12-06 08:52:48.169032', 'delta': '0:00:00.027026', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'_raw_params': 'getent passwd jane', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': 'jane', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jane"
+        ],
+        "delta": "0:00:00.027026",
+        "end": "2026-12-06 08:52:48.169032",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jane",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": "jane",
+        "msg": "non-zero return code",
+        "rc": 2,
+        "start": "2026-12-06 08:52:48.142006",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+ok: [serverf] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 2, 'cmd': ['getent', 'passwd', 'jack'], 'start': '2026-12-06 08:52:49.577316', 'end': '2026-12-06 08:52:49.624627', 'delta': '0:00:00.047311', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'_raw_params': 'getent passwd jack', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': 'jack', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jack"
+        ],
+        "delta": "0:00:00.047311",
+        "end": "2026-12-06 08:52:49.624627",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jack",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": "jack",
+        "msg": "non-zero return code",
+        "rc": 2,
+        "start": "2026-12-06 08:52:49.577316",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+ok: [serverb] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 2, 'cmd': ['getent', 'passwd', 'jack'], 'start': '2026-12-06 08:52:49.372210', 'end': '2026-12-06 08:52:49.385237', 'delta': '0:00:00.013027', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'_raw_params': 'getent passwd jack', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': 'jack', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jack"
+        ],
+        "delta": "0:00:00.013027",
+        "end": "2026-12-06 08:52:49.385237",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jack",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": "jack",
+        "msg": "non-zero return code",
+        "rc": 2,
+        "start": "2026-12-06 08:52:49.372210",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "",
+        "stdout_lines": []
+    },
+    "msg": "All assertions passed"
+}
+
+TASK [ansible.builtin.assert] **************************************************
+skipping: [serverb] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 2, 'cmd': ['getent', 'passwd', 'jeff'], 'start': '2026-12-06 08:52:46.893128', 'end': '2026-12-06 08:52:46.940834', 'delta': '0:00:00.047706', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'_raw_params': 'getent passwd jeff', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'ansible_facts': {'discovered_interpreter_python': '/usr/libexec/platform-python'}, 'failed_when_result': False, 'item': 'jeff', 'ansible_loop_var': 'item'}) 
+skipping: [serverb] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 2, 'cmd': ['getent', 'passwd', 'jane'], 'start': '2026-12-06 08:52:47.962431', 'end': '2026-12-06 08:52:47.997510', 'delta': '0:00:00.035079', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'_raw_params': 'getent passwd jane', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': 'jane', 'ansible_loop_var': 'item'}) 
+skipping: [serverb] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 2, 'cmd': ['getent', 'passwd', 'jack'], 'start': '2026-12-06 08:52:49.372210', 'end': '2026-12-06 08:52:49.385237', 'delta': '0:00:00.013027', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'_raw_params': 'getent passwd jack', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': 'jack', 'ansible_loop_var': 'item'}) 
+ok: [servera] => (item={'changed': False, 'stdout': 'jeff:x:1234:1234::/home/jeff:/bin/bash', 'stderr': '', 'rc': 0, 'cmd': ['getent', 'passwd', 'jeff'], 'start': '2026-12-06 08:52:42.964327', 'end': '2026-12-06 08:52:42.979742', 'delta': '0:00:00.015415', 'msg': '', 'invocation': {'module_args': {'_raw_params': 'getent passwd jeff', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['jeff:x:1234:1234::/home/jeff:/bin/bash'], 'stderr_lines': [], 'ansible_facts': {'discovered_interpreter_python': '/usr/libexec/platform-python'}, 'failed': False, 'failed_when_result': False, 'item': 'jeff', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_facts": {
+            "discovered_interpreter_python": "/usr/libexec/platform-python"
+        },
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jeff"
+        ],
+        "delta": "0:00:00.015415",
+        "end": "2026-12-06 08:52:42.979742",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jeff",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": "jeff",
+        "msg": "",
+        "rc": 0,
+        "start": "2026-12-06 08:52:42.964327",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "jeff:x:1234:1234::/home/jeff:/bin/bash",
+        "stdout_lines": [
+            "jeff:x:1234:1234::/home/jeff:/bin/bash"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+skipping: [serverc] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 2, 'cmd': ['getent', 'passwd', 'jeff'], 'start': '2026-12-06 08:52:46.498152', 'end': '2026-12-06 08:52:46.591203', 'delta': '0:00:00.093051', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'_raw_params': 'getent passwd jeff', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'ansible_facts': {'discovered_interpreter_python': '/usr/libexec/platform-python'}, 'failed_when_result': False, 'item': 'jeff', 'ansible_loop_var': 'item'}) 
+skipping: [serverc] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 2, 'cmd': ['getent', 'passwd', 'jane'], 'start': '2026-12-06 08:52:47.566106', 'end': '2026-12-06 08:52:47.595484', 'delta': '0:00:00.029378', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'_raw_params': 'getent passwd jane', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': 'jane', 'ansible_loop_var': 'item'}) 
+skipping: [serverc] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 2, 'cmd': ['getent', 'passwd', 'jack'], 'start': '2026-12-06 08:52:48.910442', 'end': '2026-12-06 08:52:48.927052', 'delta': '0:00:00.016610', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'_raw_params': 'getent passwd jack', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': 'jack', 'ansible_loop_var': 'item'}) 
+ok: [servera] => (item={'changed': False, 'stdout': 'jane:x:3456:3456::/home/jane:/bin/bash', 'stderr': '', 'rc': 0, 'cmd': ['getent', 'passwd', 'jane'], 'start': '2026-12-06 08:52:44.662244', 'end': '2026-12-06 08:52:44.670299', 'delta': '0:00:00.008055', 'msg': '', 'invocation': {'module_args': {'_raw_params': 'getent passwd jane', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['jane:x:3456:3456::/home/jane:/bin/bash'], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': 'jane', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jane"
+        ],
+        "delta": "0:00:00.008055",
+        "end": "2026-12-06 08:52:44.670299",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jane",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": "jane",
+        "msg": "",
+        "rc": 0,
+        "start": "2026-12-06 08:52:44.662244",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "jane:x:3456:3456::/home/jane:/bin/bash",
+        "stdout_lines": [
+            "jane:x:3456:3456::/home/jane:/bin/bash"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+skipping: [serverf] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 2, 'cmd': ['getent', 'passwd', 'jeff'], 'start': '2026-12-06 08:52:46.896766', 'end': '2026-12-06 08:52:46.944072', 'delta': '0:00:00.047306', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'_raw_params': 'getent passwd jeff', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'ansible_facts': {'discovered_interpreter_python': '/usr/libexec/platform-python'}, 'failed_when_result': False, 'item': 'jeff', 'ansible_loop_var': 'item'}) 
+skipping: [serverf] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 2, 'cmd': ['getent', 'passwd', 'jane'], 'start': '2026-12-06 08:52:48.142006', 'end': '2026-12-06 08:52:48.169032', 'delta': '0:00:00.027026', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'_raw_params': 'getent passwd jane', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': 'jane', 'ansible_loop_var': 'item'}) 
+skipping: [serverf] => (item={'changed': False, 'stdout': '', 'stderr': '', 'rc': 2, 'cmd': ['getent', 'passwd', 'jack'], 'start': '2026-12-06 08:52:49.577316', 'end': '2026-12-06 08:52:49.624627', 'delta': '0:00:00.047311', 'failed': False, 'msg': 'non-zero return code', 'invocation': {'module_args': {'_raw_params': 'getent passwd jack', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': [], 'stderr_lines': [], 'failed_when_result': False, 'item': 'jack', 'ansible_loop_var': 'item'}) 
+ok: [servera] => (item={'changed': False, 'stdout': 'jack:x:7890:7890::/home/jack:/bin/bash', 'stderr': '', 'rc': 0, 'cmd': ['getent', 'passwd', 'jack'], 'start': '2026-12-06 08:52:46.144285', 'end': '2026-12-06 08:52:46.157418', 'delta': '0:00:00.013133', 'msg': '', 'invocation': {'module_args': {'_raw_params': 'getent passwd jack', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['jack:x:7890:7890::/home/jack:/bin/bash'], 'stderr_lines': [], 'failed': False, 'failed_when_result': False, 'item': 'jack', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jack"
+        ],
+        "delta": "0:00:00.013133",
+        "end": "2026-12-06 08:52:46.157418",
+        "failed": false,
+        "failed_when_result": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jack",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": "jack",
+        "msg": "",
+        "rc": 0,
+        "start": "2026-12-06 08:52:46.144285",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "jack:x:7890:7890::/home/jack:/bin/bash",
+        "stdout_lines": [
+            "jack:x:7890:7890::/home/jack:/bin/bash"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+
+PLAY RECAP *********************************************************************
+servera                    : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+serverb                    : ok=2    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+serverc                    : ok=2    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+serverf                    : ok=2    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
++ rm -f inventory verify-inventory verify-task13.yml
++ git diff --check
++ git diff -- main.yml
++ git add main.yml
++ git commit -m 13 -m 'Co-Authored-By: Claude Code <noreply@anthropic.com>'
+[master a53e3f2] 13
+ 1 file changed, 5 insertions(+)
+ create mode 100644 main.yml
++ git push
+To https://git.lab.example.com/student/master_user.git
+   70bc7e5..a53e3f2  master -> master
++ git log -1 --oneline
+a53e3f2 13
++ git status --short
+?? ansible-navigator.log
+?? main-artifact-2026-12-06T08:52:37.095828+00:00.json
+?? verify-task13-artifact-2026-12-06T08:52:50.673244+00:00.json
+
+TASK13_VERIFIED
++ printf '\nTASK13_VERIFIED\n'
++ rm -f /tmp/ex374-task13-netrc.VJT5s3 /tmp/ex374-task13-galaxy.WH50ZW.cfg /tmp/ex374-task13-token.json
+
+===== CONTROLLER PREFLIGHT: Existing resources =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+
+== organizations (count=1) ==
+{"id": 1, "name": "Default"}
+
+== credential_types (count=26) ==
+{"id": 5, "kind": "cloud", "name": "Amazon Web Services"}
+{"id": 9, "kind": "cloud", "name": "Google Compute Engine"}
+{"id": 10, "kind": "cloud", "name": "Microsoft Azure Resource Manager"}
+{"id": 6, "kind": "cloud", "name": "OpenStack"}
+{"id": 15, "kind": "cloud", "name": "Red Hat Ansible Automation Platform"}
+{"id": 8, "kind": "cloud", "name": "Red Hat Satellite 6"}
+{"id": 14, "kind": "cloud", "name": "Red Hat Virtualization"}
+{"id": 7, "kind": "cloud", "name": "VMware vCenter"}
+{"id": 21, "kind": "external", "name": "Centrify Vault Credential Provider Lookup"}
+{"id": 19, "kind": "external", "name": "CyberArk AIM Central Credential Provider Lookup"}
+{"id": 22, "kind": "external", "name": "CyberArk Conjur Secret Lookup"}
+{"id": 23, "kind": "external", "name": "HashiCorp Vault Secret Lookup"}
+{"id": 24, "kind": "external", "name": "HashiCorp Vault Signed SSH"}
+{"id": 20, "kind": "external", "name": "Microsoft Azure Key Vault"}
+{"id": 25, "kind": "external", "name": "Thycotic DevOps Secrets Vault"}
+{"id": 26, "kind": "external", "name": "Thycotic Secret Server"}
+{"id": 18, "kind": "galaxy", "name": "Ansible Galaxy/Automation Hub API Token"}
+{"id": 13, "kind": "insights", "name": "Insights"}
+{"id": 16, "kind": "kubernetes", "name": "OpenShift or Kubernetes API Bearer Token"}
+{"id": 4, "kind": "net", "name": "Network"}
+{"id": 17, "kind": "registry", "name": "Container Registry"}
+{"id": 2, "kind": "scm", "name": "Source Control"}
+{"id": 1, "kind": "ssh", "name": "Machine"}
+{"id": 11, "kind": "token", "name": "GitHub Personal Access Token"}
+{"id": 12, "kind": "token", "name": "GitLab Personal Access Token"}
+{"id": 3, "kind": "vault", "name": "Vault"}
+
+== credentials (count=7) ==
+{"credential_type": 18, "id": 2, "name": "Ansible Galaxy", "organization": null}
+{"credential_type": 18, "id": 6, "name": "Automation Hub Community Repository", "organization": null}
+{"credential_type": 17, "id": 7, "name": "Automation Hub Container Registry", "organization": null}
+{"credential_type": 18, "id": 4, "name": "Automation Hub Published Repository", "organization": null}
+{"credential_type": 18, "id": 5, "name": "Automation Hub RH Certified Repository", "organization": null}
+{"credential_type": 17, "id": 3, "name": "Default Execution Environment Registry Credential", "organization": null}
+{"credential_type": 1, "id": 1, "name": "Demo Credential", "organization": null}
+
+== projects (count=1) ==
+{"credential": null, "default_environment": null, "id": 6, "name": "Demo Project", "organization": 1, "scm_type": "git", "scm_url": "https://github.com/ansible/ansible-tower-samples", "status": "never updated"}
+
+== inventories (count=1) ==
+{"id": 1, "kind": "", "name": "Demo Inventory", "organization": 1}
+
+== execution_environments (count=4) ==
+{"credential": 7, "id": 4, "image": "hub.lab.example.com/ee-supported-rhel8:latest", "name": "Control Plane Execution Environment", "organization": null, "pull": ""}
+{"credential": 7, "id": 3, "image": "hub.lab.example.com/ee-supported-rhel8:latest", "name": "Automation Hub Default execution environment", "organization": null, "pull": ""}
+{"credential": 7, "id": 2, "image": "hub.lab.example.com/ee-29-rhel8:latest", "name": "Automation Hub Ansible Engine 2.9 execution environment", "organization": null, "pull": ""}
+{"credential": 7, "id": 1, "image": "hub.lab.example.com/ee-minimal-rhel8:latest", "name": "Automation Hub Minimal execution environment", "organization": null, "pull": ""}
+
+== job_templates (count=1) ==
+{"execution_environment": null, "id": 7, "inventory": 1, "name": "Demo Job Template", "playbook": "hello_world.yml", "project": 6}
+
+===== TASK 14: Controller credential and projects =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+CREATED Git Credential {"credential_type": 2, "id": 8, "name": "Git Credential", "organization": 1}
+CREATED DO374 copy file project {"credential": 8, "id": 8, "name": "DO374 copy file project", "organization": 1, "scm_type": "git", "scm_url": "https://git.lab.example.com/student/master_playbook", "status": "pending"}
+CREATED DO374 user project {"credential": 8, "id": 9, "name": "DO374 user project", "organization": 1, "scm_type": "git", "scm_url": "https://git.lab.example.com/student/master_user", "status": "pending"}
+PROJECT_SYNC_STARTED DO374 copy file project {"canceled_on": null, "created": "2026-12-06T08:58:27.385838Z", "credential": 8, "description": "", "elapsed": 0.0, "event_processing_finished": false, "execution_environment": null, "execution_node": "", "failed": false, "finished": null, "id": 3, "job_args": "", "job_cwd": "", "job_env": {}, "job_explanation": "", "job_tags": "update_git,install_roles,install_collections", "job_type": "check", "launch_type": "manual", "launched_by": {"id": 1, "name": "admin", "type": "user", "url": "/api/v2/users/1/"}, "local_path": "_8__do374_copy_file_project", "modified": "2026-12-06T08:58:29.697045Z", "name": "DO374 copy file project", "project": 8, "project_update": 3, "related": {"cancel": "/api/v2/project_updates/3/cancel/", "created_by": "/api/v2/users/1/", "credential": "/api/v2/credentials/8/", "events": "/api/v2/project_updates/3/events/", "modified_by": "/api/v2/users/1/", "notifications": "/api/v2/project_updates/3/notifications/", "project": "/api/v2/projects/8/", "scm_inventory_updates": "/api/v2/project_updates/3/scm_inventory_updates/", "stdout": "/api/v2/project_updates/3/stdout/", "unified_job_template": "/api/v2/projects/8/"}, "result_traceback": "", "scm_branch": "", "scm_clean": false, "scm_delete_on_update": false, "scm_refspec": "", "scm_revision": "", "scm_track_submodules": false, "scm_type": "git", "scm_url": "https://git.lab.example.com/student/master_playbook", "started": null, "status": "pending", "summary_fields": {"created_by": {"first_name": "", "id": 1, "last_name": "", "username": "admin"}, "credential": {"cloud": false, "credential_type_id": 2, "description": "", "id": 8, "kind": "scm", "kubernetes": false, "name": "Git Credential"}, "modified_by": {"first_name": "", "id": 1, "last_name": "", "username": "admin"}, "organization": {"description": "", "id": 1, "name": "Default"}, "project": {"allow_override": false, "description": "", "id": 8, "name": "DO374 copy file project", "scm_type": "git", "status": "pending"}, "unified_job_template": {"description": "", "id": 8, "name": "DO374 copy file project", "unified_job_type": "project_update"}, "user_capabilities": {"delete": true, "start": true}}, "timeout": 0, "type": "project_update", "unified_job_template": 8, "url": "/api/v2/project_updates/3/", "work_unit_id": null}
+PROJECT_SYNC DO374 copy file project attempt=1 status=pending
+PROJECT_SYNC DO374 copy file project attempt=2 status=pending
+PROJECT_SYNC DO374 copy file project attempt=3 status=pending
+PROJECT_SYNC DO374 copy file project attempt=4 status=pending
+PROJECT_SYNC DO374 copy file project attempt=5 status=pending
+PROJECT_SYNC DO374 copy file project attempt=6 status=pending
+PROJECT_SYNC DO374 copy file project attempt=7 status=pending
+PROJECT_SYNC DO374 copy file project attempt=8 status=pending
+PROJECT_SYNC DO374 copy file project attempt=9 status=pending
+PROJECT_SYNC DO374 copy file project attempt=10 status=pending
+PROJECT_SYNC DO374 copy file project attempt=11 status=pending
+PROJECT_SYNC DO374 copy file project attempt=12 status=pending
+PROJECT_SYNC DO374 copy file project attempt=13 status=pending
+PROJECT_SYNC DO374 copy file project attempt=14 status=pending
+PROJECT_SYNC DO374 copy file project attempt=15 status=pending
+PROJECT_SYNC DO374 copy file project attempt=16 status=pending
+PROJECT_SYNC DO374 copy file project attempt=17 status=pending
+PROJECT_SYNC DO374 copy file project attempt=18 status=pending
+PROJECT_SYNC DO374 copy file project attempt=19 status=pending
+PROJECT_SYNC DO374 copy file project attempt=20 status=pending
+PROJECT_SYNC DO374 copy file project attempt=21 status=pending
+PROJECT_SYNC DO374 copy file project attempt=22 status=pending
+PROJECT_SYNC DO374 copy file project attempt=23 status=pending
+PROJECT_SYNC DO374 copy file project attempt=24 status=pending
+PROJECT_SYNC DO374 copy file project attempt=25 status=pending
+PROJECT_SYNC DO374 copy file project attempt=26 status=pending
+PROJECT_SYNC DO374 copy file project attempt=27 status=waiting
+PROJECT_SYNC DO374 copy file project attempt=28 status=running
+PROJECT_SYNC DO374 copy file project attempt=29 status=running
+PROJECT_SYNC DO374 copy file project attempt=30 status=running
+PROJECT_SYNC DO374 copy file project attempt=31 status=running
+PROJECT_SYNC DO374 copy file project attempt=32 status=running
+PROJECT_SYNC DO374 copy file project attempt=33 status=running
+PROJECT_SYNC DO374 copy file project attempt=34 status=running
+PROJECT_SYNC DO374 copy file project attempt=35 status=running
+PROJECT_SYNC DO374 copy file project attempt=36 status=running
+PROJECT_SYNC DO374 copy file project attempt=37 status=running
+PROJECT_SYNC DO374 copy file project attempt=38 status=running
+PROJECT_SYNC DO374 copy file project attempt=39 status=running
+PROJECT_SYNC DO374 copy file project attempt=40 status=running
+PROJECT_SYNC DO374 copy file project attempt=41 status=running
+PROJECT_SYNC DO374 copy file project attempt=42 status=running
+PROJECT_SYNC DO374 copy file project attempt=43 status=running
+PROJECT_SYNC DO374 copy file project attempt=44 status=running
+PROJECT_SYNC DO374 copy file project attempt=45 status=running
+PROJECT_SYNC DO374 copy file project attempt=46 status=running
+PROJECT_SYNC DO374 copy file project attempt=47 status=running
+PROJECT_SYNC DO374 copy file project attempt=48 status=running
+PROJECT_SYNC DO374 copy file project attempt=49 status=running
+PROJECT_SYNC DO374 copy file project attempt=50 status=running
+PROJECT_SYNC DO374 copy file project attempt=51 status=running
+PROJECT_SYNC DO374 copy file project attempt=52 status=running
+PROJECT_SYNC DO374 copy file project attempt=53 status=running
+PROJECT_SYNC DO374 copy file project attempt=54 status=successful
+PROJECT_SYNC_STARTED DO374 user project {"canceled_on": null, "created": "2026-12-06T09:03:34.830087Z", "credential": 8, "description": "", "elapsed": 0.0, "event_processing_finished": false, "execution_environment": null, "execution_node": "", "failed": false, "finished": null, "id": 4, "job_args": "", "job_cwd": "", "job_env": {}, "job_explanation": "", "job_tags": "update_git,install_roles,install_collections", "job_type": "check", "launch_type": "manual", "launched_by": {"id": 1, "name": "admin", "type": "user", "url": "/api/v2/users/1/"}, "local_path": "_9__do374_user_project", "modified": "2026-12-06T09:03:34.966224Z", "name": "DO374 user project", "project": 9, "project_update": 4, "related": {"cancel": "/api/v2/project_updates/4/cancel/", "created_by": "/api/v2/users/1/", "credential": "/api/v2/credentials/8/", "events": "/api/v2/project_updates/4/events/", "modified_by": "/api/v2/users/1/", "notifications": "/api/v2/project_updates/4/notifications/", "project": "/api/v2/projects/9/", "scm_inventory_updates": "/api/v2/project_updates/4/scm_inventory_updates/", "stdout": "/api/v2/project_updates/4/stdout/", "unified_job_template": "/api/v2/projects/9/"}, "result_traceback": "", "scm_branch": "", "scm_clean": false, "scm_delete_on_update": false, "scm_refspec": "", "scm_revision": "", "scm_track_submodules": false, "scm_type": "git", "scm_url": "https://git.lab.example.com/student/master_user", "started": null, "status": "pending", "summary_fields": {"created_by": {"first_name": "", "id": 1, "last_name": "", "username": "admin"}, "credential": {"cloud": false, "credential_type_id": 2, "description": "", "id": 8, "kind": "scm", "kubernetes": false, "name": "Git Credential"}, "modified_by": {"first_name": "", "id": 1, "last_name": "", "username": "admin"}, "organization": {"description": "", "id": 1, "name": "Default"}, "project": {"allow_override": false, "description": "", "id": 9, "name": "DO374 user project", "scm_type": "git", "status": "pending"}, "unified_job_template": {"description": "", "id": 9, "name": "DO374 user project", "unified_job_type": "project_update"}, "user_capabilities": {"delete": true, "start": true}}, "timeout": 0, "type": "project_update", "unified_job_template": 9, "url": "/api/v2/project_updates/4/", "work_unit_id": null}
+PROJECT_SYNC DO374 user project attempt=1 status=pending
+PROJECT_SYNC DO374 user project attempt=2 status=running
+PROJECT_SYNC DO374 user project attempt=3 status=running
+PROJECT_SYNC DO374 user project attempt=4 status=running
+PROJECT_SYNC DO374 user project attempt=5 status=running
+PROJECT_SYNC DO374 user project attempt=6 status=running
+PROJECT_SYNC DO374 user project attempt=7 status=running
+PROJECT_SYNC DO374 user project attempt=8 status=successful
+TASK14_VERIFIED
+
+===== TASK 15: Static and dynamic inventories =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+CREATED INVENTORY 2 DO374 static inventory
+CREATED GROUP 1 development
+CREATED HOST 2 serverb.lab.example.com
+ASSOCIATED serverb.lab.example.com with group 1
+CREATED GROUP 2 testing
+CREATED HOST 3 servera.lab.example.com
+ASSOCIATED servera.lab.example.com with group 2
+CREATED INVENTORY 3 DO374 dynamic inventory
+CREATED DYNAMIC SOURCE 10
+SOURCE_CONFIG {"id": 10, "name": "DO374 custom source", "source": "scm", "source_path": "inventory.py", "source_project": 8, "update_on_launch": true}
+INVENTORY_SYNC_STARTED 5
+INVENTORY_SYNC attempt=1 status=pending
+INVENTORY_SYNC attempt=2 status=waiting
+INVENTORY_SYNC attempt=3 status=running
+INVENTORY_SYNC attempt=4 status=running
+INVENTORY_SYNC attempt=5 status=running
+INVENTORY_SYNC attempt=6 status=running
+INVENTORY_SYNC attempt=7 status=running
+INVENTORY_SYNC attempt=8 status=running
+INVENTORY_SYNC attempt=9 status=running
+INVENTORY_SYNC attempt=10 status=running
+INVENTORY_SYNC attempt=11 status=running
+INVENTORY_SYNC attempt=12 status=running
+INVENTORY_SYNC attempt=13 status=running
+INVENTORY_SYNC attempt=14 status=successful
+INVENTORY_GROUPS 2 ["development", "testing"]
+INVENTORY_HOSTS 2 ["servera.lab.example.com", "serverb.lab.example.com"]
+INVENTORY_GROUPS 3 ["apps", "development", "testing", "web"]
+INVENTORY_HOSTS 3 ["servera.lab.example.com", "serverc.lab.example.com", "serverd.lab.example.com", "serverf.lab.example.com"]
+TASK15_VERIFIED
+
+===== TASK 16: Custom user execution environment =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+CREATED {"credential": 3, "id": 5, "image": "hub.lab.example.com/ee-user-supported:2.2", "name": "DO374 custom user execution environment", "organization": 1, "pull": "missing"}
+TASK16_VERIFIED
+
+===== TASK 17: Create and launch three job templates =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+CREATED host credential 9
+CREATED TEMPLATE {"execution_environment": null, "extra_vars": "---\ndirectory: \"/etc/motd.d\"\nfile: \"todays_message\"\ncontent: \"Where there is a will, there is a way\"", "id": 11, "inventory": 2, "name": "DO374 static copy project template", "playbook": "master_playbook.yml", "project": 8}
+CREATED TEMPLATE {"execution_environment": null, "extra_vars": "---\ndirectory: \"/etc/issue.d\"\nfile: \"todays_issue\"\ncontent: \"Experience is the mother of wisdom.\"", "id": 12, "inventory": 3, "name": "DO374 dynamic copy project template", "playbook": "master_playbook.yml", "project": 8}
+CREATED TEMPLATE {"execution_environment": 5, "extra_vars": "", "id": 13, "inventory": 2, "name": "DO374 user project template", "playbook": "main.yml", "project": 9}
+JOB_LAUNCHED DO374 static copy project template job_id=7
+JOB_STATUS 7 attempt=1 status=pending
+JOB_STATUS 7 attempt=2 status=running
+JOB_STATUS 7 attempt=3 status=running
+JOB_STATUS 7 attempt=4 status=running
+JOB_STATUS 7 attempt=5 status=running
+JOB_STATUS 7 attempt=6 status=running
+JOB_STATUS 7 attempt=7 status=running
+JOB_STATUS 7 attempt=8 status=running
+JOB_STATUS 7 attempt=9 status=running
+JOB_STATUS 7 attempt=10 status=running
+JOB_STATUS 7 attempt=11 status=running
+JOB_STATUS 7 attempt=12 status=running
+JOB_STATUS 7 attempt=13 status=running
+JOB_STATUS 7 attempt=14 status=successful
+JOB_SUCCESS DO374 static copy project template job_id=7 elapsed=34.868
+JOB_STDOUT_BEGIN 7
+SSH password: 
+BECOME password[defaults to SSH password]: 
+
+PLAY [testing] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [servera.lab.example.com]
+
+TASK [Create a directory] ******************************************************
+ok: [servera.lab.example.com]
+
+TASK [ansible.builtin.debug] ***************************************************
+skipping: [servera.lab.example.com]
+
+TASK [Copy using inline content] ***********************************************
+changed: [servera.lab.example.com]
+
+TASK [ansible.builtin.debug] ***************************************************
+skipping: [servera.lab.example.com]
+
+TASK [ansible.builtin.debug] ***************************************************
+skipping: [servera.lab.example.com]
+
+PLAY RECAP *********************************************************************
+servera.lab.example.com    : ok=3    changed=1    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+
+JOB_STDOUT_END 7
+JOB_LAUNCHED DO374 dynamic copy project template job_id=8
+JOB_STATUS 8 attempt=1 status=pending
+JOB_STATUS 8 attempt=2 status=pending
+JOB_STATUS 8 attempt=3 status=pending
+JOB_STATUS 8 attempt=4 status=pending
+JOB_STATUS 8 attempt=5 status=pending
+JOB_STATUS 8 attempt=6 status=pending
+JOB_STATUS 8 attempt=7 status=pending
+JOB_STATUS 8 attempt=8 status=pending
+JOB_STATUS 8 attempt=9 status=pending
+JOB_STATUS 8 attempt=10 status=pending
+JOB_STATUS 8 attempt=11 status=pending
+JOB_STATUS 8 attempt=12 status=pending
+JOB_STATUS 8 attempt=13 status=pending
+JOB_STATUS 8 attempt=14 status=pending
+JOB_STATUS 8 attempt=15 status=pending
+JOB_STATUS 8 attempt=16 status=pending
+JOB_STATUS 8 attempt=17 status=pending
+JOB_STATUS 8 attempt=18 status=running
+JOB_STATUS 8 attempt=19 status=running
+JOB_STATUS 8 attempt=20 status=running
+JOB_STATUS 8 attempt=21 status=running
+JOB_STATUS 8 attempt=22 status=running
+JOB_STATUS 8 attempt=23 status=running
+JOB_STATUS 8 attempt=24 status=running
+JOB_STATUS 8 attempt=25 status=running
+JOB_STATUS 8 attempt=26 status=running
+JOB_STATUS 8 attempt=27 status=running
+JOB_STATUS 8 attempt=28 status=running
+JOB_STATUS 8 attempt=29 status=running
+JOB_STATUS 8 attempt=30 status=running
+JOB_STATUS 8 attempt=31 status=running
+JOB_STATUS 8 attempt=32 status=running
+JOB_STATUS 8 attempt=33 status=running
+JOB_STATUS 8 attempt=34 status=running
+JOB_STATUS 8 attempt=35 status=running
+JOB_STATUS 8 attempt=36 status=successful
+JOB_SUCCESS DO374 dynamic copy project template job_id=8 elapsed=82.006
+JOB_STDOUT_BEGIN 8
+SSH password: 
+BECOME password[defaults to SSH password]: 
+
+PLAY [testing] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [serverf.lab.example.com]
+
+TASK [Create a directory] ******************************************************
+ok: [serverf.lab.example.com]
+
+TASK [ansible.builtin.debug] ***************************************************
+skipping: [serverf.lab.example.com]
+
+TASK [Copy using inline content] ***********************************************
+changed: [serverf.lab.example.com]
+
+TASK [ansible.builtin.debug] ***************************************************
+skipping: [serverf.lab.example.com]
+
+TASK [ansible.builtin.debug] ***************************************************
+skipping: [serverf.lab.example.com]
+
+PLAY RECAP *********************************************************************
+serverf.lab.example.com    : ok=3    changed=1    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+
+JOB_STDOUT_END 8
+JOB_LAUNCHED DO374 user project template job_id=11
+JOB_STATUS 11 attempt=1 status=pending
+JOB_STATUS 11 attempt=2 status=running
+JOB_STATUS 11 attempt=3 status=running
+JOB_STATUS 11 attempt=4 status=running
+JOB_STATUS 11 attempt=5 status=running
+JOB_STATUS 11 attempt=6 status=running
+JOB_STATUS 11 attempt=7 status=running
+JOB_STATUS 11 attempt=8 status=running
+JOB_STATUS 11 attempt=9 status=running
+JOB_STATUS 11 attempt=10 status=running
+JOB_STATUS 11 attempt=11 status=running
+JOB_STATUS 11 attempt=12 status=running
+JOB_STATUS 11 attempt=13 status=running
+JOB_STATUS 11 attempt=14 status=running
+JOB_STATUS 11 attempt=15 status=running
+JOB_STATUS 11 attempt=16 status=running
+JOB_STATUS 11 attempt=17 status=running
+JOB_STATUS 11 attempt=18 status=running
+JOB_STATUS 11 attempt=19 status=running
+JOB_STATUS 11 attempt=20 status=running
+JOB_STATUS 11 attempt=21 status=running
+JOB_STATUS 11 attempt=22 status=running
+JOB_STATUS 11 attempt=23 status=running
+JOB_STATUS 11 attempt=24 status=running
+JOB_STATUS 11 attempt=25 status=running
+JOB_STATUS 11 attempt=26 status=running
+JOB_STATUS 11 attempt=27 status=successful
+JOB_SUCCESS DO374 user project template job_id=11 elapsed=158.291
+JOB_STDOUT_BEGIN 11
+SSH password: 
+BECOME password[defaults to SSH password]: 
+
+PLAY [testing] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [servera.lab.example.com]
+
+TASK [rhel.user.newuser : Create User accounts] ********************************
+ok: [servera.lab.example.com] => (item=jeff:present:1234)
+ok: [servera.lab.example.com] => (item=jane:present:3456)
+ok: [servera.lab.example.com] => (item=jack:present:7890)
+
+PLAY RECAP *********************************************************************
+servera.lab.example.com    : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+JOB_STDOUT_END 11
+JOB_IDS [7, 8, 11]
+TASK17_TEMPLATES_SUCCESSFUL
+
+===== TASK 17 HOST STATE VERIFICATION =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+=== servera ===
+/etc/motd.d/todays_message: Where there is a will, there is a way
+/etc/issue.d/todays_issue: ABSENT
+jeff:x:1234:1234::/home/jeff:/bin/bash
+jane:x:3456:3456::/home/jane:/bin/bash
+jack:x:7890:7890::/home/jack:/bin/bash
+=== serverb ===
+/etc/motd.d/todays_message: ABSENT
+/etc/issue.d/todays_issue: ABSENT
+=== serverc ===
+/etc/motd.d/todays_message: ABSENT
+/etc/issue.d/todays_issue: ABSENT
+=== serverf ===
+/etc/motd.d/todays_message: ABSENT
+/etc/issue.d/todays_issue: Experience is the mother of wisdom.
+
+===== FINAL CONTROLLER AND GIT VERIFICATION: TASKS 12-17 =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+GIT_CREDENTIAL {"credential_type": 2, "id": 8, "name": "Git Credential", "organization": 1}
+PROJECT {"credential": 8, "id": 8, "name": "DO374 copy file project", "scm_url": "https://git.lab.example.com/student/master_playbook", "status": "successful"}
+PROJECT {"credential": 8, "id": 9, "name": "DO374 user project", "scm_url": "https://git.lab.example.com/student/master_user", "status": "successful"}
+STATIC_GROUP development ['serverb.lab.example.com']
+STATIC_GROUP testing ['servera.lab.example.com']
+DYNAMIC_SOURCE {"id": 10, "name": "DO374 custom source", "source_path": "inventory.py", "source_project": 8, "status": "successful", "update_on_launch": true}
+DYNAMIC_GROUPS ['apps', 'development', 'testing', 'web']
+EXECUTION_ENVIRONMENT {"credential": 3, "id": 5, "image": "hub.lab.example.com/ee-user-supported:2.2", "name": "DO374 custom user execution environment", "pull": "missing"}
+HOST_CREDENTIAL {"credential_type": 1, "id": 9, "name": "host credential", "organization": 1}
+JOB_TEMPLATE {"execution_environment": null, "extra_vars": "---\ndirectory: \"/etc/motd.d\"\nfile: \"todays_message\"\ncontent: \"Where there is a will, there is a way\"", "id": 11, "inventory": 2, "name": "DO374 static copy project template", "playbook": "master_playbook.yml", "project": 8}
+JOB_TEMPLATE {"execution_environment": null, "extra_vars": "---\ndirectory: \"/etc/issue.d\"\nfile: \"todays_issue\"\ncontent: \"Experience is the mother of wisdom.\"", "id": 12, "inventory": 3, "name": "DO374 dynamic copy project template", "playbook": "master_playbook.yml", "project": 8}
+JOB_TEMPLATE {"execution_environment": 5, "extra_vars": "", "id": 13, "inventory": 2, "name": "DO374 user project template", "playbook": "main.yml", "project": 9}
+JOB {"elapsed": 34.868, "failed": false, "id": 7, "name": "DO374 static copy project template", "status": "successful"}
+JOB {"elapsed": 82.006, "failed": false, "id": 8, "name": "DO374 dynamic copy project template", "status": "successful"}
+JOB {"elapsed": 158.291, "failed": false, "id": 11, "name": "DO374 user project template", "status": "successful"}
+CONTROLLER_RESOURCES_VERIFIED
+master_playbook local=95a4ff4f43a0509713601577e205faaab0e89d51 remote=95a4ff4f43a0509713601577e205faaab0e89d51
+master_user local=a53e3f20e9ca87c5deadeded39b8a2d0702a5b88 remote=a53e3f20e9ca87c5deadeded39b8a2d0702a5b88
+FINAL_TASKS_12_17_VERIFIED
+
+===== POST-RUN CLEANUP: TASKS 12-17 =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+/tmp/ex374-task12.sh 644 2406 bytes
+/tmp/ex374-task13.sh 644 2466 bytes
+/tmp/ex374-controller-final.py 644 5196 bytes
+/tmp/ex374-controller-inspect.py 644 1586 bytes
+/tmp/ex374-controller-task14.py 644 3359 bytes
+/tmp/ex374-controller-task15.py 644 5365 bytes
+/tmp/ex374-controller-task16.py 644 2128 bytes
+/tmp/ex374-controller-task17.py 644 6234 bytes
+TASK12_17_TEMP_FILES_REMOVED

@@ -1,0 +1,180 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+===== servera httpd baseline =====
+Red Hat Ansible Automation Platform 2.2 for RHE 1.6 MB/s | 486 kB     00:00    
+Red Hat Enterprise Linux 8 for x86_64 - BaseOS  1.6 MB/s | 1.5 MB     00:00    
+Red Hat Enterprise Linux 8 for x86_64 - AppStre 2.8 MB/s | 2.9 MB     00:01    
+Red Hat Enterprise Linux 8 for x86_64 - BaseOS  9.8 MB/s | 2.4 MB     00:00    
+Red Hat Enterprise Linux 8 for x86_64 - AppStre 4.3 MB/s | 7.5 MB     00:01    
+Last metadata expiration check: 0:00:01 ago on Sun 06 Dec 2026 10:30:58 AM UTC.
+Dependencies resolved.
+=======================================================================================================================
+ Package              Arch    Version                                   Repository                                 Size
+=======================================================================================================================
+Installing:
+ httpd                x86_64  2.4.37-47.module+el8.6.0+15654+427eba2e.2 rhel-8-for-x86_64-appstream-rpms-updates  1.4 M
+Installing dependencies:
+ apr                  x86_64  1.6.3-12.el8                              rhel-8-for-x86_64-appstream-rpms          130 k
+ apr-util             x86_64  1.6.1-6.el8                               rhel-8-for-x86_64-appstream-rpms          105 k
+ httpd-filesystem     noarch  2.4.37-47.module+el8.6.0+15654+427eba2e.2 rhel-8-for-x86_64-appstream-rpms-updates   41 k
+ httpd-tools          x86_64  2.4.37-47.module+el8.6.0+15654+427eba2e.2 rhel-8-for-x86_64-appstream-rpms-updates  108 k
+ mod_http2            x86_64  1.15.7-5.module+el8.6.0+13996+01710940    rhel-8-for-x86_64-appstream-rpms          155 k
+ redhat-logos-httpd   noarch  84.5-1.el8                                rhel-8-for-x86_64-baseos-rpms              29 k
+Installing weak dependencies:
+ apr-util-bdb         x86_64  1.6.1-6.el8                               rhel-8-for-x86_64-appstream-rpms           25 k
+ apr-util-openssl     x86_64  1.6.1-6.el8                               rhel-8-for-x86_64-appstream-rpms           27 k
+Enabling module streams:
+ httpd                        2.4                                                                                      
+
+Transaction Summary
+=======================================================================================================================
+Install  9 Packages
+
+Total download size: 2.0 M
+Installed size: 5.4 M
+Downloading Packages:
+(1/9): httpd-filesystem-2.4.37-47.module+el8.6. 944 kB/s |  41 kB     00:00    
+(2/9): httpd-tools-2.4.37-47.module+el8.6.0+156 2.0 MB/s | 108 kB     00:00    
+(3/9): redhat-logos-httpd-84.5-1.el8.noarch.rpm 2.9 MB/s |  29 kB     00:00    
+(4/9): apr-util-1.6.1-6.el8.x86_64.rpm          3.1 MB/s | 105 kB     00:00    
+(5/9): apr-1.6.3-12.el8.x86_64.rpm              2.5 MB/s | 130 kB     00:00    
+(6/9): apr-util-bdb-1.6.1-6.el8.x86_64.rpm      346 kB/s |  25 kB     00:00    
+(7/9): apr-util-openssl-1.6.1-6.el8.x86_64.rpm  369 kB/s |  27 kB     00:00    
+(8/9): mod_http2-1.15.7-5.module+el8.6.0+13996+ 7.6 MB/s | 155 kB     00:00    
+(9/9): httpd-2.4.37-47.module+el8.6.0+15654+427 5.7 MB/s | 1.4 MB     00:00    
+--------------------------------------------------------------------------------
+Total                                           7.9 MB/s | 2.0 MB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : apr-1.6.3-12.el8.x86_64                                1/9 
+  Running scriptlet: apr-1.6.3-12.el8.x86_64                                1/9 
+  Installing       : apr-util-bdb-1.6.1-6.el8.x86_64                        2/9 
+  Installing       : apr-util-openssl-1.6.1-6.el8.x86_64                    3/9 
+  Installing       : apr-util-1.6.1-6.el8.x86_64                            4/9 
+  Running scriptlet: apr-util-1.6.1-6.el8.x86_64                            4/9 
+  Installing       : httpd-tools-2.4.37-47.module+el8.6.0+15654+427eba2e.   5/9 
+  Installing       : redhat-logos-httpd-84.5-1.el8.noarch                   6/9 
+  Running scriptlet: httpd-filesystem-2.4.37-47.module+el8.6.0+15654+427e   7/9 
+  Installing       : httpd-filesystem-2.4.37-47.module+el8.6.0+15654+427e   7/9 
+  Installing       : mod_http2-1.15.7-5.module+el8.6.0+13996+01710940.x86   8/9 
+  Installing       : httpd-2.4.37-47.module+el8.6.0+15654+427eba2e.2.x86_   9/9 
+  Running scriptlet: httpd-2.4.37-47.module+el8.6.0+15654+427eba2e.2.x86_   9/9 
+  Verifying        : httpd-2.4.37-47.module+el8.6.0+15654+427eba2e.2.x86_   1/9 
+  Verifying        : httpd-filesystem-2.4.37-47.module+el8.6.0+15654+427e   2/9 
+  Verifying        : httpd-tools-2.4.37-47.module+el8.6.0+15654+427eba2e.   3/9 
+  Verifying        : redhat-logos-httpd-84.5-1.el8.noarch                   4/9 
+  Verifying        : apr-1.6.3-12.el8.x86_64                                5/9 
+  Verifying        : apr-util-1.6.1-6.el8.x86_64                            6/9 
+  Verifying        : apr-util-bdb-1.6.1-6.el8.x86_64                        7/9 
+  Verifying        : apr-util-openssl-1.6.1-6.el8.x86_64                    8/9 
+  Verifying        : mod_http2-1.15.7-5.module+el8.6.0+13996+01710940.x86   9/9 
+Installed products updated.
+
+Installed:
+  apr-1.6.3-12.el8.x86_64                                                       
+  apr-util-1.6.1-6.el8.x86_64                                                   
+  apr-util-bdb-1.6.1-6.el8.x86_64                                               
+  apr-util-openssl-1.6.1-6.el8.x86_64                                           
+  httpd-2.4.37-47.module+el8.6.0+15654+427eba2e.2.x86_64                        
+  httpd-filesystem-2.4.37-47.module+el8.6.0+15654+427eba2e.2.noarch             
+  httpd-tools-2.4.37-47.module+el8.6.0+15654+427eba2e.2.x86_64                  
+  mod_http2-1.15.7-5.module+el8.6.0+13996+01710940.x86_64                       
+  redhat-logos-httpd-84.5-1.el8.noarch                                          
+
+Complete!
+success
+success
+Created symlink /etc/systemd/system/multi-user.target.wants/httpd.service → /usr/lib/systemd/system/httpd.service.
+===== serverb httpd baseline =====
+Red Hat Ansible Automation Platform 2.2 for RHE 5.6 MB/s | 486 kB     00:00    
+Red Hat Enterprise Linux 8 for x86_64 - BaseOS   16 MB/s | 1.5 MB     00:00    
+Red Hat Enterprise Linux 8 for x86_64 - AppStre 7.8 MB/s | 2.9 MB     00:00    
+Red Hat Enterprise Linux 8 for x86_64 - BaseOS   20 MB/s | 2.4 MB     00:00    
+Red Hat Enterprise Linux 8 for x86_64 - AppStre  32 MB/s | 7.5 MB     00:00    
+Dependencies resolved.
+=======================================================================================================================
+ Package              Arch    Version                                   Repository                                 Size
+=======================================================================================================================
+Installing:
+ httpd                x86_64  2.4.37-47.module+el8.6.0+15654+427eba2e.2 rhel-8-for-x86_64-appstream-rpms-updates  1.4 M
+Installing dependencies:
+ apr                  x86_64  1.6.3-12.el8                              rhel-8-for-x86_64-appstream-rpms          130 k
+ apr-util             x86_64  1.6.1-6.el8                               rhel-8-for-x86_64-appstream-rpms          105 k
+ httpd-filesystem     noarch  2.4.37-47.module+el8.6.0+15654+427eba2e.2 rhel-8-for-x86_64-appstream-rpms-updates   41 k
+ httpd-tools          x86_64  2.4.37-47.module+el8.6.0+15654+427eba2e.2 rhel-8-for-x86_64-appstream-rpms-updates  108 k
+ mod_http2            x86_64  1.15.7-5.module+el8.6.0+13996+01710940    rhel-8-for-x86_64-appstream-rpms          155 k
+ redhat-logos-httpd   noarch  84.5-1.el8                                rhel-8-for-x86_64-baseos-rpms              29 k
+Installing weak dependencies:
+ apr-util-bdb         x86_64  1.6.1-6.el8                               rhel-8-for-x86_64-appstream-rpms           25 k
+ apr-util-openssl     x86_64  1.6.1-6.el8                               rhel-8-for-x86_64-appstream-rpms           27 k
+Enabling module streams:
+ httpd                        2.4                                                                                      
+
+Transaction Summary
+=======================================================================================================================
+Install  9 Packages
+
+Total download size: 2.0 M
+Installed size: 5.4 M
+Downloading Packages:
+(1/9): httpd-filesystem-2.4.37-47.module+el8.6. 2.4 MB/s |  41 kB     00:00    
+(2/9): redhat-logos-httpd-84.5-1.el8.noarch.rpm 1.8 MB/s |  29 kB     00:00    
+(3/9): httpd-tools-2.4.37-47.module+el8.6.0+156 2.0 MB/s | 108 kB     00:00    
+(4/9): apr-1.6.3-12.el8.x86_64.rpm              4.0 MB/s | 130 kB     00:00    
+(5/9): apr-util-1.6.1-6.el8.x86_64.rpm          5.9 MB/s | 105 kB     00:00    
+(6/9): apr-util-bdb-1.6.1-6.el8.x86_64.rpm      2.5 MB/s |  25 kB     00:00    
+(7/9): apr-util-openssl-1.6.1-6.el8.x86_64.rpm  3.8 MB/s |  27 kB     00:00    
+(8/9): mod_http2-1.15.7-5.module+el8.6.0+13996+ 7.0 MB/s | 155 kB     00:00    
+(9/9): httpd-2.4.37-47.module+el8.6.0+15654+427 9.8 MB/s | 1.4 MB     00:00    
+--------------------------------------------------------------------------------
+Total                                            13 MB/s | 2.0 MB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : apr-1.6.3-12.el8.x86_64                                1/9 
+  Running scriptlet: apr-1.6.3-12.el8.x86_64                                1/9 
+  Installing       : apr-util-bdb-1.6.1-6.el8.x86_64                        2/9 
+  Installing       : apr-util-openssl-1.6.1-6.el8.x86_64                    3/9 
+  Installing       : apr-util-1.6.1-6.el8.x86_64                            4/9 
+  Running scriptlet: apr-util-1.6.1-6.el8.x86_64                            4/9 
+  Installing       : httpd-tools-2.4.37-47.module+el8.6.0+15654+427eba2e.   5/9 
+  Installing       : redhat-logos-httpd-84.5-1.el8.noarch                   6/9 
+  Running scriptlet: httpd-filesystem-2.4.37-47.module+el8.6.0+15654+427e   7/9 
+  Installing       : httpd-filesystem-2.4.37-47.module+el8.6.0+15654+427e   7/9 
+  Installing       : mod_http2-1.15.7-5.module+el8.6.0+13996+01710940.x86   8/9 
+  Installing       : httpd-2.4.37-47.module+el8.6.0+15654+427eba2e.2.x86_   9/9 
+  Running scriptlet: httpd-2.4.37-47.module+el8.6.0+15654+427eba2e.2.x86_   9/9 
+  Verifying        : httpd-2.4.37-47.module+el8.6.0+15654+427eba2e.2.x86_   1/9 
+  Verifying        : httpd-filesystem-2.4.37-47.module+el8.6.0+15654+427e   2/9 
+  Verifying        : httpd-tools-2.4.37-47.module+el8.6.0+15654+427eba2e.   3/9 
+  Verifying        : redhat-logos-httpd-84.5-1.el8.noarch                   4/9 
+  Verifying        : apr-1.6.3-12.el8.x86_64                                5/9 
+  Verifying        : apr-util-1.6.1-6.el8.x86_64                            6/9 
+  Verifying        : apr-util-bdb-1.6.1-6.el8.x86_64                        7/9 
+  Verifying        : apr-util-openssl-1.6.1-6.el8.x86_64                    8/9 
+  Verifying        : mod_http2-1.15.7-5.module+el8.6.0+13996+01710940.x86   9/9 
+Installed products updated.
+
+Installed:
+  apr-1.6.3-12.el8.x86_64                                                       
+  apr-util-1.6.1-6.el8.x86_64                                                   
+  apr-util-bdb-1.6.1-6.el8.x86_64                                               
+  apr-util-openssl-1.6.1-6.el8.x86_64                                           
+  httpd-2.4.37-47.module+el8.6.0+15654+427eba2e.2.x86_64                        
+  httpd-filesystem-2.4.37-47.module+el8.6.0+15654+427eba2e.2.noarch             
+  httpd-tools-2.4.37-47.module+el8.6.0+15654+427eba2e.2.x86_64                  
+  mod_http2-1.15.7-5.module+el8.6.0+13996+01710940.x86_64                       
+  redhat-logos-httpd-84.5-1.el8.noarch                                          
+
+Complete!
+success
+success
+Created symlink /etc/systemd/system/multi-user.target.wants/httpd.service → /usr/lib/systemd/system/httpd.service.

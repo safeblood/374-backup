@@ -1,0 +1,4 @@
+RERUN_PRECHECK_START=2026-12-06T15:46:24+08:00
+Total running VMs: 1
+D:\虚拟机\do374\foundation.vmx
+url=https://git.lab.example.com:18443 sample=1 status=302 total=0.693230s/nurl=https://git.lab.example.com:18443 sample=2 status=302 total=0.145045s/nurl=https://git.lab.example.com:18443 sample=3 status=302 total=0.452789s/nurl=https://hub.lab.example.com:18444 sample=1 status=302 total=0.171049s/nurl=https://hub.lab.example.com:18444 sample=2 status=302 total=0.181773s/nurl=https://hub.lab.example.com:18444 sample=3 status=302 total=0.273124s/nurl=https://controller.lab.example.com:18445 sample=1 status=200 total=2.302960s/nurl=https://controller.lab.example.com:18445 sample=2 status=200 total=1.555155s/nurl=https://controller.lab.example.com:18445 sample=3 status=200 total=1.146833s/n

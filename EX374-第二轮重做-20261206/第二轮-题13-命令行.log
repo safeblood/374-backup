@@ -1,0 +1,6 @@
++ ANSIBLE_CONFIG=/tmp/ex374-rerun-task13-galaxy.tZpqCU.cfg
++ ansible-galaxy collection install rhel.user
+Starting galaxy collection install process
+Process install dependency map
+ERROR! Error when finding available api versions from published_repo (https://hub.lab.example.com/api/galaxy/content/published/) (HTTP Code: 403, Message: Forbidden)
++ rm -f /tmp/ex374-rerun-task13-galaxy.tZpqCU.cfg

@@ -1,0 +1,5 @@
+{
+  "url": "https://controller.lab.example.com:18445/#/execution_environments/5/details",
+  "details": "0\nadmin\nViews\nDashboard\nJobs\nSchedules\nActivity Stream\nWorkflow Approvals\nResources\nTemplates\nCredentials\nProjects\nInventories\nHosts\nAccess\nOrganizations\nUsers\nTeams\nAdministration\nCredential Types\nNotifications\nManagement Jobs\nInstance Groups\nInstances\nApplications\nExecution Environments\nTopology View\nSettings\nExecution Environments\nDO374 custom user execution environment\nDetails\nBack to execution environments\nDetails\nTemplates\nName\nDO374 custom user execution environment\nImage\nhub.lab.example.com/ee-user-supported:2.2\nManaged\nFalse\nOrganization\nDefault\nPull\nMissing\nCredential\nDefault Execution Environment Registry Credential\nCreated\n12/6/2026, 9:02:36 PM by admin\nLast Modified\n12/6/2026, 9:02:36 PM by admin\nEdit\nDelete"
+}
+TASK16_CUSTOM_EXECUTION_ENVIRONMENT_VERIFIED

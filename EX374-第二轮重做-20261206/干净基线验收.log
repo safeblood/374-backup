@@ -1,0 +1,383 @@
++ date
+Sun Dec  6 06:54:53 PM CST 2026
++ rht-vmctl status all
+bastion [1;32mRUNNING[0;39m
+git [1;32mRUNNING[0;39m
+utility [1;33mDEFINED[0;39m
+workstation [1;32mRUNNING[0;39m
+hub [1;32mRUNNING[0;39m
+controller [1;32mRUNNING[0;39m
+servera [1;32mRUNNING[0;39m
+serverb [1;32mRUNNING[0;39m
+serverc [1;32mRUNNING[0;39m
+serverd [1;33mDEFINED[0;39m
+servere [1;33mDEFINED[0;39m
+serverf [1;32mRUNNING[0;39m
++ for vm in bastion git workstation hub controller servera serverb serverc serverf
++ ping -c 2 -W 2 bastion
+PING bastion.lab.example.com (172.25.250.254) 56(84) bytes of data.
+64 bytes from bastion.lab.example.com (172.25.250.254): icmp_seq=1 ttl=64 time=3.97 ms
+64 bytes from bastion.lab.example.com (172.25.250.254): icmp_seq=2 ttl=64 time=0.545 ms
+
+--- bastion.lab.example.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.545/2.255/3.965/1.710 ms
++ runuser -l kiosk -c 'ssh -o BatchMode=yes -o ConnectTimeout=10 root@bastion '\''hostname; systemctl is-system-running || true'\'''
+bastion.lab.example.com
+degraded
++ for vm in bastion git workstation hub controller servera serverb serverc serverf
++ ping -c 2 -W 2 git
+PING git.lab.example.com (172.25.250.5) 56(84) bytes of data.
+64 bytes from git.lab.example.com (172.25.250.5): icmp_seq=1 ttl=64 time=1.04 ms
+64 bytes from git.lab.example.com (172.25.250.5): icmp_seq=2 ttl=64 time=0.702 ms
+
+--- git.lab.example.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 0.702/0.870/1.038/0.168 ms
++ runuser -l kiosk -c 'ssh -o BatchMode=yes -o ConnectTimeout=10 root@git '\''hostname; systemctl is-system-running || true'\'''
+git.lab.example.com
+degraded
++ for vm in bastion git workstation hub controller servera serverb serverc serverf
++ ping -c 2 -W 2 workstation
+PING workstation.lab.example.com (172.25.250.9) 56(84) bytes of data.
+64 bytes from workstation.lab.example.com (172.25.250.9): icmp_seq=1 ttl=64 time=2.44 ms
+64 bytes from workstation.lab.example.com (172.25.250.9): icmp_seq=2 ttl=64 time=1.31 ms
+
+--- workstation.lab.example.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1005ms
+rtt min/avg/max/mdev = 1.305/1.874/2.443/0.569 ms
++ runuser -l kiosk -c 'ssh -o BatchMode=yes -o ConnectTimeout=10 root@workstation '\''hostname; systemctl is-system-running || true'\'''
+workstation.lab.example.com
+degraded
++ for vm in bastion git workstation hub controller servera serverb serverc serverf
++ ping -c 2 -W 2 hub
+PING hub.lab.example.com (172.25.250.6) 56(84) bytes of data.
+64 bytes from hub.lab.example.com (172.25.250.6): icmp_seq=1 ttl=64 time=1.55 ms
+64 bytes from hub.lab.example.com (172.25.250.6): icmp_seq=2 ttl=64 time=0.861 ms
+
+--- hub.lab.example.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1010ms
+rtt min/avg/max/mdev = 0.861/1.206/1.551/0.345 ms
++ runuser -l kiosk -c 'ssh -o BatchMode=yes -o ConnectTimeout=10 root@hub '\''hostname; systemctl is-system-running || true'\'''
+hub.lab.example.com
+degraded
++ for vm in bastion git workstation hub controller servera serverb serverc serverf
++ ping -c 2 -W 2 controller
+PING controller.lab.example.com (172.25.250.7) 56(84) bytes of data.
+64 bytes from controller.lab.example.com (172.25.250.7): icmp_seq=1 ttl=64 time=1.15 ms
+64 bytes from controller.lab.example.com (172.25.250.7): icmp_seq=2 ttl=64 time=0.289 ms
+
+--- controller.lab.example.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1006ms
+rtt min/avg/max/mdev = 0.289/0.719/1.149/0.430 ms
++ runuser -l kiosk -c 'ssh -o BatchMode=yes -o ConnectTimeout=10 root@controller '\''hostname; systemctl is-system-running || true'\'''
+controller.lab.example.com
+degraded
++ for vm in bastion git workstation hub controller servera serverb serverc serverf
++ ping -c 2 -W 2 servera
+PING servera.lab.example.com (172.25.250.10) 56(84) bytes of data.
+64 bytes from servera.lab.example.com (172.25.250.10): icmp_seq=1 ttl=64 time=1.57 ms
+64 bytes from servera.lab.example.com (172.25.250.10): icmp_seq=2 ttl=64 time=0.469 ms
+
+--- servera.lab.example.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1015ms
+rtt min/avg/max/mdev = 0.469/1.018/1.568/0.549 ms
++ runuser -l kiosk -c 'ssh -o BatchMode=yes -o ConnectTimeout=10 root@servera '\''hostname; systemctl is-system-running || true'\'''
+servera.lab.example.com
+running
++ for vm in bastion git workstation hub controller servera serverb serverc serverf
++ ping -c 2 -W 2 serverb
+PING serverb.lab.example.com (172.25.250.11) 56(84) bytes of data.
+64 bytes from serverb.lab.example.com (172.25.250.11): icmp_seq=1 ttl=64 time=1.42 ms
+64 bytes from serverb.lab.example.com (172.25.250.11): icmp_seq=2 ttl=64 time=0.752 ms
+
+--- serverb.lab.example.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1009ms
+rtt min/avg/max/mdev = 0.752/1.087/1.422/0.335 ms
++ runuser -l kiosk -c 'ssh -o BatchMode=yes -o ConnectTimeout=10 root@serverb '\''hostname; systemctl is-system-running || true'\'''
+serverb.lab.example.com
+running
++ for vm in bastion git workstation hub controller servera serverb serverc serverf
++ ping -c 2 -W 2 serverc
+PING serverc.lab.example.com (172.25.250.12) 56(84) bytes of data.
+64 bytes from serverc.lab.example.com (172.25.250.12): icmp_seq=1 ttl=64 time=6.04 ms
+64 bytes from serverc.lab.example.com (172.25.250.12): icmp_seq=2 ttl=64 time=0.464 ms
+
+--- serverc.lab.example.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1012ms
+rtt min/avg/max/mdev = 0.464/3.254/6.044/2.790 ms
++ runuser -l kiosk -c 'ssh -o BatchMode=yes -o ConnectTimeout=10 root@serverc '\''hostname; systemctl is-system-running || true'\'''
+serverc.lab.example.com
+degraded
++ for vm in bastion git workstation hub controller servera serverb serverc serverf
++ ping -c 2 -W 2 serverf
+PING serverf.lab.example.com (172.25.250.15) 56(84) bytes of data.
+64 bytes from serverf.lab.example.com (172.25.250.15): icmp_seq=1 ttl=64 time=1.35 ms
+64 bytes from serverf.lab.example.com (172.25.250.15): icmp_seq=2 ttl=64 time=0.435 ms
+
+--- serverf.lab.example.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1012ms
+rtt min/avg/max/mdev = 0.435/0.893/1.351/0.458 ms
++ runuser -l kiosk -c 'ssh -o BatchMode=yes -o ConnectTimeout=10 root@serverf '\''hostname; systemctl is-system-running || true'\'''
+serverf.lab.example.com
+running
++ for host in git.lab.example.com hub.lab.example.com controller.lab.example.com
++ curl -k -sS -o /dev/null -w 'git.lab.example.com HTTPS %{http_code}\n' https://git.lab.example.com/
+git.lab.example.com HTTPS 302
++ for host in git.lab.example.com hub.lab.example.com controller.lab.example.com
++ curl -k -sS -o /dev/null -w 'hub.lab.example.com HTTPS %{http_code}\n' https://hub.lab.example.com/
+hub.lab.example.com HTTPS 302
++ for host in git.lab.example.com hub.lab.example.com controller.lab.example.com
++ curl -k -sS -o /dev/null -w 'controller.lab.example.com HTTPS %{http_code}\n' https://controller.lab.example.com/
+controller.lab.example.com HTTPS 200
++ curl --netrc-file /tmp/ex374-baseline-netrc.6I8AnB -k -fsS 'https://controller.lab.example.com/api/v2/projects/?page_size=100' -o /tmp/ex374-baseline-projects.json
++ python3 -I -c 'import json; d=json.load(open("/tmp/ex374-baseline-projects.json")); names=[x["name"] for x in d.get("results",[])]; print("CONTROLLER_PROJECTS", names); assert not any(n.startswith("DO374") for n in names)'
+CONTROLLER_PROJECTS ['Demo Project']
++ rm -f /tmp/ex374-baseline-projects.json
++ curl --netrc-file /tmp/ex374-baseline-netrc.6I8AnB -k -fsS -o /dev/null -w 'HUB_CERTIFIED_COLLECTION %{http_code}\n' https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/rh-certified/collections/index/redhat/rhel_system_roles/versions/1.20.0/
+HUB_CERTIFIED_COLLECTION 200
++ for url in 'https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/published/collections/index/rhel/user/versions/1.0.0/' 'https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/staging/collections/index/rhel/user/versions/1.0.0/'
+++ curl --netrc-file /tmp/ex374-baseline-netrc.6I8AnB -k -sS -o /dev/null -w '%{http_code}' https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/published/collections/index/rhel/user/versions/1.0.0/
+HUB_ANSWER_ABSENCE 404 https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/published/collections/index/rhel/user/versions/1.0.0/
++ code=404
++ printf 'HUB_ANSWER_ABSENCE %s %s\n' 404 https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/published/collections/index/rhel/user/versions/1.0.0/
++ test 404 = 404
++ for url in 'https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/published/collections/index/rhel/user/versions/1.0.0/' 'https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/staging/collections/index/rhel/user/versions/1.0.0/'
+++ curl --netrc-file /tmp/ex374-baseline-netrc.6I8AnB -k -sS -o /dev/null -w '%{http_code}' https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/staging/collections/index/rhel/user/versions/1.0.0/
++ code=404
++ printf 'HUB_ANSWER_ABSENCE %s %s\n' 404 https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/staging/collections/index/rhel/user/versions/1.0.0/
+HUB_ANSWER_ABSENCE 404 https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/staging/collections/index/rhel/user/versions/1.0.0/
++ test 404 = 404
++ repos=(create_users httpd_alias manage_content tune_ansible create_users_complex custom_collection dynamic_inventory master_playbook master_user)
++ for repo in "${repos[@]}"
++ git -c http.sslVerify=false clone -q https://git.lab.example.com/student/create_users.git /tmp/ex374-baseline-repos.NWYVCY/create_users
+INITIAL_REPO create_users commits=+ printf 'INITIAL_REPO %s commits=' create_users
++ git -C /tmp/ex374-baseline-repos.NWYVCY/create_users rev-list --count HEAD
+1
++ git -C /tmp/ex374-baseline-repos.NWYVCY/create_users log -1 --oneline
+8386b94 1
+++ git -C /tmp/ex374-baseline-repos.NWYVCY/create_users rev-list --count HEAD
++ test 1 = 1
++ for repo in "${repos[@]}"
++ git -c http.sslVerify=false clone -q https://git.lab.example.com/student/httpd_alias.git /tmp/ex374-baseline-repos.NWYVCY/httpd_alias
+INITIAL_REPO httpd_alias commits=+ printf 'INITIAL_REPO %s commits=' httpd_alias
++ git -C /tmp/ex374-baseline-repos.NWYVCY/httpd_alias rev-list --count HEAD
+1
++ git -C /tmp/ex374-baseline-repos.NWYVCY/httpd_alias log -1 --oneline
+96db76a 1
+++ git -C /tmp/ex374-baseline-repos.NWYVCY/httpd_alias rev-list --count HEAD
++ test 1 = 1
++ for repo in "${repos[@]}"
++ git -c http.sslVerify=false clone -q https://git.lab.example.com/student/manage_content.git /tmp/ex374-baseline-repos.NWYVCY/manage_content
+INITIAL_REPO manage_content commits=+ printf 'INITIAL_REPO %s commits=' manage_content
++ git -C /tmp/ex374-baseline-repos.NWYVCY/manage_content rev-list --count HEAD
+1
++ git -C /tmp/ex374-baseline-repos.NWYVCY/manage_content log -1 --oneline
+1d39301 1
+++ git -C /tmp/ex374-baseline-repos.NWYVCY/manage_content rev-list --count HEAD
++ test 1 = 1
++ for repo in "${repos[@]}"
++ git -c http.sslVerify=false clone -q https://git.lab.example.com/student/tune_ansible.git /tmp/ex374-baseline-repos.NWYVCY/tune_ansible
+INITIAL_REPO tune_ansible commits=+ printf 'INITIAL_REPO %s commits=' tune_ansible
++ git -C /tmp/ex374-baseline-repos.NWYVCY/tune_ansible rev-list --count HEAD
+1
++ git -C /tmp/ex374-baseline-repos.NWYVCY/tune_ansible log -1 --oneline
+1eac871 1
+++ git -C /tmp/ex374-baseline-repos.NWYVCY/tune_ansible rev-list --count HEAD
++ test 1 = 1
++ for repo in "${repos[@]}"
++ git -c http.sslVerify=false clone -q https://git.lab.example.com/student/create_users_complex.git /tmp/ex374-baseline-repos.NWYVCY/create_users_complex
+INITIAL_REPO create_users_complex commits=+ printf 'INITIAL_REPO %s commits=' create_users_complex
++ git -C /tmp/ex374-baseline-repos.NWYVCY/create_users_complex rev-list --count HEAD
+1
++ git -C /tmp/ex374-baseline-repos.NWYVCY/create_users_complex log -1 --oneline
+7c86898 1
+++ git -C /tmp/ex374-baseline-repos.NWYVCY/create_users_complex rev-list --count HEAD
++ test 1 = 1
++ for repo in "${repos[@]}"
++ git -c http.sslVerify=false clone -q https://git.lab.example.com/student/custom_collection.git /tmp/ex374-baseline-repos.NWYVCY/custom_collection
+INITIAL_REPO custom_collection commits=+ printf 'INITIAL_REPO %s commits=' custom_collection
++ git -C /tmp/ex374-baseline-repos.NWYVCY/custom_collection rev-list --count HEAD
+1
++ git -C /tmp/ex374-baseline-repos.NWYVCY/custom_collection log -1 --oneline
+9650b0c 1
+++ git -C /tmp/ex374-baseline-repos.NWYVCY/custom_collection rev-list --count HEAD
++ test 1 = 1
++ for repo in "${repos[@]}"
++ git -c http.sslVerify=false clone -q https://git.lab.example.com/student/dynamic_inventory.git /tmp/ex374-baseline-repos.NWYVCY/dynamic_inventory
+INITIAL_REPO dynamic_inventory commits=+ printf 'INITIAL_REPO %s commits=' dynamic_inventory
++ git -C /tmp/ex374-baseline-repos.NWYVCY/dynamic_inventory rev-list --count HEAD
+1
++ git -C /tmp/ex374-baseline-repos.NWYVCY/dynamic_inventory log -1 --oneline
+f591bdc 1
+++ git -C /tmp/ex374-baseline-repos.NWYVCY/dynamic_inventory rev-list --count HEAD
++ test 1 = 1
++ for repo in "${repos[@]}"
++ git -c http.sslVerify=false clone -q https://git.lab.example.com/student/master_playbook.git /tmp/ex374-baseline-repos.NWYVCY/master_playbook
+INITIAL_REPO master_playbook commits=+ printf 'INITIAL_REPO %s commits=' master_playbook
++ git -C /tmp/ex374-baseline-repos.NWYVCY/master_playbook rev-list --count HEAD
+1
++ git -C /tmp/ex374-baseline-repos.NWYVCY/master_playbook log -1 --oneline
+ef3a1ba 1
+++ git -C /tmp/ex374-baseline-repos.NWYVCY/master_playbook rev-list --count HEAD
++ test 1 = 1
++ for repo in "${repos[@]}"
++ git -c http.sslVerify=false clone -q https://git.lab.example.com/student/master_user.git /tmp/ex374-baseline-repos.NWYVCY/master_user
+INITIAL_REPO master_user commits=+ printf 'INITIAL_REPO %s commits=' master_user
++ git -C /tmp/ex374-baseline-repos.NWYVCY/master_user rev-list --count HEAD
+1
++ git -C /tmp/ex374-baseline-repos.NWYVCY/master_user log -1 --oneline
+73f1bf9 1
+++ git -C /tmp/ex374-baseline-repos.NWYVCY/master_user rev-list --count HEAD
++ test 1 = 1
++ grep -q 'name: greg' /tmp/ex374-baseline-repos.NWYVCY/create_users/user_list.yml
++ grep -q serverc /tmp/ex374-baseline-repos.NWYVCY/create_users/inventory
++ test -f /tmp/ex374-baseline-repos.NWYVCY/httpd_alias/install_httpd_alias.yml
++ grep -q notify /tmp/ex374-baseline-repos.NWYVCY/httpd_alias/install_httpd_alias.yml
++ test -f /tmp/ex374-baseline-repos.NWYVCY/manage_content/manage_content.yml
++ grep -q tags: /tmp/ex374-baseline-repos.NWYVCY/manage_content/manage_content.yml
++ test '!' -e /tmp/ex374-baseline-repos.NWYVCY/create_users_complex/manage_accounts.yml
++ test '!' -e /tmp/ex374-baseline-repos.NWYVCY/custom_collection/rhel
++ test '!' -e /tmp/ex374-baseline-repos.NWYVCY/dynamic_inventory/main.yml
++ test '!' -e /tmp/ex374-baseline-repos.NWYVCY/dynamic_inventory/main.sh
++ test '!' -e /tmp/ex374-baseline-repos.NWYVCY/master_playbook/master_playbook.yml
++ test '!' -e /tmp/ex374-baseline-repos.NWYVCY/master_user/main.yml
++ test '!' -e /tmp/ex374-baseline-repos.NWYVCY/master_user/inventory
++ ssh student@workstation 'set -e; for path in create_users httpd_alias manage_content tune_ansible create_users_complex custom_collection dynamic_inventory master_playbook master_user b1 b2 mycollections; do test ! -e "$HOME/$path" || { echo "UNEXPECTED_ANSWER $path"; exit 1; }; done; podman images --format "{{.Repository}}:{{.Tag}}"; for image in ee-supported-rhel8:latest ee-29-rhel8:latest ansible-builder-rhel8:latest; do podman image exists "hub.lab.example.com/$image"; done; test ! -e "$HOME/.config/containers/auth.json"; echo WORKSTATION_CLEAN_AND_BASE_IMAGES_PRESENT'
+hub.lab.example.com/ee-supported-rhel8:latest
+hub.lab.example.com/ansible-builder-rhel8:latest
+hub.lab.example.com/ee-29-rhel8:latest
+WORKSTATION_CLEAN_AND_BASE_IMAGES_PRESENT
++ for host in servera serverb serverc serverf
++ ssh root@servera 'set -e; test ! -e /etc/motd.d/banner; test ! -e /etc/motd.d/todays_message; test ! -e /etc/issue.d/todays_issue; test ! -e /tmp/wjj/wj; ! getent passwd greg; ! getent passwd jack; echo CLEAN_MANAGED_HOST $(hostname)'
+CLEAN_MANAGED_HOST servera.lab.example.com
++ for host in servera serverb serverc serverf
++ ssh root@serverb 'set -e; test ! -e /etc/motd.d/banner; test ! -e /etc/motd.d/todays_message; test ! -e /etc/issue.d/todays_issue; test ! -e /tmp/wjj/wj; ! getent passwd greg; ! getent passwd jack; echo CLEAN_MANAGED_HOST $(hostname)'
+CLEAN_MANAGED_HOST serverb.lab.example.com
++ for host in servera serverb serverc serverf
++ ssh root@serverc 'set -e; test ! -e /etc/motd.d/banner; test ! -e /etc/motd.d/todays_message; test ! -e /etc/issue.d/todays_issue; test ! -e /tmp/wjj/wj; ! getent passwd greg; ! getent passwd jack; echo CLEAN_MANAGED_HOST $(hostname)'
+CLEAN_MANAGED_HOST serverc.lab.example.com
++ for host in servera serverb serverc serverf
++ ssh root@serverf 'set -e; test ! -e /etc/motd.d/banner; test ! -e /etc/motd.d/todays_message; test ! -e /etc/issue.d/todays_issue; test ! -e /tmp/wjj/wj; ! getent passwd greg; ! getent passwd jack; echo CLEAN_MANAGED_HOST $(hostname)'
+CLEAN_MANAGED_HOST serverf.lab.example.com
++ for image in /var/lib/libvirt/images/do374-*.qcow2
++ printf 'QCOW2_CHECK %s\n' /var/lib/libvirt/images/do374-bastion-vda.qcow2
+QCOW2_CHECK /var/lib/libvirt/images/do374-bastion-vda.qcow2
++ qemu-img check -U /var/lib/libvirt/images/do374-bastion-vda.qcow2
+No errors were found on the image.
+34410/163840 = 21.00% allocated, 95.44% fragmented, 94.48% compressed clusters
+Image end offset: 936443904
+QCOW2_CHECK /var/lib/libvirt/images/do374-classroom-vda.qcow2
++ for image in /var/lib/libvirt/images/do374-*.qcow2
++ printf 'QCOW2_CHECK %s\n' /var/lib/libvirt/images/do374-classroom-vda.qcow2
++ qemu-img check -U /var/lib/libvirt/images/do374-classroom-vda.qcow2
+No errors were found on the image.
+45938/819200 = 5.61% allocated, 0.00% fragmented, 0.00% compressed clusters
+Image end offset: 3012755456
++ for image in /var/lib/libvirt/images/do374-*.qcow2
++ printf 'QCOW2_CHECK %s\n' /var/lib/libvirt/images/do374-controller-vda.qcow2
+QCOW2_CHECK /var/lib/libvirt/images/do374-controller-vda.qcow2
++ qemu-img check -U /var/lib/libvirt/images/do374-controller-vda.qcow2
+No errors were found on the image.
+99524/163840 = 60.74% allocated, 90.84% fragmented, 89.81% compressed clusters
+Image end offset: 2709323776
++ for image in /var/lib/libvirt/images/do374-*.qcow2
++ printf 'QCOW2_CHECK %s\n' /var/lib/libvirt/images/do374-git-vda.qcow2
+QCOW2_CHECK /var/lib/libvirt/images/do374-git-vda.qcow2
++ qemu-img check -U /var/lib/libvirt/images/do374-git-vda.qcow2
+No errors were found on the image.
+68937/163840 = 42.08% allocated, 93.52% fragmented, 92.18% compressed clusters
+Image end offset: 1898774528
+QCOW2_CHECK /var/lib/libvirt/images/do374-hub-vda.qcow2
++ for image in /var/lib/libvirt/images/do374-*.qcow2
++ printf 'QCOW2_CHECK %s\n' /var/lib/libvirt/images/do374-hub-vda.qcow2
++ qemu-img check -U /var/lib/libvirt/images/do374-hub-vda.qcow2
+No errors were found on the image.
+58342/163840 = 35.61% allocated, 80.12% fragmented, 76.55% compressed clusters
+Image end offset: 2309488640
+QCOW2_CHECK /var/lib/libvirt/images/do374-servera-vda.qcow2
++ for image in /var/lib/libvirt/images/do374-*.qcow2
++ printf 'QCOW2_CHECK %s\n' /var/lib/libvirt/images/do374-servera-vda.qcow2
++ qemu-img check -U /var/lib/libvirt/images/do374-servera-vda.qcow2
+No errors were found on the image.
+31161/163840 = 19.02% allocated, 94.96% fragmented, 93.92% compressed clusters
+Image end offset: 877264896
++ for image in /var/lib/libvirt/images/do374-*.qcow2
++ printf 'QCOW2_CHECK %s\n' /var/lib/libvirt/images/do374-servera-vdb.qcow2
++ qemu-img check -U /var/lib/libvirt/images/do374-servera-vdb.qcow2
+QCOW2_CHECK /var/lib/libvirt/images/do374-servera-vdb.qcow2
+No errors were found on the image.
+Image end offset: 262144
++ for image in /var/lib/libvirt/images/do374-*.qcow2
+QCOW2_CHECK /var/lib/libvirt/images/do374-serverb-vda.qcow2
++ printf 'QCOW2_CHECK %s\n' /var/lib/libvirt/images/do374-serverb-vda.qcow2
++ qemu-img check -U /var/lib/libvirt/images/do374-serverb-vda.qcow2
+No errors were found on the image.
+31161/163840 = 19.02% allocated, 94.96% fragmented, 93.92% compressed clusters
+Image end offset: 877264896
++ for image in /var/lib/libvirt/images/do374-*.qcow2
+QCOW2_CHECK /var/lib/libvirt/images/do374-serverb-vdb.qcow2
++ printf 'QCOW2_CHECK %s\n' /var/lib/libvirt/images/do374-serverb-vdb.qcow2
++ qemu-img check -U /var/lib/libvirt/images/do374-serverb-vdb.qcow2
+No errors were found on the image.
+Image end offset: 262144
+QCOW2_CHECK /var/lib/libvirt/images/do374-serverc-vda.qcow2
++ for image in /var/lib/libvirt/images/do374-*.qcow2
++ printf 'QCOW2_CHECK %s\n' /var/lib/libvirt/images/do374-serverc-vda.qcow2
++ qemu-img check -U /var/lib/libvirt/images/do374-serverc-vda.qcow2
+No errors were found on the image.
+31161/163840 = 19.02% allocated, 94.96% fragmented, 93.92% compressed clusters
+Image end offset: 877330432
++ for image in /var/lib/libvirt/images/do374-*.qcow2
++ printf 'QCOW2_CHECK %s\n' /var/lib/libvirt/images/do374-serverc-vdb.qcow2
+QCOW2_CHECK /var/lib/libvirt/images/do374-serverc-vdb.qcow2
++ qemu-img check -U /var/lib/libvirt/images/do374-serverc-vdb.qcow2
+No errors were found on the image.
+Image end offset: 262144
+QCOW2_CHECK /var/lib/libvirt/images/do374-serverd-vda.qcow2
++ for image in /var/lib/libvirt/images/do374-*.qcow2
++ printf 'QCOW2_CHECK %s\n' /var/lib/libvirt/images/do374-serverd-vda.qcow2
++ qemu-img check -U /var/lib/libvirt/images/do374-serverd-vda.qcow2
+No errors were found on the image.
+31161/163840 = 19.02% allocated, 94.96% fragmented, 93.92% compressed clusters
+Image end offset: 877264896
++ for image in /var/lib/libvirt/images/do374-*.qcow2
++ printf 'QCOW2_CHECK %s\n' /var/lib/libvirt/images/do374-serverd-vdb.qcow2
+QCOW2_CHECK /var/lib/libvirt/images/do374-serverd-vdb.qcow2
++ qemu-img check -U /var/lib/libvirt/images/do374-serverd-vdb.qcow2
+No errors were found on the image.
+Image end offset: 262144
++ for image in /var/lib/libvirt/images/do374-*.qcow2
+QCOW2_CHECK /var/lib/libvirt/images/do374-servere-vda.qcow2
++ printf 'QCOW2_CHECK %s\n' /var/lib/libvirt/images/do374-servere-vda.qcow2
++ qemu-img check -U /var/lib/libvirt/images/do374-servere-vda.qcow2
+No errors were found on the image.
+31161/163840 = 19.02% allocated, 94.96% fragmented, 93.92% compressed clusters
+Image end offset: 877264896
++ for image in /var/lib/libvirt/images/do374-*.qcow2
++ printf 'QCOW2_CHECK %s\n' /var/lib/libvirt/images/do374-serverf-vda.qcow2
+QCOW2_CHECK /var/lib/libvirt/images/do374-serverf-vda.qcow2
++ qemu-img check -U /var/lib/libvirt/images/do374-serverf-vda.qcow2
+No errors were found on the image.
+31161/163840 = 19.02% allocated, 94.96% fragmented, 93.92% compressed clusters
+Image end offset: 877264896
++ for image in /var/lib/libvirt/images/do374-*.qcow2
++ printf 'QCOW2_CHECK %s\n' /var/lib/libvirt/images/do374-utility-vda.qcow2
++ qemu-img check -U /var/lib/libvirt/images/do374-utility-vda.qcow2
+QCOW2_CHECK /var/lib/libvirt/images/do374-utility-vda.qcow2
+No errors were found on the image.
+31162/163840 = 19.02% allocated, 94.97% fragmented, 93.92% compressed clusters
+Image end offset: 877264896
++ for image in /var/lib/libvirt/images/do374-*.qcow2
++ printf 'QCOW2_CHECK %s\n' /var/lib/libvirt/images/do374-workstation-vda.qcow2
+QCOW2_CHECK /var/lib/libvirt/images/do374-workstation-vda.qcow2
++ qemu-img check -U /var/lib/libvirt/images/do374-workstation-vda.qcow2
+No errors were found on the image.
+152456/327680 = 46.53% allocated, 72.45% fragmented, 70.48% compressed clusters
+Image end offset: 6060507136
+
+CLEAN_BASELINE_VERIFIED
++ printf '\nCLEAN_BASELINE_VERIFIED\n'
++ cleanup
++ rm -f /tmp/ex374-baseline-netrc.6I8AnB /tmp/ex374-baseline-git-askpass.xanqzA
++ rm -rf /tmp/ex374-baseline-repos.NWYVCY

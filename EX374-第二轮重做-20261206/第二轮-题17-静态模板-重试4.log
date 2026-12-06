@@ -1,0 +1,7 @@
+{
+  "template": "DO374 static copy project template",
+  "job_url": "https://controller.lab.example.com:18445/#/jobs/3/output",
+  "status": "Successful",
+  "job_output_tail": "0\nadmin\nViews\nDashboard\nJobs\nSchedules\nActivity Stream\nWorkflow Approvals\nResources\nTemplates\nCredentials\nProjects\nInventories\nHosts\nAccess\nOrganizations\nUsers\nTeams\nAdministration\nCredential Types\nNotifications\nManagement Jobs\nInstance Groups\nInstances\nApplications\nExecution Environments\nTopology View\nSettings\nJobs\n3 - DO374 static copy project template\nOutput\nBack to Jobs\nDetails\nOutput\nDO374 static copy project template\nSuccessful\nPlays\n1\nTasks\n6\nHosts\n1\nElapsed\n00:00:26\nStdout"
+}
+TASK17_STATIC_TEMPLATE_LAUNCH_VERIFIED

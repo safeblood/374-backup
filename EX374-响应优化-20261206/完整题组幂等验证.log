@@ -1,0 +1,16 @@
+=== EX374 response-time launcher ===
+Profile: Tasks14To17
+Foundation is already running; no restart is needed.
+Foundation SSH is ready.
+Applying Tasks14To17. Unused VMs are stopped gracefully; no reset or restore is performed.
+bastion
+git
+workstation
+hub
+controller
+servera
+serverb
+serverc
+serverf
+
+EX374 launcher finished successfully. The clean baseline and snapshots were not changed.

@@ -1,0 +1,171 @@
+++ mktemp -d /tmp/ex374-final-verify.XXXXXX
++ VERIFY_DIR=/tmp/ex374-final-verify.ILGua7
++ trap 'rm -rf "$VERIFY_DIR"' EXIT
++ cat
++ cat
++ ansible-navigator run /tmp/ex374-final-verify.ILGua7/verify.yml -i /tmp/ex374-final-verify.ILGua7/inventory --ee false
+
+PLAY [staticcheck] *************************************************************
+
+TASK [ansible.builtin.command] *************************************************
+ok: [servera.lab.example.com]
+
+TASK [ansible.builtin.assert] **************************************************
+ok: [servera.lab.example.com] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+PLAY [dynamiccheck] ************************************************************
+
+TASK [ansible.builtin.command] *************************************************
+ok: [serverf.lab.example.com]
+
+TASK [ansible.builtin.assert] **************************************************
+ok: [serverf.lab.example.com] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+PLAY [usercheck] ***************************************************************
+
+TASK [ansible.builtin.command] *************************************************
+ok: [servera.lab.example.com] => (item=jeff)
+ok: [servera.lab.example.com] => (item=jane)
+ok: [servera.lab.example.com] => (item=jack)
+
+TASK [ansible.builtin.assert] **************************************************
+ok: [servera.lab.example.com] => (item={'changed': False, 'stdout': 'jeff:x:1234:1234::/home/jeff:/bin/bash', 'stderr': '', 'rc': 0, 'cmd': ['getent', 'passwd', 'jeff'], 'start': '2026-12-06 14:02:28.573288', 'end': '2026-12-06 14:02:28.595877', 'delta': '0:00:00.022589', 'msg': '', 'invocation': {'module_args': {'_raw_params': 'getent passwd jeff', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['jeff:x:1234:1234::/home/jeff:/bin/bash'], 'stderr_lines': [], 'failed': False, 'item': 'jeff', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jeff"
+        ],
+        "delta": "0:00:00.022589",
+        "end": "2026-12-06 14:02:28.595877",
+        "failed": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jeff",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": "jeff",
+        "msg": "",
+        "rc": 0,
+        "start": "2026-12-06 14:02:28.573288",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "jeff:x:1234:1234::/home/jeff:/bin/bash",
+        "stdout_lines": [
+            "jeff:x:1234:1234::/home/jeff:/bin/bash"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+ok: [servera.lab.example.com] => (item={'changed': False, 'stdout': 'jane:x:3456:3456::/home/jane:/bin/bash', 'stderr': '', 'rc': 0, 'cmd': ['getent', 'passwd', 'jane'], 'start': '2026-12-06 14:02:29.649175', 'end': '2026-12-06 14:02:29.675297', 'delta': '0:00:00.026122', 'msg': '', 'invocation': {'module_args': {'_raw_params': 'getent passwd jane', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['jane:x:3456:3456::/home/jane:/bin/bash'], 'stderr_lines': [], 'failed': False, 'item': 'jane', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jane"
+        ],
+        "delta": "0:00:00.026122",
+        "end": "2026-12-06 14:02:29.675297",
+        "failed": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jane",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": "jane",
+        "msg": "",
+        "rc": 0,
+        "start": "2026-12-06 14:02:29.649175",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "jane:x:3456:3456::/home/jane:/bin/bash",
+        "stdout_lines": [
+            "jane:x:3456:3456::/home/jane:/bin/bash"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+ok: [servera.lab.example.com] => (item={'changed': False, 'stdout': 'jack:x:7890:7890::/home/jack:/bin/bash', 'stderr': '', 'rc': 0, 'cmd': ['getent', 'passwd', 'jack'], 'start': '2026-12-06 14:02:30.977823', 'end': '2026-12-06 14:02:31.005434', 'delta': '0:00:00.027611', 'msg': '', 'invocation': {'module_args': {'_raw_params': 'getent passwd jack', '_uses_shell': False, 'warn': False, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['jack:x:7890:7890::/home/jack:/bin/bash'], 'stderr_lines': [], 'failed': False, 'item': 'jack', 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "cmd": [
+            "getent",
+            "passwd",
+            "jack"
+        ],
+        "delta": "0:00:00.027611",
+        "end": "2026-12-06 14:02:31.005434",
+        "failed": false,
+        "invocation": {
+            "module_args": {
+                "_raw_params": "getent passwd jack",
+                "_uses_shell": false,
+                "argv": null,
+                "chdir": null,
+                "creates": null,
+                "executable": null,
+                "removes": null,
+                "stdin": null,
+                "stdin_add_newline": true,
+                "strip_empty_ends": true,
+                "warn": false
+            }
+        },
+        "item": "jack",
+        "msg": "",
+        "rc": 0,
+        "start": "2026-12-06 14:02:30.977823",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "jack:x:7890:7890::/home/jack:/bin/bash",
+        "stdout_lines": [
+            "jack:x:7890:7890::/home/jack:/bin/bash"
+        ]
+    },
+    "msg": "All assertions passed"
+}
+
+PLAY RECAP *********************************************************************
+servera.lab.example.com    : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+serverf.lab.example.com    : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
++ printf '\nTASK17_REMOTE_CONTENT_AND_USERS_VERIFIED\n'
+
+TASK17_REMOTE_CONTENT_AND_USERS_VERIFIED
++ rm -rf /tmp/ex374-final-verify.ILGua7

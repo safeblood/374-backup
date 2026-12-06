@@ -1,0 +1,576 @@
+
+===== TASK 1: Configure Git =====
++ printf '\n===== TASK 1: Configure Git =====\n'
++ cd /home/student
++ git --version
+git version 2.31.1
++ git config --global user.name student
++ git config --global user.email student@lab.example.com
++ git config --global push.default simple
++ set +x
++ git config --global --list
+user.name=student
+user.email=student@lab.example.com
+push.default=simple
+credential.helper=cache --timeout=7200
+
+===== TASK 2: create_users =====
++ printf '\n===== TASK 2: create_users =====\n'
++ set +x
+Last metadata expiration check: 0:31:35 ago on Sun 06 Dec 2026 11:02:20 AM UTC.
+Dependencies resolved.
+======================================================================================================================
+ Package                        Arch    Version          Repository                                               Size
+======================================================================================================================
+Installing:
+ ansible-navigator              noarch  2.1.0-1.el8ap    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  390 k
+Installing dependencies:
+ ansible-builder                noarch  1.1.0-3.el8ap    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   45 k
+ ansible-runner                 noarch  2.2.1-1.el8ap    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  8.4 k
+ python39-ansible-runner        noarch  2.2.1-1.el8ap    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  124 k
+ python39-attrs                 noarch  21.4.0-2.el8pc   ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   97 k
+ python39-bindep                noarch  2.10.2-3.el8ap   ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   58 k
+ python39-daemon                noarch  2.3.0-4.el8ap    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   41 k
+ python39-distro                noarch  1.6.0-3.el8pc    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   34 k
+ python39-docutils              noarch  0.16-4.el8ap     ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  1.6 M
+ python39-importlib-metadata    noarch  4.10.1-2.el8pc   ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   41 k
+ python39-jsonschema            noarch  4.6.0-1.el8pc    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  142 k
+ python39-lockfile              noarch  1:0.12.2-1.el8ap ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   37 k
+ python39-onigurumacffi         x86_64  1.1.0-2.el8ap    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   24 k
+ python39-packaging             noarch  21.3-1.el8pc     ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   71 k
+ python39-parsley               noarch  1.3-2.el8pc      ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  176 k
+ python39-pbr                   noarch  5.8.1-2.el8ap    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  148 k
+ python39-pexpect               noarch  4.8.0-1.el8ap    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  146 k
+ python39-ptyprocess            noarch  0.6.0-1.el8ap    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   31 k
+ python39-pyparsing             noarch  2.4.7-1.el8ap    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  157 k
+ python39-pyrsistent            x86_64  0.18.1-1.el8ap   ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  112 k
+ python39-requirements-parser   noarch  0.2.0-4.el8ap    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   20 k
+ python39-typing-extensions     noarch  3.10.0.2-2.el8pc ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   53 k
+ python39-zipp                  noarch  3.4.0-4.el8pc    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   17 k
+
+Transaction Summary
+======================================================================================================================
+Install  23 Packages
+
+Total download size: 3.5 M
+Installed size: 14 M
+Downloading Packages:
+(1/23): ansible-runner-2.2.1-1.el8ap.noarch.rpm 291 kB/s | 8.4 kB     00:00    
+(2/23): ansible-builder-1.1.0-3.el8ap.noarch.rp 1.1 MB/s |  45 kB     00:00    
+(3/23): python39-ansible-runner-2.2.1-1.el8ap.n 5.9 MB/s | 124 kB     00:00    
+(4/23): python39-attrs-21.4.0-2.el8pc.noarch.rp 4.8 MB/s |  97 kB     00:00    
+(5/23): ansible-navigator-2.1.0-1.el8ap.noarch. 5.7 MB/s | 390 kB     00:00    
+(6/23): python39-bindep-2.10.2-3.el8ap.noarch.r 3.0 MB/s |  58 kB     00:00    
+(7/23): python39-daemon-2.3.0-4.el8ap.noarch.rp 2.6 MB/s |  41 kB     00:00    
+(8/23): python39-distro-1.6.0-3.el8pc.noarch.rp 2.0 MB/s |  34 kB     00:00    
+(9/23): python39-importlib-metadata-4.10.1-2.el 1.7 MB/s |  41 kB     00:00    
+(10/23): python39-lockfile-0.12.2-1.el8ap.noarc 2.8 MB/s |  37 kB     00:00    
+(11/23): python39-jsonschema-4.6.0-1.el8pc.noar 3.2 MB/s | 142 kB     00:00    
+(12/23): python39-onigurumacffi-1.1.0-2.el8ap.x 1.0 MB/s |  24 kB     00:00    
+(13/23): python39-packaging-21.3-1.el8pc.noarch 1.8 MB/s |  71 kB     00:00    
+(14/23): python39-parsley-1.3-2.el8pc.noarch.rp 4.5 MB/s | 176 kB     00:00    
+(15/23): python39-pbr-5.8.1-2.el8ap.noarch.rpm  4.3 MB/s | 148 kB     00:00    
+(16/23): python39-pexpect-4.8.0-1.el8ap.noarch. 4.9 MB/s | 146 kB     00:00    
+(17/23): python39-ptyprocess-0.6.0-1.el8ap.noar 2.6 MB/s |  31 kB     00:00    
+(18/23): python39-pyparsing-2.4.7-1.el8ap.noarc 7.2 MB/s | 157 kB     00:00    
+(19/23): python39-pyrsistent-0.18.1-1.el8ap.x86 5.8 MB/s | 112 kB     00:00    
+(20/23): python39-requirements-parser-0.2.0-4.e 1.6 MB/s |  20 kB     00:00    
+(21/23): python39-typing-extensions-3.10.0.2-2. 3.2 MB/s |  53 kB     00:00    
+(22/23): python39-zipp-3.4.0-4.el8pc.noarch.rpm 1.4 MB/s |  17 kB     00:00    
+(23/23): python39-docutils-0.16-4.el8ap.noarch. 8.1 MB/s | 1.6 MB     00:00    
+--------------------------------------------------------------------------------
+Total                                            12 MB/s | 3.5 MB     00:00     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Installing       : python39-zipp-3.4.0-4.el8pc.noarch                    1/23 
+  Installing       : python39-typing-extensions-3.10.0.2-2.el8pc.noarch    2/23 
+  Installing       : python39-importlib-metadata-4.10.1-2.el8pc.noarch     3/23 
+  Installing       : python39-requirements-parser-0.2.0-4.el8ap.noarch     4/23 
+  Installing       : python39-pyrsistent-0.18.1-1.el8ap.x86_64             5/23 
+  Installing       : python39-pyparsing-2.4.7-1.el8ap.noarch               6/23 
+  Installing       : python39-packaging-21.3-1.el8pc.noarch                7/23 
+  Installing       : python39-ptyprocess-0.6.0-1.el8ap.noarch              8/23 
+  Installing       : python39-pexpect-4.8.0-1.el8ap.noarch                 9/23 
+  Installing       : python39-pbr-5.8.1-2.el8ap.noarch                    10/23 
+  Installing       : python39-parsley-1.3-2.el8pc.noarch                  11/23 
+  Installing       : python39-onigurumacffi-1.1.0-2.el8ap.x86_64          12/23 
+  Installing       : python39-lockfile-1:0.12.2-1.el8ap.noarch            13/23 
+  Installing       : python39-docutils-0.16-4.el8ap.noarch                14/23 
+  Installing       : python39-daemon-2.3.0-4.el8ap.noarch                 15/23 
+  Installing       : python39-ansible-runner-2.2.1-1.el8ap.noarch         16/23 
+  Installing       : ansible-runner-2.2.1-1.el8ap.noarch                  17/23 
+  Installing       : python39-distro-1.6.0-3.el8pc.noarch                 18/23 
+  Installing       : python39-bindep-2.10.2-3.el8ap.noarch                19/23 
+  Installing       : ansible-builder-1.1.0-3.el8ap.noarch                 20/23 
+  Installing       : python39-attrs-21.4.0-2.el8pc.noarch                 21/23 
+  Installing       : python39-jsonschema-4.6.0-1.el8pc.noarch             22/23 
+  Installing       : ansible-navigator-2.1.0-1.el8ap.noarch               23/23 
+  Running scriptlet: ansible-navigator-2.1.0-1.el8ap.noarch               23/23 
+  Verifying        : ansible-builder-1.1.0-3.el8ap.noarch                  1/23 
+  Verifying        : ansible-navigator-2.1.0-1.el8ap.noarch                2/23 
+  Verifying        : ansible-runner-2.2.1-1.el8ap.noarch                   3/23 
+  Verifying        : python39-ansible-runner-2.2.1-1.el8ap.noarch          4/23 
+  Verifying        : python39-attrs-21.4.0-2.el8pc.noarch                  5/23 
+  Verifying        : python39-bindep-2.10.2-3.el8ap.noarch                 6/23 
+  Verifying        : python39-daemon-2.3.0-4.el8ap.noarch                  7/23 
+  Verifying        : python39-distro-1.6.0-3.el8pc.noarch                  8/23 
+  Verifying        : python39-docutils-0.16-4.el8ap.noarch                 9/23 
+  Verifying        : python39-importlib-metadata-4.10.1-2.el8pc.noarch    10/23 
+  Verifying        : python39-jsonschema-4.6.0-1.el8pc.noarch             11/23 
+  Verifying        : python39-lockfile-1:0.12.2-1.el8ap.noarch            12/23 
+  Verifying        : python39-onigurumacffi-1.1.0-2.el8ap.x86_64          13/23 
+  Verifying        : python39-packaging-21.3-1.el8pc.noarch               14/23 
+  Verifying        : python39-parsley-1.3-2.el8pc.noarch                  15/23 
+  Verifying        : python39-pbr-5.8.1-2.el8ap.noarch                    16/23 
+  Verifying        : python39-pexpect-4.8.0-1.el8ap.noarch                17/23 
+  Verifying        : python39-ptyprocess-0.6.0-1.el8ap.noarch             18/23 
+  Verifying        : python39-pyparsing-2.4.7-1.el8ap.noarch              19/23 
+  Verifying        : python39-pyrsistent-0.18.1-1.el8ap.x86_64            20/23 
+  Verifying        : python39-requirements-parser-0.2.0-4.el8ap.noarch    21/23 
+  Verifying        : python39-typing-extensions-3.10.0.2-2.el8pc.noarch   22/23 
+  Verifying        : python39-zipp-3.4.0-4.el8pc.noarch                   23/23 
+
+Installed:
+  ansible-builder-1.1.0-3.el8ap.noarch                                          
+  ansible-navigator-2.1.0-1.el8ap.noarch                                        
+  ansible-runner-2.2.1-1.el8ap.noarch                                           
+  python39-ansible-runner-2.2.1-1.el8ap.noarch                                  
+  python39-attrs-21.4.0-2.el8pc.noarch                                          
+  python39-bindep-2.10.2-3.el8ap.noarch                                         
+  python39-daemon-2.3.0-4.el8ap.noarch                                          
+  python39-distro-1.6.0-3.el8pc.noarch                                          
+  python39-docutils-0.16-4.el8ap.noarch                                         
+  python39-importlib-metadata-4.10.1-2.el8pc.noarch                             
+  python39-jsonschema-4.6.0-1.el8pc.noarch                                      
+  python39-lockfile-1:0.12.2-1.el8ap.noarch                                     
+  python39-onigurumacffi-1.1.0-2.el8ap.x86_64                                   
+  python39-packaging-21.3-1.el8pc.noarch                                        
+  python39-parsley-1.3-2.el8pc.noarch                                           
+  python39-pbr-5.8.1-2.el8ap.noarch                                             
+  python39-pexpect-4.8.0-1.el8ap.noarch                                         
+  python39-ptyprocess-0.6.0-1.el8ap.noarch                                      
+  python39-pyparsing-2.4.7-1.el8ap.noarch                                       
+  python39-pyrsistent-0.18.1-1.el8ap.x86_64                                     
+  python39-requirements-parser-0.2.0-4.el8ap.noarch                             
+  python39-typing-extensions-3.10.0.2-2.el8pc.noarch                            
+  python39-zipp-3.4.0-4.el8pc.noarch                                            
+
+Complete!
+Login Succeeded!
++ cat
++ rpm -q ansible-navigator
+ansible-navigator-2.1.0-1.el8ap.noarch
++ ansible-navigator --version
+ansible-navigator 2.1.0
++ podman images
+REPOSITORY                                 TAG         IMAGE ID      CREATED      SIZE
+hub.lab.example.com/ee-supported-rhel8     latest      b1eaaee1b70e  4 years ago  1.68 GB
+hub.lab.example.com/ansible-builder-rhel8  latest      d09af764594c  4 years ago  316 MB
+hub.lab.example.com/ee-29-rhel8            latest      bee17f351e77  4 years ago  811 MB
++ rm -rf /home/student/create_users
++ git clone https://git.lab.example.com/student/create_users.git
+Cloning into 'create_users'...
++ cd /home/student/create_users
++ cat
++ cat
++ ansible-navigator run -m stdout create_users.yml
+
+PLAY [add groups] **************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [serverb]
+ok: [servera]
+ok: [serverc]
+
+TASK [add developer accounts] **************************************************
+changed: [servera] => (item={'name': 'david', 'group': 'developer'})
+changed: [serverb] => (item={'name': 'david', 'group': 'developer'})
+changed: [serverc] => (item={'name': 'david', 'group': 'developer'})
+changed: [serverc] => (item={'name': 'fred', 'group': 'manager'})
+changed: [servera] => (item={'name': 'fred', 'group': 'manager'})
+changed: [serverb] => (item={'name': 'fred', 'group': 'manager'})
+ok: [servera] => (item={'name': 'sally', 'group': 'developer'})
+ok: [serverc] => (item={'name': 'sally', 'group': 'developer'})
+ok: [serverb] => (item={'name': 'sally', 'group': 'developer'})
+ok: [servera] => (item={'name': 'greg', 'group': 'developer'})
+ok: [serverc] => (item={'name': 'greg', 'group': 'developer'})
+ok: [serverb] => (item={'name': 'greg', 'group': 'developer'})
+
+PLAY [create user accounts] ****************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [serverc]
+ok: [servera]
+ok: [serverb]
+
+TASK [add user accounts] *******************************************************
+changed: [serverc] => (item={'name': 'david', 'group': 'developer'})
+changed: [serverb] => (item={'name': 'david', 'group': 'developer'})
+changed: [servera] => (item={'name': 'david', 'group': 'developer'})
+changed: [serverc] => (item={'name': 'fred', 'group': 'manager'})
+changed: [servera] => (item={'name': 'fred', 'group': 'manager'})
+changed: [serverb] => (item={'name': 'fred', 'group': 'manager'})
+changed: [serverc] => (item={'name': 'sally', 'group': 'developer'})
+changed: [servera] => (item={'name': 'sally', 'group': 'developer'})
+changed: [serverb] => (item={'name': 'sally', 'group': 'developer'})
+changed: [serverc] => (item={'name': 'greg', 'group': 'developer'})
+changed: [serverb] => (item={'name': 'greg', 'group': 'developer'})
+changed: [servera] => (item={'name': 'greg', 'group': 'developer'})
+
+PLAY RECAP *********************************************************************
+servera                    : ok=4    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+serverb                    : ok=4    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+serverc                    : ok=4    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
++ ansible all -i inventory -a 'id greg'
+serverb | CHANGED | rc=0 >>
+uid=1005(greg) gid=1007(greg) groups=1007(greg),1002(developer)
+servera | CHANGED | rc=0 >>
+uid=1005(greg) gid=1007(greg) groups=1007(greg),1002(developer)
+serverc | CHANGED | rc=0 >>
+uid=1005(greg) gid=1007(greg) groups=1007(greg),1002(developer)
++ git diff --check
++ git diff
+diff --git a/inventory b/inventory
+index 37703da..c7b6ff5 100644
+--- a/inventory
++++ b/inventory
+@@ -1,4 +1,5 @@
+ [dev]
+ servera
++serverc
+ [prod]
+ serverb
+diff --git a/user_list.yml b/user_list.yml
+index 58e3503..a038cfc 100644
+--- a/user_list.yml
++++ b/user_list.yml
+@@ -5,3 +5,5 @@ users:
+     group: manager
+   - name: sally
+     group: developer
++  - name: greg
++    group: developer
++ git add user_list.yml inventory
++ git commit -m 'EX374 task 2: add greg and serverc' -m 'Co-Authored-By: Claude Code <noreply@anthropic.com>'
+[master 090f4b5] EX374 task 2: add greg and serverc
+ 2 files changed, 3 insertions(+)
++ git push
+To https://git.lab.example.com/student/create_users.git
+   8386b94..090f4b5  master -> master
+
+===== TASK 3: httpd_alias =====
++ printf '\n===== TASK 3: httpd_alias =====\n'
++ cd /home/student
++ rm -rf /home/student/httpd_alias
++ git clone https://git.lab.example.com/student/httpd_alias.git
+Cloning into 'httpd_alias'...
++ cd /home/student/httpd_alias
++ cat
++ ansible-navigator run -m stdout install_httpd_alias.yml
+
+PLAY [Add Apache alias] ********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [servera]
+
+TASK [Install the latest version of Apache] ************************************
+ok: [servera]
+
+TASK [permit traffic] **********************************************************
+ok: [servera]
+
+TASK [Copy file] ***************************************************************
+changed: [servera]
+
+RUNNING HANDLER [Restart apache] ***********************************************
+changed: [servera]
+
+PLAY RECAP *********************************************************************
+servera                    : ok=5    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
++ ansible-navigator run -m stdout install_httpd_alias.yml
+
+PLAY [Add Apache alias] ********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [servera]
+
+TASK [Install the latest version of Apache] ************************************
+ok: [servera]
+
+TASK [permit traffic] **********************************************************
+ok: [servera]
+
+TASK [Copy file] ***************************************************************
+ok: [servera]
+
+PLAY RECAP *********************************************************************
+servera                    : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
++ ansible dev -i inventory -a 'test -f /etc/httpd/conf.d/alias.conf'
+servera | CHANGED | rc=0 >>
+
++ git diff --check
++ git diff
+diff --git a/install_httpd_alias.yml b/install_httpd_alias.yml
+index 8ff2fa8..1d64f31 100644
+--- a/install_httpd_alias.yml
++++ b/install_httpd_alias.yml
+@@ -1,10 +1,25 @@
+ ---
+ - name: Add Apache alias
+-  hosts: prod
++  hosts: dev
+   become: yes
+-
+   tasks:
+-    - name: copy alias file
+-      copy:
++    - name: Install the latest version of Apache
++      ansible.builtin.dnf:
++        name: httpd
++        state: latest
++    - name: permit traffic
++      ansible.posix.firewalld:
++        service: http
++        permanent: yes
++        state: enabled
++        immediate: yes
++    - name: Copy file
++      ansible.builtin.copy:
+         src: alias.conf
+         dest: /etc/httpd/conf.d
++      notify: Restart apache
++  handlers:
++    - name: Restart apache
++      ansible.builtin.service:
++        name: httpd
++        state: restarted
++ git add install_httpd_alias.yml
++ git commit -m 'EX374 task 3: restart apache only when alias changes' -m 'Co-Authored-By: Claude Code <noreply@anthropic.com>'
+[master 60cd3f5] EX374 task 3: restart apache only when alias changes
+ 1 file changed, 19 insertions(+), 4 deletions(-)
++ git push
+To https://git.lab.example.com/student/httpd_alias.git
+   96db76a..60cd3f5  master -> master
+
+===== TASK 4: manage_content =====
++ printf '\n===== TASK 4: manage_content =====\n'
++ cd /home/student
++ rm -rf /home/student/manage_content
++ git clone https://git.lab.example.com/student/manage_content.git
+Cloning into 'manage_content'...
++ cd /home/student/manage_content
++ cat
++ ansible-navigator run -m stdout manage_content.yml
+
+PLAY [Deploy content] **********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [servera]
+
+PLAY RECAP *********************************************************************
+servera                    : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
++ ansible-navigator run -m stdout manage_content.yml -t alpha
+
+PLAY [Deploy content] **********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [servera]
+
+TASK [Copy alpha content] ******************************************************
+changed: [servera]
+
+PLAY RECAP *********************************************************************
+servera                    : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
++ curl --max-time 15 http://servera
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0Que Sera, Sera100    14  100    14    0     0   1555      0 --:--:-- --:--:-- --:--:--  1555
++ ansible-navigator run -m stdout manage_content.yml -t beta
+
+PLAY [Deploy content] **********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [servera]
+
+TASK [Copy beta content] *******************************************************
+changed: [servera]
+
+PLAY RECAP *********************************************************************
+servera                    : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
++ curl --max-time 15 http://servera
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0Whatever will be, will be100    25  100    25    0     0   3125      0 --:--:-- --:--:-- --:--:--  3125
++ git diff --check
++ git diff
+diff --git a/manage_content.yml b/manage_content.yml
+index d3dd0fe..83fe3df 100644
+--- a/manage_content.yml
++++ b/manage_content.yml
+@@ -2,3 +2,18 @@
+ - name: Deploy content
+   hosts: dev
+   become: yes
++  tasks:
++    - name: Copy alpha content
++      copy:
++        content: "Que Sera, Sera"
++        dest: /var/www/html/index.html
++      tags:
++        - alpha
++        - never
++    - name: Copy beta content
++      copy:
++        content: "Whatever will be, will be"
++        dest: /var/www/html/index.html
++      tags:
++        - beta
++        - never
++ git add manage_content.yml
++ git commit -m 'EX374 task 4: add tagged web content tasks' -m 'Co-Authored-By: Claude Code <noreply@anthropic.com>'
+[master 02b0f5c] EX374 task 4: add tagged web content tasks
+ 1 file changed, 15 insertions(+)
++ git push
+To https://git.lab.example.com/student/manage_content.git
+   1d39301..02b0f5c  master -> master
+
+===== TASK 5: tune_ansible =====
++ printf '\n===== TASK 5: tune_ansible =====\n'
++ cd /home/student
++ rm -rf /home/student/tune_ansible
++ git clone https://git.lab.example.com/student/tune_ansible.git
+Cloning into 'tune_ansible'...
++ cd /home/student/tune_ansible
++ cat
++ ansible-config list
++ grep -E '^(DEFAULT_FORKS|DEFAULT_GATHERING):'
+DEFAULT_FORKS:
+DEFAULT_GATHERING:
++ git diff --check
++ git diff
+diff --git a/ansible.cfg b/ansible.cfg
+index 2a8d049..cae5bb2 100644
+--- a/ansible.cfg
++++ b/ansible.cfg
+@@ -3,6 +3,8 @@ collections_paths = /home/student/mycollections
+ inventory = ./inventory
+ remote_user = devops
+ ask_pass = false
++forks = 45
++gathering = explicit
+ 
+ [privilege_escalation]
+ become = false
++ git add ansible.cfg
++ git commit -m 'EX374 task 5: tune forks and fact gathering' -m 'Co-Authored-By: Claude Code <noreply@anthropic.com>'
+[master fe211ba] EX374 task 5: tune forks and fact gathering
+ 1 file changed, 2 insertions(+)
++ git push
+To https://git.lab.example.com/student/tune_ansible.git
+   1eac871..fe211ba  master -> master
+
+===== TASK 6: create_users_complex =====
++ printf '\n===== TASK 6: create_users_complex =====\n'
++ cd /home/student
++ rm -rf /home/student/create_users_complex
++ git clone https://git.lab.example.com/student/create_users_complex.git
+Cloning into 'create_users_complex'...
++ cd /home/student/create_users_complex
++ cat
++ ansible-navigator run -m stdout manage_accounts.yml
+
+PLAY [dev,prod] ****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [servera]
+ok: [serverb]
+ok: [serverc]
+
+TASK [Add the user] ************************************************************
+changed: [serverc] => (item={'name': 'bach', 'first': 'johann', 'middle': 'sebastian', 'last': 'bach', 'uid': 2000})
+changed: [serverb] => (item={'name': 'bach', 'first': 'johann', 'middle': 'sebastian', 'last': 'bach', 'uid': 2000})
+changed: [servera] => (item={'name': 'bach', 'first': 'johann', 'middle': 'sebastian', 'last': 'bach', 'uid': 2000})
+changed: [serverc] => (item={'name': 'handel', 'first': 'george', 'middle': 'frideric', 'last': 'handel', 'uid': 2001})
+changed: [servera] => (item={'name': 'handel', 'first': 'george', 'middle': 'frideric', 'last': 'handel', 'uid': 2001})
+changed: [serverb] => (item={'name': 'handel', 'first': 'george', 'middle': 'frideric', 'last': 'handel', 'uid': 2001})
+changed: [serverc] => (item={'name': 'mozart', 'first': 'wolfgang', 'middle': 'amadeus', 'last': 'mozart', 'uid': 2002})
+changed: [servera] => (item={'name': 'mozart', 'first': 'wolfgang', 'middle': 'amadeus', 'last': 'mozart', 'uid': 2002})
+changed: [serverb] => (item={'name': 'mozart', 'first': 'wolfgang', 'middle': 'amadeus', 'last': 'mozart', 'uid': 2002})
+
+PLAY RECAP *********************************************************************
+servera                    : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+serverb                    : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+serverc                    : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
++ ansible all -i inventory -a 'getent passwd bach'
+servera | CHANGED | rc=0 >>
+bach:x:2000:2000:Johann Sebastian Bach:/home/bach:/bin/bash
+serverb | CHANGED | rc=0 >>
+bach:x:2000:2000:Johann Sebastian Bach:/home/bach:/bin/bash
+serverc | CHANGED | rc=0 >>
+bach:x:2000:2000:Johann Sebastian Bach:/home/bach:/bin/bash
++ ls -l password-bach password-handel password-mozart
+-rw-------. 1 student student 29 Dec  6 11:37 password-bach
+-rw-------. 1 student student 29 Dec  6 11:37 password-handel
+-rw-------. 1 student student 29 Dec  6 11:37 password-mozart
++ set +x
+bach
++ git diff --check
++ git status --short
+?? ansible-navigator.log
+?? manage_accounts-artifact-2026-12-06T11:37:33.618725+00:00.json
+?? manage_accounts.yml
+?? password-bach
+?? password-handel
+?? password-mozart
++ git add manage_accounts.yml
++ git commit -m 'EX374 task 6: create users with random passwords' -m 'Co-Authored-By: Claude Code <noreply@anthropic.com>'
+[master 7634d81] EX374 task 6: create users with random passwords
+ 1 file changed, 13 insertions(+)
+ create mode 100644 manage_accounts.yml
++ git push
+To https://git.lab.example.com/student/create_users_complex.git
+   7c86898..7634d81  master -> master
+
+===== TASKS 1-6 COMPLETE =====
++ printf '\n===== TASKS 1-6 COMPLETE =====\n'
++ for repo in create_users httpd_alias manage_content tune_ansible create_users_complex
++ git -C /home/student/create_users log -1 --oneline
+090f4b5 EX374 task 2: add greg and serverc
++ git -C /home/student/create_users status --short
+?? ansible-navigator.log
+?? create_users-artifact-2026-12-06T11:35:35.120167+00:00.json
++ for repo in create_users httpd_alias manage_content tune_ansible create_users_complex
++ git -C /home/student/httpd_alias log -1 --oneline
+60cd3f5 EX374 task 3: restart apache only when alias changes
++ git -C /home/student/httpd_alias status --short
+?? ansible-navigator.log
+?? install_httpd_alias-artifact-2026-12-06T11:36:18.124976+00:00.json
+?? install_httpd_alias-artifact-2026-12-06T11:36:33.777505+00:00.json
++ for repo in create_users httpd_alias manage_content tune_ansible create_users_complex
++ git -C /home/student/manage_content log -1 --oneline
+02b0f5c EX374 task 4: add tagged web content tasks
++ git -C /home/student/manage_content status --short
+?? ansible-navigator.log
+?? manage_content-artifact-2026-12-06T11:36:48.000595+00:00.json
+?? manage_content-artifact-2026-12-06T11:36:56.503894+00:00.json
+?? manage_content-artifact-2026-12-06T11:37:07.341105+00:00.json
++ for repo in create_users httpd_alias manage_content tune_ansible create_users_complex
++ git -C /home/student/tune_ansible log -1 --oneline
+fe211ba EX374 task 5: tune forks and fact gathering
++ git -C /home/student/tune_ansible status --short
++ for repo in create_users httpd_alias manage_content tune_ansible create_users_complex
++ git -C /home/student/create_users_complex log -1 --oneline
+7634d81 EX374 task 6: create users with random passwords
++ git -C /home/student/create_users_complex status --short
+?? ansible-navigator.log
+?? manage_accounts-artifact-2026-12-06T11:37:33.618725+00:00.json
+?? password-bach
+?? password-handel
+?? password-mozart
+
+RERUN_TASKS_1_6_VERIFIED
++ printf '\nRERUN_TASKS_1_6_VERIFIED\n'

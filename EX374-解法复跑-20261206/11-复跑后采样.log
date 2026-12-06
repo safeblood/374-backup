@@ -1,0 +1,50 @@
+RERUN_POSTCHECK_START=2026-12-06T17:15:50+08:00
+Total running VMs: 1
+D:\铏氭嫙鏈篭do374\foundation.vmx
+At line:1 char:80
++ ... in32_OperatingSystem; [pscustomobject]@{FreeGB=[math]::Round(.FreePhy ...
++                                                                  ~
+Missing ')' in method call.
+At line:1 char:80
++ ... pscustomobject]@{FreeGB=[math]::Round(.FreePhysicalMemory/1MB,2); Tot ...
++                                           ~~~~~~~~~~~~~~~~~~~~~~~
+Unexpected token '.FreePhysicalMemory/1MB' in expression or statement.
+At line:1 char:80
++ ... in32_OperatingSystem; [pscustomobject]@{FreeGB=[math]::Round(.FreePhy ...
++                                                                  ~
+The hash literal was incomplete.
+At line:1 char:103
++ ... scustomobject]@{FreeGB=[math]::Round(.FreePhysicalMemory/1MB,2); Tota ...
++                                                                 ~
+Missing argument in parameter list.
+At line:1 char:105
++ ... ustomobject]@{FreeGB=[math]::Round(.FreePhysicalMemory/1MB,2); TotalG ...
++                                                                 ~
+Unexpected token ')' in expression or statement.
+At line:1 char:157
++ ... ry/1MB,2); TotalGB=[math]::Round(.TotalVisibleMemorySize/1MB,2)} | Co ...
++                                                                 ~
+Missing argument in parameter list.
+At line:1 char:160
++ ... 1MB,2); TotalGB=[math]::Round(.TotalVisibleMemorySize/1MB,2)} | Conve ...
++                                                                 ~
+Unexpected token '}' in expression or statement.
+At line:1 char:162
++ ... B,2); TotalGB=[math]::Round(.TotalVisibleMemorySize/1MB,2)} | Convert ...
++                                                                 ~
+An empty pipe element is not allowed.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingEndParenthesisInMethodCall
+ 
+url=https://git.lab.example.com:18443 sample=1 status=302 total=0.503201s/nurl=https://git.lab.example.com:18443 sample=2 status=302 total=0.094748s/nurl=https://git.lab.example.com:18443 sample=3 status=302 total=0.531170s/nurl=https://hub.lab.example.com:18444 sample=1 status=302 total=0.195458s/nurl=https://hub.lab.example.com:18444 sample=2 status=302 total=0.047929s/nurl=https://hub.lab.example.com:18444 sample=3 status=302 total=0.154801s/nurl=https://controller.lab.example.com:18445 sample=1 status=200 total=7.287348s/nurl=https://controller.lab.example.com:18445 sample=2 status=200 total=0.451865s/nurl=https://controller.lab.example.com:18445 sample=3 status=200 total=0.229189s/nRERUN_POSTCHECK_END=2026-12-06T17:16:04+08:00
+RERUN_RESOURCE_SAMPLE_START=2026-12-06T17:16:16+08:00
+Total running VMs: 1
+D:\铏氭嫙鏈篭do374\foundation.vmx
+PS D:\C_Moved\Users\83773\Standard\Downloads\Compressed\闲鱼在售-个人RHCA笔记-20261007\374> $os=Get-CimInstance Win32_OperatingSystem
+PS D:\C_Moved\Users\83773\Standard\Downloads\Compressed\闲鱼在售-个人RHCA笔记-20261007\374> [pscustomobject]@{FreeGB=[math]::Round($os.FreePhysicalMemory/1MB,2); TotalGB=[math]::Round($os.TotalVisibleMemorySize/1MB,2)} | ConvertTo-Json -Compress
+{"FreeGB":0.3,"TotalGB":31.65}
+PS D:\C_Moved\Users\83773\Standard\Downloads\Compressed\闲鱼在售-个人RHCA笔记-20261007\374> Get-Counter '\Processor(_Total)\% Processor Time','\PhysicalDisk(_Total)\% Disk Time','\Memory\Pages/sec','\Memory\Page Reads/sec' -SampleInterval 1 -MaxSamples 3 | ForEach-Object {$_.CounterSamples | Select-Object Path,CookedValue | ConvertTo-Json -Compress}
+[{"Path":"\\\\safeblood\\processor(_total)\\% processor time","CookedValue":94.229247976375589},{"Path":"\\\\safeblood\\physicaldisk(_total)\\% disk time","CookedValue":76.362063606434148},{"Path":"\\\\safeblood\\memory\\pages/sec","CookedValue":78257.323001799465},{"Path":"\\\\safeblood\\memory\\page reads/sec","CookedValue":144.71314163665838}]
+[{"Path":"\\\\safeblood\\processor(_total)\\% processor time","CookedValue":90.306197421922676},{"Path":"\\\\safeblood\\physicaldisk(_total)\\% disk time","CookedValue":147.34064983884579},{"Path":"\\\\safeblood\\memory\\pages/sec","CookedValue":65149.002754711524},{"Path":"\\\\safeblood\\memory\\page reads/sec","CookedValue":869.74091561819739}]
+[{"Path":"\\\\safeblood\\processor(_total)\\% processor time","CookedValue":100},{"Path":"\\\\safeblood\\physicaldisk(_total)\\% disk time","CookedValue":126.74773645124202},{"Path":"\\\\safeblood\\memory\\pages/sec","CookedValue":37250.800443625412},{"Path":"\\\\safeblood\\memory\\page reads/sec","CookedValue":2650.6081786811524}]
+PS D:\C_Moved\Users\83773\Standard\Downloads\Compressed\闲鱼在售-个人RHCA笔记-20261007\374> RERUN_RESOURCE_SAMPLE_END=2026-12-06T17:16:33+08:00

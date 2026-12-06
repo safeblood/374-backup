@@ -1,0 +1,92 @@
+{
+  "url": "https://controller.lab.example.com:18445/#/inventories/inventory/3/sources/add",
+  "body": "0\nadmin\nViews\nDashboard\nJobs\nSchedules\nActivity Stream\nWorkflow Approvals\nResources\nTemplates\nCredentials\nProjects\nInventories\nHosts\nAccess\nOrganizations\nUsers\nTeams\nAdministration\nCredential Types\nNotifications\nManagement Jobs\nInstance Groups\nInstances\nApplications\nExecution Environments\nTopology View\nSettings\nInventories\nDO374 dynamic inventory\nSources\nCreate new source\nName *\nDescription\nExecution Environment\nSource *\nChoose a source\nSourced from a Project\nAmazon EC2\nGoogle Compute Engine\nMicrosoft Azure Resource Manager\nVMware vCenter\nRed Hat Satellite 6\nOpenStack\nRed Hat Virtualization\nRed Hat Ansible Automation Platform\nRed Hat Insights\nSave\nCancel",
+  "buttons": [
+    "",
+    "",
+    "admin",
+    "Views",
+    "Resources",
+    "Access",
+    "Administration",
+    "",
+    "Save",
+    "Cancel"
+  ],
+  "inputs": [
+    {
+      "id": "name",
+      "name": "name",
+      "type": "text",
+      "value": "",
+      "checked": false
+    },
+    {
+      "id": "description",
+      "name": "description",
+      "type": "text",
+      "value": "",
+      "checked": false
+    },
+    {
+      "id": "execution-environments",
+      "name": "",
+      "type": "text",
+      "value": "",
+      "checked": false
+    }
+  ],
+  "selects": [
+    {
+      "id": "source",
+      "name": "",
+      "value": "",
+      "options": [
+        {
+          "value": "",
+          "text": "Choose a source"
+        },
+        {
+          "value": "scm",
+          "text": "Sourced from a Project"
+        },
+        {
+          "value": "ec2",
+          "text": "Amazon EC2"
+        },
+        {
+          "value": "gce",
+          "text": "Google Compute Engine"
+        },
+        {
+          "value": "azure_rm",
+          "text": "Microsoft Azure Resource Manager"
+        },
+        {
+          "value": "vmware",
+          "text": "VMware vCenter"
+        },
+        {
+          "value": "satellite6",
+          "text": "Red Hat Satellite 6"
+        },
+        {
+          "value": "openstack",
+          "text": "OpenStack"
+        },
+        {
+          "value": "rhv",
+          "text": "Red Hat Virtualization"
+        },
+        {
+          "value": "controller",
+          "text": "Red Hat Ansible Automation Platform"
+        },
+        {
+          "value": "insights",
+          "text": "Red Hat Insights"
+        }
+      ]
+    }
+  ]
+}

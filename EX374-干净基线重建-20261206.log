@@ -1,0 +1,34 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+95e9096f0862050018716eb0d62f37f41218bd39e82706aa47111cd042492cb3  /home/kiosk/ex374/ex374-setup.sh
+ARCHIVED_OLD_SAVES
+total 2.7G
+-rw-r--r--. 1 root root 215M Dec  5 23:49 do374-git-vda.ovl-20261205
+-rw-r--r--. 1 root root 206M Dec  5 23:49 do374-workstation-vda.ovl-20261205
+-rw-r--r--. 1 root root 2.3G Dec  6 01:45 do374-workstation-vda.ovl-20261205-ready
+stty: 'standard input': Inappropriate ioctl for device
+=
+Please wait a moment, about [1;37m15[0m minutes. 
+If you see more details, please open a new terminal, and type 
+    [1;32mtail -f /tmp/ex374-setup.sh.log[0;39m
+stty: 'standard input': Inappropriate ioctl for device
+=
+ 17:37 [[1;36mfoundation[0;39m]	[1;32mclassroom is starting[0;39m
+ 17:52 [[1;36mfoundation[0;39m]	[1;32mbastion is starting[0;39m
+ 17:55 [[1;36mfoundation[0;39m]	[1;32mgit is starting[0;39m
+ 17:56 [[1;36mfoundation[0;39m]	[1;32mutility is starting[0;39m
+ 17:58 [[1;36mfoundation[0;39m]	[1;32mworkstation is starting[0;39m
+ 18:00 [[1;36mfoundation[0;39m]	[1;32mhub is starting[0;39m
+ 18:05 [[1;36mfoundation[0;39m]	[1;32mcontroller is starting[0;39m
+ 18:12 [[1;36mfoundation[0;39m]	[1;32mservera is starting[0;39m
+ 18:14 [[1;36mfoundation[0;39m]	[1;32mserverb is starting[0;39m
+ 18:15 [[1;36mfoundation[0;39m]	[1;32mserverc is starting[0;39m
+ 18:19 [[1;36mfoundation[0;39m]	[1;32mserverd is starting[0;39m
+ 18:23 [[1;36mfoundation[0;39m]	[1;32mservere is starting[0;39m
+ 18:24 [[1;36mfoundation[0;39m]	[1;32mserverf is starting[0;39m
+ 18:24 [[1;36mfoundation[0;39m]	[1;32mprepare resource for git server[0;39m
+ 18:24 [[1;36mclassroom[0;39m]	[1;32mkvm is connected to internat[0;39m
+ 18:24 [[1;36mworkstation[0;39m]	[1;32mcreate ~student/.ansible-navigator.yml[0;39m
+ 18:25 [[1;36mservera[0;39m]	[1;32mconfigure httpd[0;39m
+ 18:25 [[1;36mserverb[0;39m]	[1;32mconfigure httpd[0;39m

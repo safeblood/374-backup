@@ -1,0 +1,97 @@
++ cd /home/student
++ rm -rf /home/student/master_playbook
++ git clone https://git.lab.example.com/student/master_playbook.git
+Cloning into 'master_playbook'...
++ cd /home/student/master_playbook
++ chmod +x inventory.py
++ cat
++ ansible-navigator run master_playbook.yml -i inventory.py -e directory=/tmp/wjj -e content=nr -e file=wj --eei hub.lab.example.com/ee-dyninventory:1.0
+
+PLAY [testing] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+[0;32mok: [serverf.lab.example.com][0m
+
+TASK [Create a directory] ******************************************************
+[0;33mchanged: [serverf.lab.example.com][0m
+
+TASK [ansible.builtin.debug] ***************************************************
+[0;36mskipping: [serverf.lab.example.com][0m
+
+TASK [Copy using inline content] ***********************************************
+[0;33mchanged: [serverf.lab.example.com][0m
+
+TASK [ansible.builtin.debug] ***************************************************
+[0;36mskipping: [serverf.lab.example.com][0m
+
+TASK [ansible.builtin.debug] ***************************************************
+[0;36mskipping: [serverf.lab.example.com][0m
+
+PLAY RECAP *********************************************************************
+[0;33mserverf.lab.example.com[0m    : [0;32mok=3   [0m [0;33mchanged=2   [0m unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
++ cat
++ ansible-navigator run verify-task12.yml -i inventory.py --eei hub.lab.example.com/ee-dyninventory:1.0
+
+PLAY [testing:apps:web] ********************************************************
+
+TASK [ansible.builtin.stat] ****************************************************
+[0;32mok: [serverf.lab.example.com][0m
+[0;32mok: [serverc.lab.example.com][0m
+[0;32mok: [servera.lab.example.com][0m
+
+TASK [ansible.builtin.assert] **************************************************
+[0;32mok: [serverf.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;36mskipping: [servera.lab.example.com][0m
+[0;36mskipping: [serverc.lab.example.com][0m
+
+TASK [ansible.builtin.assert] **************************************************
+[0;36mskipping: [serverf.lab.example.com][0m
+[0;32mok: [servera.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;32mok: [serverc.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+
+TASK [ansible.builtin.slurp] ***************************************************
+[0;36mskipping: [servera.lab.example.com][0m
+[0;36mskipping: [serverc.lab.example.com][0m
+[0;32mok: [serverf.lab.example.com][0m
+
+TASK [ansible.builtin.assert] **************************************************
+[0;36mskipping: [servera.lab.example.com][0m
+[0;36mskipping: [serverc.lab.example.com][0m
+[0;32mok: [serverf.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+
+PLAY RECAP *********************************************************************
+[0;32mservera.lab.example.com[0m    : [0;32mok=2   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+[0;32mserverc.lab.example.com[0m    : [0;32mok=2   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+[0;32mserverf.lab.example.com[0m    : [0;32mok=4   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=1   [0m rescued=0    ignored=0   
++ rm -f verify-task12.yml
++ git diff --check
++ git diff -- master_playbook.yml inventory.py
+diff --git a/inventory.py b/inventory.py
+old mode 100644
+new mode 100755
++ git add master_playbook.yml inventory.py
++ git commit -m 12 -m 'Co-Authored-By: Claude Code <noreply@anthropic.com>'
+[master 3510f26] 12
+ 2 files changed, 32 insertions(+)
+ mode change 100644 => 100755 inventory.py
+ create mode 100644 master_playbook.yml
++ git push
+To https://git.lab.example.com/student/master_playbook.git
+   ef3a1ba..3510f26  master -> master
++ git log -1 --oneline
+3510f26 12
+
+TASK12_VERIFIED
++ printf '\nTASK12_VERIFIED\n'

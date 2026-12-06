@@ -1,0 +1,64 @@
+{
+  "url": "https://hub.lab.example.com:18444/ui/",
+  "title": "Automation Hub",
+  "body": "admin\nAutomation Hub\n集合\n执行环境\n任务管理\n文档\n用户访问\n按仓库过滤\n已发布\n集合\n还没有集合\n上传后会出现集合",
+  "links": [
+    {
+      "text": "",
+      "href": "https://hub.lab.example.com:18444/ui/repo/published"
+    },
+    {
+      "text": "集合",
+      "href": "https://hub.lab.example.com:18444/ui/repo/published"
+    },
+    {
+      "text": "命名空间",
+      "href": "https://hub.lab.example.com:18444/ui/namespaces"
+    },
+    {
+      "text": "仓库管理",
+      "href": "https://hub.lab.example.com:18444/ui/repositories"
+    },
+    {
+      "text": "API 令牌管理",
+      "href": "https://hub.lab.example.com:18444/ui/token"
+    },
+    {
+      "text": "批准",
+      "href": "https://hub.lab.example.com:18444/ui/approval-dashboard"
+    },
+    {
+      "text": "执行环境",
+      "href": "https://hub.lab.example.com:18444/ui/containers"
+    },
+    {
+      "text": "远程 Registry",
+      "href": "https://hub.lab.example.com:18444/ui/registries"
+    },
+    {
+      "text": "任务管理",
+      "href": "https://hub.lab.example.com:18444/ui/tasks"
+    },
+    {
+      "text": "文档",
+      "href": "https://access.redhat.com/documentation/en-us/red_hat_ansible_automation_platform/"
+    },
+    {
+      "text": "用户",
+      "href": "https://hub.lab.example.com:18444/ui/users"
+    },
+    {
+      "text": "组",
+      "href": "https://hub.lab.example.com:18444/ui/group-list"
+    }
+  ],
+  "buttons": [
+    "",
+    "",
+    "admin",
+    "集合",
+    "执行环境",
+    "用户访问",
+    "已发布"
+  ]
+}

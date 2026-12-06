@@ -1,0 +1,8 @@
+{
+  "url": "https://controller.lab.example.com:18445/#/projects",
+  "projects": [
+    "\t\n\tDO374 copy file project\t\nSuccessful\n\tGit\tRefresh for revision\t",
+    "\t\n\tDO374 user project\t\nSuccessful\n\tGit\tRefresh for revision\t"
+  ]
+}
+TASK14_TWO_PROJECTS_CREATED_AND_SYNCED

@@ -1,0 +1,188 @@
+{
+  "url": "https://controller.lab.example.com:18445/#/execution_environments/add",
+  "title": "Ansible Automation Platform | Execution Environments",
+  "body": "0\nadmin\nViews\nDashboard\nJobs\nSchedules\nActivity Stream\nWorkflow Approvals\nResources\nTemplates\nCredentials\nProjects\nInventories\nHosts\nAccess\nOrganizations\nUsers\nTeams\nAdministration\nCredential Types\nNotifications\nManagement Jobs\nInstance Groups\nInstances\nApplications\nExecution Environments\nTopology View\nSettings\nExecution Environments\nCreate new execution environment\nName *\nImage * \nPull\n---------\nAlways pull container before running.\nOnly pull the image if not present before running.\nNever pull container before running.\nDescription\nOrganization\nLeave this field blank to make the execution environment globally available.\nRegistry credential \nSave\nCancel",
+  "links": [
+    {
+      "text": "",
+      "href": "https://controller.lab.example.com:18445/"
+    },
+    {
+      "text": "0",
+      "href": "https://controller.lab.example.com:18445/#/workflow_approvals?workflow_approvals.status=pending"
+    },
+    {
+      "text": "Dashboard",
+      "href": "https://controller.lab.example.com:18445/#/home"
+    },
+    {
+      "text": "Jobs",
+      "href": "https://controller.lab.example.com:18445/#/jobs"
+    },
+    {
+      "text": "Schedules",
+      "href": "https://controller.lab.example.com:18445/#/schedules"
+    },
+    {
+      "text": "Activity Stream",
+      "href": "https://controller.lab.example.com:18445/#/activity_stream"
+    },
+    {
+      "text": "Workflow Approvals",
+      "href": "https://controller.lab.example.com:18445/#/workflow_approvals"
+    },
+    {
+      "text": "Templates",
+      "href": "https://controller.lab.example.com:18445/#/templates"
+    },
+    {
+      "text": "Credentials",
+      "href": "https://controller.lab.example.com:18445/#/credentials"
+    },
+    {
+      "text": "Projects",
+      "href": "https://controller.lab.example.com:18445/#/projects"
+    },
+    {
+      "text": "Inventories",
+      "href": "https://controller.lab.example.com:18445/#/inventories"
+    },
+    {
+      "text": "Hosts",
+      "href": "https://controller.lab.example.com:18445/#/hosts"
+    },
+    {
+      "text": "Organizations",
+      "href": "https://controller.lab.example.com:18445/#/organizations"
+    },
+    {
+      "text": "Users",
+      "href": "https://controller.lab.example.com:18445/#/users"
+    },
+    {
+      "text": "Teams",
+      "href": "https://controller.lab.example.com:18445/#/teams"
+    },
+    {
+      "text": "Credential Types",
+      "href": "https://controller.lab.example.com:18445/#/credential_types"
+    },
+    {
+      "text": "Notifications",
+      "href": "https://controller.lab.example.com:18445/#/notification_templates"
+    },
+    {
+      "text": "Management Jobs",
+      "href": "https://controller.lab.example.com:18445/#/management_jobs"
+    },
+    {
+      "text": "Instance Groups",
+      "href": "https://controller.lab.example.com:18445/#/instance_groups"
+    },
+    {
+      "text": "Instances",
+      "href": "https://controller.lab.example.com:18445/#/instances"
+    },
+    {
+      "text": "Applications",
+      "href": "https://controller.lab.example.com:18445/#/applications"
+    },
+    {
+      "text": "Execution Environments",
+      "href": "https://controller.lab.example.com:18445/#/execution_environments"
+    },
+    {
+      "text": "Topology View",
+      "href": "https://controller.lab.example.com:18445/#/topology_view"
+    },
+    {
+      "text": "Settings",
+      "href": "https://controller.lab.example.com:18445/#/settings"
+    },
+    {
+      "text": "Execution Environments",
+      "href": "https://controller.lab.example.com:18445/#/execution_environments"
+    },
+    {
+      "text": "",
+      "href": "https://controller.lab.example.com:18445/#/activity_stream?type=execution_environment"
+    }
+  ],
+  "buttons": [
+    "",
+    "",
+    "admin",
+    "Views",
+    "Resources",
+    "Access",
+    "Administration",
+    "",
+    "",
+    "",
+    "",
+    "Save",
+    "Cancel"
+  ],
+  "inputs": [
+    {
+      "id": "execution-environment-name",
+      "name": "name",
+      "type": "text",
+      "placeholder": "",
+      "value": ""
+    },
+    {
+      "id": "execution-environment-image",
+      "name": "image",
+      "type": "text",
+      "placeholder": "",
+      "value": ""
+    },
+    {
+      "id": "execution-environment-description",
+      "name": "description",
+      "type": "text",
+      "placeholder": "",
+      "value": ""
+    },
+    {
+      "id": "organization",
+      "name": "",
+      "type": "text",
+      "placeholder": "",
+      "value": ""
+    },
+    {
+      "id": "credential",
+      "name": "",
+      "type": "text",
+      "placeholder": "",
+      "value": ""
+    }
+  ],
+  "selects": [
+    {
+      "id": "container-pull-options",
+      "name": "",
+      "options": [
+        {
+          "text": "---------",
+          "value": ""
+        },
+        {
+          "text": "Always pull container before running.",
+          "value": "always"
+        },
+        {
+          "text": "Only pull the image if not present before running.",
+          "value": "missing"
+        },
+        {
+          "text": "Never pull container before running.",
+          "value": "never"
+        }
+      ]
+    }
+  ],
+  "textareas": []
+}

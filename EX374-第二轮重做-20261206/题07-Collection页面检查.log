@@ -1,0 +1,128 @@
+{
+  "url": "https://hub.lab.example.com:18444/ui/repo/rh-certified/redhat/rhel_system_roles",
+  "title": "Automation Hub",
+  "body": "admin\nAutomation Hub\nCollections\nExecution Environments\nTask Management\nDocumentation\nUser Access\nFilter by repository\nRed Hat Certified\nNamespaces\nredhat\nrhel_system_roles\nrhel_system_roles\nVersion\n1.20.0 updated 4 years ago (latest)\nLast updated 4 years ago\nInstall\nDocumentation\nContents\nImport log\nDependencies\nDocs site\nWebsite\nIssue tracker\nRepo\nInstall\nRed Hat Enterprise Linux System Roles Ansible Collection\nnetworking\nsecurity\nlinux\ninfrastructure\nsystem\ncollection\nmonitoring\nstorage\nLicense\nGPL-2.0-or-laterGPL-3.0-onlyGPL-3.0-or-laterLGPL-3.0-onlyMITBSD-3-Clause\nInstallation\nNote: Installing collections with ansible-galaxy is only supported in ansible 2.9+\nDownload tarball\nRequires Ansible\n>=2.9\nRed Hat Enterprise Linux System Roles Ansible Collection\n\nRed Hat Enterprise Linux System Roles is a set of roles for managing Red Hat Enterprise Linux system components.\n\nDependencies\n\nIf installing from RPM, the dependencies will be installed with the package. Otherwise, the dependencies are listed in requirements.txt and/or bindep.txt.\n\nInstallation\n\nThere are currently two ways to use the Red Hat Enterprise Linux System Roles Collection in your setup.\n\nInstallation from Automation Hub\n\nYou can install the collection from Automation Hub by running:\n\nansible-galaxy collection install redhat.rhel_system_roles\n\n\nAfter the installation, the roles are available as redhat.rhel_system_roles.<role_name>.\n\nPlease see the Using Ansible collections documentation for further details.\n\nInstallation via RPM\n\nYou can install the collection with the software package management tool dnf by running:\n\ndnf install rhel-system-roles\n\nDocumentation\n\nThe official RHEL System Roles documentation can be found in the Product Documentation section of the Red Hat Customer Portal.\n\nSupport\nSupported Ansible Versions\n\nThe supported Ansible versions are aligned with currently maintained Ansible versions that support Collections (Ansible 2.9 and later). You can find the list of maintained Ansible versions here.\n\nModules and Plugins\n\nThe modules and other plugins in this collection are private, used only internally to the collection, unless otherwise noted.\n\nSupported Roles\npostfix\nselinux\ntimesync\nkdump\nnetwork\nstorage\nmetrics\ntlog\nkernel_settings\nlogging\nnbde_server\nnbde_client\ncertificate\ncrypto_policies\nsshd\nha_cluster\nvpn\nfirewall\ncockpit\nPrivate Roles\nprivate_metrics_subrole_spark\nprivate_metrics_subrole_repository\nprivate_metrics_subrole_redis\nprivate_metrics_subrole_postfix\nprivate_metrics_subrole_pcp\nprivate_metrics_subrole_mssql\nprivate_metrics_subrole_grafana\nprivate_metrics_subrole_elasticsearch\nprivate_metrics_subrole_bpftrace\nprivate_logging_subrole_rsyslog\nGo to documentation",
+  "links": [
+    {
+      "text": "",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified"
+    },
+    {
+      "text": "Collections",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified"
+    },
+    {
+      "text": "Namespaces",
+      "href": "https://hub.lab.example.com:18444/ui/namespaces"
+    },
+    {
+      "text": "Repository Management",
+      "href": "https://hub.lab.example.com:18444/ui/repositories"
+    },
+    {
+      "text": "API token management",
+      "href": "https://hub.lab.example.com:18444/ui/token"
+    },
+    {
+      "text": "Approval",
+      "href": "https://hub.lab.example.com:18444/ui/approval-dashboard"
+    },
+    {
+      "text": "Execution Environments",
+      "href": "https://hub.lab.example.com:18444/ui/containers"
+    },
+    {
+      "text": "Remote Registries",
+      "href": "https://hub.lab.example.com:18444/ui/registries"
+    },
+    {
+      "text": "Task Management",
+      "href": "https://hub.lab.example.com:18444/ui/tasks"
+    },
+    {
+      "text": "Documentation",
+      "href": "https://access.redhat.com/documentation/en-us/red_hat_ansible_automation_platform/"
+    },
+    {
+      "text": "Users",
+      "href": "https://hub.lab.example.com:18444/ui/users"
+    },
+    {
+      "text": "Groups",
+      "href": "https://hub.lab.example.com:18444/ui/group-list"
+    },
+    {
+      "text": "Namespaces",
+      "href": "https://hub.lab.example.com:18444/ui/namespaces"
+    },
+    {
+      "text": "redhat",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified/redhat"
+    },
+    {
+      "text": "Install",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified/redhat/rhel_system_roles"
+    },
+    {
+      "text": "Documentation",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified/redhat/rhel_system_roles/docs"
+    },
+    {
+      "text": "Contents",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified/redhat/rhel_system_roles/content"
+    },
+    {
+      "text": "Import log",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified/redhat/rhel_system_roles/import-log"
+    },
+    {
+      "text": "Dependencies",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified/redhat/rhel_system_roles/dependencies"
+    },
+    {
+      "text": "Docs site",
+      "href": "https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/administration_and_configuration_tasks_using_system_roles_in_rhel"
+    },
+    {
+      "text": "Website",
+      "href": "https://access.redhat.com/articles/3050101"
+    },
+    {
+      "text": "Issue tracker",
+      "href": "https://bugzilla.redhat.com/enter_bug.cgi?product=Red%20Hat%20Enterprise%20Linux%208&component=rhel-system-roles"
+    },
+    {
+      "text": "Repo",
+      "href": "https://linux-system-roles.github.io/"
+    },
+    {
+      "text": "Using Ansible collections documentation",
+      "href": "https://docs.ansible.com/ansible/devel/user_guide/collections_using.html"
+    },
+    {
+      "text": "Product Documentation section of the Red Hat Customer Portal",
+      "href": "https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/administration_and_configuration_tasks_using_system_roles_in_rhel/index"
+    },
+    {
+      "text": "here",
+      "href": "https://docs.ansible.com/ansible/latest/reference_appendices/release_and_maintenance.html#release-status"
+    },
+    {
+      "text": "Go to documentation",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified/redhat/rhel_system_roles/docs"
+    }
+  ],
+  "buttons": [
+    "",
+    "",
+    "admin",
+    "Collections",
+    "Execution Environments",
+    "User Access",
+    "Red Hat Certified",
+    "",
+    "1.20.0 updated 4 years ago (latest)",
+    "",
+    "Download tarball"
+  ]
+}

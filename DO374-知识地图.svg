@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" width="100%" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#065f46"/><stop offset="1" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="skill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e40af"/><stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="adv" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b21b6"/><stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <style>
+      .t{font-size:15px;fill:#1f2937;font-weight:600}
+      .s{font-size:11px;fill:#6b7280}
+      .h{font-size:13px;fill:#fff;font-weight:700}
+      .box{rx:10;ry:10;stroke-width:1.5}
+      .ln{fill:none;stroke:#d1d5db;stroke-width:2}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="680" fill="#f9fafb" rx="14"/>
+
+  <!-- 标题 -->
+  <text x="480" y="42" text-anchor="middle" font-size="26" font-weight="800" fill="#111827">DO374 · Ansible 自动化平台知识地图</text>
+  <text x="480" y="66" text-anchor="middle" class="s">变量 / 特权提升 / RHAAP / 执行环境 / 控制器 — 完整知识脉络</text>
+
+  <!-- 中心 -->
+  <ellipse cx="480" cy="130" rx="110" ry="34" fill="url(#core)"/>
+  <text x="480" y="137" text-anchor="middle" class="h" font-size="17">DO374 核心</text>
+
+  <!-- 连线 中心→三列 -->
+  <path class="ln" d="M480 164 C480 195 165 175 165 218"/>
+  <path class="ln" d="M480 164 L480 218"/>
+  <path class="ln" d="M480 164 C480 195 795 175 795 218"/>
+
+  <!-- 列标题 -->
+  <rect x="55" y="218" width="220" height="36" rx="8" fill="url(#base)"/>
+  <text x="165" y="241" text-anchor="middle" class="h">① 基础概念</text>
+  <rect x="370" y="218" width="220" height="36" rx="8" fill="url(#skill)"/>
+  <text x="480" y="241" text-anchor="middle" class="h">② 核心技能</text>
+  <rect x="685" y="218" width="220" height="36" rx="8" fill="url(#adv)"/>
+  <text x="795" y="241" text-anchor="middle" class="h">③ 进阶应用</text>
+
+  <!-- 基础概念 节点 -->
+  <g>
+    <rect class="box" x="55" y="272" width="220" height="58" fill="#ecfdf5" stroke="#10b981"/>
+    <text x="165" y="296" text-anchor="middle" class="t">RHAAP 组件</text>
+    <text x="165" y="316" text-anchor="middle" class="s">Core / 集合 / navigator / EE / 控制器 / Hub</text>
+
+    <rect class="box" x="55" y="342" width="220" height="58" fill="#ecfdf5" stroke="#10b981"/>
+    <text x="165" y="366" text-anchor="middle" class="t">Git 与 IaC</text>
+    <text x="165" y="386" text-anchor="middle" class="s">三区模型 / clone→add→commit→push</text>
+
+    <rect class="box" x="55" y="412" width="220" height="58" fill="#ecfdf5" stroke="#10b981"/>
+    <text x="165" y="436" text-anchor="middle" class="t">最佳实践</text>
+    <text x="165" y="456" text-anchor="middle" class="s">命名 / 注释 / 缩进 / YAML 原生</text>
+
+    <rect class="box" x="55" y="482" width="220" height="58" fill="#ecfdf5" stroke="#10b981"/>
+    <text x="165" y="506" text-anchor="middle" class="t">主机清单</text>
+    <text x="165" y="526" text-anchor="middle" class="s">静态 ini/yaml / 动态脚本 --list --host</text>
+  </g>
+
+  <!-- 核心技能 节点 -->
+  <g>
+    <rect class="box" x="370" y="272" width="220" height="58" fill="#eff6ff" stroke="#3b82f6"/>
+    <text x="480" y="296" text-anchor="middle" class="t">变量优先级</text>
+    <text x="480" y="316" text-anchor="middle" class="s">defaults → group → host → play → -e</text>
+
+    <rect class="box" x="370" y="342" width="220" height="58" fill="#eff6ff" stroke="#3b82f6"/>
+    <text x="480" y="366" text-anchor="middle" class="t">特权提升</text>
+    <text x="480" y="386" text-anchor="middle" class="s">cfg / play / task / block / role</text>
+
+    <rect class="box" x="370" y="412" width="220" height="58" fill="#eff6ff" stroke="#3b82f6"/>
+    <text x="480" y="436" text-anchor="middle" class="t">任务执行顺序</text>
+    <text x="480" y="456" text-anchor="middle" class="s">pre → roles → tasks → post → handlers</text>
+
+    <rect class="box" x="370" y="482" width="220" height="58" fill="#eff6ff" stroke="#3b82f6"/>
+    <text x="480" y="506" text-anchor="middle" class="t">Playbook 标签</text>
+    <text x="480" y="526" text-anchor="middle" class="s">--tags / always / never / flush_handlers</text>
+  </g>
+
+  <!-- 进阶应用 节点 -->
+  <g>
+    <rect class="box" x="685" y="272" width="220" height="58" fill="#f5f3ff" stroke="#8b5cf6"/>
+    <text x="795" y="296" text-anchor="middle" class="t">内容集合</text>
+    <text x="795" y="316" text-anchor="middle" class="s">init / build / publish / galaxy.yml</text>
+
+    <rect class="box" x="685" y="342" width="220" height="58" fill="#f5f3ff" stroke="#8b5cf6"/>
+    <text x="795" y="366" text-anchor="middle" class="t">执行环境 EE</text>
+    <text x="795" y="386" text-anchor="middle" class="s">ansible-builder create → podman build</text>
+
+    <rect class="box" x="685" y="412" width="220" height="58" fill="#f5f3ff" stroke="#8b5cf6"/>
+    <text x="795" y="436" text-anchor="middle" class="t">性能优化</text>
+    <text x="795" y="456" text-anchor="middle" class="s">gathering / forks / 列表 / 回调插件</text>
+
+    <rect class="box" x="685" y="482" width="220" height="58" fill="#f5f3ff" stroke="#8b5cf6"/>
+    <text x="795" y="506" text-anchor="middle" class="t">滚动更新</text>
+    <text x="795" y="526" text-anchor="middle" class="s">serial / max_fail / run_once / batch</text>
+  </g>
+
+  <!-- 底部条 -->
+  <rect x="55" y="568" width="850" height="54" rx="10" fill="#fff" stroke="#e5e7eb"/>
+  <text x="480" y="591" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">考试链路</text>
+  <text x="480" y="611" text-anchor="middle" class="s">Git 项目 → 剧本/集合 → 构建 EE → 上传 Hub → Controller 项目/清单/EE → 作业模板</text>
+
+  <text x="480" y="655" text-anchor="middle" class="s">详见 [[DO374-知识地图]] · [[DO374-考试总索引]]</text>
+</svg>

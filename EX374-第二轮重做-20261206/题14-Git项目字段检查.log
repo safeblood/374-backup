@@ -1,0 +1,260 @@
+{
+  "url": "https://controller.lab.example.com:18445/#/projects/add",
+  "title": "Ansible Automation Platform | Projects",
+  "body": "0\nadmin\nViews\nDashboard\nJobs\nSchedules\nActivity Stream\nWorkflow Approvals\nResources\nTemplates\nCredentials\nProjects\nInventories\nHosts\nAccess\nOrganizations\nUsers\nTeams\nAdministration\nCredential Types\nNotifications\nManagement Jobs\nInstance Groups\nInstances\nApplications\nExecution Environments\nTopology View\nSettings\nProjects\nCreate New Project\nName *\nDescription\nOrganization *\nExecution Environment \nSource Control Type *\nChoose a Source Control Type\nManual\nGit\nSubversion\nRed Hat Insights\nRemote Archive\nType Details\nSource Control URL * \nSource Control Branch/Tag/Commit \nSource Control Refspec \nSource Control Credential\nOptions\nClean\u00a0\nDelete\u00a0\nTrack submodules\u00a0\nUpdate Revision on Launch\u00a0\nAllow Branch Override\u00a0\nSave\nCancel",
+  "links": [
+    {
+      "text": "",
+      "href": "https://controller.lab.example.com:18445/"
+    },
+    {
+      "text": "0",
+      "href": "https://controller.lab.example.com:18445/#/workflow_approvals?workflow_approvals.status=pending"
+    },
+    {
+      "text": "Dashboard",
+      "href": "https://controller.lab.example.com:18445/#/home"
+    },
+    {
+      "text": "Jobs",
+      "href": "https://controller.lab.example.com:18445/#/jobs"
+    },
+    {
+      "text": "Schedules",
+      "href": "https://controller.lab.example.com:18445/#/schedules"
+    },
+    {
+      "text": "Activity Stream",
+      "href": "https://controller.lab.example.com:18445/#/activity_stream"
+    },
+    {
+      "text": "Workflow Approvals",
+      "href": "https://controller.lab.example.com:18445/#/workflow_approvals"
+    },
+    {
+      "text": "Templates",
+      "href": "https://controller.lab.example.com:18445/#/templates"
+    },
+    {
+      "text": "Credentials",
+      "href": "https://controller.lab.example.com:18445/#/credentials"
+    },
+    {
+      "text": "Projects",
+      "href": "https://controller.lab.example.com:18445/#/projects"
+    },
+    {
+      "text": "Inventories",
+      "href": "https://controller.lab.example.com:18445/#/inventories"
+    },
+    {
+      "text": "Hosts",
+      "href": "https://controller.lab.example.com:18445/#/hosts"
+    },
+    {
+      "text": "Organizations",
+      "href": "https://controller.lab.example.com:18445/#/organizations"
+    },
+    {
+      "text": "Users",
+      "href": "https://controller.lab.example.com:18445/#/users"
+    },
+    {
+      "text": "Teams",
+      "href": "https://controller.lab.example.com:18445/#/teams"
+    },
+    {
+      "text": "Credential Types",
+      "href": "https://controller.lab.example.com:18445/#/credential_types"
+    },
+    {
+      "text": "Notifications",
+      "href": "https://controller.lab.example.com:18445/#/notification_templates"
+    },
+    {
+      "text": "Management Jobs",
+      "href": "https://controller.lab.example.com:18445/#/management_jobs"
+    },
+    {
+      "text": "Instance Groups",
+      "href": "https://controller.lab.example.com:18445/#/instance_groups"
+    },
+    {
+      "text": "Instances",
+      "href": "https://controller.lab.example.com:18445/#/instances"
+    },
+    {
+      "text": "Applications",
+      "href": "https://controller.lab.example.com:18445/#/applications"
+    },
+    {
+      "text": "Execution Environments",
+      "href": "https://controller.lab.example.com:18445/#/execution_environments"
+    },
+    {
+      "text": "Topology View",
+      "href": "https://controller.lab.example.com:18445/#/topology_view"
+    },
+    {
+      "text": "Settings",
+      "href": "https://controller.lab.example.com:18445/#/settings"
+    },
+    {
+      "text": "Projects",
+      "href": "https://controller.lab.example.com:18445/#/projects"
+    },
+    {
+      "text": "",
+      "href": "https://controller.lab.example.com:18445/#/activity_stream?type=project"
+    }
+  ],
+  "buttons": [
+    "",
+    "",
+    "admin",
+    "Views",
+    "Resources",
+    "Access",
+    "Administration",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Save",
+    "Cancel"
+  ],
+  "inputs": [
+    {
+      "id": "project-name",
+      "name": "name",
+      "type": "text",
+      "placeholder": "",
+      "value": ""
+    },
+    {
+      "id": "project-description",
+      "name": "description",
+      "type": "text",
+      "placeholder": "",
+      "value": ""
+    },
+    {
+      "id": "organization",
+      "name": "",
+      "type": "text",
+      "placeholder": "",
+      "value": "Default"
+    },
+    {
+      "id": "execution-environments",
+      "name": "",
+      "type": "text",
+      "placeholder": "",
+      "value": ""
+    },
+    {
+      "id": "project-scm-url",
+      "name": "scm_url",
+      "type": "text",
+      "placeholder": "",
+      "value": ""
+    },
+    {
+      "id": "project-scm-branch",
+      "name": "scm_branch",
+      "type": "text",
+      "placeholder": "",
+      "value": ""
+    },
+    {
+      "id": "project-scm-refspec",
+      "name": "scm_refspec",
+      "type": "text",
+      "placeholder": "",
+      "value": ""
+    },
+    {
+      "id": "credential",
+      "name": "",
+      "type": "text",
+      "placeholder": "",
+      "value": ""
+    },
+    {
+      "id": "option-scm-clean",
+      "name": "scm_clean",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "false"
+    },
+    {
+      "id": "option-scm-delete-on-update",
+      "name": "scm_delete_on_update",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "false"
+    },
+    {
+      "id": "option-scm-track-submodules",
+      "name": "scm_track_submodules",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "false"
+    },
+    {
+      "id": "option-scm-update-on-launch",
+      "name": "scm_update_on_launch",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "false"
+    },
+    {
+      "id": "option-allow-override",
+      "name": "allow_override",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "false"
+    }
+  ],
+  "selects": [
+    {
+      "id": "scm_type",
+      "name": "scm_type",
+      "options": [
+        {
+          "text": "Choose a Source Control Type",
+          "value": ""
+        },
+        {
+          "text": "Manual",
+          "value": "manual"
+        },
+        {
+          "text": "Git",
+          "value": "git"
+        },
+        {
+          "text": "Subversion",
+          "value": "svn"
+        },
+        {
+          "text": "Red Hat Insights",
+          "value": "insights"
+        },
+        {
+          "text": "Remote Archive",
+          "value": "archive"
+        }
+      ]
+    }
+  ],
+  "textareas": []
+}

@@ -1,0 +1,81 @@
+[
+  {
+    "url": "https://controller.lab.example.com:18445/#/inventories/inventory/2/hosts",
+    "body": "0\nadmin\nViews\nDashboard\nJobs\nSchedules\nActivity Stream\nWorkflow Approvals\nResources\nTemplates\nCredentials\nProjects\nInventories\nHosts\nAccess\nOrganizations\nUsers\nTeams\nAdministration\nCredential Types\nNotifications\nManagement Jobs\nInstance Groups\nInstances\nApplications\nExecution Environments\nTopology View\nSettings\nInventories\nDO374 static inventory\nHosts\nBack to Inventories\nDetails\nAccess\nGroups\nHosts\nSources\nJobs\nJob Templates\nName\nAdd\nRun Command\nDelete\nNo Hosts Found\nPlease add Hosts to populate this list",
+    "buttons": [
+      "",
+      "",
+      "admin",
+      "Views",
+      "Resources",
+      "Access",
+      "Administration",
+      "Back to Inventories",
+      "Details",
+      "Access",
+      "Groups",
+      "Hosts",
+      "Sources",
+      "Jobs",
+      "Job Templates",
+      "Name",
+      "",
+      "Run Command",
+      "Delete"
+    ],
+    "inputs": [
+      {
+        "id": "select-all",
+        "name": "",
+        "type": "checkbox",
+        "value": "on"
+      },
+      {
+        "id": "",
+        "name": "",
+        "type": "search",
+        "value": ""
+      }
+    ]
+  },
+  {
+    "url": "https://controller.lab.example.com:18445/#/hosts/add",
+    "body": "0\nadmin\nViews\nDashboard\nJobs\nSchedules\nActivity Stream\nWorkflow Approvals\nResources\nTemplates\nCredentials\nProjects\nInventories\nHosts\nAccess\nOrganizations\nUsers\nTeams\nAdministration\nCredential Types\nNotifications\nManagement Jobs\nInstance Groups\nInstances\nApplications\nExecution Environments\nTopology View\nSettings\nHosts\nCreate New Host\nName *\nDescription\nInventory * \nVariables\nYAML\nJSON\n1\n2\n---\nPress Enter to edit. Press ESC to stop editing.\nSave\nCancel",
+    "buttons": [
+      "",
+      "",
+      "admin",
+      "Views",
+      "Resources",
+      "Access",
+      "Administration",
+      "",
+      "",
+      "YAML",
+      "JSON",
+      "",
+      "Save",
+      "Cancel"
+    ],
+    "inputs": [
+      {
+        "id": "host-name",
+        "name": "name",
+        "type": "text",
+        "value": ""
+      },
+      {
+        "id": "host-description",
+        "name": "description",
+        "type": "text",
+        "value": ""
+      },
+      {
+        "id": "inventory-lookup",
+        "name": "",
+        "type": "text",
+        "value": ""
+      }
+    ]
+  }
+]

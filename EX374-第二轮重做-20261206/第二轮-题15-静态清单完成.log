@@ -1,0 +1,8 @@
+{
+  "serverb_url": "https://controller.lab.example.com:18445/#/inventories/inventory/2/hosts/2/details",
+  "testing_url": "https://controller.lab.example.com:18445/#/inventories/inventory/2/groups/2/details",
+  "servera_url": "https://controller.lab.example.com:18445/#/inventories/inventory/2/hosts/3/details",
+  "groups": "development, testing",
+  "hosts": "servera.lab.example.com, serverb.lab.example.com"
+}
+TASK15_STATIC_GROUPS_AND_HOSTS_VERIFIED

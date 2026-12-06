@@ -1,0 +1,158 @@
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /home/kiosk/create_users/.git/
+[master (root-commit) 8386b94] 1
+ 4 files changed, 52 insertions(+)
+ create mode 100644 ansible.cfg
+ create mode 100644 create_users.yml
+ create mode 100644 inventory
+ create mode 100644 user_list.yml
+To https://git.lab.example.com/student/create_users.git
+ * [new branch]      master -> master
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /home/kiosk/httpd_alias/.git/
+[master (root-commit) 96db76a] 1
+ 4 files changed, 30 insertions(+)
+ create mode 100644 alias.conf
+ create mode 100644 ansible.cfg
+ create mode 100644 install_httpd_alias.yml
+ create mode 100644 inventory
+To https://git.lab.example.com/student/httpd_alias.git
+ * [new branch]      master -> master
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /home/kiosk/manage_content/.git/
+[master (root-commit) 1d39301] 1
+ 3 files changed, 19 insertions(+)
+ create mode 100644 ansible.cfg
+ create mode 100644 inventory
+ create mode 100644 manage_content.yml
+To https://git.lab.example.com/student/manage_content.git
+ * [new branch]      master -> master
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /home/kiosk/tune_ansible/.git/
+[master (root-commit) 1eac871] 1
+ 2 files changed, 15 insertions(+)
+ create mode 100644 ansible.cfg
+ create mode 100644 inventory
+To https://git.lab.example.com/student/tune_ansible.git
+ * [new branch]      master -> master
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /home/kiosk/create_users_complex/.git/
+[master (root-commit) 7c86898] 1
+ 3 files changed, 32 insertions(+)
+ create mode 100644 ansible.cfg
+ create mode 100644 inventory
+ create mode 100644 user_information.yml
+To https://git.lab.example.com/student/create_users_complex.git
+ * [new branch]      master -> master
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /home/kiosk/custom_collection/.git/
+[master (root-commit) 9650b0c] 1
+ 2 files changed, 11 insertions(+)
+ create mode 100644 tasks_main.yml
+ create mode 100644 users.conf
+To https://git.lab.example.com/student/custom_collection.git
+ * [new branch]      master -> master
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /home/kiosk/dynamic_inventory/.git/
+[master (root-commit) f591bdc] 1
+ 2 files changed, 52 insertions(+)
+ create mode 100644 ansible.cfg
+ create mode 100644 ldap-freeipa.py
+To https://git.lab.example.com/student/dynamic_inventory.git
+ * [new branch]      master -> master
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /home/kiosk/master_playbook/.git/
+[master (root-commit) ef3a1ba] 1
+ 2 files changed, 52 insertions(+)
+ create mode 100644 ansible.cfg
+ create mode 100644 inventory.py
+To https://git.lab.example.com/student/master_playbook.git
+ * [new branch]      master -> master
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /home/kiosk/master_user/.git/
+[master (root-commit) 73f1bf9] 1
+ 1 file changed, 11 insertions(+)
+ create mode 100644 ansible.cfg
+To https://git.lab.example.com/student/master_user.git
+ * [new branch]      master -> master

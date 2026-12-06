@@ -1,0 +1,619 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+
+===== TASK 1: Configure Git =====
++ printf '\n===== TASK 1: Configure Git =====\n'
++ cd /home/student
++ git --version
+git version 2.31.1
++ git config --global user.name student
++ git config --global user.email student@lab.example.com
++ git config --global push.default simple
++ git config --global --list
+user.name=student
+user.email=student@lab.example.com
+push.default=simple
+http.sslverify=false
+credential.https://git.lab.example.com.username=student
+credential.helper=cache --timeout=7200
+
+===== TASK 2: create_users =====
++ printf '\n===== TASK 2: create_users =====\n'
++ rm -rf /home/student/create_users
++ git clone https://git.lab.example.com/student/create_users.git
+Cloning into 'create_users'...
++ cd /home/student/create_users
++ cat
++ cat
++ ansible-navigator run -m stdout create_users.yml
+Trying to pull registry.redhat.io/ansible-automation-platform-22/ee-supported-rhel8:latest...
+Error: initializing source docker://registry.redhat.io/ansible-automation-platform-22/ee-supported-rhel8:latest: pinging container registry registry.redhat.io: Get "https://registry.redhat.io/v2/": dial tcp: i/o timeout
+--------------------------------------------------------------------------------------------------------------
+Execution environment image and pull policy overview
+--------------------------------------------------------------------------------------------------------------
+Execution environment image name:     registry.redhat.io/ansible-automation-platform-22/ee-supported-rhel8:latest
+Execution environment image tag:      latest
+Execution environment pull arguments: None
+Execution environment pull policy:    tag
+Execution environment pull needed:    True
+--------------------------------------------------------------------------------------------------------------
+Updating the execution environment
+--------------------------------------------------------------------------------------------------------------
+Running the command: podman pull registry.redhat.io/ansible-automation-platform-22/ee-supported-rhel8:latest
+[31m  Error: Execution environment pull failed[0m
+[36m   Hint: Check the execution environment image name, connectivity to and[0m
+[36m         permissions for the registry, and try again[0m
+
+===== RERUN AFTER LOCAL EXECUTION ENVIRONMENT CONFIGURATION =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+
+===== TASK 1: Configure Git =====
++ printf '\n===== TASK 1: Configure Git =====\n'
++ cd /home/student
++ git --version
+git version 2.31.1
++ git config --global user.name student
++ git config --global user.email student@lab.example.com
++ git config --global push.default simple
++ git config --global --list
+user.name=student
+user.email=student@lab.example.com
+push.default=simple
+http.sslverify=false
+credential.https://git.lab.example.com.username=student
+credential.helper=cache --timeout=7200
+
+===== TASK 2: create_users =====
++ printf '\n===== TASK 2: create_users =====\n'
++ cat
++ podman images
+REPOSITORY  TAG         IMAGE ID    CREATED     SIZE
++ rm -rf /home/student/create_users
++ git clone https://git.lab.example.com/student/create_users.git
+Cloning into 'create_users'...
++ cd /home/student/create_users
++ cat
++ cat
++ ansible-navigator run -m stdout create_users.yml
+Trying to pull hub.lab.example.com/ee-supported-rhel8:latest...
+Getting image source signatures
+Copying blob sha256:431069e2d54db1fae1fe2e8710860397e5cd0ee1c43472d585cea290d3a4b76b
+Copying blob sha256:431069e2d54db1fae1fe2e8710860397e5cd0ee1c43472d585cea290d3a4b76b
+Copying blob sha256:ac278321f2bde988e26da5de433456e91f18fce7f8338f377c6ebdf7e53d1850
+Copying blob sha256:afea8ac1fb6f95f5795813b017af99133b19d711275ebf628df3a30f873183e4
+Copying blob sha256:85461b6812d95df1e548f21e4042e79ef82e02cca070f618c7143088290fb67e
+Copying blob sha256:1e8637dd83cbb55abf8c38b97796f14fe623c0bb4f08c6547f490eff4b31eefb
+Copying blob sha256:ac278321f2bde988e26da5de433456e91f18fce7f8338f377c6ebdf7e53d1850
+Copying blob sha256:afea8ac1fb6f95f5795813b017af99133b19d711275ebf628df3a30f873183e4
+Copying blob sha256:85461b6812d95df1e548f21e4042e79ef82e02cca070f618c7143088290fb67e
+Copying blob sha256:1e8637dd83cbb55abf8c38b97796f14fe623c0bb4f08c6547f490eff4b31eefb
+Error: writing blob: storing blob to file "/var/tmp/storage2794508007/1": happened during read: unexpected EOF
+[31m  Error: Execution environment pull failed[0m
+[36m   Hint: Check the execution environment image name, connectivity to and[0m
+[36m         permissions for the registry, and try again[0m
+--------------------------------------------------------------------------------
+Execution environment image and pull policy overview
+--------------------------------------------------------------------------------
+Execution environment image name:     hub.lab.example.com/ee-supported-rhel8:latest
+Execution environment image tag:      latest
+Execution environment pull arguments: None
+Execution environment pull policy:    missing
+Execution environment pull needed:    True
+--------------------------------------------------------------------------------
+Updating the execution environment
+--------------------------------------------------------------------------------
+Running the command: podman pull hub.lab.example.com/ee-supported-rhel8:latest
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+PULL_ATTEMPT=1
+Trying to pull hub.lab.example.com/ee-supported-rhel8:latest...
+Getting image source signatures
+Copying blob sha256:afea8ac1fb6f95f5795813b017af99133b19d711275ebf628df3a30f873183e4
+Copying blob sha256:afea8ac1fb6f95f5795813b017af99133b19d711275ebf628df3a30f873183e4
+Copying blob sha256:85461b6812d95df1e548f21e4042e79ef82e02cca070f618c7143088290fb67e
+Copying blob sha256:ac278321f2bde988e26da5de433456e91f18fce7f8338f377c6ebdf7e53d1850
+Copying blob sha256:431069e2d54db1fae1fe2e8710860397e5cd0ee1c43472d585cea290d3a4b76b
+Copying blob sha256:1e8637dd83cbb55abf8c38b97796f14fe623c0bb4f08c6547f490eff4b31eefb
+Copying config sha256:b1eaaee1b70ed29a40dc3848a6a75119bee65e11c82f54bd7c600f226284e136
+Writing manifest to image destination
+Storing signatures
+b1eaaee1b70ed29a40dc3848a6a75119bee65e11c82f54bd7c600f226284e136
+EXECUTION_ENVIRONMENT_READY
+
+===== RERUN WITH EXECUTION ENVIRONMENT AVAILABLE =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+
+===== TASK 1: Configure Git =====
++ printf '\n===== TASK 1: Configure Git =====\n'
++ cd /home/student
++ git --version
+git version 2.31.1
++ git config --global user.name student
++ git config --global user.email student@lab.example.com
++ git config --global push.default simple
++ git config --global --list
+user.name=student
+user.email=student@lab.example.com
+push.default=simple
+http.sslverify=false
+credential.https://git.lab.example.com.username=student
+credential.helper=cache --timeout=7200
+
+===== TASK 2: create_users =====
++ printf '\n===== TASK 2: create_users =====\n'
++ cat
++ podman images
+REPOSITORY                              TAG         IMAGE ID      CREATED      SIZE
+hub.lab.example.com/ee-supported-rhel8  latest      b1eaaee1b70e  4 years ago  1.68 GB
++ rm -rf /home/student/create_users
++ git clone https://git.lab.example.com/student/create_users.git
+Cloning into 'create_users'...
++ cd /home/student/create_users
++ cat
++ cat
++ ansible-navigator run -m stdout create_users.yml
+
+PLAY [add groups] **************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [serverc]
+ok: [serverb]
+ok: [servera]
+
+TASK [add developer accounts] **************************************************
+changed: [serverb] => (item={'name': 'david', 'group': 'developer'})
+changed: [servera] => (item={'name': 'david', 'group': 'developer'})
+changed: [serverc] => (item={'name': 'david', 'group': 'developer'})
+changed: [serverb] => (item={'name': 'fred', 'group': 'manager'})
+changed: [servera] => (item={'name': 'fred', 'group': 'manager'})
+ok: [serverb] => (item={'name': 'sally', 'group': 'developer'})
+changed: [serverc] => (item={'name': 'fred', 'group': 'manager'})
+ok: [servera] => (item={'name': 'sally', 'group': 'developer'})
+ok: [serverb] => (item={'name': 'greg', 'group': 'developer'})
+ok: [serverc] => (item={'name': 'sally', 'group': 'developer'})
+ok: [servera] => (item={'name': 'greg', 'group': 'developer'})
+ok: [serverc] => (item={'name': 'greg', 'group': 'developer'})
+
+PLAY [create user accounts] ****************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [serverb]
+ok: [serverc]
+ok: [servera]
+
+TASK [add user accounts] *******************************************************
+changed: [serverb] => (item={'name': 'david', 'group': 'developer'})
+changed: [serverc] => (item={'name': 'david', 'group': 'developer'})
+changed: [servera] => (item={'name': 'david', 'group': 'developer'})
+changed: [serverb] => (item={'name': 'fred', 'group': 'manager'})
+changed: [serverc] => (item={'name': 'fred', 'group': 'manager'})
+changed: [servera] => (item={'name': 'fred', 'group': 'manager'})
+changed: [serverb] => (item={'name': 'sally', 'group': 'developer'})
+changed: [serverc] => (item={'name': 'sally', 'group': 'developer'})
+changed: [servera] => (item={'name': 'sally', 'group': 'developer'})
+changed: [serverb] => (item={'name': 'greg', 'group': 'developer'})
+changed: [serverc] => (item={'name': 'greg', 'group': 'developer'})
+changed: [servera] => (item={'name': 'greg', 'group': 'developer'})
+
+PLAY RECAP *********************************************************************
+servera                    : ok=4    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+serverb                    : ok=4    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+serverc                    : ok=4    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
++ ansible all -i inventory -a 'id greg'
+serverc | CHANGED | rc=0 >>
+uid=1005(greg) gid=1007(greg) groups=1007(greg),1002(developer)
+serverb | CHANGED | rc=0 >>
+uid=1005(greg) gid=1007(greg) groups=1007(greg),1002(developer)
+servera | CHANGED | rc=0 >>
+uid=1005(greg) gid=1007(greg) groups=1007(greg),1002(developer)
++ git diff
+diff --git a/inventory b/inventory
+index 37703da..c7b6ff5 100644
+--- a/inventory
++++ b/inventory
+@@ -1,4 +1,5 @@
+ [dev]
+ servera
++serverc
+ [prod]
+ serverb
+diff --git a/user_list.yml b/user_list.yml
+index 58e3503..a038cfc 100644
+--- a/user_list.yml
++++ b/user_list.yml
+@@ -5,3 +5,5 @@ users:
+     group: manager
+   - name: sally
+     group: developer
++  - name: greg
++    group: developer
++ git add user_list.yml inventory
++ git commit -m 'EX374 task 2: add greg and serverc' -m 'Co-Authored-By: Claude Code <noreply@anthropic.com>'
+[master 997007e] EX374 task 2: add greg and serverc
+ 2 files changed, 3 insertions(+)
++ git push
+To https://git.lab.example.com/student/create_users.git
+   dbd4e41..997007e  master -> master
+
+===== TASK 3: httpd_alias =====
++ printf '\n===== TASK 3: httpd_alias =====\n'
++ cd /home/student
++ rm -rf /home/student/httpd_alias
++ git clone https://git.lab.example.com/student/httpd_alias.git
+Cloning into 'httpd_alias'...
++ cd /home/student/httpd_alias
++ cat
++ ansible-navigator run -m stdout install_httpd_alias.yml
+Please review the log for errors.
+
+PLAY [Add Apache alias] ********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [serverb]
+
+TASK [copy alias file] *********************************************************
+fatal: [serverb]: FAILED! => {"changed": false, "checksum": "8f37167e46d79532d69f578e667c71d4324877c4", "msg": "Destination directory /etc/httpd does not exist"}
+
+PLAY RECAP *********************************************************************
+serverb                    : ok=1    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
+===== RESUME FROM TASK 3 WITH EXAM-ALIGNED PLAYBOOK =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+
+===== TASK 3: httpd_alias =====
++ printf '\n===== TASK 3: httpd_alias =====\n'
++ cd /home/student
++ rm -rf /home/student/httpd_alias
++ git clone https://git.lab.example.com/student/httpd_alias.git
+Cloning into 'httpd_alias'...
++ cd /home/student/httpd_alias
++ cat
++ ansible-navigator run -m stdout install_httpd_alias.yml
+
+PLAY [Add Apache alias] ********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [servera]
+
+TASK [Install the latest version of Apache] ************************************
+changed: [servera]
+
+TASK [permit traffic] **********************************************************
+changed: [servera]
+
+TASK [Copy file] ***************************************************************
+changed: [servera]
+
+RUNNING HANDLER [Restart apache] ***********************************************
+changed: [servera]
+
+PLAY RECAP *********************************************************************
+servera                    : ok=5    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
++ ansible-navigator run -m stdout install_httpd_alias.yml
+
+PLAY [Add Apache alias] ********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [servera]
+
+TASK [Install the latest version of Apache] ************************************
+ok: [servera]
+
+TASK [permit traffic] **********************************************************
+ok: [servera]
+
+TASK [Copy file] ***************************************************************
+ok: [servera]
+
+PLAY RECAP *********************************************************************
+servera                    : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
++ git diff
+diff --git a/install_httpd_alias.yml b/install_httpd_alias.yml
+index 8ff2fa8..1d64f31 100644
+--- a/install_httpd_alias.yml
++++ b/install_httpd_alias.yml
+@@ -1,10 +1,25 @@
+ ---
+ - name: Add Apache alias
+-  hosts: prod
++  hosts: dev
+   become: yes
+-
+   tasks:
+-    - name: copy alias file
+-      copy:
++    - name: Install the latest version of Apache
++      ansible.builtin.dnf:
++        name: httpd
++        state: latest
++    - name: permit traffic
++      ansible.posix.firewalld:
++        service: http
++        permanent: yes
++        state: enabled
++        immediate: yes
++    - name: Copy file
++      ansible.builtin.copy:
+         src: alias.conf
+         dest: /etc/httpd/conf.d
++      notify: Restart apache
++  handlers:
++    - name: Restart apache
++      ansible.builtin.service:
++        name: httpd
++        state: restarted
++ git add install_httpd_alias.yml
++ git commit -m 'EX374 task 3: restart apache only when alias changes' -m 'Co-Authored-By: Claude Code <noreply@anthropic.com>'
+[master 477f48c] EX374 task 3: restart apache only when alias changes
+ 1 file changed, 19 insertions(+), 4 deletions(-)
++ git push
+To https://git.lab.example.com/student/httpd_alias.git
+   f99bcea..477f48c  master -> master
+
+===== TASK 4: manage_content =====
++ printf '\n===== TASK 4: manage_content =====\n'
++ cd /home/student
++ rm -rf /home/student/manage_content
++ git clone https://git.lab.example.com/student/manage_content.git
+Cloning into 'manage_content'...
++ cd /home/student/manage_content
++ cat
++ ansible-navigator run -m stdout manage_content.yml
+
+PLAY [Deploy content] **********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [servera]
+
+PLAY RECAP *********************************************************************
+servera                    : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
++ ansible-navigator run -m stdout manage_content.yml -t alpha
+
+PLAY [Deploy content] **********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [servera]
+
+TASK [Copy alpha content] ******************************************************
+changed: [servera]
+
+PLAY RECAP *********************************************************************
+servera                    : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
++ curl --max-time 15 http://servera
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0Que Sera, Sera100    14  100    14    0     0   1076      0 --:--:-- --:--:-- --:--:--  1166
++ ansible-navigator run -m stdout manage_content.yml -t beta
+
+PLAY [Deploy content] **********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [servera]
+
+TASK [Copy beta content] *******************************************************
+changed: [servera]
+
+PLAY RECAP *********************************************************************
+servera                    : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
++ curl --max-time 15 http://servera
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0Whatever will be, will be100    25  100    25    0     0   1250      0 --:--:-- --:--:-- --:--:--  1785
++ git diff
+diff --git a/manage_content.yml b/manage_content.yml
+index d3dd0fe..83fe3df 100644
+--- a/manage_content.yml
++++ b/manage_content.yml
+@@ -2,3 +2,18 @@
+ - name: Deploy content
+   hosts: dev
+   become: yes
++  tasks:
++    - name: Copy alpha content
++      copy:
++        content: "Que Sera, Sera"
++        dest: /var/www/html/index.html
++      tags:
++        - alpha
++        - never
++    - name: Copy beta content
++      copy:
++        content: "Whatever will be, will be"
++        dest: /var/www/html/index.html
++      tags:
++        - beta
++        - never
++ git add manage_content.yml
++ git commit -m 'EX374 task 4: add tagged web content tasks' -m 'Co-Authored-By: Claude Code <noreply@anthropic.com>'
+[master ac7a7af] EX374 task 4: add tagged web content tasks
+ 1 file changed, 15 insertions(+)
++ git push
+To https://git.lab.example.com/student/manage_content.git
+   de9e7dd..ac7a7af  master -> master
+
+===== TASK 5: tune_ansible =====
++ printf '\n===== TASK 5: tune_ansible =====\n'
++ cd /home/student
++ rm -rf /home/student/tune_ansible
++ git clone https://git.lab.example.com/student/tune_ansible.git
+Cloning into 'tune_ansible'...
++ cd /home/student/tune_ansible
++ cat
++ ansible-config list
++ grep -E '^(DEFAULT_FORKS|DEFAULT_GATHERING):'
+DEFAULT_FORKS:
+DEFAULT_GATHERING:
++ git diff
+diff --git a/ansible.cfg b/ansible.cfg
+index 2a8d049..cae5bb2 100644
+--- a/ansible.cfg
++++ b/ansible.cfg
+@@ -3,6 +3,8 @@ collections_paths = /home/student/mycollections
+ inventory = ./inventory
+ remote_user = devops
+ ask_pass = false
++forks = 45
++gathering = explicit
+ 
+ [privilege_escalation]
+ become = false
++ git add ansible.cfg
++ git commit -m 'EX374 task 5: tune forks and fact gathering' -m 'Co-Authored-By: Claude Code <noreply@anthropic.com>'
+[master 12726df] EX374 task 5: tune forks and fact gathering
+ 1 file changed, 2 insertions(+)
++ git push
+To https://git.lab.example.com/student/tune_ansible.git
+   9cee5cc..12726df  master -> master
+
+===== TASK 6: create_users_complex =====
++ printf '\n===== TASK 6: create_users_complex =====\n'
++ cd /home/student
++ rm -rf /home/student/create_users_complex
++ git clone https://git.lab.example.com/student/create_users_complex.git
+Cloning into 'create_users_complex'...
++ cd /home/student/create_users_complex
++ cat
++ ansible-navigator run -m stdout manage_accounts.yml
+
+PLAY [dev,prod] ****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [servera]
+ok: [serverb]
+ok: [serverc]
+
+TASK [Add the user] ************************************************************
+changed: [servera] => (item={'name': 'bach', 'first': 'johann', 'middle': 'sebastian', 'last': 'bach', 'uid': 2000})
+changed: [serverc] => (item={'name': 'bach', 'first': 'johann', 'middle': 'sebastian', 'last': 'bach', 'uid': 2000})
+changed: [serverb] => (item={'name': 'bach', 'first': 'johann', 'middle': 'sebastian', 'last': 'bach', 'uid': 2000})
+changed: [servera] => (item={'name': 'handel', 'first': 'george', 'middle': 'frideric', 'last': 'handel', 'uid': 2001})
+changed: [serverc] => (item={'name': 'handel', 'first': 'george', 'middle': 'frideric', 'last': 'handel', 'uid': 2001})
+changed: [serverb] => (item={'name': 'handel', 'first': 'george', 'middle': 'frideric', 'last': 'handel', 'uid': 2001})
+changed: [servera] => (item={'name': 'mozart', 'first': 'wolfgang', 'middle': 'amadeus', 'last': 'mozart', 'uid': 2002})
+changed: [serverc] => (item={'name': 'mozart', 'first': 'wolfgang', 'middle': 'amadeus', 'last': 'mozart', 'uid': 2002})
+changed: [serverb] => (item={'name': 'mozart', 'first': 'wolfgang', 'middle': 'amadeus', 'last': 'mozart', 'uid': 2002})
+
+PLAY RECAP *********************************************************************
+servera                    : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+serverb                    : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+serverc                    : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
++ ansible all -i inventory -a 'getent passwd bach'
+servera | CHANGED | rc=0 >>
+bach:x:2000:2000:Johann Sebastian Bach:/home/bach:/bin/bash
+serverb | CHANGED | rc=0 >>
+bach:x:2000:2000:Johann Sebastian Bach:/home/bach:/bin/bash
+serverc | CHANGED | rc=0 >>
+bach:x:2000:2000:Johann Sebastian Bach:/home/bach:/bin/bash
++ ls -l password-bach password-handel password-mozart
+-rw-------. 1 student student 29 Dec  5 16:40 password-bach
+-rw-------. 1 student student 29 Dec  5 16:41 password-handel
+-rw-------. 1 student student 29 Dec  5 16:41 password-mozart
++ set +x
+bach
++ git status --short
+?? ansible-navigator.log
+?? manage_accounts-artifact-2026-12-05T16:41:36.495564+00:00.json
+?? manage_accounts.yml
+?? password-bach
+?? password-handel
+?? password-mozart
++ git add manage_accounts.yml
++ git commit -m 'EX374 task 6: create users with random passwords' -m 'Co-Authored-By: Claude Code <noreply@anthropic.com>'
+[master d9f63b4] EX374 task 6: create users with random passwords
+ 1 file changed, 13 insertions(+)
+ create mode 100644 manage_accounts.yml
++ git push
+To https://git.lab.example.com/student/create_users_complex.git
+   362180d..d9f63b4  master -> master
+
+===== TASKS 1-6 COMPLETE =====
++ printf '\n===== TASKS 1-6 COMPLETE =====\n'
++ for repo in create_users httpd_alias manage_content tune_ansible create_users_complex
++ git -C /home/student/create_users log -1 --oneline
+997007e EX374 task 2: add greg and serverc
++ git -C /home/student/create_users status --short
+?? ansible-navigator.log
+?? create_users-artifact-2026-12-05T16:33:53.521940+00:00.json
++ for repo in create_users httpd_alias manage_content tune_ansible create_users_complex
++ git -C /home/student/httpd_alias log -1 --oneline
+477f48c EX374 task 3: restart apache only when alias changes
++ git -C /home/student/httpd_alias status --short
+?? ansible-navigator.log
+?? install_httpd_alias-artifact-2026-12-05T16:37:42.120756+00:00.json
+?? install_httpd_alias-artifact-2026-12-05T16:38:15.350771+00:00.json
++ for repo in create_users httpd_alias manage_content tune_ansible create_users_complex
++ git -C /home/student/manage_content log -1 --oneline
+ac7a7af EX374 task 4: add tagged web content tasks
++ git -C /home/student/manage_content status --short
+?? ansible-navigator.log
+?? manage_content-artifact-2026-12-05T16:38:38.427518+00:00.json
+?? manage_content-artifact-2026-12-05T16:38:55.436631+00:00.json
+?? manage_content-artifact-2026-12-05T16:39:11.052248+00:00.json
++ for repo in create_users httpd_alias manage_content tune_ansible create_users_complex
++ git -C /home/student/tune_ansible log -1 --oneline
+12726df EX374 task 5: tune forks and fact gathering
++ git -C /home/student/tune_ansible status --short
++ for repo in create_users httpd_alias manage_content tune_ansible create_users_complex
++ git -C /home/student/create_users_complex log -1 --oneline
+d9f63b4 EX374 task 6: create users with random passwords
++ git -C /home/student/create_users_complex status --short
+?? ansible-navigator.log
+?? manage_accounts-artifact-2026-12-05T16:41:36.495564+00:00.json
+?? password-bach
+?? password-handel
+?? password-mozart
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+FINAL_VERIFICATION
+===create_users===
+997007e EX374 task 2: add greg and serverc
+?? ansible-navigator.log
+?? create_users-artifact-2026-12-05T16:33:53.521940+00:00.json
+===httpd_alias===
+477f48c EX374 task 3: restart apache only when alias changes
+?? ansible-navigator.log
+?? install_httpd_alias-artifact-2026-12-05T16:37:42.120756+00:00.json
+?? install_httpd_alias-artifact-2026-12-05T16:38:15.350771+00:00.json
+===manage_content===
+ac7a7af EX374 task 4: add tagged web content tasks
+?? ansible-navigator.log
+?? manage_content-artifact-2026-12-05T16:38:38.427518+00:00.json
+?? manage_content-artifact-2026-12-05T16:38:55.436631+00:00.json
+?? manage_content-artifact-2026-12-05T16:39:11.052248+00:00.json
+===tune_ansible===
+12726df EX374 task 5: tune forks and fact gathering
+===create_users_complex===
+d9f63b4 EX374 task 6: create users with random passwords
+?? ansible-navigator.log
+?? manage_accounts-artifact-2026-12-05T16:41:36.495564+00:00.json
+?? password-bach
+?? password-handel
+?? password-mozart
+servera | CHANGED | rc=0 >>
+uid=1005(greg) gid=1007(greg) groups=1007(greg),1002(developer)
+serverb | CHANGED | rc=0 >>
+uid=1005(greg) gid=1007(greg) groups=1007(greg),1002(developer)
+serverc | CHANGED | rc=0 >>
+uid=1005(greg) gid=1007(greg) groups=1007(greg),1002(developer)
+===web_content===
+Whatever will be, will be
+===task5===
+DEFAULT_FORKS(/home/student/tune_ansible/ansible.cfg) = 45
+DEFAULT_GATHERING(/home/student/tune_ansible/ansible.cfg) = explicit
+===task6===
+servera | CHANGED | rc=0 >>
+uid=2000(bach) gid=2000(bach) groups=2000(bach)
+serverc | CHANGED | rc=0 >>
+uid=2000(bach) gid=2000(bach) groups=2000(bach)
+serverb | CHANGED | rc=0 >>
+uid=2000(bach) gid=2000(bach) groups=2000(bach)
+FINAL_VERIFICATION_OK

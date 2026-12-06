@@ -1,0 +1,83 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Starting serverf.
+PULLING=ee-29-rhel8:latest
+Trying to pull hub.lab.example.com/ee-29-rhel8:latest...
+Error: initializing source docker://hub.lab.example.com/ee-29-rhel8:latest: reading manifest latest in hub.lab.example.com/ee-29-rhel8: errors:
+denied: requested access to the resource is denied
+unauthorized: Insufficient permissions
+
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+PULLING=ee-29-rhel8:latest
+Trying to pull hub.lab.example.com/ee-29-rhel8:latest...
+Getting image source signatures
+Copying blob sha256:759ef62f00d794d59a64b03138150c91568a6cc44c23291713da41f866ad3d6a
+Copying blob sha256:ea4f6919c1c87702b5d07dcf18b6c6e119403b7c180e47a503402e6f6fe3b539
+Copying blob sha256:69c7d89e953dd2a195082b8e79a480beae68c4c0825ec27f4a7db2762de65057
+Copying blob sha256:653bd9ffd6aeb179e111b515e340c3e2b032aa86d6c7dcc6db833524de0d08c2
+Copying blob sha256:759ef62f00d794d59a64b03138150c91568a6cc44c23291713da41f866ad3d6a
+Copying blob sha256:ea4f6919c1c87702b5d07dcf18b6c6e119403b7c180e47a503402e6f6fe3b539
+Copying blob sha256:f3037beaf6241d4fdd449019c1f162578b88e2d027c2ff2d5218fee3831667d5
+Copying blob sha256:69c7d89e953dd2a195082b8e79a480beae68c4c0825ec27f4a7db2762de65057
+Copying blob sha256:653bd9ffd6aeb179e111b515e340c3e2b032aa86d6c7dcc6db833524de0d08c2
+Copying blob sha256:f3037beaf6241d4fdd449019c1f162578b88e2d027c2ff2d5218fee3831667d5
+Error: writing blob: storing blob to file "/var/tmp/storage2729290062/2": happened during read: unexpected EOF
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+PULL=ee-29-rhel8:latest ATTEMPT=1
+Trying to pull hub.lab.example.com/ee-29-rhel8:latest...
+Error: initializing source docker://hub.lab.example.com/ee-29-rhel8:latest: reading manifest latest in hub.lab.example.com/ee-29-rhel8: errors:
+denied: requested access to the resource is denied
+unauthorized: Insufficient permissions
+
+PULL=ee-29-rhel8:latest ATTEMPT=2
+Trying to pull hub.lab.example.com/ee-29-rhel8:latest...
+Error: initializing source docker://hub.lab.example.com/ee-29-rhel8:latest: reading manifest latest in hub.lab.example.com/ee-29-rhel8: errors:
+denied: requested access to the resource is denied
+unauthorized: Insufficient permissions
+
+PULL=ee-29-rhel8:latest ATTEMPT=3
+Trying to pull hub.lab.example.com/ee-29-rhel8:latest...
+Error: initializing source docker://hub.lab.example.com/ee-29-rhel8:latest: reading manifest latest in hub.lab.example.com/ee-29-rhel8: errors:
+denied: requested access to the resource is denied
+unauthorized: Insufficient permissions
+
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Login Succeeded!
+PULL=ee-29-rhel8:latest ATTEMPT=1
+Trying to pull hub.lab.example.com/ee-29-rhel8:latest...
+Getting image source signatures
+Copying blob sha256:759ef62f00d794d59a64b03138150c91568a6cc44c23291713da41f866ad3d6a
+Copying blob sha256:759ef62f00d794d59a64b03138150c91568a6cc44c23291713da41f866ad3d6a
+Copying blob sha256:69c7d89e953dd2a195082b8e79a480beae68c4c0825ec27f4a7db2762de65057
+Copying blob sha256:653bd9ffd6aeb179e111b515e340c3e2b032aa86d6c7dcc6db833524de0d08c2
+Copying blob sha256:f3037beaf6241d4fdd449019c1f162578b88e2d027c2ff2d5218fee3831667d5
+Copying blob sha256:ea4f6919c1c87702b5d07dcf18b6c6e119403b7c180e47a503402e6f6fe3b539
+Copying blob sha256:f3037beaf6241d4fdd449019c1f162578b88e2d027c2ff2d5218fee3831667d5
+Copying config sha256:bee17f351e778a426ac6e02c2babd88985c4e1554df52c744b0023173e7ada7d
+Writing manifest to image destination
+Storing signatures
+bee17f351e778a426ac6e02c2babd88985c4e1554df52c744b0023173e7ada7d
+PULL=ansible-builder-rhel8:latest ATTEMPT=1
+Trying to pull hub.lab.example.com/ansible-builder-rhel8:latest...
+Getting image source signatures
+Copying blob sha256:828cee1622b311c56daa26576fbe09710f8fb1fea6f626f813975976a8696588
+Copying blob sha256:85461b6812d95df1e548f21e4042e79ef82e02cca070f618c7143088290fb67e
+Copying blob sha256:ac278321f2bde988e26da5de433456e91f18fce7f8338f377c6ebdf7e53d1850
+Copying blob sha256:431069e2d54db1fae1fe2e8710860397e5cd0ee1c43472d585cea290d3a4b76b
+Copying blob sha256:828cee1622b311c56daa26576fbe09710f8fb1fea6f626f813975976a8696588
+Copying config sha256:d09af764594cebb84bbe11e6ae23e03f8676971ec0a5a38392ff101a369b06a6
+Writing manifest to image destination
+Storing signatures
+d09af764594cebb84bbe11e6ae23e03f8676971ec0a5a38392ff101a369b06a6
+REPOSITORY                                 TAG         IMAGE ID      CREATED      SIZE
+hub.lab.example.com/ee-supported-rhel8     latest      b1eaaee1b70e  4 years ago  1.68 GB
+hub.lab.example.com/ansible-builder-rhel8  latest      d09af764594c  4 years ago  316 MB
+hub.lab.example.com/ee-29-rhel8            latest      bee17f351e77  4 years ago  811 MB
+BUILD_IMAGES_READY

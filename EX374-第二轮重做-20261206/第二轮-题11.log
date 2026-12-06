@@ -1,0 +1,132 @@
++ cd /home/student
++ rm -rf /home/student/dynamic_inventory
++ git clone https://git.lab.example.com/student/dynamic_inventory.git
+Cloning into 'dynamic_inventory'...
++ cd dynamic_inventory
++ git status --short
++ cat
++ cat
++ chmod +x main.sh ldap-freeipa.py
++ ./main.sh
+
+PLAY [testing] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+[0;32mok: [serverf.lab.example.com][0m
+[0;32mok: [serverf][0m
+
+TASK [Create a directory if it does not exist] *********************************
+[0;32mok: [serverf][0m
+[0;32mok: [serverf.lab.example.com][0m
+
+TASK [Copy using inline content] ***********************************************
+[0;33mchanged: [serverf.lab.example.com][0m
+[0;32mok: [serverf][0m
+
+PLAY RECAP *********************************************************************
+[0;32mserverf[0m                    : [0;32mok=3   [0m changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+[0;33mserverf.lab.example.com[0m    : [0;32mok=3   [0m [0;33mchanged=1   [0m unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
++ cat
++ ansible-navigator run verify-dynamic.yml -i ldap-freeipa.py --eei hub.lab.example.com/ee-dyninventory:1.0
+
+PLAY [testing:apps:web] ********************************************************
+
+TASK [Inspect banner] **********************************************************
+[0;32mok: [serverc][0m
+[0;32mok: [serverf][0m
+[0;32mok: [serverf.lab.example.com][0m
+[0;32mok: [servera.lab.example.com][0m
+[0;32mok: [servera][0m
+[0;32mok: [serverc.lab.example.com][0m
+
+TASK [Confirm testing hosts have the banner] ***********************************
+[0;32mok: [serverf] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;36mskipping: [servera][0m
+[0;32mok: [serverf.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;36mskipping: [servera.lab.example.com][0m
+[0;36mskipping: [serverc][0m
+[0;36mskipping: [serverc.lab.example.com][0m
+
+TASK [Confirm other selected hosts do not have the banner] *********************
+[0;36mskipping: [serverf][0m
+[0;36mskipping: [serverf.lab.example.com][0m
+[0;32mok: [servera] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;32mok: [servera.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;32mok: [serverc] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;32mok: [serverc.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+
+TASK [Read testing banners] ****************************************************
+[0;36mskipping: [servera][0m
+[0;36mskipping: [servera.lab.example.com][0m
+[0;36mskipping: [serverc][0m
+[0;36mskipping: [serverc.lab.example.com][0m
+[0;32mok: [serverf][0m
+[0;32mok: [serverf.lab.example.com][0m
+
+TASK [Confirm exact banner content] ********************************************
+[0;36mskipping: [servera][0m
+[0;32mok: [serverf] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;36mskipping: [servera.lab.example.com][0m
+[0;32mok: [serverf.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;36mskipping: [serverc][0m
+[0;36mskipping: [serverc.lab.example.com][0m
+
+PLAY RECAP *********************************************************************
+[0;32mservera[0m                    : [0;32mok=2   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+[0;32mservera.lab.example.com[0m    : [0;32mok=2   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+[0;32mserverc[0m                    : [0;32mok=2   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+[0;32mserverc.lab.example.com[0m    : [0;32mok=2   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+[0;32mserverf[0m                    : [0;32mok=4   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=1   [0m rescued=0    ignored=0   
+[0;32mserverf.lab.example.com[0m    : [0;32mok=4   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=1   [0m rescued=0    ignored=0   
++ rm -f verify-dynamic.yml
++ git diff --check
++ git diff -- main.yml main.sh ldap-freeipa.py
+diff --git a/ldap-freeipa.py b/ldap-freeipa.py
+old mode 100644
+new mode 100755
++ git status --short
+ M ldap-freeipa.py
+?? ansible-navigator.log
+?? main-artifact-2026-12-06T12:20:07.639459+00:00.json
+?? main.sh
+?? main.yml
+?? verify-dynamic-artifact-2026-12-06T12:20:31.393188+00:00.json
++ git add main.yml main.sh ldap-freeipa.py
++ git commit -m 11 -m 'Co-Authored-By: Claude Code <noreply@anthropic.com>'
+[master 98ac837] 11
+ 3 files changed, 17 insertions(+)
+ mode change 100644 => 100755 ldap-freeipa.py
+ create mode 100755 main.sh
+ create mode 100644 main.yml
++ git push
+To https://git.lab.example.com/student/dynamic_inventory.git
+   f591bdc..98ac837  master -> master
++ git log -1 --oneline
+98ac837 11
++ printf '\nTASK11_VERIFIED\n'
+
+TASK11_VERIFIED

@@ -1,0 +1,114 @@
+{
+  "url": "https://hub.lab.example.com:18444/ui/repo/rh-certified",
+  "title": "Automation Hub",
+  "body": "admin\nAutomation Hub\nCollections\nExecution Environments\nTask Management\nDocumentation\nUser Access\nFilter by repository\nRed Hat Certified\nCollections\n Keywords\n1 - 10 of 10\nCertified\nutils\nProvided by ansible\nAnsible Collection with utilities to ease the management, ma...\n4\nModules\n0\nRoles\n62\nPlugins\n0\nDependencies\nCertified\nsatellite\nProvided by redhat\nAnsible Modules to manage Satellite installations\n71\nModules\n21\nRoles\n3\nPlugins\n0\nDependencies\nCertified\nposix\nProvided by ansible\nAnsible Collection targeting POSIX and POSIX-ish platforms.\n11\nModules\n0\nRoles\n11\nPlugins\n0\nDependencies\nCertified\nrhv\nProvided by redhat\nThe oVirt Ansible Collection.\n58\nModules\n10\nRoles\n7\nPlugins\n0\nDependencies\nCertified\nnetwork\nProvided by ansible\nAnsible Network meta Collection to install all network suppo...\n0\nModules\n0\nRoles\n0\nPlugins\n10\nDependencies\nCertified\nopenshift\nProvided by redhat\nOpenShift Collection for Ansible.\n11\nModules\n0\nRoles\n2\nPlugins\n1\nDependency\nCertified\nnetcommon\nProvided by ansible\nAnsible Collection with common content to help automate the ...\n14\nModules\n0\nRoles\n21\nPlugins\n1\nDependency\nCertified\nrhel_system_roles\nProvided by redhat\nRed Hat Enterprise Linux System Roles Ansible Collection\n22\nModules\n30\nRoles\n1\nPlugin\n0\nDependencies\nCertified\ncontroller\nProvided by ansible\nAnsible content that interacts with the AWX or Automation Pl...\n80\nModules\n0\nRoles\n4\nPlugins\n0\nDependencies\nCertified\ntower\nProvided by ansible\nAnsible content that interacts with the AWX or Ansible Tower...\n39\nModules\n0\nRoles\n3\nPlugins\n0\nDependencies\n1 - 10 of 10\nof 1",
+  "links": [
+    {
+      "text": "",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified"
+    },
+    {
+      "text": "Collections",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified"
+    },
+    {
+      "text": "Namespaces",
+      "href": "https://hub.lab.example.com:18444/ui/namespaces"
+    },
+    {
+      "text": "Repository Management",
+      "href": "https://hub.lab.example.com:18444/ui/repositories"
+    },
+    {
+      "text": "API token management",
+      "href": "https://hub.lab.example.com:18444/ui/token"
+    },
+    {
+      "text": "Approval",
+      "href": "https://hub.lab.example.com:18444/ui/approval-dashboard"
+    },
+    {
+      "text": "Execution Environments",
+      "href": "https://hub.lab.example.com:18444/ui/containers"
+    },
+    {
+      "text": "Remote Registries",
+      "href": "https://hub.lab.example.com:18444/ui/registries"
+    },
+    {
+      "text": "Task Management",
+      "href": "https://hub.lab.example.com:18444/ui/tasks"
+    },
+    {
+      "text": "Documentation",
+      "href": "https://access.redhat.com/documentation/en-us/red_hat_ansible_automation_platform/"
+    },
+    {
+      "text": "Users",
+      "href": "https://hub.lab.example.com:18444/ui/users"
+    },
+    {
+      "text": "Groups",
+      "href": "https://hub.lab.example.com:18444/ui/group-list"
+    },
+    {
+      "text": "utils",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified/ansible/utils"
+    },
+    {
+      "text": "satellite",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified/redhat/satellite"
+    },
+    {
+      "text": "posix",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified/ansible/posix"
+    },
+    {
+      "text": "rhv",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified/redhat/rhv"
+    },
+    {
+      "text": "network",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified/ansible/network"
+    },
+    {
+      "text": "openshift",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified/redhat/openshift"
+    },
+    {
+      "text": "netcommon",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified/ansible/netcommon"
+    },
+    {
+      "text": "rhel_system_roles",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified/redhat/rhel_system_roles"
+    },
+    {
+      "text": "controller",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified/ansible/controller"
+    },
+    {
+      "text": "tower",
+      "href": "https://hub.lab.example.com:18444/ui/repo/rh-certified/ansible/tower"
+    }
+  ],
+  "buttons": [
+    "",
+    "",
+    "admin",
+    "Collections",
+    "Execution Environments",
+    "User Access",
+    "Red Hat Certified",
+    " Keywords",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ]
+}

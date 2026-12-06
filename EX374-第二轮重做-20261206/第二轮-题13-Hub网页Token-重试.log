@@ -1,0 +1,4 @@
+{
+  "token_length": 40,
+  "cli_configuration": "published\tpublished\t1\tin 7 hours\t\n\t\n[galaxy]\nserver_list = published_repo\n\n[galaxy_server.published_repo]\nurl=https://hub.lab.example.com:18444/api/galaxy/content/published/\ntoken=<put your token here>"
+}

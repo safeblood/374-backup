@@ -1,0 +1,9 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+git [1;32mRUNNING[0;39m
+workstation [1;32mRUNNING[0;39m
+Saves for do374-git-vda:
+   Error: No saves.
+Saves for do374-workstation-vda:
+   Error: No saves.

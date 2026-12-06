@@ -1,0 +1,623 @@
+[
+ {
+  "id": 1796541556081,
+  "tags": [
+   "EX374",
+   "总览"
+  ],
+  "front": "EX374 中修改 Git 项目后的通用收尾动作是什么？",
+  "extra": "来源：[`02-考题解法/考题总览`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/%E8%80%83%E9%A2%98%E6%80%BB%E8%A7%88)。提交信息按题目要求填写即可。"
+ },
+ {
+  "id": 1796541560642,
+  "tags": [
+   "EX374",
+   "总览"
+  ],
+  "front": "EX374 的 17 道题可以怎样分成四个操作域？",
+  "extra": "来源：[`02-考题解法/考题总览`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/%E8%80%83%E9%A2%98%E6%80%BB%E8%A7%88)；第二轮实跑报告。"
+ },
+ {
+  "id": 1796541564357,
+  "tags": [
+   "EX374",
+   "总览"
+  ],
+  "front": "第二轮 EX374 实跑中，哪些题包含解法明确要求的网页操作？",
+  "extra": "来源：[`EX374-第二轮重做-20261206/第二轮完成报告`](obsidian://open?vault=374&file=EX374-%E7%AC%AC%E4%BA%8C%E8%BD%AE%E9%87%8D%E5%81%9A-20261206/%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%AE%8C%E6%88%90%E6%8A%A5%E5%91%8A)。"
+ },
+ {
+  "id": 1796541671565,
+  "tags": [
+   "EX374",
+   "题14"
+  ],
+  "front": "第14题在哪里创建 Git 凭据，关键字段是什么？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/14-配置项目`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/14-%E9%85%8D%E7%BD%AE%E9%A1%B9%E7%9B%AE)。\n\n**网页实跑截图：**\n\n![选择 Source Control 类型](ex374-t14-cred-type.png)\n\n![Git 凭据填写（密码掩码）](ex374-t14-git-cred.png)"
+ },
+ {
+  "id": 1796541675917,
+  "tags": [
+   "EX374",
+   "题14"
+  ],
+  "front": "第14题的 DO374 copy file project 应如何配置？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/14-配置项目`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/14-%E9%85%8D%E7%BD%AE%E9%A1%B9%E7%9B%AE)。\n\n**网页实跑截图：**\n\n![copy file project 表单](ex374-t14-copy-project.png)\n\n![两个项目 Sync 成功（复跑）](ex374-t14-projects-list.png)"
+ },
+ {
+  "id": 1796541685845,
+  "tags": [
+   "EX374",
+   "题14"
+  ],
+  "front": "第14题的 DO374 user project 应如何配置？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/14-配置项目`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/14-%E9%85%8D%E7%BD%AE%E9%A1%B9%E7%9B%AE)。\n\n**网页实跑截图：**\n\n![user project 表单](ex374-t14-user-project.png)"
+ },
+ {
+  "id": 1796541691556,
+  "tags": [
+   "EX374",
+   "题14"
+  ],
+  "front": "第14题以什么为完成判据，项目与凭据的类型字段有何易错点？",
+  "extra": "来源：[`EX374-第二轮重做-20261206/第二轮完成报告`](obsidian://open?vault=374&file=EX374-%E7%AC%AC%E4%BA%8C%E8%BD%AE%E9%87%8D%E5%81%9A-20261206/%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%AE%8C%E6%88%90%E6%8A%A5%E5%91%8A)。\n\n**网页实跑截图：**\n\n![项目列表均为 Successful](ex374-t14-successful.png)"
+ },
+ {
+  "id": 1796541696298,
+  "tags": [
+   "EX374",
+   "题15"
+  ],
+  "front": "第15题如何创建 DO374 static inventory？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/15-配置清单`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/15-%E9%85%8D%E7%BD%AE%E6%B8%85%E5%8D%95)。\n\n**网页实跑截图：**\n\n![静态清单表单](ex374-t15-inv-filled.png)\n\n![组结构完成](ex374-t15-groups-complete.png)\n\n![主机归属完成](ex374-t15-hosts-complete.png)"
+ },
+ {
+  "id": 1796541709539,
+  "tags": [
+   "EX374",
+   "题15"
+  ],
+  "front": "第15题静态清单中的主机组与主机如何对应？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/15-配置清单`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/15-%E9%85%8D%E7%BD%AE%E6%B8%85%E5%8D%95)。\n\n**网页实跑截图：**\n\n![servera 关联组](ex374-t15-servera-group.png)\n\n![serverb 关联组](ex374-t15-serverb-group.png)"
+ },
+ {
+  "id": 1796541714478,
+  "tags": [
+   "EX374",
+   "题15"
+  ],
+  "front": "第15题的 DO374 custom source 应配置哪些字段？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/15-配置清单`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/15-%E9%85%8D%E7%BD%AE%E6%B8%85%E5%8D%95)。\n\n**网页实跑截图：**\n\n![动态源表单](ex374-t15-source-filled.png)\n\n![动态源详情（复跑核验）](ex374-t15-source-detail.png)"
+ },
+ {
+  "id": 1796541719033,
+  "tags": [
+   "EX374",
+   "题15"
+  ],
+  "front": "第15题组内 Hosts 页面持续加载失败时，网页替代操作是什么？",
+  "extra": "来源：[`EX374-第二轮重做-20261206/第二轮完成报告`](obsidian://open?vault=374&file=EX374-%E7%AC%AC%E4%BA%8C%E8%BD%AE%E9%87%8D%E5%81%9A-20261206/%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%AE%8C%E6%88%90%E6%8A%A5%E5%91%8A)。\n\n**网页实跑截图：**\n\n![组内 Hosts 加载失败](ex374-t15-load-error.png)\n\n![全局 Hosts 添加入口](ex374-t15-global-add.png)"
+ },
+ {
+  "id": 1796541724943,
+  "tags": [
+   "EX374",
+   "题16"
+  ],
+  "front": "第16题从哪里创建执行环境，名称和组织是什么？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/16-配置 Ansible 执行环境控制器执行环境`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/16-%E9%85%8D%E7%BD%AE%20Ansible%20%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E6%8E%A7%E5%88%B6%E5%99%A8%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83)。\n\n**网页实跑截图：**\n\n![EE 表单](ex374-t16-ee-filled.png)\n\n![EE 保存后详情](ex374-t16-ee-saved.png)"
+ },
+ {
+  "id": 1796541733698,
+  "tags": [
+   "EX374",
+   "题16"
+  ],
+  "front": "第16题执行环境的 Image 字段应填什么？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/16-配置 Ansible 执行环境控制器执行环境`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/16-%E9%85%8D%E7%BD%AE%20Ansible%20%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E6%8E%A7%E5%88%B6%E5%99%A8%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83)。\n\n**网页实跑截图：**\n\n![EE 详情（复跑核验）](ex374-t16-ee-detail.png)"
+ },
+ {
+  "id": 1796541740310,
+  "tags": [
+   "EX374",
+   "题16"
+  ],
+  "front": "第16题的 Pull 策略应选什么，为什么？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/16-配置 Ansible 执行环境控制器执行环境`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/16-%E9%85%8D%E7%BD%AE%20Ansible%20%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E6%8E%A7%E5%88%B6%E5%99%A8%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83)。"
+ },
+ {
+  "id": 1796541747290,
+  "tags": [
+   "EX374",
+   "题16"
+  ],
+  "front": "第16题的 Registry credential 应选什么，第二轮如何确认完成？",
+  "extra": "来源：[`EX374-第二轮重做-20261206/第二轮完成报告`](obsidian://open?vault=374&file=EX374-%E7%AC%AC%E4%BA%8C%E8%BD%AE%E9%87%8D%E5%81%9A-20261206/%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%AE%8C%E6%88%90%E6%8A%A5%E5%91%8A)。"
+ },
+ {
+  "id": 1796541803953,
+  "tags": [
+   "EX374",
+   "题17"
+  ],
+  "front": "第17题的 host credential 应在哪里创建，关键字段是什么？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/17-配置模板`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/17-%E9%85%8D%E7%BD%AE%E6%A8%A1%E6%9D%BF)。\n\n**网页实跑截图：**\n\n![Machine 凭据（密码掩码）](ex374-t17-host-cred.png)"
+ },
+ {
+  "id": 1796541808549,
+  "tags": [
+   "EX374",
+   "题17"
+  ],
+  "front": "第17题静态复制模板如何配置，实际目标和精确文案是什么？",
+  "extra": "来源：[`EX374-第二轮重做-20261206/第二轮完成报告`](obsidian://open?vault=374&file=EX374-%E7%AC%AC%E4%BA%8C%E8%BD%AE%E9%87%8D%E5%81%9A-20261206/%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%AE%8C%E6%88%90%E6%8A%A5%E5%91%8A)。\n\n**网页实跑截图：**\n\n![静态模板表单](ex374-t17-static-filled.png)\n\n![静态模板 Job Successful](ex374-t17-static-job.png)"
+ },
+ {
+  "id": 1796541813401,
+  "tags": [
+   "EX374",
+   "题17"
+  ],
+  "front": "第17题动态复制模板如何配置，实际目标和精确文案是什么？",
+  "extra": "来源：[`EX374-第二轮重做-20261206/第二轮完成报告`](obsidian://open?vault=374&file=EX374-%E7%AC%AC%E4%BA%8C%E8%BD%AE%E9%87%8D%E5%81%9A-20261206/%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%AE%8C%E6%88%90%E6%8A%A5%E5%91%8A)。\n\n**网页实跑截图：**\n\n![动态模板表单](ex374-t17-dynamic-filled.png)\n\n![动态模板 Job Successful](ex374-t17-dynamic-job.png)"
+ },
+ {
+  "id": 1796541822056,
+  "tags": [
+   "EX374",
+   "题17"
+  ],
+  "front": "第17题用户项目模板如何配置，Launch 和远端结果如何验证？",
+  "extra": "来源：[`EX374-第二轮重做-20261206/第二轮完成报告`](obsidian://open?vault=374&file=EX374-%E7%AC%AC%E4%BA%8C%E8%BD%AE%E9%87%8D%E5%81%9A-20261206/%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%AE%8C%E6%88%90%E6%8A%A5%E5%91%8A)。\n\n**网页实跑截图：**\n\n![用户模板表单](ex374-t17-user-filled.png)\n\n![用户模板 Job Successful](ex374-t17-user-job.png)"
+ },
+ {
+  "id": 1796541829481,
+  "tags": [
+   "EX374",
+   "题17"
+  ],
+  "front": "第17题 Variables 为什么不能直接填隐藏 textarea，正确操作和完成判据是什么？",
+  "extra": "来源：[`EX374-第二轮重做-20261206/第二轮完成报告`](obsidian://open?vault=374&file=EX374-%E7%AC%AC%E4%BA%8C%E8%BD%AE%E9%87%8D%E5%81%9A-20261206/%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%AE%8C%E6%88%90%E6%8A%A5%E5%91%8A)。\n\n**网页实跑截图：**\n\n![三个模板齐备](ex374-t17-three.png)"
+ },
+ {
+  "id": 1796542009692,
+  "tags": [
+   "EX374",
+   "题01"
+  ],
+  "front": "在 student@workstation 上，如何将 Git 提交身份全局设置为 student / student@lab.example.com？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/01-为用户配置Git`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/01-%E4%B8%BA%E7%94%A8%E6%88%B7%E9%85%8D%E7%BD%AEGit)。"
+ },
+ {
+  "id": 1796542018495,
+  "tags": [
+   "EX374",
+   "题01"
+  ],
+  "front": "如何把 Git 默认推送方式配置为 simple？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/01-为用户配置Git`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/01-%E4%B8%BA%E7%94%A8%E6%88%B7%E9%85%8D%E7%BD%AEGit)。"
+ },
+ {
+  "id": 1796542023180,
+  "tags": [
+   "EX374",
+   "题01"
+  ],
+  "front": "完成第1题 Git 配置后，用哪条命令核对，输出应包含哪三项？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/01-为用户配置Git`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/01-%E4%B8%BA%E7%94%A8%E6%88%B7%E9%85%8D%E7%BD%AEGit)。"
+ },
+ {
+  "id": 1796542032713,
+  "tags": [
+   "EX374",
+   "题02"
+  ],
+  "front": "第2题 create_users 项目的 user_list.yml 中，应怎样添加 greg？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/02-创建用户`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/02-%E5%88%9B%E5%BB%BA%E7%94%A8%E6%88%B7)。"
+ },
+ {
+  "id": 1796542037802,
+  "tags": [
+   "EX374",
+   "题02"
+  ],
+  "front": "第2题 create_users 项目的 inventory 中，serverc 应添加到哪里？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/02-创建用户`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/02-%E5%88%9B%E5%BB%BA%E7%94%A8%E6%88%B7)。"
+ },
+ {
+  "id": 1796542042282,
+  "tags": [
+   "EX374",
+   "题02"
+  ],
+  "front": "第2题 .ansible-navigator.yml 中，EE 镜像、拉取策略和输出模式如何配置？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/02-创建用户`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/02-%E5%88%9B%E5%BB%BA%E7%94%A8%E6%88%B7)。"
+ },
+ {
+  "id": 1796542050409,
+  "tags": [
+   "EX374",
+   "题02"
+  ],
+  "front": "第2题修改 create_users 后，如何运行剧本并提交变更？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/02-创建用户`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/02-%E5%88%9B%E5%BB%BA%E7%94%A8%E6%88%B7)。"
+ },
+ {
+  "id": 1796542061719,
+  "tags": [
+   "EX374",
+   "题03"
+  ],
+  "front": "第3题为确保只有别名配置变更时才重启 httpd，notify 应挂在哪个任务上，名称是什么？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/03-管理 web 服务器`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/03-%E7%AE%A1%E7%90%86%20web%20%E6%9C%8D%E5%8A%A1%E5%99%A8)。"
+ },
+ {
+  "id": 1796542066750,
+  "tags": [
+   "EX374",
+   "题03"
+  ],
+  "front": "第3题名为 Restart apache 的 handler 应如何定义？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/03-管理 web 服务器`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/03-%E7%AE%A1%E7%90%86%20web%20%E6%9C%8D%E5%8A%A1%E5%99%A8)。"
+ },
+ {
+  "id": 1796542072890,
+  "tags": [
+   "EX374",
+   "题03"
+  ],
+  "front": "第3题复制 Apache 别名配置时，copy 模块的 src 和 dest 分别是什么？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/03-管理 web 服务器`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/03-%E7%AE%A1%E7%90%86%20web%20%E6%9C%8D%E5%8A%A1%E5%99%A8)。"
+ },
+ {
+  "id": 1796542079310,
+  "tags": [
+   "EX374",
+   "题03"
+  ],
+  "front": "第3题 install_httpd_alias.yml 的 play 目标主机组和提权设置是什么？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/03-管理 web 服务器`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/03-%E7%AE%A1%E7%90%86%20web%20%E6%9C%8D%E5%8A%A1%E5%99%A8)。"
+ },
+ {
+  "id": 1796542100352,
+  "tags": [
+   "EX374",
+   "题04"
+  ],
+  "front": "第4题 alpha 标签任务应部署什么内容、到哪里，并带哪些标签？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/04-管理网站内容`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/04-%E7%AE%A1%E7%90%86%E7%BD%91%E7%AB%99%E5%86%85%E5%AE%B9)。"
+ },
+ {
+  "id": 1796542106883,
+  "tags": [
+   "EX374",
+   "题04"
+  ],
+  "front": "第4题 beta 标签任务应部署什么内容、到哪里，并带哪些标签？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/04-管理网站内容`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/04-%E7%AE%A1%E7%90%86%E7%BD%91%E7%AB%99%E5%86%85%E5%AE%B9)。"
+ },
+ {
+  "id": 1796542112144,
+  "tags": [
+   "EX374",
+   "题04"
+  ],
+  "front": "第4题为什么两个内容部署任务除了 alpha 或 beta，还必须带 never 标签？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/04-管理网站内容`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/04-%E7%AE%A1%E7%90%86%E7%BD%91%E7%AB%99%E5%86%85%E5%AE%B9)。"
+ },
+ {
+  "id": 1796542116929,
+  "tags": [
+   "EX374",
+   "题04"
+  ],
+  "front": "第4题如何依次验证无标签、alpha 和 beta 三种运行方式？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/04-管理网站内容`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/04-%E7%AE%A1%E7%90%86%E7%BD%91%E7%AB%99%E5%86%85%E5%AE%B9)。"
+ },
+ {
+  "id": 1796542121682,
+  "tags": [
+   "EX374",
+   "题05"
+  ],
+  "front": "第5题如何把 Ansible 最大并发主机连接数设为 45？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/05-Ansible调优`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/05-Ansible%E8%B0%83%E4%BC%98)。"
+ },
+ {
+  "id": 1796542126770,
+  "tags": [
+   "EX374",
+   "题05"
+  ],
+  "front": "第5题如何在 ansible.cfg 中默认禁用事实收集？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/05-Ansible调优`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/05-Ansible%E8%B0%83%E4%BC%98)。"
+ },
+ {
+  "id": 1796542138018,
+  "tags": [
+   "EX374",
+   "题05"
+  ],
+  "front": "第5题怎样生成带禁用注释的完整配置供查询 forks 和 gathering？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/05-Ansible调优`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/05-Ansible%E8%B0%83%E4%BC%98)。"
+ },
+ {
+  "id": 1796542183538,
+  "tags": [
+   "EX374",
+   "题06"
+  ],
+  "front": "第6题 manage_accounts.yml 的 play 目标、提权和变量文件如何设置？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/06-从列表创建用户`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/06-%E4%BB%8E%E5%88%97%E8%A1%A8%E5%88%9B%E5%BB%BA%E7%94%A8%E6%88%B7)。"
+ },
+ {
+  "id": 1796542192934,
+  "tags": [
+   "EX374",
+   "题06"
+  ],
+  "front": "第6题如何遍历用户清单，并把登录名和 UID 传给 user 模块？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/06-从列表创建用户`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/06-%E4%BB%8E%E5%88%97%E8%A1%A8%E5%88%9B%E5%BB%BA%E7%94%A8%E6%88%B7)。"
+ },
+ {
+  "id": 1796542200781,
+  "tags": [
+   "EX374",
+   "题06"
+  ],
+  "front": "第6题如何用 first、middle、last 生成 First Middle Last 格式的 GECOS comment？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/06-从列表创建用户`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/06-%E4%BB%8E%E5%88%97%E8%A1%A8%E5%88%9B%E5%BB%BA%E7%94%A8%E6%88%B7)。"
+ },
+ {
+  "id": 1796542209862,
+  "tags": [
+   "EX374",
+   "题06"
+  ],
+  "front": "第6题用哪条 password lookup 生成 6 位数字密码、SHA-512 加密值及密码文件？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/06-从列表创建用户`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/06-%E4%BB%8E%E5%88%97%E8%A1%A8%E5%88%9B%E5%BB%BA%E7%94%A8%E6%88%B7)；`EX374-干净基线快照-环境修复清单.md`。"
+ },
+ {
+  "id": 1796542357472,
+  "tags": [
+   "EX374",
+   "题07"
+  ],
+  "front": "第7题在 foundation 下载 redhat-rhel_system_roles-1.20.0.tar.gz 后，如何传到 workstation？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/07-安装Collection`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/07-%E5%AE%89%E8%A3%85Collection)。\n\n**网页实跑截图：**\n\n![Hub Certified 内容集](ex374-t07-certified.png)\n\n![rhel_system_roles 下载页](ex374-t07-download.png)"
+ },
+ {
+  "id": 1796542382921,
+  "tags": [
+   "EX374",
+   "题07"
+  ],
+  "front": "第7题如何把 rhel_system_roles 安装到 /home/student/mycollections？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/07-安装Collection`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/07-%E5%AE%89%E8%A3%85Collection)。"
+ },
+ {
+  "id": 1796542393425,
+  "tags": [
+   "EX374",
+   "题07"
+  ],
+  "front": "第7题安装后如何验证版本，并避免把系统旧版本误认为答案？",
+  "extra": "来源：[`02-考题解法/07-安装Collection`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/07-%E5%AE%89%E8%A3%85Collection)。"
+ },
+ {
+  "id": 1796542402873,
+  "tags": [
+   "EX374",
+   "题08"
+  ],
+  "front": "第8题创建 rhel.user 并含 newuser 角色，初始化命令是什么？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/08-创建自定义Collection`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/08-%E5%88%9B%E5%BB%BA%E8%87%AA%E5%AE%9A%E4%B9%89Collection)。"
+ },
+ {
+  "id": 1796542411851,
+  "tags": [
+   "EX374",
+   "题08"
+  ],
+  "front": "第8题给定的 tasks_main.yml 和 users.conf 分别应放到哪里？",
+  "extra": "来源：[`02-考题解法/08-创建自定义Collection`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/08-%E5%88%9B%E5%BB%BA%E8%87%AA%E5%AE%9A%E4%B9%89Collection)。"
+ },
+ {
+  "id": 1796542422415,
+  "tags": [
+   "EX374",
+   "题08"
+  ],
+  "front": "第8题 meta/runtime.yml 应写什么 Ansible 版本要求？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/08-创建自定义Collection`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/08-%E5%88%9B%E5%BB%BA%E8%87%AA%E5%AE%9A%E4%B9%89Collection)。"
+ },
+ {
+  "id": 1796542437562,
+  "tags": [
+   "EX374",
+   "题08"
+  ],
+  "front": "第8题如何构建并发布 rhel.user，Approval 为空时先检查什么？",
+  "extra": "来源：[`02-考题解法/08-创建自定义Collection`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/08-%E5%88%9B%E5%BB%BA%E8%87%AA%E5%AE%9A%E4%B9%89Collection)；第二轮实跑报告。\n\n**网页实跑截图：**\n\n![Namespace 创建完成](ex374-t08-namespace.png)\n\n![上传 Collection 对话框](ex374-t08-upload.png)\n\n![导入完成](ex374-t08-import.png)\n\n![Approval 通过](ex374-t08-approval.png)"
+ },
+ {
+  "id": 1796542448600,
+  "tags": [
+   "EX374",
+   "题09"
+  ],
+  "front": "第9题考场不联网时，可用哪些本机帮助命令查构建、镜像和推送参数？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/09-构建自定义执行环境1`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/09-%E6%9E%84%E5%BB%BA%E8%87%AA%E5%AE%9A%E4%B9%89%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%831)。"
+ },
+ {
+  "id": 1796542456331,
+  "tags": [
+   "EX374",
+   "题09"
+  ],
+  "front": "第9题 build_arg_defaults 与 CLI 的 --build-arg 有何区别？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/09-构建自定义执行环境1`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/09-%E6%9E%84%E5%BB%BA%E8%87%AA%E5%AE%9A%E4%B9%89%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%831)。"
+ },
+ {
+  "id": 1796542464857,
+  "tags": [
+   "EX374",
+   "题09"
+  ],
+  "front": "第9题本地 rhel-user tarball 在 requirements.yml 和构建上下文中如何对应？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/09-构建自定义执行环境1`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/09-%E6%9E%84%E5%BB%BA%E8%87%AA%E5%AE%9A%E4%B9%89%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%831)。"
+ },
+ {
+  "id": 1796542472521,
+  "tags": [
+   "EX374",
+   "题09"
+  ],
+  "front": "第9题如何构建并推送指定 EE，隔离网访问外部 CDN 失败时怎么办？",
+  "extra": "来源：[`02-考题解法/09-构建自定义执行环境1`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/09-%E6%9E%84%E5%BB%BA%E8%87%AA%E5%AE%9A%E4%B9%89%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%831)；`EX374-干净基线快照-环境修复清单.md`。"
+ },
+ {
+  "id": 1796542486958,
+  "tags": [
+   "EX374",
+   "题10"
+  ],
+  "front": "第10题 execution-environment.yml 如何声明基础镜像、构建镜像和系统依赖文件？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/10-构建自定义执行环境2`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/10-%E6%9E%84%E5%BB%BA%E8%87%AA%E5%AE%9A%E4%B9%89%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%832)。"
+ },
+ {
+  "id": 1796542499540,
+  "tags": [
+   "EX374",
+   "题10"
+  ],
+  "front": "第10题为 ee-dyninventory 安装 python36 和 python3-ldap，bindep.txt 的准确内容是什么？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/10-构建自定义执行环境2`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/10-%E6%9E%84%E5%BB%BA%E8%87%AA%E5%AE%9A%E4%B9%89%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%832)。"
+ },
+ {
+  "id": 1796542505619,
+  "tags": [
+   "EX374",
+   "题10"
+  ],
+  "front": "第10题如何构建本地镜像、加上 Hub 完整名称并推送？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/10-构建自定义执行环境2`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/10-%E6%9E%84%E5%BB%BA%E8%87%AA%E5%AE%9A%E4%B9%89%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%832)；环境修复清单。"
+ },
+ {
+  "id": 1796542511933,
+  "tags": [
+   "EX374",
+   "题10"
+  ],
+  "front": "第10题为什么用 python3 验证 ldap 可能假失败？正确命令是什么？",
+  "extra": "来源：[`EX374-干净基线快照-环境修复清单`](obsidian://open?vault=374&file=EX374-%E5%B9%B2%E5%87%80%E5%9F%BA%E7%BA%BF%E5%BF%AB%E7%85%A7-%E7%8E%AF%E5%A2%83%E4%BF%AE%E5%A4%8D%E6%B8%85%E5%8D%95)。"
+ },
+ {
+  "id": 1796542624157,
+  "tags": [
+   "EX374",
+   "题11"
+  ],
+  "front": "第11题 main.yml 如何限定目标并部署 banner？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/11-在执行环境中运行剧本`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/11-%E5%9C%A8%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E4%B8%AD%E8%BF%90%E8%A1%8C%E5%89%A7%E6%9C%AC)。"
+ },
+ {
+  "id": 1796542630729,
+  "tags": [
+   "EX374",
+   "题11"
+  ],
+  "front": "第11题 main.sh 中如何用动态清单和指定 EE 运行 main.yml？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/11-在执行环境中运行剧本`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/11-%E5%9C%A8%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E4%B8%AD%E8%BF%90%E8%A1%8C%E5%89%A7%E6%9C%AC)。"
+ },
+ {
+  "id": 1796542639534,
+  "tags": [
+   "EX374",
+   "题11"
+  ],
+  "front": "第11题运行前需要处理哪些执行权限，运行后如何验证 testing 的结果？",
+  "extra": "来源：[`02-考题解法/11-在执行环境中运行剧本`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/11-%E5%9C%A8%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E4%B8%AD%E8%BF%90%E8%A1%8C%E5%89%A7%E6%9C%AC)；环境修复清单。"
+ },
+ {
+  "id": 1796542651307,
+  "tags": [
+   "EX374",
+   "题11"
+  ],
+  "front": "第11题应提交哪些答案文件，哪些 Navigator 运行残留不应提交？",
+  "extra": "来源：[`02-考题解法/11-在执行环境中运行剧本`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/11-%E5%9C%A8%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E4%B8%AD%E8%BF%90%E8%A1%8C%E5%89%A7%E6%9C%AC)；环境修复清单。"
+ },
+ {
+  "id": 1796542659012,
+  "tags": [
+   "EX374",
+   "题12"
+  ],
+  "front": "第12题原始 inventory.py 的 testing 实际是哪台主机？与旧示例冲突时怎么办？",
+  "extra": "来源：[`AGENT-HANDOVER`](obsidian://open?vault=374&file=AGENT-HANDOVER)；`EX374-干净基线快照-环境修复清单.md`。"
+ },
+ {
+  "id": 1796542667699,
+  "tags": [
+   "EX374",
+   "题12"
+  ],
+  "front": "第12题 directory、content、file 三个变量如何映射到目录和文件任务？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/12-在剧本中使用变量`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/12-%E5%9C%A8%E5%89%A7%E6%9C%AC%E4%B8%AD%E4%BD%BF%E7%94%A8%E5%8F%98%E9%87%8F)。"
+ },
+ {
+  "id": 1796542673462,
+  "tags": [
+   "EX374",
+   "题12"
+  ],
+  "front": "第12题的 copy 任务必须满足什么 when 条件才执行？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/12-在剧本中使用变量`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/12-%E5%9C%A8%E5%89%A7%E6%9C%AC%E4%B8%AD%E4%BD%BF%E7%94%A8%E5%8F%98%E9%87%8F)。"
+ },
+ {
+  "id": 1796542679018,
+  "tags": [
+   "EX374",
+   "题12"
+  ],
+  "front": "第12题如何传入三个变量运行剧本，并验证实际目标文件？",
+  "extra": "来源：[`02-考题解法/12-在剧本中使用变量`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/12-%E5%9C%A8%E5%89%A7%E6%9C%AC%E4%B8%AD%E4%BD%BF%E7%94%A8%E5%8F%98%E9%87%8F)；环境修复清单。"
+ },
+ {
+  "id": 1796542690102,
+  "tags": [
+   "EX374",
+   "题13"
+  ],
+  "front": "第13题 ansible.cfg 如何配置 Collection 路径及 Hub Galaxy 来源？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/13-创建剧本`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/13-%E5%88%9B%E5%BB%BA%E5%89%A7%E6%9C%AC)。"
+ },
+ {
+  "id": 1796542695964,
+  "tags": [
+   "EX374",
+   "题13"
+  ],
+  "front": "第13题配置 Hub 后，如何安装并确认 rhel.user 可供使用？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/13-创建剧本`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/13-%E5%88%9B%E5%BB%BA%E5%89%A7%E6%9C%AC)。\n\n**网页实跑截图：**\n\n![API token 管理页（Load token）](ex374-t13-token-page.png)\n\n![Repository Management](ex374-t13-repo.png)\n\n![已发布 Collection 的 CLI 配置](ex374-t13-cli.png)"
+ },
+ {
+  "id": 1796542707144,
+  "tags": [
+   "EX374",
+   "题13"
+  ],
+  "front": "第13题 main.yml 如何只让 testing 主机通过 newuser 角色创建用户？",
+  "extra": "来源：[`02-考题解法/ex374-考场实录/13-创建剧本`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/13-%E5%88%9B%E5%BB%BA%E5%89%A7%E6%9C%AC)。"
+ },
+ {
+  "id": 1796542715189,
+  "tags": [
+   "EX374",
+   "题13"
+  ],
+  "front": "第13题如何在本地而非执行环境中运行 main.yml，提交时应注意什么？",
+  "extra": "来源：[`02-考题解法/13-创建剧本`](obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/13-%E5%88%9B%E5%BB%BA%E5%89%A7%E6%9C%AC)；环境修复清单。"
+ }
+]

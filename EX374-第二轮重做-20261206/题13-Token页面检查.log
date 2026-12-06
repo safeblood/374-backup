@@ -1,0 +1,66 @@
+{
+  "url": "https://hub.lab.example.com:18444/ui/token",
+  "title": "Automation Hub",
+  "body": "admin\nAutomation Hub\nCollections\nCollections\nNamespaces\nRepository Management\nAPI token management\nApproval\nExecution Environments\nTask Management\nDocumentation\nUser Access\nAPI token management\nAPI token\n\nUse this token to authenticate the ansible-galaxy client.\n\nWARNING loading a new token will delete your old token.\nLoad token",
+  "links": [
+    {
+      "text": "",
+      "href": "https://hub.lab.example.com:18444/ui/repo/published"
+    },
+    {
+      "text": "Collections",
+      "href": "https://hub.lab.example.com:18444/ui/repo/published"
+    },
+    {
+      "text": "Namespaces",
+      "href": "https://hub.lab.example.com:18444/ui/namespaces"
+    },
+    {
+      "text": "Repository Management",
+      "href": "https://hub.lab.example.com:18444/ui/repositories"
+    },
+    {
+      "text": "API token management",
+      "href": "https://hub.lab.example.com:18444/ui/token"
+    },
+    {
+      "text": "Approval",
+      "href": "https://hub.lab.example.com:18444/ui/approval-dashboard"
+    },
+    {
+      "text": "Execution Environments",
+      "href": "https://hub.lab.example.com:18444/ui/containers"
+    },
+    {
+      "text": "Remote Registries",
+      "href": "https://hub.lab.example.com:18444/ui/registries"
+    },
+    {
+      "text": "Task Management",
+      "href": "https://hub.lab.example.com:18444/ui/tasks"
+    },
+    {
+      "text": "Documentation",
+      "href": "https://access.redhat.com/documentation/en-us/red_hat_ansible_automation_platform/"
+    },
+    {
+      "text": "Users",
+      "href": "https://hub.lab.example.com:18444/ui/users"
+    },
+    {
+      "text": "Groups",
+      "href": "https://hub.lab.example.com:18444/ui/group-list"
+    }
+  ],
+  "buttons": [
+    "",
+    "",
+    "admin",
+    "Collections",
+    "Execution Environments",
+    "User Access",
+    "Load token"
+  ],
+  "inputs": [],
+  "selects": []
+}

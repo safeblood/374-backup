@@ -1,0 +1,17 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Stopping workstation....
+Saving workstation disk image.
+Starting workstation.
+Saves for do374-workstation-vda:
+   20261205
+   20261205-ready
+REPOSITORY                              TAG         IMAGE ID      CREATED      SIZE
+hub.lab.example.com/ee-supported-rhel8  latest      b1eaaee1b70e  4 years ago  1.68 GB
+  execution-environment:
+    image: hub.lab.example.com/ee-supported-rhel8:latest
+    pull:
+      policy: missing
+  mode: stdout
+READY_SNAPSHOT_VERIFIED

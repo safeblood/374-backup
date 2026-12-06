@@ -1,0 +1,1732 @@
+
+===== TASK 7: Install redhat.rhel_system_roles =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
++ cd /home/student
++ mkdir -p /home/student/mycollections
++ curl --netrc-file /tmp/ex374-hub-netrc.ZkHmIZ -fSL --retry 3 --retry-delay 2 https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/rh-certified/collections/artifacts/redhat-rhel_system_roles-1.20.0.tar.gz -o redhat-rhel_system_roles-1.20.0.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+100  922k  100  922k    0     0   508k      0  0:00:01  0:00:01 --:--:--  508k
++ sha256sum -c
++ printf '%s  %s\n' ded72bcd98dff168ddc53d362cd48d1ef41361c40d1bfecf93d14d7623a570b0 redhat-rhel_system_roles-1.20.0.tar.gz
+redhat-rhel_system_roles-1.20.0.tar.gz: OK
++ ansible-galaxy collection install -p /home/student/mycollections redhat-rhel_system_roles-1.20.0.tar.gz
+Starting galaxy collection install process
+[WARNING]: The specified collections path '/home/student/mycollections' is not
+part of the configured Ansible collections paths
+'/home/student/.ansible/collections:/usr/share/ansible/collections'. The
+installed collection won't be picked up in an Ansible run.
+Process install dependency map
+Starting collection install process
+Installing 'redhat.rhel_system_roles:1.20.0' to '/home/student/mycollections/ansible_collections/redhat/rhel_system_roles'
+redhat.rhel_system_roles:1.20.0 was installed successfully
++ ansible-galaxy collection list -p /home/student/mycollections
+
+# /home/student/mycollections/ansible_collections
+Collection               Version
+------------------------ -------
+redhat.rhel_system_roles 1.20.0 
+
+# /usr/share/ansible/collections/ansible_collections
+Collection               Version
+------------------------ -------
+redhat.rhel_system_roles 1.16.2 
+
+TASK7_VERIFIED
++ printf '\nTASK7_VERIFIED\n'
++ rm -f /tmp/ex374-hub-netrc.ZkHmIZ
+
+===== TASK 8: Build and publish rhel.user =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
++ cd /home/student
++ rm -rf /home/student/custom_collection
++ git clone https://git.lab.example.com/student/custom_collection.git
+Cloning into 'custom_collection'...
+fatal: could not read Password for 'https://student@git.lab.example.com': No such device or address
++ rm -f /tmp/ex374-hub-netrc.OCQBGf /tmp/ex374-galaxy.oVqkg8.cfg /tmp/ex374-verify.fcmwUD.cfg /tmp/ex374-hub-token.json /tmp/ex374-staging.json
+
+===== TASK 8 RETRY: Git credential cache restored =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
++ cd /home/student
++ rm -rf /home/student/custom_collection
++ git clone https://git.lab.example.com/student/custom_collection.git
+Cloning into 'custom_collection'...
++ cd /home/student/custom_collection
++ sha256sum tasks_main.yml users.conf
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  tasks_main.yml
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  users.conf
++ ansible-galaxy collection init rhel.user --init-path .
+- Collection rhel.user was created successfully
++ cd /home/student/custom_collection/rhel/user
++ ansible-galaxy role init newuser --init-path roles
+- Role newuser was created successfully
++ cp /home/student/custom_collection/tasks_main.yml roles/newuser/tasks/main.yml
++ cp /home/student/custom_collection/users.conf roles/newuser/files/users.conf
++ mkdir -p meta
++ printf '%s\n' 'requires_ansible: ">=2.9.0"'
++ ansible-galaxy collection build
+Created collection for rhel.user at /home/student/custom_collection/rhel/user/rhel-user-1.0.0.tar.gz
++ sha256sum roles/newuser/tasks/main.yml /home/student/custom_collection/tasks_main.yml
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  roles/newuser/tasks/main.yml
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  /home/student/custom_collection/tasks_main.yml
++ sha256sum roles/newuser/files/users.conf /home/student/custom_collection/users.conf
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  roles/newuser/files/users.conf
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  /home/student/custom_collection/users.conf
++ grep -E '(roles/newuser/(tasks/main.yml|files/users.conf)|meta/runtime.yml)$'
++ tar -tzf rhel-user-1.0.0.tar.gz
+roles/newuser/files/users.conf
+roles/newuser/tasks/main.yml
+meta/runtime.yml
++ set +x
++ ANSIBLE_CONFIG=/tmp/ex374-galaxy.D0jD2K.cfg
++ ansible-galaxy collection publish -c --no-wait rhel-user-1.0.0.tar.gz
+Publishing collection artifact '/home/student/custom_collection/rhel/user/rhel-user-1.0.0.tar.gz' to hub https://hub.lab.example.com/api/galaxy/
+ERROR! Error when publishing collection to hub (https://hub.lab.example.com/api/galaxy/) (HTTP Code: 404, Message: Namespace in filename not found. Code: not_found)
++ rm -f /tmp/ex374-hub-netrc.479N7w /tmp/ex374-galaxy.D0jD2K.cfg /tmp/ex374-verify.wfKibx.cfg /tmp/ex374-hub-token.json /tmp/ex374-staging.json
+
+===== TASK 8 RETRY: Create missing rhel namespace =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
++ cd /home/student
++ rm -rf /home/student/custom_collection
++ git clone https://git.lab.example.com/student/custom_collection.git
+Cloning into 'custom_collection'...
++ cd /home/student/custom_collection
++ sha256sum tasks_main.yml users.conf
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  tasks_main.yml
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  users.conf
++ ansible-galaxy collection init rhel.user --init-path .
+- Collection rhel.user was created successfully
++ cd /home/student/custom_collection/rhel/user
++ ansible-galaxy role init newuser --init-path roles
+- Role newuser was created successfully
++ cp /home/student/custom_collection/tasks_main.yml roles/newuser/tasks/main.yml
++ cp /home/student/custom_collection/users.conf roles/newuser/files/users.conf
++ mkdir -p meta
++ printf '%s\n' 'requires_ansible: ">=2.9.0"'
++ ansible-galaxy collection build
+Created collection for rhel.user at /home/student/custom_collection/rhel/user/rhel-user-1.0.0.tar.gz
++ sha256sum roles/newuser/tasks/main.yml /home/student/custom_collection/tasks_main.yml
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  roles/newuser/tasks/main.yml
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  /home/student/custom_collection/tasks_main.yml
++ sha256sum roles/newuser/files/users.conf /home/student/custom_collection/users.conf
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  roles/newuser/files/users.conf
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  /home/student/custom_collection/users.conf
++ tar -tzf rhel-user-1.0.0.tar.gz
++ grep -E '(roles/newuser/(tasks/main.yml|files/users.conf)|meta/runtime.yml)$'
+roles/newuser/files/users.conf
+roles/newuser/tasks/main.yml
+meta/runtime.yml
+++ curl --netrc-file /tmp/ex374-hub-netrc.2OXWOw -sSL -o /dev/null -w '%{http_code}' https://hub.lab.example.com/api/galaxy/v3/namespaces/rhel/
++ ns_code=404
++ '[' 404 = 404 ']'
++ curl --netrc-file /tmp/ex374-hub-netrc.2OXWOw -fSL -X POST -H 'Content-Type: application/json' --data '{"name":"rhel"}' https://hub.lab.example.com/api/galaxy/v3/namespaces/
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    15    0     0  100    15      0     30 --:--:-- --:--:-- --:--:--    30
+curl: (22) The requested URL returned error: 400 Bad Request
++ rm -f /tmp/ex374-hub-netrc.2OXWOw /tmp/ex374-galaxy.ZKfJoZ.cfg /tmp/ex374-verify.2cgbrI.cfg /tmp/ex374-hub-token.json /tmp/ex374-staging.json
+
+===== TASK 8 RETRY: Namespace ready =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
++ cd /home/student
++ rm -rf /home/student/custom_collection
++ git clone https://git.lab.example.com/student/custom_collection.git
+Cloning into 'custom_collection'...
++ cd /home/student/custom_collection
++ sha256sum tasks_main.yml users.conf
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  tasks_main.yml
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  users.conf
++ ansible-galaxy collection init rhel.user --init-path .
+- Collection rhel.user was created successfully
++ cd /home/student/custom_collection/rhel/user
++ ansible-galaxy role init newuser --init-path roles
+- Role newuser was created successfully
++ cp /home/student/custom_collection/tasks_main.yml roles/newuser/tasks/main.yml
++ cp /home/student/custom_collection/users.conf roles/newuser/files/users.conf
++ mkdir -p meta
++ printf '%s\n' 'requires_ansible: ">=2.9.0"'
++ ansible-galaxy collection build
+Created collection for rhel.user at /home/student/custom_collection/rhel/user/rhel-user-1.0.0.tar.gz
++ sha256sum roles/newuser/tasks/main.yml /home/student/custom_collection/tasks_main.yml
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  roles/newuser/tasks/main.yml
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  /home/student/custom_collection/tasks_main.yml
++ sha256sum roles/newuser/files/users.conf /home/student/custom_collection/users.conf
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  roles/newuser/files/users.conf
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  /home/student/custom_collection/users.conf
++ tar -tzf rhel-user-1.0.0.tar.gz
++ grep -E '(roles/newuser/(tasks/main.yml|files/users.conf)|meta/runtime.yml)$'
+roles/newuser/files/users.conf
+roles/newuser/tasks/main.yml
+meta/runtime.yml
+++ curl --netrc-file /tmp/ex374-hub-netrc.WGez6i -sSL -o /dev/null -w '%{http_code}' https://hub.lab.example.com/api/galaxy/v3/namespaces/rhel/
++ ns_code=200
++ '[' 200 = 404 ']'
++ test 200 = 200
++ set +x
++ ANSIBLE_CONFIG=/tmp/ex374-galaxy.zkuSpD.cfg
++ ansible-galaxy collection publish -c --no-wait rhel-user-1.0.0.tar.gz
+Publishing collection artifact '/home/student/custom_collection/rhel/user/rhel-user-1.0.0.tar.gz' to hub https://hub.lab.example.com/api/galaxy/
+Collection has been pushed to the Galaxy server hub https://hub.lab.example.com/api/galaxy/, not waiting until import has completed due to --no-wait being set. Import task results can be found at /api/galaxy/content/inbound-rhel/v3/plugin/ansible/imports/collections/8e51a061-ee99-4372-bcaa-2c6f7cb4a58d/
++ ready=0
+++ seq 1 30
++ for attempt in $(seq 1 30)
+++ curl --netrc-file /tmp/ex374-hub-netrc.WGez6i -sSL -o /tmp/ex374-staging.json -w '%{http_code}' https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/staging/collections/index/rhel/user/versions/1.0.0/
+staging_check=404 attempt=1
++ code=404
++ printf 'staging_check=%s attempt=%s\n' 404 1
++ '[' 404 = 200 ']'
++ sleep 2
++ for attempt in $(seq 1 30)
+++ curl --netrc-file /tmp/ex374-hub-netrc.WGez6i -sSL -o /tmp/ex374-staging.json -w '%{http_code}' https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/staging/collections/index/rhel/user/versions/1.0.0/
+staging_check=404 attempt=2
++ code=404
++ printf 'staging_check=%s attempt=%s\n' 404 2
++ '[' 404 = 200 ']'
++ sleep 2
++ for attempt in $(seq 1 30)
+++ curl --netrc-file /tmp/ex374-hub-netrc.WGez6i -sSL -o /tmp/ex374-staging.json -w '%{http_code}' https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/staging/collections/index/rhel/user/versions/1.0.0/
++ code=404
+staging_check=404 attempt=3
++ printf 'staging_check=%s attempt=%s\n' 404 3
++ '[' 404 = 200 ']'
++ sleep 2
++ for attempt in $(seq 1 30)
+++ curl --netrc-file /tmp/ex374-hub-netrc.WGez6i -sSL -o /tmp/ex374-staging.json -w '%{http_code}' https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/staging/collections/index/rhel/user/versions/1.0.0/
+staging_check=404 attempt=4
++ code=404
++ printf 'staging_check=%s attempt=%s\n' 404 4
++ '[' 404 = 200 ']'
++ sleep 2
++ for attempt in $(seq 1 30)
+++ curl --netrc-file /tmp/ex374-hub-netrc.WGez6i -sSL -o /tmp/ex374-staging.json -w '%{http_code}' https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/staging/collections/index/rhel/user/versions/1.0.0/
+staging_check=200 attempt=5
++ code=200
++ printf 'staging_check=%s attempt=%s\n' 200 5
++ '[' 200 = 200 ']'
++ ready=1
++ break
++ test 1 = 1
++ curl --netrc-file /tmp/ex374-hub-netrc.WGez6i -fSL -X PATCH -H 'Content-Type: application/json' --data '{"repository":"published"}' https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/staging/collections/index/rhel/user/versions/1.0.0/
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    26    0     0  100    26      0     94 --:--:-- --:--:-- --:--:--    94
+curl: (22) The requested URL returned error: 405 Method Not Allowed
++ rm -f /tmp/ex374-hub-netrc.WGez6i /tmp/ex374-galaxy.zkuSpD.cfg /tmp/ex374-verify.PzwoXW.cfg /tmp/ex374-hub-token.json /tmp/ex374-staging.json
+
+===== TASK 8 RETRY: Approve through version move API =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
++ cd /home/student
++ rm -rf /home/student/custom_collection
++ git clone https://git.lab.example.com/student/custom_collection.git
+Cloning into 'custom_collection'...
++ cd /home/student/custom_collection
++ sha256sum tasks_main.yml users.conf
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  tasks_main.yml
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  users.conf
++ ansible-galaxy collection init rhel.user --init-path .
+- Collection rhel.user was created successfully
++ cd /home/student/custom_collection/rhel/user
++ ansible-galaxy role init newuser --init-path roles
+- Role newuser was created successfully
++ cp /home/student/custom_collection/tasks_main.yml roles/newuser/tasks/main.yml
++ cp /home/student/custom_collection/users.conf roles/newuser/files/users.conf
++ mkdir -p meta
++ printf '%s\n' 'requires_ansible: ">=2.9.0"'
++ ansible-galaxy collection build
+Created collection for rhel.user at /home/student/custom_collection/rhel/user/rhel-user-1.0.0.tar.gz
++ sha256sum roles/newuser/tasks/main.yml /home/student/custom_collection/tasks_main.yml
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  roles/newuser/tasks/main.yml
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  /home/student/custom_collection/tasks_main.yml
++ sha256sum roles/newuser/files/users.conf /home/student/custom_collection/users.conf
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  roles/newuser/files/users.conf
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  /home/student/custom_collection/users.conf
++ tar -tzf rhel-user-1.0.0.tar.gz
++ grep -E '(roles/newuser/(tasks/main.yml|files/users.conf)|meta/runtime.yml)$'
+roles/newuser/files/users.conf
+roles/newuser/tasks/main.yml
+meta/runtime.yml
+++ curl --netrc-file /tmp/ex374-hub-netrc.b5254E -sSL -o /dev/null -w '%{http_code}' https://hub.lab.example.com/api/galaxy/v3/namespaces/rhel/
++ ns_code=200
++ '[' 200 = 404 ']'
++ test 200 = 200
++ set +x
+++ curl --netrc-file /tmp/ex374-hub-netrc.b5254E -sSL -o /dev/null -w '%{http_code}' https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/published/collections/index/rhel/user/versions/1.0.0/
++ published_code=404
++ '[' 404 '!=' 200 ']'
+++ curl --netrc-file /tmp/ex374-hub-netrc.b5254E -sSL -o /dev/null -w '%{http_code}' https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/staging/collections/index/rhel/user/versions/1.0.0/
++ staging_code=200
++ '[' 200 = 404 ']'
++ test 200 = 200
++ ready=0
+++ seq 1 30
++ for attempt in $(seq 1 30)
+++ curl --netrc-file /tmp/ex374-hub-netrc.b5254E -sSL -o /tmp/ex374-staging.json -w '%{http_code}' https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/staging/collections/index/rhel/user/versions/1.0.0/
++ code=200
++ printf 'staging_check=%s attempt=%s\n' 200 1
+staging_check=200 attempt=1
++ '[' 200 = 200 ']'
++ ready=1
++ break
++ test 1 = 1
++ curl --netrc-file /tmp/ex374-hub-netrc.b5254E -fSL -X POST https://hub.lab.example.com/api/galaxy/v3/collections/rhel/user/versions/1.0.0/move/staging/published/
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100{"copy_task_id":"e43136d5-6f45-4f11-8459-57cd486d9c82","remove_task_id":"e43136d5-6f45-4f11-8459-57cd486d9c82","curate_all_synclist_repository_task_id":null}   157  100   157    0     0    446      0 --:--:-- --:--:-- --:--:--   447
++ ready=0
+++ seq 1 30
++ for attempt in $(seq 1 30)
+++ curl --netrc-file /tmp/ex374-hub-netrc.b5254E -sSL -o /dev/null -w '%{http_code}' https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/published/collections/index/rhel/user/versions/1.0.0/
+published_check=404 attempt=1
++ code=404
++ printf 'published_check=%s attempt=%s\n' 404 1
++ '[' 404 = 200 ']'
++ sleep 2
++ for attempt in $(seq 1 30)
+++ curl --netrc-file /tmp/ex374-hub-netrc.b5254E -sSL -o /dev/null -w '%{http_code}' https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/published/collections/index/rhel/user/versions/1.0.0/
+published_check=200 attempt=2
++ code=200
++ printf 'published_check=%s attempt=%s\n' 200 2
++ '[' 200 = 200 ']'
++ ready=1
++ break
++ test 1 = 1
++ rm -rf /tmp/ex374-collection-verify
++ mkdir -p /tmp/ex374-collection-verify
++ cd /tmp/ex374-collection-verify
++ ANSIBLE_CONFIG=/tmp/ex374-verify.GIvIJN.cfg
++ ansible-galaxy collection download rhel.user
+Process download dependency map
+Starting collection download process to '/tmp/ex374-collection-verify/collections'
+Downloading collection 'rhel.user:1.0.0' to '/tmp/ex374-collection-verify/collections'
+Downloading https://hub.lab.example.com/api/galaxy/v3/plugin/ansible/content/published/collections/artifacts/rhel-user-1.0.0.tar.gz to /home/student/.ansible/tmp/ansible-local-9169r6nzbpkd/tmpt10wwuqh/rhel-user-1.0.0-74p_evrl
+Collection 'rhel.user:1.0.0' was downloaded successfully
+Writing requirements.yml file of downloaded collections to '/tmp/ex374-collection-verify/collections/requirements.yml'
++ find collections -maxdepth 2 -type f -name rhel-user-1.0.0.tar.gz -print
+collections/rhel-user-1.0.0.tar.gz
+
+TASK8_VERIFIED
++ test -f collections/rhel-user-1.0.0.tar.gz
++ printf '\nTASK8_VERIFIED\n'
++ rm -f /tmp/ex374-hub-netrc.b5254E /tmp/ex374-galaxy.CAZggg.cfg /tmp/ex374-verify.GIvIJN.cfg /tmp/ex374-hub-token.json /tmp/ex374-staging.json
+
+===== TASK 9: Build ee-user-supported:2.2 =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
++ cd /home/student
++ test -f /home/student/custom_collection/rhel/user/rhel-user-1.0.0.tar.gz
++ podman tag hub.lab.example.com/ee-29-rhel8:latest ee-29-rhel8:latest
++ podman tag hub.lab.example.com/ansible-builder-rhel8:latest ansible-builder-rhel8:latest
++ rm -rf /home/student/b1
++ mkdir -p /home/student/b1
++ cd /home/student/b1
++ cat
++ cat
++ ansible-builder create
+[92mComplete! The build context can be found at: /home/student/b1/context[0m
++ cp /home/student/custom_collection/rhel/user/rhel-user-1.0.0.tar.gz context/_build/
++ ansible-builder build -t hub.lab.example.com/ee-user-supported:2.2
+Running command:
+  podman build -f context/Containerfile -t hub.lab.example.com/ee-user-supported:2.2 context
+...showing last 20 lines of output...
++ PKGMGR=
++ PKGMGR_OPTS=
++ '[' -z ']'
++ PKGMGR=/usr/bin/dnf
++ '[' -f /usr/bin/microdnf ']'
++ PKGMGR=/usr/bin/microdnf
++ '[' -z ']'
++ PKGMGR_OPTS='--nodocs --setopt install_weak_deps=0'
++ mkdir -p /output/bindep
++ mkdir -p /output/wheels
++ mkdir -p /tmp/src
++ cd /tmp/src
++ /usr/bin/microdnf update -y
+
+(microdnf:11): librhsm-WARNING **: 22:25:02.755: Found 0 entitlement certificates
+
+(microdnf:11): librhsm-WARNING **: 22:25:02.763: Found 0 entitlement certificates
+Downloading metadata...
+error: cannot update repo 'ubi-8-baseos-rpms': Cannot download repomd.xml: Cannot download repodata/repomd.xml: All mirrors were tried; Last error: Curl error (28): Timeout was reached for https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi8/8/x86_64/baseos/os/repodata/repomd.xml [Resolving timed out after 30008 milliseconds]
+Error: error building at STEP "RUN assemble": error while running runtime: exit status 1
+
+An error occured (rc=1), see output line(s) above for details.
+
+===== TASK 9 RETRY: Use classroom RPM repositories =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
++ cd /home/student
++ test -f /home/student/custom_collection/rhel/user/rhel-user-1.0.0.tar.gz
++ podman tag hub.lab.example.com/ee-29-rhel8:latest ee-29-rhel8:latest
++ podman tag hub.lab.example.com/ansible-builder-rhel8:latest ansible-builder-rhel8:latest
++ rm -rf /home/student/b1
++ mkdir -p /home/student/b1
++ cd /home/student/b1
++ cat
++ cat
++ ansible-builder create
+ansible_builder.exceptions.DefinitionError: Keys ('prepend_base', 'prepend_builder') are not allowed in 'additional_build_steps'.
+
+===== TASK 9 RETRY: Internal repositories in all build stages =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
++ cd /home/student
++ test -f /home/student/custom_collection/rhel/user/rhel-user-1.0.0.tar.gz
++ podman tag hub.lab.example.com/ee-29-rhel8:latest ee-29-rhel8:latest
++ podman tag hub.lab.example.com/ansible-builder-rhel8:latest ansible-builder-rhel8:latest
++ rm -rf /home/student/b1
++ mkdir -p /home/student/b1
++ cd /home/student/b1
++ cat
++ cat
++ ansible-builder create
+[92mComplete! The build context can be found at: /home/student/b1/context[0m
++ cp /etc/yum.repos.d/rhel-dvd.repo /etc/yum.repos.d/additional.repo context/
++ cp /home/student/custom_collection/rhel/user/rhel-user-1.0.0.tar.gz context/_build/
++ awk '
+/^FROM / {
+  print
+  print "USER root"
+  print "RUN rm -f /etc/yum.repos.d/*.repo"
+  print "COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo"
+  print "COPY additional.repo /etc/yum.repos.d/additional.repo"
+  next
+}
+{ print }
+' context/Containerfile
++ mv context/Containerfile.internal context/Containerfile
++ podman build --authfile /home/student/.config/containers/auth.json -f context/Containerfile -t hub.lab.example.com/ee-user-supported:2.2 context
+[1/3] STEP 1/11: FROM ee-29-rhel8:latest AS galaxy
+[1/3] STEP 2/11: USER root
+--> c9ca43efa5e
+[1/3] STEP 3/11: RUN rm -f /etc/yum.repos.d/*.repo
+--> b0728fcfa4f
+[1/3] STEP 4/11: COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo
+--> da6b16645b3
+[1/3] STEP 5/11: COPY additional.repo /etc/yum.repos.d/additional.repo
+--> 756ef7d29e2
+[1/3] STEP 6/11: ARG ANSIBLE_GALAXY_CLI_COLLECTION_OPTS=
+--> 18469b2d03c
+[1/3] STEP 7/11: USER root
+--> 5fe2f72b099
+[1/3] STEP 8/11: ADD _build /build
+--> ec13c38f881
+[1/3] STEP 9/11: WORKDIR /build
+--> 287fc36f03a
+[1/3] STEP 10/11: RUN ansible-galaxy role install -r requirements.yml --roles-path "/usr/share/ansible/roles"
+--> 0dc4c592190
+[1/3] STEP 11/11: RUN ANSIBLE_GALAXY_DISABLE_GPG_VERIFY=1 ansible-galaxy collection install $ANSIBLE_GALAXY_CLI_COLLECTION_OPTS -r requirements.yml --collections-path "/usr/share/ansible/collections"
+Process install dependency map
+|Starting collection install process
+|Installing 'rhel.user:1.0.0' to '/usr/share/ansible/collections/ansible_collections/rhel/user'
+--> 9d5b04a38e0
+[2/3] STEP 1/8: FROM ansible-builder-rhel8:latest AS builder
+[2/3] STEP 2/8: USER root
+--> 22c03821397
+[2/3] STEP 3/8: RUN rm -f /etc/yum.repos.d/*.repo
+--> 9770f626f40
+[2/3] STEP 4/8: COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo
+--> f599dce75b4
+[2/3] STEP 5/8: COPY additional.repo /etc/yum.repos.d/additional.repo
+--> 72e7ce28102
+[2/3] STEP 6/8: COPY --from=galaxy /usr/share/ansible /usr/share/ansible
+--> 3cee9eeb63c
+[2/3] STEP 7/8: RUN ansible-builder introspect --sanitize --write-bindep=/tmp/src/bindep.txt --write-pip=/tmp/src/requirements.txt
+# Sanitized dependencies for /usr/share/ansible/collections
+---
+python: []
+system: []
+
+--> c25ed4216de
+[2/3] STEP 8/8: RUN assemble
+++ source /etc/os-release
++++ NAME='Red Hat Enterprise Linux'
++++ VERSION='8.6 (Ootpa)'
++++ ID=rhel
++++ ID_LIKE=fedora
++++ VERSION_ID=8.6
++++ PLATFORM_ID=platform:el8
++++ PRETTY_NAME='Red Hat Enterprise Linux 8.6 (Ootpa)'
++++ ANSI_COLOR='0;31'
++++ CPE_NAME=cpe:/o:redhat:enterprise_linux:8::baseos
++++ HOME_URL=https://www.redhat.com/
++++ DOCUMENTATION_URL=https://access.redhat.com/documentation/red_hat_enterprise_linux/8/
++++ BUG_REPORT_URL=https://bugzilla.redhat.com/
++++ REDHAT_BUGZILLA_PRODUCT='Red Hat Enterprise Linux 8'
++++ REDHAT_BUGZILLA_PRODUCT_VERSION=8.6
++++ REDHAT_SUPPORT_PRODUCT='Red Hat Enterprise Linux'
++++ REDHAT_SUPPORT_PRODUCT_VERSION=8.6
+++ echo rhel
++ RELEASE=rhel
++ PKGMGR=
++ PKGMGR_OPTS=
++ '[' -z ']'
++ PKGMGR=/usr/bin/dnf
++ '[' -f /usr/bin/microdnf ']'
++ PKGMGR=/usr/bin/microdnf
++ '[' -z ']'
++ PKGMGR_OPTS='--nodocs --setopt install_weak_deps=0'
++ mkdir -p /output/bindep
++ mkdir -p /output/wheels
++ mkdir -p /tmp/src
++ cd /tmp/src
++ /usr/bin/microdnf update -y
+
+(microdnf:11): librhsm-WARNING **: 22:31:35.218: Found 0 entitlement certificates
+
+(microdnf:11): librhsm-WARNING **: 22:31:35.224: Found 0 entitlement certificates
+Downloading metadata...
+Downloading metadata...
+Downloading metadata...
+Downloading metadata...
+Downloading metadata...
+Package                                  Repository                                Size
+Upgrading:                                                                             
+ expat-2.2.5-8.el8_6.3.x86_64            rhel-8-for-x86_64-baseos-rpms-updates 116.2 kB
+  replacing expat-2.2.5-8.el8_6.2.x86_64                                               
+ libksba-1.3.5-8.el8_6.x86_64            rhel-8-for-x86_64-baseos-rpms-updates 137.4 kB
+  replacing libksba-1.3.5-7.el8.x86_64                                                 
+ tzdata-2022e-1.el8.noarch               rhel-8-for-x86_64-baseos-rpms-updates 482.2 kB
+   replacing tzdata-2022d-1.el8.noarch                                                 
+Transaction Summary:
+ Installing:        0 packages
+ Reinstalling:      0 packages
+ Upgrading:         3 packages
+ Obsoleting:        0 packages
+ Removing:          0 packages
+ Downgrading:       0 packages
+Downloading packages...
+Running transaction test...
+Updating: tzdata;2022e-1.el8;noarch;rhel-8-for-x86_64-baseos-rpms-updates
+Updating: libksba;1.3.5-8.el8_6;x86_64;rhel-8-for-x86_64-baseos-rpms-updates
+Updating: expat;2.2.5-8.el8_6.3;x86_64;rhel-8-for-x86_64-baseos-rpms-updates
+Cleanup: tzdata;2022d-1.el8;noarch;installed
+Cleanup: libksba;1.3.5-7.el8;x86_64;installed
+Cleanup: expat;2.2.5-8.el8_6.2;x86_64;installed
+Complete.
++ PACKAGES=
++ PIP_OPTS=
++ install_bindep
++ '[' -f bindep.txt ']'
++ python3 -m venv /tmp/venv --system-site-packages --without-pip
++ source /tmp/venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ '[' -n /bin/bash -o -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ '[' '!' nondestructive = nondestructive ']'
+++ VIRTUAL_ENV=/tmp/venv
+++ export VIRTUAL_ENV
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/tmp/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export PATH
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(venv) '
+++ export PS1
+++ '[' -n /bin/bash -o -n '' ']'
+++ hash -r
++ '[' -f /tmp/src/upper-constraints.txt ']'
++ [[ -n '' ]]
++ install_wheels
++ '[' -f /tmp/src/build-requirements.txt ']'
++ '[' -f setup.py ']'
++ '[' -f /tmp/src/requirements.txt ']'
+++ ls -1 '/output/wheels/*whl'
+++ wc -l
++ '[' 0 -gt 0 ']'
+++ get-extras-packages
++ /usr/bin/microdnf clean all
+
+(microdnf:41): librhsm-WARNING **: 22:31:47.445: Found 0 entitlement certificates
+
+(microdnf:41): librhsm-WARNING **: 22:31:47.448: Found 0 entitlement certificates
+Complete.
++ rm -rf /var/cache/dnf /var/cache/yum
++ rm -rf /var/lib/dnf/history.sqlite /var/lib/dnf/history.sqlite-shm /var/lib/dnf/history.sqlite-wal
++ rm -rf '/var/log/dnf.*' /var/log/hawkey.log
++ rm -rf /tmp/venv
+--> aaa40e44e54
+[3/3] STEP 1/9: FROM ee-29-rhel8:latest
+[3/3] STEP 2/9: USER root
+--> Using cache c9ca43efa5e3d4e6ec5f40cb29ac3ddfa88c3a05ad0b2f7d0ca6f19125edcbd8
+--> c9ca43efa5e
+[3/3] STEP 3/9: RUN rm -f /etc/yum.repos.d/*.repo
+--> Using cache b0728fcfa4f442b18e8996c8701c734ebbc6550671f3a7ac51707db712ad567e
+--> b0728fcfa4f
+[3/3] STEP 4/9: COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo
+--> Using cache da6b16645b3e1712edbe18ad0b81cca590b92a100844bf40e29a38cdf19c368e
+--> da6b16645b3
+[3/3] STEP 5/9: COPY additional.repo /etc/yum.repos.d/additional.repo
+--> Using cache 756ef7d29e27ff8e7b4fee978051a22b4f68286418cd9234c63bcf52a933b6d0
+--> 756ef7d29e2
+[3/3] STEP 6/9: USER root
+--> aabf634acf4
+[3/3] STEP 7/9: COPY --from=galaxy /usr/share/ansible /usr/share/ansible
+--> 536be21398b
+[3/3] STEP 8/9: COPY --from=builder /output/ /output/
+--> 4c0bd8880f9
+[3/3] STEP 9/9: RUN /output/install-from-bindep && rm -rf /output/wheels
++ PKGMGR=
++ PKGMGR_OPTS=
++ '[' -z ']'
++ PKGMGR=/usr/bin/dnf
++ '[' -f /usr/bin/microdnf ']'
++ PKGMGR=/usr/bin/microdnf
++ '[' -z ']'
++ PKGMGR_OPTS='--nodocs --setopt install_weak_deps=0'
++ /usr/bin/microdnf update -y --nodocs --setopt install_weak_deps=0
+
+(microdnf:8): librhsm-WARNING **: 22:32:01.055: Found 0 entitlement certificates
+
+(microdnf:8): librhsm-WARNING **: 22:32:01.065: Found 0 entitlement certificates
+Downloading metadata...
+Downloading metadata...
+Downloading metadata...
+Downloading metadata...
+Downloading metadata...
+Package                                                                  Repository                                                 Size
+Installing:                                                                                                                             
+ ansible-core-2.13.4-2.el8ap.x86_64                                      ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   2.6 MB
+  replacing ansible-2.9.27-1.el8ap.noarch                                                                                               
+ python39-3.9.7-1.module+el8.6.0+12577+62b8d0a1.x86_64                   rhel-8-for-x86_64-appstream-rpms                        33.5 kB
+ python39-ansible-runner-2.2.1-1.el8ap.noarch                            ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 127.5 kB
+  replacing python38-ansible-runner-2.1.4-1.el8ap.noarch                                                                                
+ python39-cffi-1.14.3-2.module+el8.4.0+9822+20bf1249.x86_64              rhel-8-for-x86_64-appstream-rpms                       256.0 kB
+ python39-cryptography-3.3.1-2.module+el8.4.0+9822+20bf1249.x86_64       rhel-8-for-x86_64-appstream-rpms                       568.9 kB
+ python39-daemon-2.3.0-4.el8ap.noarch                                    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  42.4 kB
+ python39-docutils-0.16-4.el8ap.noarch                                   ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   1.7 MB
+ python39-idna-2.10-3.module+el8.4.0+9822+20bf1249.noarch                rhel-8-for-x86_64-appstream-rpms                        90.1 kB
+ python39-jinja2-3.0.3-2.el8pc.noarch                                    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 252.6 kB
+ python39-libs-3.9.7-1.module+el8.6.0+12577+62b8d0a1.x86_64              rhel-8-for-x86_64-appstream-rpms                         8.6 MB
+ python39-lockfile-1:0.12.2-1.el8ap.noarch                               ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  38.2 kB
+ python39-markupsafe-2.1.0-2.el8ap.x86_64                                ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  28.0 kB
+ python39-packaging-21.3-1.el8pc.noarch                                  ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  73.2 kB
+ python39-pbr-5.8.1-2.el8ap.noarch                                       ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 151.4 kB
+  replacing python38-pbr-5.5.1-7.el8ap.noarch                                                                                           
+ python39-pexpect-4.8.0-1.el8ap.noarch                                   ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 149.3 kB
+ python39-pip-wheel-20.2.4-7.module+el8.6.0+13003+6bb2c488.noarch        rhel-8-for-x86_64-appstream-rpms                         1.1 MB
+ python39-ply-3.11-10.module+el8.4.0+9822+20bf1249.noarch                rhel-8-for-x86_64-appstream-rpms                       114.1 kB
+ python39-ptyprocess-0.6.0-1.el8ap.noarch                                ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  32.0 kB
+ python39-pycparser-2.20-3.module+el8.4.0+9822+20bf1249.noarch           rhel-8-for-x86_64-appstream-rpms                       133.7 kB
+ python39-pyparsing-2.4.7-1.el8ap.noarch                                 ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 161.2 kB
+ python39-pyyaml-5.4.1-1.module+el8.5.0+10613+59a13ec4.x86_64            rhel-8-for-x86_64-appstream-rpms                       205.5 kB
+ python39-resolvelib-0.5.4-6.el8ap.noarch                                ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  31.1 kB
+ python39-setuptools-50.3.2-4.module+el8.5.0+12204+54860423.noarch       rhel-8-for-x86_64-appstream-rpms                       892.0 kB
+ python39-setuptools-wheel-50.3.2-4.module+el8.5.0+12204+54860423.noarch rhel-8-for-x86_64-appstream-rpms                       508.7 kB
+ python39-six-1.15.0-3.module+el8.4.0+9822+20bf1249.noarch               rhel-8-for-x86_64-appstream-rpms                        42.0 kB
+Upgrading:                                                                                                                              
+ ansible-runner-2.2.1-1.el8ap.noarch                                     ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   8.6 kB
+  replacing ansible-runner-2.1.4-1.el8ap.noarch                                                                                         
+ expat-2.2.5-8.el8_6.3.x86_64                                            rhel-8-for-x86_64-baseos-rpms-updates                  116.2 kB
+  replacing expat-2.2.5-8.el8_6.2.x86_64                                                                                                
+ libksba-1.3.5-8.el8_6.x86_64                                            rhel-8-for-x86_64-baseos-rpms-updates                  137.4 kB
+  replacing libksba-1.3.5-7.el8.x86_64                                                                                                  
+ tzdata-2022e-1.el8.noarch                                               rhel-8-for-x86_64-baseos-rpms-updates                  482.2 kB
+   replacing tzdata-2022d-1.el8.noarch                                                                                                  
+Transaction Summary:
+ Installing:       25 packages
+ Reinstalling:      0 packages
+ Upgrading:         4 packages
+ Obsoleting:        3 packages
+ Removing:          0 packages
+ Downgrading:       0 packages
+Enabling module streams:
+    python39:3.9
+
+
+Downloading packages...
+Running transaction test...
+Updating: tzdata;2022e-1.el8;noarch;rhel-8-for-x86_64-baseos-rpms-updates
+Updating: expat;2.2.5-8.el8_6.3;x86_64;rhel-8-for-x86_64-baseos-rpms-updates
+Installing: python39-setuptools-wheel;50.3.2-4.module+el8.5.0+12204+54860423;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-pip-wheel;20.2.4-7.module+el8.6.0+13003+6bb2c488;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-libs;3.9.7-1.module+el8.6.0+12577+62b8d0a1;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python39;3.9.7-1.module+el8.6.0+12577+62b8d0a1;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-setuptools;50.3.2-4.module+el8.5.0+12204+54860423;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-six;1.15.0-3.module+el8.4.0+9822+20bf1249;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-pyyaml;5.4.1-1.module+el8.5.0+10613+59a13ec4;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-docutils;0.16-4.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-lockfile;1:0.12.2-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-daemon;2.3.0-4.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-markupsafe;2.1.0-2.el8ap;x86_64;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-jinja2;3.0.3-2.el8pc;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-ptyprocess;0.6.0-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-pexpect;4.8.0-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-pyparsing;2.4.7-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-packaging;21.3-1.el8pc;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-ansible-runner;2.2.1-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-resolvelib;0.5.4-6.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-idna;2.10-3.module+el8.4.0+9822+20bf1249;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-ply;3.11-10.module+el8.4.0+9822+20bf1249;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-pycparser;2.20-3.module+el8.4.0+9822+20bf1249;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-cffi;1.14.3-2.module+el8.4.0+9822+20bf1249;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-cryptography;3.3.1-2.module+el8.4.0+9822+20bf1249;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: ansible-core;2.13.4-2.el8ap;x86_64;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Updating: ansible-runner;2.2.1-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-pbr;5.8.1-2.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Updating: libksba;1.3.5-8.el8_6;x86_64;rhel-8-for-x86_64-baseos-rpms-updates
+Cleanup: ansible-runner;2.1.4-1.el8ap;noarch;installed
+Obsoleting: python38-ansible-runner;2.1.4-1.el8ap;noarch;installed
+Obsoleting: python38-pbr;5.5.1-7.el8ap;noarch;installed
+Obsoleting: ansible;2.9.27-1.el8ap;noarch;installed
+Cleanup: tzdata;2022d-1.el8;noarch;installed
+Cleanup: libksba;1.3.5-7.el8;x86_64;installed
+Cleanup: expat;2.2.5-8.el8_6.2;x86_64;installed
+Complete.
++ '[' -f /output/bindep/run.txt ']'
++ '[' -f /output/bindep/epel.txt ']'
++ '[' -f /output/upper-constraints.txt ']'
++ '[' -f /output/requirements.txt ']'
++ EXTRAS=
++ '[' -f /output/packages.txt ']'
+++ wc -l
+++ ls -1 '/output/wheels/*whl'
++ '[' 0 -gt 0 ']'
++ '[' '!' -z '' ']'
++ /usr/bin/microdnf clean all
+
+(microdnf:51): librhsm-WARNING **: 22:32:27.615: Found 0 entitlement certificates
+
+(microdnf:51): librhsm-WARNING **: 22:32:27.619: Found 0 entitlement certificates
+Complete.
++ rm -rf /var/cache/dnf /var/cache/yum
++ rm -rf /var/lib/dnf/history.sqlite /var/lib/dnf/history.sqlite-shm /var/lib/dnf/history.sqlite-wal
++ rm -rf '/var/log/dnf.*' /var/log/hawkey.log
+[3/3] COMMIT hub.lab.example.com/ee-user-supported:2.2
+--> f7cd303f9c0
+Successfully tagged hub.lab.example.com/ee-user-supported:2.2
+f7cd303f9c0191d289d5e739eeb268b7c9010e6c8ce3711a251ab3d8c71d2102
++ podman images hub.lab.example.com/ee-user-supported:2.2
+REPOSITORY                             TAG         IMAGE ID      CREATED         SIZE
+hub.lab.example.com/ee-user-supported  2.2         f7cd303f9c01  11 seconds ago  900 MB
++ podman run --rm hub.lab.example.com/ee-user-supported:2.2 ansible-galaxy collection list
++ grep -E 'rhel\.user[[:space:]]+1\.0\.0'
+rhel.user  1.0.0  
++ podman push --authfile /home/student/.config/containers/auth.json hub.lab.example.com/ee-user-supported:2.2
+Getting image source signatures
+Copying blob sha256:f5882636d484a51d7545f7fa6ad9692e261a193bcd972fa17162650905c4a793
+Copying blob sha256:af51b142572605a2cab044798f333b7554a9e92d9bba4d8b3e0712b1074af959
+Copying blob sha256:87fb953c3913cb20acef18c4902a4b581453c9622a04d3de20696ad1009a5ab1
+Copying blob sha256:5da2cc7b27450105e0528ae423f019a541374934cde329df71f2a1aa848f751c
+Copying blob sha256:337b690b578e20fc7dccf1844e34bac7a358f230a3b9472edbc111897fa913ee
+Copying blob sha256:06daa5db81aef192414395a32236c99ddef7fb2df6a8cba44c5136aa9ef1912a
+Copying blob sha256:51174525f00a2a1c86a856ecca7b467164f62b1e8ba37ebfcbd4201a717658c9
+Copying blob sha256:e74dfeed66c792916c4a7d0fa87c73c90dfd16cdff968b0ee04856774fb6b455
+Copying blob sha256:9bd4a86b3555d2997acdf7bebc5f0372ee31f71da0b1d870f2d3324e3cd6fe0f
+Copying blob sha256:2c7563644241dab8ca355157faec4fa59fcd85ce94bb634901f0d758f1757e79
+Copying blob sha256:b7320aa5b667797bea360784dfffad6244b60d1a2cc12eb4899a3a6fa3ebe2a8
+Copying config sha256:f7cd303f9c0191d289d5e739eeb268b7c9010e6c8ce3711a251ab3d8c71d2102
+Writing manifest to image destination
+Storing signatures
++ podman pull --authfile /home/student/.config/containers/auth.json hub.lab.example.com/ee-user-supported:2.2
+Trying to pull hub.lab.example.com/ee-user-supported:2.2...
+Getting image source signatures
+Copying blob sha256:b572970157fd1b392965b430260dc8fd46d5ffcf91092d124f34f80cb5907c6a
+Copying blob sha256:ea4f6919c1c87702b5d07dcf18b6c6e119403b7c180e47a503402e6f6fe3b539
+Copying blob sha256:69c7d89e953dd2a195082b8e79a480beae68c4c0825ec27f4a7db2762de65057
+Copying blob sha256:f3037beaf6241d4fdd449019c1f162578b88e2d027c2ff2d5218fee3831667d5
+Copying blob sha256:653bd9ffd6aeb179e111b515e340c3e2b032aa86d6c7dcc6db833524de0d08c2
+Copying blob sha256:759ef62f00d794d59a64b03138150c91568a6cc44c23291713da41f866ad3d6a
+Copying blob sha256:df311df43c6942841d4a6706f9ce613353f99798ff7926725d6486db963e114d
+Copying blob sha256:908263836dc19756f6fde6031183316f0212b55761eb182125a18bfa268ab758
+Copying blob sha256:c0f2d5cb0751fb22b1eca74bc03c3c9374fdf710d6962ee6704fabaff574272e
+Copying blob sha256:4f670fbd8e3df21888f3d8b9bc7175a70f15738d2e47eb2801f4f774b5d45f58
+Copying blob sha256:01e1e10a11e5a3c4e3251afdd1c15545e72ac95098a92cb58ec9c08f507a5920
+Copying config sha256:f7cd303f9c0191d289d5e739eeb268b7c9010e6c8ce3711a251ab3d8c71d2102
+Writing manifest to image destination
+Storing signatures
+f7cd303f9c0191d289d5e739eeb268b7c9010e6c8ce3711a251ab3d8c71d2102
+
+TASK9_VERIFIED
++ printf '\nTASK9_VERIFIED\n'
+
+===== TASK 10: Build ee-dyninventory:1.0 =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
++ cd /home/student
++ podman tag hub.lab.example.com/ee-29-rhel8:latest ee-29-rhel8:latest
++ podman tag hub.lab.example.com/ansible-builder-rhel8:latest ansible-builder-rhel8:latest
++ rm -rf /home/student/b2
++ mkdir -p /home/student/b2
++ cd /home/student/b2
++ cat
++ cat
++ ansible-builder create
+[92mComplete! The build context can be found at: /home/student/b2/context[0m
++ cp /etc/yum.repos.d/rhel-dvd.repo /etc/yum.repos.d/additional.repo context/
++ awk '
+/^FROM / {
+  print
+  print "USER root"
+  print "RUN rm -f /etc/yum.repos.d/*.repo"
+  print "COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo"
+  print "COPY additional.repo /etc/yum.repos.d/additional.repo"
+  next
+}
+{ print }
+' context/Containerfile
++ mv context/Containerfile.internal context/Containerfile
++ podman build --authfile /home/student/.config/containers/auth.json -f context/Containerfile -t hub.lab.example.com/ee-dyninventory:1.0 context
+[1/3] STEP 1/9: FROM ee-29-rhel8:latest AS galaxy
+[1/3] STEP 2/9: USER root
+--> Using cache c9ca43efa5e3d4e6ec5f40cb29ac3ddfa88c3a05ad0b2f7d0ca6f19125edcbd8
+--> c9ca43efa5e
+[1/3] STEP 3/9: RUN rm -f /etc/yum.repos.d/*.repo
+--> Using cache b0728fcfa4f442b18e8996c8701c734ebbc6550671f3a7ac51707db712ad567e
+--> b0728fcfa4f
+[1/3] STEP 4/9: COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo
+--> Using cache da6b16645b3e1712edbe18ad0b81cca590b92a100844bf40e29a38cdf19c368e
+--> da6b16645b3
+[1/3] STEP 5/9: COPY additional.repo /etc/yum.repos.d/additional.repo
+--> Using cache 756ef7d29e27ff8e7b4fee978051a22b4f68286418cd9234c63bcf52a933b6d0
+--> 756ef7d29e2
+[1/3] STEP 6/9: ARG ANSIBLE_GALAXY_CLI_COLLECTION_OPTS=
+--> Using cache 18469b2d03c9b7d3ac1bf4bc1a1fd74ef08c73f744e832f4402de8770269a237
+--> 18469b2d03c
+[1/3] STEP 7/9: USER root
+--> Using cache 5fe2f72b099add68884878fe62af31b75abc9efc4c0d68cda95ec225b7cf8f9a
+--> 5fe2f72b099
+[1/3] STEP 8/9: ADD _build /build
+--> dc9a9a98098
+[1/3] STEP 9/9: WORKDIR /build
+--> 6613a0bc564
+[2/3] STEP 1/8: FROM ansible-builder-rhel8:latest AS builder
+[2/3] STEP 2/8: USER root
+--> Using cache 22c03821397ba940ff598e69b38b4d1238921fb0626341dd27c8fd685047eac3
+--> 22c03821397
+[2/3] STEP 3/8: RUN rm -f /etc/yum.repos.d/*.repo
+--> Using cache 9770f626f40c651ba300f89a424c09686c47e364b1360d335c561244fbb1a3c5
+--> 9770f626f40
+[2/3] STEP 4/8: COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo
+--> Using cache f599dce75b438d8075432ee8b21de979bfeb6b29b22de10ff653685ef2dda9e8
+--> f599dce75b4
+[2/3] STEP 5/8: COPY additional.repo /etc/yum.repos.d/additional.repo
+--> Using cache 72e7ce2810253713ed4ecb94c1890687cc326f6983b3c4615e7b82acb61a2c45
+--> 72e7ce28102
+[2/3] STEP 6/8: ADD _build/bindep.txt bindep.txt
+--> 4fb87d0884c
+[2/3] STEP 7/8: RUN ansible-builder introspect --sanitize --user-bindep=bindep.txt --write-bindep=/tmp/src/bindep.txt --write-pip=/tmp/src/requirements.txt
+# Sanitized dependencies for /usr/share/ansible/collections
+---
+python: []
+system:
+- 'python36 [platform:rpm]  # from collection user'
+- 'python3-ldap [platform:rpm]  # from collection user'
+
+Creating parent directory for /tmp/src/bindep.txt
+--> d3c251c8868
+[2/3] STEP 8/8: RUN assemble
+++ source /etc/os-release
++++ NAME='Red Hat Enterprise Linux'
++++ VERSION='8.6 (Ootpa)'
++++ ID=rhel
++++ ID_LIKE=fedora
++++ VERSION_ID=8.6
++++ PLATFORM_ID=platform:el8
++++ PRETTY_NAME='Red Hat Enterprise Linux 8.6 (Ootpa)'
++++ ANSI_COLOR='0;31'
++++ CPE_NAME=cpe:/o:redhat:enterprise_linux:8::baseos
++++ HOME_URL=https://www.redhat.com/
++++ DOCUMENTATION_URL=https://access.redhat.com/documentation/red_hat_enterprise_linux/8/
++++ BUG_REPORT_URL=https://bugzilla.redhat.com/
++++ REDHAT_BUGZILLA_PRODUCT='Red Hat Enterprise Linux 8'
++++ REDHAT_BUGZILLA_PRODUCT_VERSION=8.6
++++ REDHAT_SUPPORT_PRODUCT='Red Hat Enterprise Linux'
++++ REDHAT_SUPPORT_PRODUCT_VERSION=8.6
+++ echo rhel
++ RELEASE=rhel
++ PKGMGR=
++ PKGMGR_OPTS=
++ '[' -z ']'
++ PKGMGR=/usr/bin/dnf
++ '[' -f /usr/bin/microdnf ']'
++ PKGMGR=/usr/bin/microdnf
++ '[' -z ']'
++ PKGMGR_OPTS='--nodocs --setopt install_weak_deps=0'
++ mkdir -p /output/bindep
++ mkdir -p /output/wheels
++ mkdir -p /tmp/src
++ cd /tmp/src
++ /usr/bin/microdnf update -y
+
+(microdnf:11): librhsm-WARNING **: 22:40:34.491: Found 0 entitlement certificates
+
+(microdnf:11): librhsm-WARNING **: 22:40:34.497: Found 0 entitlement certificates
+Downloading metadata...
+Downloading metadata...
+Downloading metadata...
+Downloading metadata...
+Downloading metadata...
+Package                                  Repository                                Size
+Upgrading:                                                                             
+ expat-2.2.5-8.el8_6.3.x86_64            rhel-8-for-x86_64-baseos-rpms-updates 116.2 kB
+  replacing expat-2.2.5-8.el8_6.2.x86_64                                               
+ libksba-1.3.5-8.el8_6.x86_64            rhel-8-for-x86_64-baseos-rpms-updates 137.4 kB
+  replacing libksba-1.3.5-7.el8.x86_64                                                 
+ tzdata-2022e-1.el8.noarch               rhel-8-for-x86_64-baseos-rpms-updates 482.2 kB
+   replacing tzdata-2022d-1.el8.noarch                                                 
+Transaction Summary:
+ Installing:        0 packages
+ Reinstalling:      0 packages
+ Upgrading:         3 packages
+ Obsoleting:        0 packages
+ Removing:          0 packages
+ Downgrading:       0 packages
+Downloading packages...
+Running transaction test...
+Updating: tzdata;2022e-1.el8;noarch;rhel-8-for-x86_64-baseos-rpms-updates
+Updating: libksba;1.3.5-8.el8_6;x86_64;rhel-8-for-x86_64-baseos-rpms-updates
+Updating: expat;2.2.5-8.el8_6.3;x86_64;rhel-8-for-x86_64-baseos-rpms-updates
+Cleanup: tzdata;2022d-1.el8;noarch;installed
+Cleanup: libksba;1.3.5-7.el8;x86_64;installed
+Cleanup: expat;2.2.5-8.el8_6.2;x86_64;installed
+Complete.
++ PACKAGES=
++ PIP_OPTS=
++ install_bindep
++ '[' -f bindep.txt ']'
++ bindep -l newline
++ sort
++ '[' rhel == centos ']'
+++ bindep -b compile
+++ true
++ compile_packages='python3-ldap
+python36'
++ '[' '!' -z 'python3-ldap
+python36' ']'
++ /usr/bin/microdnf install -y --nodocs --setopt install_weak_deps=0 python3-ldap python36
+
+(microdnf:46): librhsm-WARNING **: 22:41:12.018: Found 0 entitlement certificates
+
+(microdnf:46): librhsm-WARNING **: 22:41:12.179: Found 0 entitlement certificates
+Package                                                 Repository                           Size
+Installing:                                                                                      
+ platform-python-pip-9.0.3-22.el8.noarch                rhel-8-for-x86_64-baseos-rpms      1.7 MB
+ python3-ldap-3.3.1-2.el8.x86_64                        rhel-8-for-x86_64-appstream-rpms 236.0 kB
+ python3-pip-9.0.3-22.el8.noarch                        rhel-8-for-x86_64-appstream-rpms  20.6 kB
+ python3-pyasn1-0.3.7-6.el8.noarch                      rhel-8-for-x86_64-appstream-rpms 129.4 kB
+ python3-pyasn1-modules-0.3.7-6.el8.noarch              rhel-8-for-x86_64-appstream-rpms 112.7 kB
+ python3-setuptools-39.2.0-6.el8.noarch                 rhel-8-for-x86_64-baseos-rpms    166.5 kB
+ python36-3.6.8-38.module+el8.5.0+12207+5c5719bc.x86_64 rhel-8-for-x86_64-appstream-rpms  19.9 kB
+Transaction Summary:
+ Installing:        7 packages
+ Reinstalling:      0 packages
+ Upgrading:         0 packages
+ Obsoleting:        0 packages
+ Removing:          0 packages
+ Downgrading:       0 packages
+Enabling module streams:
+    python36:3.6
+
+
+Downloading packages...
+Running transaction test...
+Installing: python3-pyasn1;0.3.7-6.el8;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python3-pyasn1-modules;0.3.7-6.el8;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python3-setuptools;39.2.0-6.el8;noarch;rhel-8-for-x86_64-baseos-rpms
+Installing: platform-python-pip;9.0.3-22.el8;noarch;rhel-8-for-x86_64-baseos-rpms
+Installing: python36;3.6.8-38.module+el8.5.0+12207+5c5719bc;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python3-pip;9.0.3-22.el8;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python3-ldap;3.3.1-2.el8;x86_64;rhel-8-for-x86_64-appstream-rpms
+Complete.
++ python3 -m venv /tmp/venv --system-site-packages --without-pip
++ source /tmp/venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ '[' -n /bin/bash -o -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ '[' '!' nondestructive = nondestructive ']'
+++ VIRTUAL_ENV=/tmp/venv
+++ export VIRTUAL_ENV
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/tmp/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export PATH
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(venv) '
+++ export PS1
+++ '[' -n /bin/bash -o -n '' ']'
+++ hash -r
++ '[' -f /tmp/src/upper-constraints.txt ']'
++ [[ -n '' ]]
++ install_wheels
++ '[' -f /tmp/src/build-requirements.txt ']'
++ '[' -f setup.py ']'
++ '[' -f /tmp/src/requirements.txt ']'
+++ wc -l
+++ ls -1 '/output/wheels/*whl'
++ '[' 0 -gt 0 ']'
+++ get-extras-packages
++ /usr/bin/microdnf clean all
+
+(microdnf:66): librhsm-WARNING **: 22:41:18.801: Found 0 entitlement certificates
+
+(microdnf:66): librhsm-WARNING **: 22:41:18.806: Found 0 entitlement certificates
+Complete.
++ rm -rf /var/cache/dnf /var/cache/yum
++ rm -rf /var/lib/dnf/history.sqlite /var/lib/dnf/history.sqlite-shm /var/lib/dnf/history.sqlite-wal
++ rm -rf '/var/log/dnf.*' /var/log/hawkey.log
++ rm -rf /tmp/venv
+--> 38bdf955759
+[3/3] STEP 1/8: FROM ee-29-rhel8:latest
+[3/3] STEP 2/8: USER root
+--> Using cache c9ca43efa5e3d4e6ec5f40cb29ac3ddfa88c3a05ad0b2f7d0ca6f19125edcbd8
+--> c9ca43efa5e
+[3/3] STEP 3/8: RUN rm -f /etc/yum.repos.d/*.repo
+--> Using cache b0728fcfa4f442b18e8996c8701c734ebbc6550671f3a7ac51707db712ad567e
+--> b0728fcfa4f
+[3/3] STEP 4/8: COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo
+--> Using cache da6b16645b3e1712edbe18ad0b81cca590b92a100844bf40e29a38cdf19c368e
+--> da6b16645b3
+[3/3] STEP 5/8: COPY additional.repo /etc/yum.repos.d/additional.repo
+--> Using cache 756ef7d29e27ff8e7b4fee978051a22b4f68286418cd9234c63bcf52a933b6d0
+--> 756ef7d29e2
+[3/3] STEP 6/8: USER root
+--> Using cache aabf634acf4408b708fd633f373cd517e02d7dc79146e22acfbef1a413d5dfea
+--> aabf634acf4
+[3/3] STEP 7/8: COPY --from=builder /output/ /output/
+--> c35eb6cb9d2
+[3/3] STEP 8/8: RUN /output/install-from-bindep && rm -rf /output/wheels
++ PKGMGR=
++ PKGMGR_OPTS=
++ '[' -z ']'
++ PKGMGR=/usr/bin/dnf
++ '[' -f /usr/bin/microdnf ']'
++ PKGMGR=/usr/bin/microdnf
++ '[' -z ']'
++ PKGMGR_OPTS='--nodocs --setopt install_weak_deps=0'
++ /usr/bin/microdnf update -y --nodocs --setopt install_weak_deps=0
+
+(microdnf:7): librhsm-WARNING **: 22:41:32.804: Found 0 entitlement certificates
+
+(microdnf:7): librhsm-WARNING **: 22:41:32.812: Found 0 entitlement certificates
+Downloading metadata...
+Downloading metadata...
+Downloading metadata...
+Downloading metadata...
+Downloading metadata...
+Package                                                                  Repository                                                 Size
+Installing:                                                                                                                             
+ ansible-core-2.13.4-2.el8ap.x86_64                                      ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   2.6 MB
+  replacing ansible-2.9.27-1.el8ap.noarch                                                                                               
+ python39-3.9.7-1.module+el8.6.0+12577+62b8d0a1.x86_64                   rhel-8-for-x86_64-appstream-rpms                        33.5 kB
+ python39-ansible-runner-2.2.1-1.el8ap.noarch                            ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 127.5 kB
+  replacing python38-ansible-runner-2.1.4-1.el8ap.noarch                                                                                
+ python39-cffi-1.14.3-2.module+el8.4.0+9822+20bf1249.x86_64              rhel-8-for-x86_64-appstream-rpms                       256.0 kB
+ python39-cryptography-3.3.1-2.module+el8.4.0+9822+20bf1249.x86_64       rhel-8-for-x86_64-appstream-rpms                       568.9 kB
+ python39-daemon-2.3.0-4.el8ap.noarch                                    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  42.4 kB
+ python39-docutils-0.16-4.el8ap.noarch                                   ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   1.7 MB
+ python39-idna-2.10-3.module+el8.4.0+9822+20bf1249.noarch                rhel-8-for-x86_64-appstream-rpms                        90.1 kB
+ python39-jinja2-3.0.3-2.el8pc.noarch                                    ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 252.6 kB
+ python39-libs-3.9.7-1.module+el8.6.0+12577+62b8d0a1.x86_64              rhel-8-for-x86_64-appstream-rpms                         8.6 MB
+ python39-lockfile-1:0.12.2-1.el8ap.noarch                               ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  38.2 kB
+ python39-markupsafe-2.1.0-2.el8ap.x86_64                                ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  28.0 kB
+ python39-packaging-21.3-1.el8pc.noarch                                  ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  73.2 kB
+ python39-pbr-5.8.1-2.el8ap.noarch                                       ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 151.4 kB
+  replacing python38-pbr-5.5.1-7.el8ap.noarch                                                                                           
+ python39-pexpect-4.8.0-1.el8ap.noarch                                   ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 149.3 kB
+ python39-pip-wheel-20.2.4-7.module+el8.6.0+13003+6bb2c488.noarch        rhel-8-for-x86_64-appstream-rpms                         1.1 MB
+ python39-ply-3.11-10.module+el8.4.0+9822+20bf1249.noarch                rhel-8-for-x86_64-appstream-rpms                       114.1 kB
+ python39-ptyprocess-0.6.0-1.el8ap.noarch                                ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  32.0 kB
+ python39-pycparser-2.20-3.module+el8.4.0+9822+20bf1249.noarch           rhel-8-for-x86_64-appstream-rpms                       133.7 kB
+ python39-pyparsing-2.4.7-1.el8ap.noarch                                 ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms 161.2 kB
+ python39-pyyaml-5.4.1-1.module+el8.5.0+10613+59a13ec4.x86_64            rhel-8-for-x86_64-appstream-rpms                       205.5 kB
+ python39-resolvelib-0.5.4-6.el8ap.noarch                                ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms  31.1 kB
+ python39-setuptools-50.3.2-4.module+el8.5.0+12204+54860423.noarch       rhel-8-for-x86_64-appstream-rpms                       892.0 kB
+ python39-setuptools-wheel-50.3.2-4.module+el8.5.0+12204+54860423.noarch rhel-8-for-x86_64-appstream-rpms                       508.7 kB
+ python39-six-1.15.0-3.module+el8.4.0+9822+20bf1249.noarch               rhel-8-for-x86_64-appstream-rpms                        42.0 kB
+Upgrading:                                                                                                                              
+ ansible-runner-2.2.1-1.el8ap.noarch                                     ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms   8.6 kB
+  replacing ansible-runner-2.1.4-1.el8ap.noarch                                                                                         
+ expat-2.2.5-8.el8_6.3.x86_64                                            rhel-8-for-x86_64-baseos-rpms-updates                  116.2 kB
+  replacing expat-2.2.5-8.el8_6.2.x86_64                                                                                                
+ libksba-1.3.5-8.el8_6.x86_64                                            rhel-8-for-x86_64-baseos-rpms-updates                  137.4 kB
+  replacing libksba-1.3.5-7.el8.x86_64                                                                                                  
+ tzdata-2022e-1.el8.noarch                                               rhel-8-for-x86_64-baseos-rpms-updates                  482.2 kB
+   replacing tzdata-2022d-1.el8.noarch                                                                                                  
+Transaction Summary:
+ Installing:       25 packages
+ Reinstalling:      0 packages
+ Upgrading:         4 packages
+ Obsoleting:        3 packages
+ Removing:          0 packages
+ Downgrading:       0 packages
+Enabling module streams:
+    python39:3.9
+
+
+Downloading packages...
+Running transaction test...
+Updating: tzdata;2022e-1.el8;noarch;rhel-8-for-x86_64-baseos-rpms-updates
+Updating: expat;2.2.5-8.el8_6.3;x86_64;rhel-8-for-x86_64-baseos-rpms-updates
+Installing: python39-setuptools-wheel;50.3.2-4.module+el8.5.0+12204+54860423;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-pip-wheel;20.2.4-7.module+el8.6.0+13003+6bb2c488;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-libs;3.9.7-1.module+el8.6.0+12577+62b8d0a1;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python39;3.9.7-1.module+el8.6.0+12577+62b8d0a1;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-setuptools;50.3.2-4.module+el8.5.0+12204+54860423;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-six;1.15.0-3.module+el8.4.0+9822+20bf1249;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-pyyaml;5.4.1-1.module+el8.5.0+10613+59a13ec4;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-docutils;0.16-4.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-lockfile;1:0.12.2-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-daemon;2.3.0-4.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-markupsafe;2.1.0-2.el8ap;x86_64;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-jinja2;3.0.3-2.el8pc;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-ptyprocess;0.6.0-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-pexpect;4.8.0-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-pyparsing;2.4.7-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-packaging;21.3-1.el8pc;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-ansible-runner;2.2.1-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-resolvelib;0.5.4-6.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-idna;2.10-3.module+el8.4.0+9822+20bf1249;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-ply;3.11-10.module+el8.4.0+9822+20bf1249;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-pycparser;2.20-3.module+el8.4.0+9822+20bf1249;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-cffi;1.14.3-2.module+el8.4.0+9822+20bf1249;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python39-cryptography;3.3.1-2.module+el8.4.0+9822+20bf1249;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: ansible-core;2.13.4-2.el8ap;x86_64;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Updating: ansible-runner;2.2.1-1.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Installing: python39-pbr;5.8.1-2.el8ap;noarch;ansible-automation-platform-2.2-for-rhel-8-x86_64-rpms
+Updating: libksba;1.3.5-8.el8_6;x86_64;rhel-8-for-x86_64-baseos-rpms-updates
+Cleanup: ansible-runner;2.1.4-1.el8ap;noarch;installed
+Obsoleting: python38-ansible-runner;2.1.4-1.el8ap;noarch;installed
+Obsoleting: python38-pbr;5.5.1-7.el8ap;noarch;installed
+Obsoleting: ansible;2.9.27-1.el8ap;noarch;installed
+Cleanup: tzdata;2022d-1.el8;noarch;installed
+Cleanup: libksba;1.3.5-7.el8;x86_64;installed
+Cleanup: expat;2.2.5-8.el8_6.2;x86_64;installed
+Complete.
++ '[' -f /output/bindep/run.txt ']'
+++ cat /output/bindep/run.txt
++ PACKAGES='python3-ldap
+python36'
++ '[' '!' -z 'python3-ldap
+python36' ']'
++ /usr/bin/microdnf install -y --nodocs --setopt install_weak_deps=0 python3-ldap python36
+
+(microdnf:48): librhsm-WARNING **: 22:42:02.545: Found 0 entitlement certificates
+
+(microdnf:48): librhsm-WARNING **: 22:42:02.547: Found 0 entitlement certificates
+Package                                                 Repository                                Size
+Installing:                                                                                           
+ gdbm-1:1.18-1.el8.x86_64                               rhel-8-for-x86_64-baseos-rpms         132.9 kB
+ platform-python-3.6.8-47.el8_6.x86_64                  rhel-8-for-x86_64-baseos-rpms-updates  87.9 kB
+ platform-python-pip-9.0.3-22.el8.noarch                rhel-8-for-x86_64-baseos-rpms           1.7 MB
+ platform-python-setuptools-39.2.0-6.el8.noarch         rhel-8-for-x86_64-baseos-rpms         647.5 kB
+ python3-ldap-3.3.1-2.el8.x86_64                        rhel-8-for-x86_64-appstream-rpms      236.0 kB
+ python3-libs-3.6.8-47.el8_6.x86_64                     rhel-8-for-x86_64-baseos-rpms-updates   8.2 MB
+ python3-pip-9.0.3-22.el8.noarch                        rhel-8-for-x86_64-appstream-rpms       20.6 kB
+ python3-pip-wheel-9.0.3-22.el8.noarch                  rhel-8-for-x86_64-baseos-rpms         916.3 kB
+ python3-pyasn1-0.3.7-6.el8.noarch                      rhel-8-for-x86_64-appstream-rpms      129.4 kB
+ python3-pyasn1-modules-0.3.7-6.el8.noarch              rhel-8-for-x86_64-appstream-rpms      112.7 kB
+ python3-setuptools-39.2.0-6.el8.noarch                 rhel-8-for-x86_64-baseos-rpms         166.5 kB
+ python3-setuptools-wheel-39.2.0-6.el8.noarch           rhel-8-for-x86_64-baseos-rpms         295.8 kB
+ python36-3.6.8-38.module+el8.5.0+12207+5c5719bc.x86_64 rhel-8-for-x86_64-appstream-rpms       19.9 kB
+Transaction Summary:
+ Installing:       13 packages
+ Reinstalling:      0 packages
+ Upgrading:         0 packages
+ Obsoleting:        0 packages
+ Removing:          0 packages
+ Downgrading:       0 packages
+Enabling module streams:
+    python36:3.6
+
+
+Downloading packages...
+Running transaction test...
+Installing: python3-setuptools-wheel;39.2.0-6.el8;noarch;rhel-8-for-x86_64-baseos-rpms
+Installing: python3-pip-wheel;9.0.3-22.el8;noarch;rhel-8-for-x86_64-baseos-rpms
+Installing: gdbm;1:1.18-1.el8;x86_64;rhel-8-for-x86_64-baseos-rpms
+Installing: python3-libs;3.6.8-47.el8_6;x86_64;rhel-8-for-x86_64-baseos-rpms-updates
+Installing: platform-python-pip;9.0.3-22.el8;noarch;rhel-8-for-x86_64-baseos-rpms
+Installing: platform-python-setuptools;39.2.0-6.el8;noarch;rhel-8-for-x86_64-baseos-rpms
+Installing: platform-python;3.6.8-47.el8_6;x86_64;rhel-8-for-x86_64-baseos-rpms-updates
+Installing: python3-pyasn1;0.3.7-6.el8;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python3-pyasn1-modules;0.3.7-6.el8;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python3-setuptools;39.2.0-6.el8;noarch;rhel-8-for-x86_64-baseos-rpms
+Installing: python3-pip;9.0.3-22.el8;noarch;rhel-8-for-x86_64-appstream-rpms
+Installing: python36;3.6.8-38.module+el8.5.0+12207+5c5719bc;x86_64;rhel-8-for-x86_64-appstream-rpms
+Installing: python3-ldap;3.3.1-2.el8;x86_64;rhel-8-for-x86_64-appstream-rpms
+Complete.
++ '[' -f /output/bindep/epel.txt ']'
++ '[' -f /output/upper-constraints.txt ']'
++ '[' -f /output/requirements.txt ']'
++ EXTRAS=
++ '[' -f /output/packages.txt ']'
+++ wc -l
+++ ls -1 '/output/wheels/*whl'
++ '[' 0 -gt 0 ']'
++ '[' '!' -z '' ']'
++ /usr/bin/microdnf clean all
+
+(microdnf:71): librhsm-WARNING **: 22:42:11.980: Found 0 entitlement certificates
+
+(microdnf:71): librhsm-WARNING **: 22:42:11.984: Found 0 entitlement certificates
+Complete.
++ rm -rf /var/cache/dnf /var/cache/yum
++ rm -rf /var/lib/dnf/history.sqlite /var/lib/dnf/history.sqlite-shm /var/lib/dnf/history.sqlite-wal
++ rm -rf '/var/log/dnf.*' /var/log/hawkey.log
+[3/3] COMMIT hub.lab.example.com/ee-dyninventory:1.0
+--> 64f1bc8ccc7
+Successfully tagged hub.lab.example.com/ee-dyninventory:1.0
+64f1bc8ccc722c91a8e12f0a3b13e132df3062bec08e279f5bc291bb136125e9
++ podman images hub.lab.example.com/ee-dyninventory:1.0
+REPOSITORY                           TAG         IMAGE ID      CREATED         SIZE
+hub.lab.example.com/ee-dyninventory  1.0         64f1bc8ccc72  19 seconds ago  948 MB
++ podman run --rm hub.lab.example.com/ee-dyninventory:1.0 rpm -q python36 python3-ldap
+python36-3.6.8-38.module+el8.5.0+12207+5c5719bc.x86_64
+python3-ldap-3.3.1-2.el8.x86_64
++ podman run --rm hub.lab.example.com/ee-dyninventory:1.0 python3 -c 'import ldap; print("python3-ldap import OK")'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'ldap'
+
+===== TASK 10 RETRY: Verify ldap with python3.6 =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
++ cd /home/student
++ podman tag hub.lab.example.com/ee-29-rhel8:latest ee-29-rhel8:latest
++ podman tag hub.lab.example.com/ansible-builder-rhel8:latest ansible-builder-rhel8:latest
++ rm -rf /home/student/b2
++ mkdir -p /home/student/b2
++ cd /home/student/b2
++ cat
++ cat
++ ansible-builder create
+[92mComplete! The build context can be found at: /home/student/b2/context[0m
++ cp /etc/yum.repos.d/rhel-dvd.repo /etc/yum.repos.d/additional.repo context/
++ awk '
+/^FROM / {
+  print
+  print "USER root"
+  print "RUN rm -f /etc/yum.repos.d/*.repo"
+  print "COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo"
+  print "COPY additional.repo /etc/yum.repos.d/additional.repo"
+  next
+}
+{ print }
+' context/Containerfile
++ mv context/Containerfile.internal context/Containerfile
++ podman build --authfile /home/student/.config/containers/auth.json -f context/Containerfile -t hub.lab.example.com/ee-dyninventory:1.0 context
+[1/3] STEP 1/9: FROM ee-29-rhel8:latest AS galaxy
+[1/3] STEP 2/9: USER root
+--> Using cache c9ca43efa5e3d4e6ec5f40cb29ac3ddfa88c3a05ad0b2f7d0ca6f19125edcbd8
+--> c9ca43efa5e
+[1/3] STEP 3/9: RUN rm -f /etc/yum.repos.d/*.repo
+--> Using cache b0728fcfa4f442b18e8996c8701c734ebbc6550671f3a7ac51707db712ad567e
+--> b0728fcfa4f
+[1/3] STEP 4/9: COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo
+--> Using cache da6b16645b3e1712edbe18ad0b81cca590b92a100844bf40e29a38cdf19c368e
+--> da6b16645b3
+[1/3] STEP 5/9: COPY additional.repo /etc/yum.repos.d/additional.repo
+--> Using cache 756ef7d29e27ff8e7b4fee978051a22b4f68286418cd9234c63bcf52a933b6d0
+--> 756ef7d29e2
+[1/3] STEP 6/9: ARG ANSIBLE_GALAXY_CLI_COLLECTION_OPTS=
+--> Using cache 18469b2d03c9b7d3ac1bf4bc1a1fd74ef08c73f744e832f4402de8770269a237
+--> 18469b2d03c
+[1/3] STEP 7/9: USER root
+--> Using cache 5fe2f72b099add68884878fe62af31b75abc9efc4c0d68cda95ec225b7cf8f9a
+--> 5fe2f72b099
+[1/3] STEP 8/9: ADD _build /build
+--> Using cache dc9a9a98098681ab45b2e0a22a9b732c1c3ae8acfee5ccfccd269fde02350617
+--> dc9a9a98098
+[1/3] STEP 9/9: WORKDIR /build
+--> Using cache 6613a0bc564353686dbe6293ade7a5de497ae783a2842f626455f0b6eb58fcbd
+--> 6613a0bc564
+[2/3] STEP 1/8: FROM ansible-builder-rhel8:latest AS builder
+[2/3] STEP 2/8: USER root
+--> Using cache 22c03821397ba940ff598e69b38b4d1238921fb0626341dd27c8fd685047eac3
+--> 22c03821397
+[2/3] STEP 3/8: RUN rm -f /etc/yum.repos.d/*.repo
+--> Using cache 9770f626f40c651ba300f89a424c09686c47e364b1360d335c561244fbb1a3c5
+--> 9770f626f40
+[2/3] STEP 4/8: COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo
+--> Using cache f599dce75b438d8075432ee8b21de979bfeb6b29b22de10ff653685ef2dda9e8
+--> f599dce75b4
+[2/3] STEP 5/8: COPY additional.repo /etc/yum.repos.d/additional.repo
+--> Using cache 72e7ce2810253713ed4ecb94c1890687cc326f6983b3c4615e7b82acb61a2c45
+--> 72e7ce28102
+[2/3] STEP 6/8: ADD _build/bindep.txt bindep.txt
+--> Using cache 4fb87d0884cc23a695ed14f2592452102649cc1dfcab40d7099c8a70edc6bbcd
+--> 4fb87d0884c
+[2/3] STEP 7/8: RUN ansible-builder introspect --sanitize --user-bindep=bindep.txt --write-bindep=/tmp/src/bindep.txt --write-pip=/tmp/src/requirements.txt
+--> Using cache d3c251c8868bce7fa8a9e0cd56296bb772277ac65633fe5bda94bcc53cb3a404
+--> d3c251c8868
+[2/3] STEP 8/8: RUN assemble
+--> Using cache 38bdf9557595e1442f8f287e41e5a81d9a574dec053a5dd34eeeb0d9a80219ac
+--> 38bdf955759
+[3/3] STEP 1/8: FROM ee-29-rhel8:latest
+[3/3] STEP 2/8: USER root
+--> Using cache c9ca43efa5e3d4e6ec5f40cb29ac3ddfa88c3a05ad0b2f7d0ca6f19125edcbd8
+--> c9ca43efa5e
+[3/3] STEP 3/8: RUN rm -f /etc/yum.repos.d/*.repo
+--> Using cache b0728fcfa4f442b18e8996c8701c734ebbc6550671f3a7ac51707db712ad567e
+--> b0728fcfa4f
+[3/3] STEP 4/8: COPY rhel-dvd.repo /etc/yum.repos.d/rhel-dvd.repo
+--> Using cache da6b16645b3e1712edbe18ad0b81cca590b92a100844bf40e29a38cdf19c368e
+--> da6b16645b3
+[3/3] STEP 5/8: COPY additional.repo /etc/yum.repos.d/additional.repo
+--> Using cache 756ef7d29e27ff8e7b4fee978051a22b4f68286418cd9234c63bcf52a933b6d0
+--> 756ef7d29e2
+[3/3] STEP 6/8: USER root
+--> Using cache aabf634acf4408b708fd633f373cd517e02d7dc79146e22acfbef1a413d5dfea
+--> aabf634acf4
+[3/3] STEP 7/8: COPY --from=builder /output/ /output/
+--> Using cache c35eb6cb9d29effc5ce21fad90c975fa26af70380add0b4c0f2ac82bad758c39
+--> c35eb6cb9d2
+[3/3] STEP 8/8: RUN /output/install-from-bindep && rm -rf /output/wheels
+--> Using cache 64f1bc8ccc722c91a8e12f0a3b13e132df3062bec08e279f5bc291bb136125e9
+[3/3] COMMIT hub.lab.example.com/ee-dyninventory:1.0
+--> 64f1bc8ccc7
+Successfully tagged hub.lab.example.com/ee-dyninventory:1.0
+64f1bc8ccc722c91a8e12f0a3b13e132df3062bec08e279f5bc291bb136125e9
++ podman images hub.lab.example.com/ee-dyninventory:1.0
+REPOSITORY                           TAG         IMAGE ID      CREATED             SIZE
+hub.lab.example.com/ee-dyninventory  1.0         64f1bc8ccc72  About a minute ago  948 MB
++ podman run --rm hub.lab.example.com/ee-dyninventory:1.0 rpm -q python36 python3-ldap
+python36-3.6.8-38.module+el8.5.0+12207+5c5719bc.x86_64
+python3-ldap-3.3.1-2.el8.x86_64
++ podman run --rm hub.lab.example.com/ee-dyninventory:1.0 python3.6 -c 'import ldap; print("python3.6 ldap import OK")'
+python3.6 ldap import OK
++ for attempt in 1 2 3
++ podman push --authfile /home/student/.config/containers/auth.json hub.lab.example.com/ee-dyninventory:1.0
+Getting image source signatures
+Copying blob sha256:f5882636d484a51d7545f7fa6ad9692e261a193bcd972fa17162650905c4a793
+Copying blob sha256:337b690b578e20fc7dccf1844e34bac7a358f230a3b9472edbc111897fa913ee
+Copying blob sha256:5da2cc7b27450105e0528ae423f019a541374934cde329df71f2a1aa848f751c
+Copying blob sha256:06daa5db81aef192414395a32236c99ddef7fb2df6a8cba44c5136aa9ef1912a
+Copying blob sha256:87fb953c3913cb20acef18c4902a4b581453c9622a04d3de20696ad1009a5ab1
+Copying blob sha256:af51b142572605a2cab044798f333b7554a9e92d9bba4d8b3e0712b1074af959
+Copying blob sha256:51174525f00a2a1c86a856ecca7b467164f62b1e8ba37ebfcbd4201a717658c9
+Copying blob sha256:e74dfeed66c792916c4a7d0fa87c73c90dfd16cdff968b0ee04856774fb6b455
+Copying blob sha256:7d5758af7a77c3ec8290a530dd2487de21b4decbf5ba3f47d9ab25d355c6e4af
+Copying blob sha256:8f53b5d0eaf47d18d541096467579c8241c58bf3567a66d063b79b027b9b5363
+Error: writing blob: uploading layer chunked: received unexpected HTTP status: 504 Gateway Time-out
++ test 1 -lt 3
++ sleep 3
++ for attempt in 1 2 3
++ podman push --authfile /home/student/.config/containers/auth.json hub.lab.example.com/ee-dyninventory:1.0
+Getting image source signatures
+Copying blob sha256:ea4f6919c1c87702b5d07dcf18b6c6e119403b7c180e47a503402e6f6fe3b539
+Copying blob sha256:b572970157fd1b392965b430260dc8fd46d5ffcf91092d124f34f80cb5907c6a
+Copying blob sha256:df311df43c6942841d4a6706f9ce613353f99798ff7926725d6486db963e114d
+Copying blob sha256:7d5758af7a77c3ec8290a530dd2487de21b4decbf5ba3f47d9ab25d355c6e4af
+Copying blob sha256:5da2cc7b27450105e0528ae423f019a541374934cde329df71f2a1aa848f751c
+Copying blob sha256:06daa5db81aef192414395a32236c99ddef7fb2df6a8cba44c5136aa9ef1912a
+Copying blob sha256:e74dfeed66c792916c4a7d0fa87c73c90dfd16cdff968b0ee04856774fb6b455
+Copying blob sha256:87fb953c3913cb20acef18c4902a4b581453c9622a04d3de20696ad1009a5ab1
+Copying blob sha256:af51b142572605a2cab044798f333b7554a9e92d9bba4d8b3e0712b1074af959
+Copying blob sha256:5bf630a92848b9ed59d23331628ceeb2687544430206f801bb1e16253aecdacc
+Copying config sha256:64f1bc8ccc722c91a8e12f0a3b13e132df3062bec08e279f5bc291bb136125e9
+Writing manifest to image destination
+Storing signatures
++ break
++ podman pull --authfile /home/student/.config/containers/auth.json hub.lab.example.com/ee-dyninventory:1.0
+Trying to pull hub.lab.example.com/ee-dyninventory:1.0...
+Getting image source signatures
+Copying blob sha256:b572970157fd1b392965b430260dc8fd46d5ffcf91092d124f34f80cb5907c6a
+Copying blob sha256:69c7d89e953dd2a195082b8e79a480beae68c4c0825ec27f4a7db2762de65057
+Copying blob sha256:653bd9ffd6aeb179e111b515e340c3e2b032aa86d6c7dcc6db833524de0d08c2
+Copying blob sha256:ea4f6919c1c87702b5d07dcf18b6c6e119403b7c180e47a503402e6f6fe3b539
+Copying blob sha256:f3037beaf6241d4fdd449019c1f162578b88e2d027c2ff2d5218fee3831667d5
+Copying blob sha256:759ef62f00d794d59a64b03138150c91568a6cc44c23291713da41f866ad3d6a
+Copying blob sha256:df311df43c6942841d4a6706f9ce613353f99798ff7926725d6486db963e114d
+Copying blob sha256:908263836dc19756f6fde6031183316f0212b55761eb182125a18bfa268ab758
+Copying blob sha256:53c5029779e0a18956bf3dedb36c9a4ee0f2867ffb501397303b6680e2571be8
+Copying blob sha256:5bf630a92848b9ed59d23331628ceeb2687544430206f801bb1e16253aecdacc
+Copying config sha256:64f1bc8ccc722c91a8e12f0a3b13e132df3062bec08e279f5bc291bb136125e9
+Writing manifest to image destination
+Storing signatures
+64f1bc8ccc722c91a8e12f0a3b13e132df3062bec08e279f5bc291bb136125e9
++ printf '\nTASK10_VERIFIED\n'
+
+TASK10_VERIFIED
+
+===== TASK 11: Dynamic inventory playbook in custom execution environment =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
++ cd /home/student
++ test -d dynamic_inventory/.git
++ cd dynamic_inventory
++ git status --short
++ cat
++ cat
++ chmod +x main.sh ldap-freeipa.py
++ ./main.sh
+
+PLAY [testing] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+[1;31mfatal: [serverf]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: ssh: connect to host serverf port 22: Connection timed out", "unreachable": true}[0m
+[1;31mfatal: [serverf.lab.example.com]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: ssh: connect to host serverf.lab.example.com port 22: Connection timed out", "unreachable": true}[0m
+
+PLAY RECAP *********************************************************************
+[0;31mserverf[0m                    : ok=0    changed=0    [1;31munreachable=1   [0m failed=0    skipped=0    rescued=0    ignored=0   
+[0;31mserverf.lab.example.com[0m    : ok=0    changed=0    [1;31munreachable=1   [0m failed=0    skipped=0    rescued=0    ignored=0   
+Please review the log for errors.
+
+===== TASK 11 ENV FIX: Restart unresponsive serverf (no reset) =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Restarting serverf:
+Stopping serverf.....................
+Powering off serverf..
+Starting serverf.
+serverf [1;32mRUNNING[0;39m
+
+===== TASK 11 ENV FIX: Preserve truncated serverf images and re-download =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Downloading virtual machine disk image do374-serverf-vda.qcow2
+                                                                           0.8%#                                                                          2.5%##                                                                         3.4%###                                                                        5.2%#####                                                                      7.4%######                                                                     9.2%#######                                                                   10.1%#######                                                                   10.3%#######                                                                   10.8%########                                                                  11.3%########                                                                  11.3%########                                                                  11.4%#########                                                                 12.5%#########                                                                 13.7%#########                                                                 13.9%##########                                                                14.5%##########                                                                14.7%###########                                                               16.3%############                                                              17.5%#############                                                             18.3%##############                                                            19.7%###############                                                           21.3%################                                                          22.7%################                                                          23.1%################                                                          23.3%#################                                                         23.9%##################                                                        25.6%###################                                                       26.9%####################                                                      27.8%####################                                                      29.0%######################                                                    30.8%#######################                                                   32.6%#######################                                                   33.3%########################                                                  33.8%#########################                                                 35.0%##########################                                                37.0%###########################                                               38.8%############################                                              40.2%#############################                                             40.9%##############################                                            42.2%###############################                                           43.5%###############################                                           44.4%################################                                          44.9%#################################                                         46.1%#################################                                         46.6%##################################                                        48.2%###################################                                       49.8%####################################                                      50.5%####################################                                      51.2%######################################                                    53.1%######################################                                    54.1%#######################################                                   54.5%#######################################                                   55.0%#######################################                                   55.4%#######################################                                   55.5%########################################                                  55.8%########################################                                  56.4%########################################                                  56.8%#########################################                                 57.7%##########################################                                58.7%##########################################                                58.8%##########################################                                59.1%##########################################                                59.6%###########################################                               61.0%#############################################                             62.6%#############################################                             63.1%##############################################                            64.6%###############################################                           66.0%################################################                          66.7%################################################                          67.4%#################################################                         68.8%##################################################                        69.8%###################################################                       71.5%####################################################                      73.2%######################################################                    75.1%######################################################                    75.4%#######################################################                   76.5%#######################################################                   76.9%#######################################################                   77.5%########################################################                  77.9%########################################################                  78.5%#########################################################                 80.5%##########################################################                81.3%##########################################################                81.8%############################################################              83.8%#############################################################             85.2%#############################################################             85.3%#############################################################             85.3%#############################################################             85.4%#############################################################             85.5%#############################################################             85.6%#############################################################             85.8%##############################################################            86.8%##############################################################            87.5%###############################################################           88.1%###############################################################           88.5%################################################################          89.7%#################################################################         90.7%#################################################################         91.5%##################################################################        92.7%###################################################################       93.7%###################################################################       94.0%####################################################################      95.0%#####################################################################     96.3%#####################################################################     96.4%#####################################################################     96.5%#####################################################################     96.6%#####################################################################     96.9%######################################################################    97.3%######################################################################    97.5%######################################################################    98.0%#######################################################################   98.7%#######################################################################   99.4%#######################################################################   99.7%######################################################################## 100.0%
+Creating virtual machine disk overlay for do374-serverf-vda.qcow2
+-rw-r--r--. 1 root root 193K Dec  6 07:20 /var/lib/libvirt/images/do374-serverf-vda.ovl
+-rw-r--r--. 1 root root 837M Dec  6 07:20 /var/lib/libvirt/images/do374-serverf-vda.qcow2
+No errors were found on the image.
+31161/163840 = 19.02% allocated, 94.96% fragmented, 93.92% compressed clusters
+Image end offset: 877264896
+Starting serverf.
+
+===== TASK 11 ENV FIX VERIFY: serverf SSH readiness =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+ssh: connect to host serverf port 22: No route to host
+Warning: Permanently added 'serverf' (ED25519) to the list of known hosts.
+serverf.lab.example.com
+running
+
+===== TASK 11 RETRY AFTER SERVERF IMAGE REPAIR =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
++ cd /home/student
++ test -d dynamic_inventory/.git
++ cd dynamic_inventory
++ git status --short
+ M ldap-freeipa.py
+?? ansible-navigator.log
+?? main-artifact-2026-12-05T22:57:46.087360+00:00.json
+?? main.sh
+?? main.yml
++ cat
++ cat
++ chmod +x main.sh ldap-freeipa.py
++ ./main.sh
+
+PLAY [testing] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+[0;32mok: [serverf][0m
+[0;32mok: [serverf.lab.example.com][0m
+
+TASK [Create a directory if it does not exist] *********************************
+[0;32mok: [serverf.lab.example.com][0m
+[0;32mok: [serverf][0m
+
+TASK [Copy using inline content] ***********************************************
+[0;33mchanged: [serverf.lab.example.com][0m
+[0;32mok: [serverf][0m
+
+PLAY RECAP *********************************************************************
+[0;32mserverf[0m                    : [0;32mok=3   [0m changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+[0;33mserverf.lab.example.com[0m    : [0;32mok=3   [0m [0;33mchanged=1   [0m unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
++ cat
++ ansible-navigator run verify-dynamic.yml -i ldap-freeipa.py --eei hub.lab.example.com/ee-dyninventory:1.0
+
+PLAY [testing:apps:web] ********************************************************
+
+TASK [Inspect banner] **********************************************************
+[0;32mok: [serverf][0m
+[0;32mok: [serverf.lab.example.com][0m
+[0;32mok: [serverc][0m
+[0;32mok: [servera.lab.example.com][0m
+[0;32mok: [servera][0m
+[0;32mok: [serverc.lab.example.com][0m
+
+TASK [Confirm testing hosts have the banner] ***********************************
+[0;32mok: [serverf] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;36mskipping: [servera][0m
+[0;32mok: [serverf.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;36mskipping: [servera.lab.example.com][0m
+[0;36mskipping: [serverc][0m
+[0;36mskipping: [serverc.lab.example.com][0m
+
+TASK [Confirm other selected hosts do not have the banner] *********************
+[0;36mskipping: [serverf][0m
+[0;36mskipping: [serverf.lab.example.com][0m
+[0;32mok: [servera] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;32mok: [servera.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;32mok: [serverc] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;32mok: [serverc.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+
+TASK [Read testing banners] ****************************************************
+[0;36mskipping: [servera][0m
+[0;36mskipping: [servera.lab.example.com][0m
+[0;36mskipping: [serverc][0m
+[0;36mskipping: [serverc.lab.example.com][0m
+[0;32mok: [serverf][0m
+[0;32mok: [serverf.lab.example.com][0m
+
+TASK [Confirm exact banner content] ********************************************
+[0;36mskipping: [servera][0m
+[0;36mskipping: [servera.lab.example.com][0m
+[0;32mok: [serverf] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;32mok: [serverf.lab.example.com] => {[0m
+[0;32m    "changed": false,[0m
+[0;32m    "msg": "All assertions passed"[0m
+[0;32m}[0m
+[0;36mskipping: [serverc][0m
+[0;36mskipping: [serverc.lab.example.com][0m
+
+PLAY RECAP *********************************************************************
+[0;32mservera[0m                    : [0;32mok=2   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+[0;32mservera.lab.example.com[0m    : [0;32mok=2   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+[0;32mserverc[0m                    : [0;32mok=2   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+[0;32mserverc.lab.example.com[0m    : [0;32mok=2   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=3   [0m rescued=0    ignored=0   
+[0;32mserverf[0m                    : [0;32mok=4   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=1   [0m rescued=0    ignored=0   
+[0;32mserverf.lab.example.com[0m    : [0;32mok=4   [0m changed=0    unreachable=0    failed=0    [0;36mskipped=1   [0m rescued=0    ignored=0   
++ rm -f verify-dynamic.yml
++ git diff --check
++ git diff -- main.yml main.sh ldap-freeipa.py
+diff --git a/ldap-freeipa.py b/ldap-freeipa.py
+old mode 100644
+new mode 100755
++ git status --short
+ M ldap-freeipa.py
+?? ansible-navigator.log
+?? main-artifact-2026-12-05T22:57:46.087360+00:00.json
+?? main-artifact-2026-12-05T23:26:24.086869+00:00.json
+?? main.sh
+?? main.yml
+?? verify-dynamic-artifact-2026-12-05T23:26:45.585542+00:00.json
++ git add main.yml main.sh ldap-freeipa.py
++ git commit -m 11 -m 'Co-Authored-By: Claude Code <noreply@anthropic.com>'
+[master 93504a2] 11
+ 3 files changed, 17 insertions(+)
+ mode change 100644 => 100755 ldap-freeipa.py
+ create mode 100755 main.sh
+ create mode 100644 main.yml
++ git push
+To https://git.lab.example.com/student/dynamic_inventory.git
+   fbeefaa..93504a2  master -> master
++ git log -1 --oneline
+93504a2 11
++ git status --short
+?? ansible-navigator.log
+?? main-artifact-2026-12-05T22:57:46.087360+00:00.json
+?? main-artifact-2026-12-05T23:26:24.086869+00:00.json
+?? verify-dynamic-artifact-2026-12-05T23:26:45.585542+00:00.json
+
+TASK11_VERIFIED
++ printf '\nTASK11_VERIFIED\n'
+
+===== ENVIRONMENT AUDIT: QCOW2 integrity for all course masters =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+OK  do374-bastion-vda.qcow2  936443904
+OK  do374-classroom-vda.qcow2  3012755456
+OK  do374-controller-vda.qcow2  2709292544
+OK  do374-git-vda.qcow2  1898774528
+OK  do374-hub-vda.qcow2  2309488640
+OK  do374-servera-vda.qcow2  877264896
+OK  do374-servera-vdb.qcow2  197120
+OK  do374-serverb-vda.qcow2  877264896
+OK  do374-serverb-vdb.qcow2  197120
+OK  do374-serverc-vda.qcow2  877330432
+OK  do374-serverc-vdb.qcow2  197120
+OK  do374-serverd-vda.qcow2  877264896
+OK  do374-serverd-vdb.qcow2  197120
+OK  do374-servere-vda.qcow2  877264896
+OK  do374-serverf-vda.qcow2  877264896
+OK  do374-utility-vda.qcow2  877264896
+OK  do374-workstation-vda.qcow2  6060460032
+
+VM STATES
+bastion [1;32mRUNNING[0;39m
+git [1;32mRUNNING[0;39m
+workstation [1;32mRUNNING[0;39m
+hub [1;32mRUNNING[0;39m
+controller [1;32mRUNNING[0;39m
+servera [1;32mRUNNING[0;39m
+serverb [1;32mRUNNING[0;39m
+serverc [1;32mRUNNING[0;39m
+serverd [1;33mDEFINED[0;39m
+servere [1;33mDEFINED[0;39m
+serverf [1;32mRUNNING[0;39m
+
+===== FINAL VERIFICATION: TASKS 7-11 =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+
+--- TASK 7 FINAL ---
++ printf '\n--- TASK 7 FINAL ---\n'
++ ansible-galaxy collection list -p /home/student/mycollections
++ grep -E 'redhat\.rhel_system_roles[[:space:]]+1\.20\.0'
+redhat.rhel_system_roles 1.20.0 
+
+--- TASK 8 FINAL ---
++ printf '\n--- TASK 8 FINAL ---\n'
++ cd /home/student/custom_collection/rhel/user
++ test -f rhel-user-1.0.0.tar.gz
++ sha256sum roles/newuser/tasks/main.yml /home/student/custom_collection/tasks_main.yml
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  roles/newuser/tasks/main.yml
+cc85e27acd873a9ddbd5805decd71fa094732b99331458ea31fa878d1d14b1b6  /home/student/custom_collection/tasks_main.yml
++ sha256sum roles/newuser/files/users.conf /home/student/custom_collection/users.conf
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  roles/newuser/files/users.conf
+1d8d789acfac0c407f4478fa97bf9e78126e436a9cc27629c566c349be2d2b9d  /home/student/custom_collection/users.conf
++ tar -tzf rhel-user-1.0.0.tar.gz
++ grep -E '(roles/newuser/(tasks/main.yml|files/users.conf)|meta/runtime.yml)$'
+roles/newuser/files/users.conf
+roles/newuser/tasks/main.yml
+meta/runtime.yml
+
+--- TASK 9 FINAL ---
++ printf '\n--- TASK 9 FINAL ---\n'
++ grep -E 'rhel\.user[[:space:]]+1\.0\.0'
++ podman run --rm hub.lab.example.com/ee-user-supported:2.2 ansible-galaxy collection list
+rhel.user  1.0.0  
++ podman inspect --format '{{.Id}} {{.Size}}' hub.lab.example.com/ee-user-supported:2.2
+f7cd303f9c0191d289d5e739eeb268b7c9010e6c8ce3711a251ab3d8c71d2102 899676034
+
+--- TASK 10 FINAL ---
++ printf '\n--- TASK 10 FINAL ---\n'
++ podman run --rm hub.lab.example.com/ee-dyninventory:1.0 rpm -q python36 python3-ldap
+python36-3.6.8-38.module+el8.5.0+12207+5c5719bc.x86_64
+python3-ldap-3.3.1-2.el8.x86_64
++ podman run --rm hub.lab.example.com/ee-dyninventory:1.0 python3.6 -c 'import ldap; print("python3.6 ldap import OK")'
+python3.6 ldap import OK
++ podman inspect --format '{{.Id}} {{.Size}}' hub.lab.example.com/ee-dyninventory:1.0
+64f1bc8ccc722c91a8e12f0a3b13e132df3062bec08e279f5bc291bb136125e9 947893920
+
+--- TASK 11 FINAL / IDEMPOTENCE ---
++ printf '\n--- TASK 11 FINAL / IDEMPOTENCE ---\n'
++ cd /home/student/dynamic_inventory
++ ./main.sh
+
+PLAY [testing] *****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+[0;32mok: [serverf.lab.example.com][0m
+[0;32mok: [serverf][0m
+
+TASK [Create a directory if it does not exist] *********************************
+[0;32mok: [serverf.lab.example.com][0m
+[0;32mok: [serverf][0m
+
+TASK [Copy using inline content] ***********************************************
+[0;32mok: [serverf][0m
+[0;32mok: [serverf.lab.example.com][0m
+
+PLAY RECAP *********************************************************************
+[0;32mserverf[0m                    : [0;32mok=3   [0m changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+[0;32mserverf.lab.example.com[0m    : [0;32mok=3   [0m changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+++ git rev-parse HEAD
++ local_head=93504a2612ba57ede9797e5dff86410e7771d62d
+++ git ls-remote origin refs/heads/master
+++ cut -f1
++ remote_head=93504a2612ba57ede9797e5dff86410e7771d62d
++ printf 'local_head=%s\nremote_head=%s\n' 93504a2612ba57ede9797e5dff86410e7771d62d 93504a2612ba57ede9797e5dff86410e7771d62d
+local_head=93504a2612ba57ede9797e5dff86410e7771d62d
+remote_head=93504a2612ba57ede9797e5dff86410e7771d62d
++ test 93504a2612ba57ede9797e5dff86410e7771d62d = 93504a2612ba57ede9797e5dff86410e7771d62d
++ git diff --exit-code HEAD -- main.yml main.sh ldap-freeipa.py
+
+EXPECTED UNTRACKED NAVIGATOR LOGS ONLY
++ printf '\nEXPECTED UNTRACKED NAVIGATOR LOGS ONLY\n'
++ git status --short
+?? ansible-navigator.log
+?? main-artifact-2026-12-05T22:57:46.087360+00:00.json
+?? main-artifact-2026-12-05T23:26:24.086869+00:00.json
+?? main-artifact-2026-12-05T23:31:42.573791+00:00.json
+?? verify-dynamic-artifact-2026-12-05T23:26:45.585542+00:00.json
+
+FINAL_TASKS_7_11_VERIFIED
++ printf '\nFINAL_TASKS_7_11_VERIFIED\n'
+
+===== POST-RUN CLEANUP: temporary credentials and helper scripts =====
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+/tmp/ex374-git-credentials 600 50 bytes
+/tmp/ex374-task10.sh 644 1728 bytes
+/tmp/ex374-task11.sh 644 2167 bytes
+/tmp/ex374-task7.sh 644 903 bytes
+/tmp/ex374-task8.sh 644 4390 bytes
+/tmp/ex374-task9.sh 644 1736 bytes
+/tmp/ex374-tasks-1-6.sh 644 5119 bytes
+/tmp/ex374-tasks-3-6.sh 644 4306 bytes
+/tmp/ex374-final-7-11.sh 644 1680 bytes
+TEMP_CREDENTIALS_REMOVED

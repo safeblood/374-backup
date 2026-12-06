@@ -1,0 +1,7 @@
+STATIC_CONTENT=The sun goes down, and then the moon comes  up
+DYNAMIC_CONTENT=After the moon goes down, the sun comes up
+USER_ACCOUNTS
+jeff:x:1234:1234::/home/jeff:/bin/bash
+jane:x:3456:3456::/home/jane:/bin/bash
+jack:x:7890:7890::/home/jack:/bin/bash
+RERUN_TASK17_REMOTE_VERIFIED

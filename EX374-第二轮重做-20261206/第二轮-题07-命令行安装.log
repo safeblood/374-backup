@@ -1,0 +1,29 @@
++ cd /home/student
++ mkdir -p /home/student/mycollections
++ ansible-galaxy collection install -p /home/student/mycollections /tmp/redhat-rhel_system_roles-1.20.0.tar.gz --force
+Starting galaxy collection install process
+[WARNING]: The specified collections path '/home/student/mycollections' is not
+part of the configured Ansible collections paths
+'/home/student/.ansible/collections:/usr/share/ansible/collections'. The
+installed collection won't be picked up in an Ansible run.
+Process install dependency map
+Starting collection install process
+Installing 'redhat.rhel_system_roles:1.20.0' to '/home/student/mycollections/ansible_collections/redhat/rhel_system_roles'
+redhat.rhel_system_roles:1.20.0 was installed successfully
++ ansible-galaxy collection list -p /home/student/mycollections
+
+# /home/student/mycollections/ansible_collections
+Collection               Version
+------------------------ -------
+redhat.rhel_system_roles 1.20.0 
+
+# /usr/share/ansible/collections/ansible_collections
+Collection               Version
+------------------------ -------
+redhat.rhel_system_roles 1.16.2 
++ python3 -c 'import yaml; d=yaml.safe_load(open("/home/student/mycollections/ansible_collections/redhat/rhel_system_roles/MANIFEST.json")); print("INSTALLED_COLLECTION", d["collection_info"]["namespace"]+"."+d["collection_info"]["name"], d["collection_info"]["version"]); assert d["collection_info"]["version"] == "1.20.0"'
+INSTALLED_COLLECTION redhat.rhel_system_roles 1.20.0
++ rm -f /tmp/redhat-rhel_system_roles-1.20.0.tar.gz
+
+TASK7_COLLECTION_INSTALL_VERIFIED
++ printf '\nTASK7_COLLECTION_INSTALL_VERIFIED\n'

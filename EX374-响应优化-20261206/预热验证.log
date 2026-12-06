@@ -1,0 +1,13 @@
+=== EX374 response-time launcher ===
+Profile: Current
+Foundation is already running; no restart is needed.
+Foundation SSH is ready.
+Profile Current: nested VM states are unchanged.
+Waiting for GitLab at https://git.lab.example.com:18443
+GitLab is ready (HTTP 302).
+Waiting for Hub at https://hub.lab.example.com:18444
+Hub is ready (HTTP 302).
+Waiting for Controller at https://controller.lab.example.com:18445
+Controller is ready (HTTP 200).
+EX374 launcher finished successfully. The clean baseline and snapshots were not changed.
+WARMUP_SECONDS=5
