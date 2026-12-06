@@ -8,7 +8,7 @@
 >
 > 除上述要求外，请勿做任何更改
 
-![](http://k8s.ruitong.cn:8080/Redhat/apps/virt-viewer.png)**[student@workstation]**
+💻 **[student@workstation]**
 
 ```bash
 *$ git config --global user.name student

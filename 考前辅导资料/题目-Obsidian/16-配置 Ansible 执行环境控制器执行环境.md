@@ -5,7 +5,7 @@
 >
 >     如果在运行前镜像不存在，请先下载
 
-![](http://k8s.ruitong.cn:8080/Redhat/apps/fusion.png)**[kiosk@foundation]**
+🖥️ **[kiosk@foundation]**
 
 `🦊firefox` 🌐 [https://controller.lab.example.com](https://controller.lab.example.com)
 

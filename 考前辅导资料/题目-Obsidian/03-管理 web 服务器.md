@@ -9,7 +9,7 @@
 >
 > 除上面列出的以外，请勿进行任何其他更改
 
-**![](http://k8s.ruitong.cn:8080/Redhat/apps/virt-viewer.png)[student@workstation ~]**
+**💻 [student@workstation ~]**
 
 ```bash
 *$ git clone http://git.lab.example.com/student/httpd_alias.git

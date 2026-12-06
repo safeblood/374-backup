@@ -6,7 +6,7 @@
 >
 > Collection 安装在 `/home/student/mycollections` 目录中
 
-![](http://k8s.ruitong.cn:8080/Redhat/apps/fusion.png)**[foundation]** / `🦊firefox`
+🖥️ **[foundation]** / `🦊firefox`
 
 🌐 [http://hub.lab.example.com](http://hub.lab.example.com)
 Username `admin`
@@ -22,7 +22,7 @@ rhel_system_roles / `Download tarball`
 *$ scp Downloads/redhat-rhel_system_roles-1.20.0.tar.gz workstation:
 ```
 
-**![](http://k8s.ruitong.cn:8080/Redhat/apps/virt-viewer.png)[student@workstation]**
+**💻 [student@workstation]**
 
 ```bash
 *$ mkdir -p /home/student/mycollections

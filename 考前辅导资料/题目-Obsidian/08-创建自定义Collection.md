@@ -19,7 +19,7 @@
 >
 > （如果 Collection 未显示在 Content Hub，且已按照正确流程上传，递增 Collection 的版本并再次上传）
 
-**![](http://k8s.ruitong.cn:8080/Redhat/apps/virt-viewer.png)[student@workstation]**
+**💻 [student@workstation]**
 
 ```bash
 *$ git clone https://git.lab.example.com/student/custom_collection.git
@@ -111,7 +111,7 @@ $ tree
 *$ ansible-galaxy collection build
 ```
 
-![](http://k8s.ruitong.cn:8080/Redhat/apps/fusion.png)**[kiosk@foundation]**
+🖥️ **[kiosk@foundation]**
 
 ```bash
 *$ scp student@workstation:custom_collection/rhel/user/rhel-user-1.0.0.tar.gz .
