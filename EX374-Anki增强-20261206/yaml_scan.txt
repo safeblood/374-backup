@@ -1,0 +1,6 @@
+1796542079310 | 第3题 install_httpd_alias.yml 的 play 目标主机组和提权设置
+    考场实录为 `hosts: dev`，并设置 `become: yes`。顶层旧文档曾写 `prod`；本题按考场实录和实际题面使用 `dev`。
+1796542624157 | 第11题 main.yml 如何限定目标并部署 banner？
+    Play 用 `hosts: testing`、`become: yes`；先用 `ansible.builtin.file` 确保 `/etc/motd.d` 为目录，再用 `a
+1796542667699 | 第12题 directory、content、file 三个变量如何映射到目录和文件任务？
+    Play 限定 `hosts: testing` 并 `become: yes`。
