@@ -1,0 +1,102 @@
+<!-- prettier-ignore -->
+<!-- format-ignore -->
+
+<div id="front-card-basic">
+第14题的 DO374 copy file project 应如何配置？
+</div>
+<div id="tags-card">
+EX374 题14
+</div>
+<div id="difficulty-card">
+
+</div>
+<script>
+    (function() {
+        var mobile = location.protocol === 'file:';
+        var css = mobile ? ['_better_markdown_anki_mobile.css'] : ['/_addons/2100166052/dist/_better_markdown_anki.css', '_better_markdown_anki.css', 'https://cdn.jsdelivr.net/gh/alexthillen/better-markdown-anki@v1.0.0/better-markdown-anki/dist/_better_markdown_anki.css'];
+        var js = mobile ? ['_better_markdown_anki_mobile.js'] : ['/_addons/2100166052/dist/_better_markdown_anki.js', '_better_markdown_anki.js', 'https://cdn.jsdelivr.net/gh/alexthillen/better-markdown-anki@v1.0.0/better-markdown-anki/dist/_better_markdown_anki.js'];
+        function loadCSS(sources, index) {
+            if (index >= sources.length) return;
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = sources[index];
+            link.onerror = function() { loadCSS(sources, index + 1); };
+            document.head.appendChild(link);
+        }
+        function loadJS(sources, index) {
+            if (index >= sources.length || document.querySelector('script[data-bma-loader]')) return;
+            var script = document.createElement('script');
+            if (!mobile) script.type = 'module';
+            script.src = sources[index];
+            script.setAttribute('data-bma-loader', '');
+            script.onerror = function() { script.remove(); loadJS(sources, index + 1); };
+            document.head.appendChild(script);
+        }
+        loadCSS(css, 0);
+        var userStyle = document.createElement('link');
+        userStyle.rel = 'stylesheet';
+        userStyle.href = '_better_markdown_anki_user_style.css';
+        document.head.appendChild(userStyle);
+        loadJS(js, 0);
+    })();
+</script>
+<hr id="answer"><!-- prettier-ignore -->
+<!-- format-ignore -->
+
+<div id="front-card-basic">
+第14题的 DO374 copy file project 应如何配置？
+</div>
+<div id="back-card-basic">
+Resources → Projects → Add：
+
+- Organization：`Default`
+- Source Control Type：`Git`
+- URL：`https://git.lab.example.com/student/master_playbook`
+- Credential：`Git Credential`
+</div>
+<div id="extra-card-basic">
+来源：<a href="obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/14-%E9%85%8D%E7%BD%AE%E9%A1%B9%E7%9B%AE"><code>02-考题解法/ex374-考场实录/14-配置项目</code></a>。
+
+**网页实跑截图：**
+
+![copy file project 表单](ex374-t14-copy-project.png)
+
+![两个项目 Sync 成功（复跑）](ex374-t14-projects-list.png)
+</div>
+<div id="tags-card">
+EX374 题14
+</div>
+<div id="difficulty-card">
+
+</div>
+
+<script>
+    (function() {
+        var mobile = location.protocol === 'file:';
+        var css = mobile ? ['_better_markdown_anki_mobile.css'] : ['/_addons/2100166052/dist/_better_markdown_anki.css', '_better_markdown_anki.css', 'https://cdn.jsdelivr.net/gh/alexthillen/better-markdown-anki@v1.0.0/better-markdown-anki/dist/_better_markdown_anki.css'];
+        var js = mobile ? ['_better_markdown_anki_mobile.js'] : ['/_addons/2100166052/dist/_better_markdown_anki.js', '_better_markdown_anki.js', 'https://cdn.jsdelivr.net/gh/alexthillen/better-markdown-anki@v1.0.0/better-markdown-anki/dist/_better_markdown_anki.js'];
+        function loadCSS(sources, index) {
+            if (index >= sources.length) return;
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = sources[index];
+            link.onerror = function() { loadCSS(sources, index + 1); };
+            document.head.appendChild(link);
+        }
+        function loadJS(sources, index) {
+            if (index >= sources.length || document.querySelector('script[data-bma-loader]')) return;
+            var script = document.createElement('script');
+            if (!mobile) script.type = 'module';
+            script.src = sources[index];
+            script.setAttribute('data-bma-loader', '');
+            script.onerror = function() { script.remove(); loadJS(sources, index + 1); };
+            document.head.appendChild(script);
+        }
+        loadCSS(css, 0);
+        var userStyle = document.createElement('link');
+        userStyle.rel = 'stylesheet';
+        userStyle.href = '_better_markdown_anki_user_style.css';
+        document.head.appendChild(userStyle);
+        loadJS(js, 0);
+    })();
+</script>

@@ -27,14 +27,22 @@ def ac(action, **params):
     return out["result"]
 
 
-note = ac("notesInfo", notes=[1796542066750])[0]  # 题03 handler 卡
+note = ac("notesInfo", notes=[1796541675917])[0]  # 题14 copy file project 卡（带截图块）
 f = note["fields"]
-tpl = Path("tpl_Back.html").read_text(encoding="utf-8")
-html = (tpl.replace("{{Front}}", f["Front"]["value"])
-           .replace("{{Back}}", f["Back"]["value"])
-           .replace("{{Extra}}", f["Extra"]["value"])
-           .replace("{{Tags}}", " ".join(note["tags"]))
-           .replace("{{Difficulty}}", ""))
+tpl_back = Path("tpl_Back.html").read_text(encoding="utf-8")
+tpl_front = Path("tpl_Front.html").read_text(encoding="utf-8")
+
+
+def fill(tpl):
+    return (tpl.replace("{{Front}}", f["Front"]["value"])
+               .replace("{{Back}}", f["Back"]["value"])
+               .replace("{{Extra}}", f["Extra"]["value"])
+               .replace("{{Tags}}", " ".join(note["tags"]))
+               .replace("{{Difficulty}}", ""))
+
+
+# Anki 在 Back 模板无 {{FrontSide}} 时自动前置问题面
+html = fill(tpl_front) + '<hr id="answer">' + fill(tpl_back)
 
 if WORK.exists():
     shutil.rmtree(WORK)

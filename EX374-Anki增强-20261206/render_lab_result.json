@@ -3,30 +3,33 @@
   "extras": [
    {
     "labelParent": "",
-    "boxHtml": "<div class=\" markdown-content m_d6493fad mantine-TypographyStylesProvider-root\" style=\"font-size: 24px; line-height: 1.4;\"><p>æ¥æºï¼š<a href=\"obsidian://open?vault=374&amp;file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/03-%E7%AE%A1%E7%90%86%20web%20%E6%9C%8",
+    "boxHtml": "<div class=\" markdown-content m_d6493fad mantine-TypographyStylesProvider-root\" style=\"font-size: 24px; line-height: 1.4;\"><p>æ¥æºï¼š<a href=\"obsidian://open?vault=374&amp;file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/14-%E9%85%8D%E7%BD%AE%E9%A1%B9%E7%9B%A",
     "boxVisible": true
    }
   ],
   "anchors": [
    {
-    "href": "obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/03-%E7%AE%A1%E7%90%86%20web%20%E6%9C%8D%E5%8A%A1%E5%99%A8",
-    "text": "02-è€ƒé¢˜è§£æ³•/ex374-è€ƒåœºå®žå½•/03-ç®¡ç† web æ",
+    "href": "obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/14-%E9%85%8D%E7%BD%AE%E9%A1%B9%E7%9B%AE",
+    "text": "02-è€ƒé¢˜è§£æ³•/ex374-è€ƒåœºå®žå½•/14-é…ç½®é¡¹ç›®",
     "visible": false
    },
    {
-    "href": "obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/03-%E7%AE%A1%E7%90%86%20web%20%E6%9C%8D%E5%8A%A1%E5%99%A8",
-    "text": "02-è€ƒé¢˜è§£æ³•/ex374-è€ƒåœºå®žå½•/03-ç®¡ç† web æ",
+    "href": "obsidian://open?vault=374&file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/14-%E9%85%8D%E7%BD%AE%E9%A1%B9%E7%9B%AE",
+    "text": "02-è€ƒé¢˜è§£æ³•/ex374-è€ƒåœºå®žå½•/14-é…ç½®é¡¹ç›®",
     "visible": true
    }
   ],
   "bmaReview": "bma-review",
   "origExtra": {
    "display": "none",
-   "html": "\næ¥æºï¼š<a href=\"obsidian://open?vault=374&amp;file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/03-%E7%AE%A1%E7%90%86%20web%20%E6%9C%8D%E5%8A%A1%E5%99%A8\"><cod"
+   "html": "\næ¥æºï¼š<a href=\"obsidian://open?vault=374&amp;file=02-%E8%80%83%E9%A2%98%E8%A7%A3%E6%B3%95/ex374-%E8%80%83%E5%9C%BA%E5%AE%9E%E5%BD%95/14-%E9%85%8D%E7%BD%AE%E9%A1%B9%E7%9B%AE\"><code>02-è€ƒé¢˜è§£æ³•/"
   }
  },
  "console": [
   "error: Failed to load resource: the server responded with a status of 404 (File not found)",
-  "warning: Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype."
+  "warning: Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.",
+  "error: Failed to load resource: the server responded with a status of 404 (File not found)",
+  "error: Failed to load resource: the server responded with a status of 404 (File not found)",
+  "error: Failed to load resource: the server responded with a status of 404 (File not found)"
  ]
 }
