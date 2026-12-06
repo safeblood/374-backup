@@ -21,9 +21,8 @@ user.email=student@lab.example.com
 push.default=simple
 
 建议操作
-$ man -k git | grep cache
+$ man git
 $ man git-credential-cache | grep cache
-$ git config \
-  --global \
-  credential.helper cache --timeout=7200
+$ git config --global credential.helper 'cache --timeout=7200'
+
 ```
