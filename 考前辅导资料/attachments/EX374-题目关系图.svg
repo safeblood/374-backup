@@ -90,42 +90,42 @@
   <text x="972" y="362" font-size="10.5" fill="#555">python36+ldap</text>
 
   <path d="M742,324 C740,400 736,470 734,542" stroke="#555" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <text x="752" y="438" font-size="10.5" fill="#555">ee-user-supported:2.2</text>
+  <text x="724" y="430" text-anchor="end" font-size="10.5" fill="#555">ee-user-supported:2.2</text>
 
   <path d="M560,468 C545,505 505,528 474,542" stroke="#c62828" stroke-width="2.5" fill="none" marker-end="url(#arrowRed)"/>
-  <text x="464" y="512" text-anchor="end" font-size="10.5" font-weight="bold" fill="#c62828">+x 执行位 / inventory.py</text>
+  <text x="418" y="500" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c62828">+x 执行位 / inventory.py</text>
 
   <path d="M645,468 C700,495 800,515 893,540" stroke="#c62828" stroke-width="2.5" fill="none" marker-end="url(#arrowRed)"/>
-  <text x="772" y="488" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c62828">master_playbook.yml</text>
+  <text x="778" y="498" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c62828">master_playbook.yml</text>
 
   <path d="M890,468 C900,495 925,520 946,540" stroke="#555" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <text x="908" y="500" font-size="10.5" fill="#555">main.yml</text>
+  <text x="910" y="500" font-size="10.5" fill="#555">main.yml</text>
 
   <path d="M299,578 L313,578" stroke="#555" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
   <text x="306" y="569" text-anchor="middle" font-size="10" fill="#555">项目</text>
 
-  <path d="M563,566 C640,528 770,528 839,560" stroke="#c62828" stroke-width="2.5" fill="none" marker-end="url(#arrowRed)"/>
-  <text x="701" y="528" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c62828">清单</text>
+  <path d="M174,612 L174,626 L966,626 L966,612" stroke="#555" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="480" y="622" text-anchor="middle" font-size="10" fill="#555">两个模板都引用项目</text>
 
-  <path d="M174,612 L174,624 L966,624 L966,612" stroke="#555" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <text x="570" y="620" text-anchor="middle" font-size="10" fill="#555">两个模板都引用项目</text>
+  <path d="M438,612 L438,640 L841,640 L841,578" stroke="#c62828" stroke-width="2.5" fill="none" marker-end="url(#arrowRed)"/>
+  <text x="640" y="636" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c62828">清单</text>
 
   <path d="M827,578 L841,578" stroke="#555" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
   <text x="834" y="569" text-anchor="middle" font-size="10" fill="#555">EE</text>
 
   <!-- 图例 -->
-  <line x1="60" y1="664" x2="110" y2="664" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="120" y="668" font-size="11.5" fill="#455a64">资源依赖：前置产物被后续题使用</text>
-  <line x1="400" y1="664" x2="450" y2="664" stroke="#c62828" stroke-width="2.5" marker-end="url(#arrowRed)"/>
-  <text x="460" y="668" font-size="11.5" fill="#455a64">踩坑链：漏做上游，下游直接失败</text>
+  <line x1="60" y1="668" x2="110" y2="668" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="120" y="672" font-size="11.5" fill="#455a64">资源依赖：前置产物被后续题使用</text>
+  <line x1="400" y1="668" x2="450" y2="668" stroke="#c62828" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+  <text x="460" y="672" font-size="11.5" fill="#455a64">踩坑链：漏做上游，下游直接失败</text>
 
   <!-- 踩坑提示 -->
-  <rect x="24" y="688" width="1092" height="118" rx="8" fill="#ffebee" stroke="#e53935"/>
-  <text x="40" y="712" font-size="13" font-weight="bold" fill="#b71c1c">⚠ 两条最容易踩坑的链（本轮实操验证）</text>
-  <text x="40" y="734" font-size="11.5" fill="#5c1a1a">① 08 建 rhel.user → 09 打进 ee-user-supported:2.2 → 16 控制器引用该镜像 → 17 user 模板　（08 没做，09/13/16/17 连环炸）</text>
-  <text x="40" y="754" font-size="11.5" fill="#5c1a1a">② 12 chmod +x 并 push → 15 动态清单源同步成功 → 17 模板能选到 master_playbook.yml　（12 没 push：15 报 Permission denied、17 下拉 No results）</text>
-  <text x="40" y="774" font-size="11.5" fill="#5c1a1a">另：11 依赖 10 的 EE（python36）；13 的 main.yml 和 rhel.user 都会进 17 的 user 模板；01 的 git 配置是所有 push 题软前置。</text>
-  <text x="40" y="794" font-size="11.5" font-weight="bold" fill="#b71c1c">反向结论：02–07 无强依赖可乱序；每组组长题（01/07/11/14）内附环境切换命令。</text>
+  <rect x="24" y="690" width="1092" height="118" rx="8" fill="#ffebee" stroke="#e53935"/>
+  <text x="40" y="714" font-size="13" font-weight="bold" fill="#b71c1c">⚠ 两条最容易踩坑的链（本轮实操验证）</text>
+  <text x="40" y="736" font-size="11.5" fill="#5c1a1a">① 08 建 rhel.user → 09 打进 ee-user-supported:2.2 → 16 控制器引用该镜像 → 17 user 模板　（08 没做，09/13/16/17 连环炸）</text>
+  <text x="40" y="756" font-size="11.5" fill="#5c1a1a">② 12 chmod +x 并 push → 15 动态清单源同步成功 → 17 模板能选到 master_playbook.yml　（12 没 push：15 报 Permission denied、17 下拉 No results）</text>
+  <text x="40" y="776" font-size="11.5" fill="#5c1a1a">另：11 依赖 10 的 EE（python36）；13 的 main.yml 和 rhel.user 都会进 17 的 user 模板；01 的 git 配置是所有 push 题软前置。</text>
+  <text x="40" y="796" font-size="11.5" font-weight="bold" fill="#b71c1c">反向结论：02–07 无强依赖可乱序；每组组长题（01/07/11/14）内附环境切换命令。</text>
 
   <!-- 底部提示条 -->
   <rect x="24" y="824" width="1092" height="52" rx="8" fill="#eceff1" stroke="#b0bec5"/>
