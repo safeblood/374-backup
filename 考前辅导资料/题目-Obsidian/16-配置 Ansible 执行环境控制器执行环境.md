@@ -17,3 +17,6 @@ Pull: `Only pull the image if not present`
 Organization: `Default`
 Registry credential: `Default Execution Environment Registry credential`
 `Save`
+
+![自定义 EE 填表](attachments/16-controller-ee/01-custom-ee-filled.png)
+![自定义 EE 保存及字段核验](attachments/16-controller-ee/02-custom-ee-saved.png)

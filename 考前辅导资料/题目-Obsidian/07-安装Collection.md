@@ -12,7 +12,6 @@
 Username `admin`
 Password `redhat`
 
-![登录页](attachments/07-hub-download/01-hub-login.png)
 ![登录信息已填写](attachments/07-hub-download/02-login-filled.png)
 
 ---
