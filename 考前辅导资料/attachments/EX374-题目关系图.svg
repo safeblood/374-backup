@@ -96,7 +96,7 @@
   <text x="418" y="500" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c62828">+x 执行位 / inventory.py</text>
 
   <path d="M645,468 C700,495 800,515 893,540" stroke="#c62828" stroke-width="2.5" fill="none" marker-end="url(#arrowRed)"/>
-  <text x="778" y="494" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c62828">master_playbook.yml</text>
+  <text x="810" y="490" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c62828">master_playbook.yml</text>
 
   <path d="M890,468 C900,495 925,520 946,540" stroke="#555" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
   <text x="910" y="500" font-size="10.5" fill="#555">main.yml</text>
