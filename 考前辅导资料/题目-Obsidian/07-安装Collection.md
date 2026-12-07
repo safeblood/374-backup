@@ -30,6 +30,7 @@ rhel_system_roles / `Download tarball`
 ![点击 Download tarball](attachments/07-hub-download/06-download-clicked.png)
 
 ```bash
+# Windows 浏览器下载后文件名会丢 .gz 后缀（变成 .tar），先改回 .tar.gz 再传：
 # scp "C:\Users\83773\Downloads\redhat-rhel_system_roles-1.20.0.tar.gz" kiosk@172.25.254.250:/home/kiosk/Downloads/
 scp Downloads/redhat-rhel_system_roles-1.20.0.tar.gz workstation:
 ```
