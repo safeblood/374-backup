@@ -39,7 +39,6 @@ rhel_system_roles / `Download tarball`
 ![Hub 首页](attachments/07-hub-download/03-hub-home.png)
 ![Red Hat Certified 仓库](attachments/07-hub-download/04-red-hat-certified.png)
 ![rhel_system_roles 下载页](attachments/07-hub-download/05-rhel-system-roles-download.png)
-![点击 Download tarball](attachments/07-hub-download/06-download-clicked.png)
 
 ```bash
 # Windows 浏览器下载后文件名会丢 .gz 后缀（变成 .tar），先改回 .tar.gz 再传：
