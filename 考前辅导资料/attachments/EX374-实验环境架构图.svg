@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 830" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="830" fill="#fafbfc"/>
+  <text x="500" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">EX374 实验环境架构图</text>
+  <text x="500" y="58" text-anchor="middle" font-size="12" fill="#777">本地 VMware 实验环境 · 2026-12-07 固化版</text>
+
+  <!-- 第一层：Windows 宿主机 -->
+  <rect x="70" y="76" width="860" height="132" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <text x="90" y="102" font-size="15" font-weight="bold" fill="#0d47a1">Windows 11 宿主机（i5-1135G7 · 32G）</text>
+
+  <rect x="92" y="114" width="262" height="52" rx="6" fill="#ffffff" stroke="#90caf9"/>
+  <text x="223" y="136" text-anchor="middle" font-size="13" font-weight="bold" fill="#1565c0">Chrome 浏览器</text>
+  <text x="223" y="154" text-anchor="middle" font-size="11" fill="#555">访问 git:18443 / hub:18444 / controller:18445</text>
+
+  <rect x="374" y="114" width="262" height="52" rx="6" fill="#ffffff" stroke="#90caf9"/>
+  <text x="505" y="136" text-anchor="middle" font-size="13" font-weight="bold" fill="#1565c0">Obsidian + Termy</text>
+  <text x="505" y="154" text-anchor="middle" font-size="11" fill="#555">笔记库 · 自管 SSH 隧道（内存压力杀不死）</text>
+
+  <rect x="656" y="114" width="252" height="52" rx="6" fill="#ffffff" stroke="#90caf9"/>
+  <text x="782" y="136" text-anchor="middle" font-size="13" font-weight="bold" fill="#1565c0">SSH 隧道进程</text>
+  <text x="782" y="154" text-anchor="middle" font-size="11" fill="#555">ex374-tunnel-key 免密码密钥认证</text>
+
+  <text x="92" y="192" font-size="11.5" fill="#455a64">hosts 文件：*.lab.example.com → 127.0.0.1　｜　Clash 绕过已加：*.lab.example.com　｜　lab CA 证书已导入（无警告）</text>
+
+  <!-- 箭头1：Windows → foundation -->
+  <line x1="500" y1="208" x2="500" y2="262" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="518" y="230" font-size="12.5" fill="#333">SSH 隧道（密钥认证，免密码）</text>
+  <text x="518" y="248" font-size="11" fill="#555">本地端口转发：443→hub:443　18443→git:443　18444→hub:443　18445→controller:443</text>
+
+  <!-- 第二层：foundation -->
+  <rect x="70" y="262" width="860" height="86" rx="10" fill="#fff3e0" stroke="#fb8c00" stroke-width="2"/>
+  <text x="90" y="290" font-size="15" font-weight="bold" fill="#e65100">foundation 虚拟机（VMware 内的 RHEL，运行 libvirt/KVM）</text>
+  <text x="90" y="312" font-size="12" fill="#5d4037">172.25.254.250 · 存放全部 ovl 基线与 qcow2 镜像 · /etc/rht 定义 exam 分组 · root SSH（id_rsa）管理全网</text>
+  <text x="90" y="334" font-size="12" fill="#5d4037">VMware 快照 = 整机兜底（低频打）；rht-vmctl reset/save = 单台 ovl 级还原（日常用）</text>
+
+  <!-- 箭头2：foundation → 嵌套网络 -->
+  <line x1="500" y1="348" x2="500" y2="392" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="518" y="376" font-size="12" fill="#333">root SSH 到各嵌套 VM（密钥）· rht-vmctl reset/start/stop</text>
+
+  <!-- 第三层：嵌套虚拟网络 -->
+  <rect x="40" y="392" width="920" height="416" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+  <text x="60" y="420" font-size="15" font-weight="bold" fill="#1b5e20">libvirt 虚拟网络 172.25.250.0/24</text>
+
+  <!-- Row1: 核心四机 -->
+  <rect x="60" y="436" width="205" height="86" rx="6" fill="#ffffff" stroke="#e53935" stroke-width="2"/>
+  <text x="162" y="458" text-anchor="middle" font-size="13" font-weight="bold" fill="#c62828">bastion · 172.25.250.254</text>
+  <text x="162" y="476" text-anchor="middle" font-size="11" fill="#555">gateway · 开机密钥服务</text>
+  <text x="162" y="494" text-anchor="middle" font-size="11" font-weight="bold" fill="#c62828">⚠ 所有 VM 的 getkeys 依赖</text>
+  <text x="162" y="511" text-anchor="middle" font-size="10.5" fill="#777">详见下方红色说明</text>
+
+  <rect x="280" y="436" width="205" height="86" rx="6" fill="#ffffff" stroke="#81c784"/>
+  <text x="382" y="458" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e7d32">git · 172.25.250.5</text>
+  <text x="382" y="476" text-anchor="middle" font-size="11" fill="#555">GitLab · 项目仓库</text>
+  <text x="382" y="494" text-anchor="middle" font-size="11" fill="#777">student / Student@123</text>
+  <text x="382" y="511" text-anchor="middle" font-size="10.5" fill="#777">浏览器入口 :18443</text>
+
+  <rect x="500" y="436" width="205" height="86" rx="6" fill="#ffffff" stroke="#81c784"/>
+  <text x="602" y="458" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e7d32">hub · 172.25.250.6</text>
+  <text x="602" y="476" text-anchor="middle" font-size="11" fill="#555">Automation Hub</text>
+  <text x="602" y="494" text-anchor="middle" font-size="11" fill="#777">admin / redhat</text>
+  <text x="602" y="511" text-anchor="middle" font-size="10.5" fill="#777">浏览器入口 :18444 · 本地 443</text>
+
+  <rect x="720" y="436" width="220" height="86" rx="6" fill="#ffffff" stroke="#81c784"/>
+  <text x="830" y="458" text-anchor="middle" font-size="13" font-weight="bold" fill="#2e7d32">controller · 172.25.250.7</text>
+  <text x="830" y="476" text-anchor="middle" font-size="11" fill="#555">AAP Controller（supervisord）</text>
+  <text x="830" y="494" text-anchor="middle" font-size="11" fill="#777">admin / redhat</text>
+  <text x="830" y="511" text-anchor="middle" font-size="10.5" fill="#777">浏览器入口 :18445</text>
+
+  <!-- Row2: 练习机与受管节点 -->
+  <rect x="60" y="542" width="138" height="64" rx="6" fill="#ffffff" stroke="#a5d6a7"/>
+  <text x="129" y="566" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#33691e">workstation</text>
+  <text x="129" y="584" text-anchor="middle" font-size="10.5" fill="#555">172.25.250.10</text>
+  <text x="129" y="599" text-anchor="middle" font-size="10.5" fill="#777">学生练习机</text>
+
+  <rect x="208" y="542" width="138" height="64" rx="6" fill="#ffffff" stroke="#a5d6a7"/>
+  <text x="277" y="566" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#33691e">servera</text>
+  <text x="277" y="584" text-anchor="middle" font-size="10.5" fill="#555">172.25.250.11</text>
+  <text x="277" y="599" text-anchor="middle" font-size="10.5" fill="#777">受管节点</text>
+
+  <rect x="356" y="542" width="138" height="64" rx="6" fill="#ffffff" stroke="#a5d6a7"/>
+  <text x="425" y="566" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#33691e">serverb</text>
+  <text x="425" y="584" text-anchor="middle" font-size="10.5" fill="#555">172.25.250.12</text>
+  <text x="425" y="599" text-anchor="middle" font-size="10.5" fill="#777">受管节点</text>
+
+  <rect x="504" y="542" width="138" height="64" rx="6" fill="#ffffff" stroke="#a5d6a7"/>
+  <text x="573" y="566" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#33691e">serverc</text>
+  <text x="573" y="584" text-anchor="middle" font-size="10.5" fill="#555">172.25.250.13</text>
+  <text x="573" y="599" text-anchor="middle" font-size="10.5" fill="#777">受管节点</text>
+
+  <rect x="652" y="542" width="138" height="64" rx="6" fill="#ffffff" stroke="#c8e6c9" stroke-dasharray="5,4"/>
+  <text x="721" y="566" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#7c9a7c">serverd</text>
+  <text x="721" y="584" text-anchor="middle" font-size="10.5" fill="#999">172.25.250.14</text>
+  <text x="721" y="599" text-anchor="middle" font-size="10.5" fill="#999">动态清单用 · 常关机</text>
+
+  <rect x="800" y="542" width="138" height="64" rx="6" fill="#ffffff" stroke="#a5d6a7"/>
+  <text x="869" y="566" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#33691e">serverf</text>
+  <text x="869" y="584" text-anchor="middle" font-size="10.5" fill="#555">172.25.250.15</text>
+  <text x="869" y="599" text-anchor="middle" font-size="10.5" fill="#777">受管节点</text>
+
+  <!-- 红色警告说明 -->
+  <rect x="60" y="624" width="880" height="96" rx="6" fill="#ffebee" stroke="#e53935"/>
+  <text x="76" y="648" font-size="12.5" font-weight="bold" fill="#b71c1c">⚠ 关键依赖：bastion 与 reset 流程</text>
+  <text x="76" y="668" font-size="11.5" fill="#5c1a1a">每次 reset 嵌套 VM 时，开机脚本 rht-vmsetup-getkeys 会访问 http://172.25.250.254/rht（bastion）拉取注册信息与 student SSH 公钥；</text>
+  <text x="76" y="686" font-size="11.5" fill="#5c1a1a">bastion 不在线时 curl 挂起（~2 分钟 × 20 次重试 ≈ 40 分钟），rc-local 卡住 → controller 的 supervisord 被 systemd 阻塞 → 浏览器 502 约 40 分钟。</text>
+  <text x="76" y="706" font-size="11.5" font-weight="bold" fill="#b71c1c">正确姿势：所有 VM 启动完毕后可 stop bastion 省内存（1G），但任何 reset 之前必须先 start bastion。</text>
+
+  <!-- 底部账号速查 -->
+  <rect x="60" y="736" width="880" height="56" rx="6" fill="#eceff1" stroke="#b0bec5"/>
+  <text x="76" y="758" font-size="12" font-weight="bold" fill="#37474f">账号速查</text>
+  <text x="76" y="778" font-size="11.5" fill="#546e7a">controller / hub 网页：admin / redhat　·　GitLab：student / Student@123　·　workstation 登录：student / student　·　sudo（workstation）：student</text>
+</svg>
