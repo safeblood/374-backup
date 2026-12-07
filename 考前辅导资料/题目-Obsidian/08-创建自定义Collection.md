@@ -115,7 +115,7 @@ ansible-galaxy collection build
 
 ```bash
 scp student@workstation:custom_collection/rhel/user/rhel-user-1.0.0.tar.gz .
-
+# win宿主机
 scp -J kiosk@172.25.254.250 student@workstation:custom_collection/rhel/user/rhel-user-1.0.0.tar.gz "$env:USERPROFILE\Downloads\"
 ```
 
