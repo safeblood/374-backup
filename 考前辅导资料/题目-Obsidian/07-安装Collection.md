@@ -19,15 +19,15 @@ Password `redhat`
 rhel_system_roles / `Download tarball`
 
 ```bash
-*$ scp Downloads/redhat-rhel_system_roles-1.20.0.tar.gz workstation:
+scp Downloads/redhat-rhel_system_roles-1.20.0.tar.gz workstation:
 ```
 
 **💻 [student@workstation]**
 
 ```bash
-*$ mkdir -p /home/student/mycollections
+mkdir -p /home/student/mycollections
 
-*$ ansible-galaxy collection install \
+ansible-galaxy collection install \
      -p /home/student/mycollections \
      redhat-rhel_system_roles-1.20.0.tar.gz
 
