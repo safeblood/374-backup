@@ -1,5 +1,17 @@
 # 7. 安装Collection
 
+> 🛠 **切换到本题组环境**（foundation 上执行：`ssh kiosk@172.25.254.250`，密码 redhat；细节见 [[98-做题与还原手册]]）
+>
+> ```bash
+> # 若之前开着 14-17 的机器，先停掉（共省 ~10G）：
+> for v in controller servera serverb serverc serverf; do rht-vmctl stop $v; done
+> rht-vmctl start bastion         # reset 前必须先开 bastion
+> rht-vmctl reset exam7_10        # 07-10 组：bastion git workstation hub（最省的一组）
+> rht-vmctl stop bastion
+> ```
+>
+> 09/10 题的 EE 构建需要 hub 在线；做完 10 题可 `rht-vmctl stop hub` 再省 6G。
+
 > 安装 [hub.lab.example.com](http://hub.lab.example.com) 上的 `redhat-rhel_system_roles` Collection，
 >
 > 使用 admin 用户，

@@ -1,5 +1,15 @@
 # 1. 为用户配置Git
 
+> 🛠 **切换到本题组环境**（foundation 上执行：`ssh kiosk@172.25.254.250`，密码 redhat；细节见 [[98-做题与还原手册]]）
+>
+> ```bash
+> rht-vmctl start bastion         # reset 前必须先开 bastion，否则 getkeys 卡 ~40 分钟
+> rht-vmctl reset exam1_6         # 01-06 组：bastion git workstation hub servera/b/c
+> rht-vmctl stop bastion          # 全部启动后停掉省 1G
+> ```
+>
+> 本组用不到、可顺手停的：controller、serverf。
+
 > 在 [workstation.lab.example.com](http://workstation.lab.example.com) 节点上为用户管理员配置Git:
 >
 > - [ ] Git user name: `student`
