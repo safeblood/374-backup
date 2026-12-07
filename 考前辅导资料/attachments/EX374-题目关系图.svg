@@ -90,13 +90,13 @@
   <text x="972" y="362" font-size="10.5" fill="#555">python36+ldap</text>
 
   <path d="M742,324 C740,400 736,470 734,542" stroke="#555" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <text x="724" y="430" text-anchor="end" font-size="10.5" fill="#555">ee-user-supported:2.2</text>
+  <text transform="rotate(-90 726 434)" x="726" y="434" text-anchor="middle" font-size="10.5" fill="#555">ee-user-supported:2.2</text>
 
   <path d="M560,468 C545,505 505,528 474,542" stroke="#c62828" stroke-width="2.5" fill="none" marker-end="url(#arrowRed)"/>
   <text x="418" y="500" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c62828">+x 执行位 / inventory.py</text>
 
   <path d="M645,468 C700,495 800,515 893,540" stroke="#c62828" stroke-width="2.5" fill="none" marker-end="url(#arrowRed)"/>
-  <text x="778" y="498" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c62828">master_playbook.yml</text>
+  <text x="778" y="494" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c62828">master_playbook.yml</text>
 
   <path d="M890,468 C900,495 925,520 946,540" stroke="#555" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
   <text x="910" y="500" font-size="10.5" fill="#555">main.yml</text>
