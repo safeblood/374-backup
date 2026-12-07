@@ -5,6 +5,7 @@
 不做任何 reset/restore，不修改快照，密码只在运行时读入进程环境。
 """
 import os
+import queue
 import re
 import ssl
 import subprocess
@@ -99,7 +100,24 @@ class Worker(QThread):
     def say(self, text):
         self.line.emit(text)
 
+    def _kill_proc(self):
+        """整树强杀当前子进程（ssh/vmrun 可能带子进程，terminate 只杀直接子进程）。"""
+        proc = self.proc
+        if not proc:
+            return
+        try:
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)],
+                           capture_output=True,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        except Exception:
+            try:
+                proc.kill()
+            except Exception:
+                pass
+
     def run_cmd(self, args, echo=None, timeout=None):
+        """流式执行命令。输出由读线程推入队列，主循环每 0.5s 检查取消/超时，
+        因此即使子进程无声挂死（无任何输出）也能按时超时或被取消。"""
         if echo:
             self.say(echo)
         try:
@@ -107,19 +125,39 @@ class Worker(QThread):
                 args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                 env=self.env, text=True, encoding="utf-8", errors="replace",
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-            deadline = time.time() + timeout if timeout else None
-            for out_line in self.proc.stdout:
-                self.say(out_line.rstrip("\n"))
-                if self._cancel:
-                    self.proc.terminate()
-                    return 130
-                if deadline and time.time() > deadline:
-                    self.proc.terminate()
-                    return 124
-            return self.proc.wait()
         except FileNotFoundError as e:
             self.say(f"!! 命令不存在: {e}")
             return 127
+        q = queue.Queue()
+
+        def _reader(stream):
+            try:
+                for out_line in stream:
+                    q.put(out_line)
+            finally:
+                q.put(None)  # EOF 标记
+
+        reader = threading.Thread(target=_reader, args=(self.proc.stdout,), daemon=True)
+        reader.start()
+        deadline = time.time() + timeout if timeout else None
+        try:
+            while True:
+                if self._cancel:
+                    self.say("!! 已取消，正在终止子进程 ...")
+                    self._kill_proc()
+                    return 130
+                if deadline and time.time() > deadline:
+                    self.say(f"!! 命令超时（{timeout} 秒无结果），已强制终止")
+                    self._kill_proc()
+                    return 124
+                try:
+                    item = q.get(timeout=0.5)
+                except queue.Empty:
+                    continue
+                if item is None:  # EOF：进程输出流已关闭
+                    break
+                self.say(item.rstrip("\n"))
+            return self.proc.wait()
         finally:
             self.proc = None
 
@@ -389,9 +427,7 @@ class MainWindow(QMainWindow):
 
     def cancel_action(self):
         if self.worker:
-            self.worker._cancel = True
-            if self.worker.proc:
-                self.worker.proc.terminate()
+            self.worker._cancel = True  # worker 主循环 0.5s 内响应并整树终止子进程
             self.append("!! 正在取消 ...")
 
     def confirm_suspend(self):

@@ -22,17 +22,17 @@
 **💻 [student@workstation]**
 
 ```bash
-*$ git clone https://git.lab.example.com/student/custom_collection.git
+git clone https://git.lab.example.com/student/custom_collection.git
 
-*$ cd custom_collection
-$ tree
+cd custom_collection
+tree
 .
 ├── tasks_main.yml
 └── users.conf
 
-*$ ansible-galaxy collection init rhel.user
-*$ cd rhel/user/
-$ tree
+ansible-galaxy collection init rhel.user
+cd rhel/user/
+tree
 .
 ├── docs
 ├── galaxy.yml
@@ -41,7 +41,7 @@ $ tree
 ├── README.md
 └── roles
 
-*$ ansible-galaxy role init newuser --init-path roles
+ansible-galaxy role init newuser --init-path roles
 .
 ├── docs
 ├── galaxy.yml
@@ -67,11 +67,11 @@ $ tree
         └── vars
             └── main.yml
 
-*$ cp ../../tasks_main.yml roles/newuser/tasks/main.yml
-*$ cp ../../users.conf roles/newuser/files/
+cp ../../tasks_main.yml roles/newuser/tasks/main.yml
+cp ../../users.conf roles/newuser/files/
 
-*$ mkdir meta
-*$ vim meta/runtime.yml
+mkdir meta
+vim meta/runtime.yml
 ```
 
 ```yaml
@@ -79,7 +79,7 @@ requires_ansible: ">=2.90"
 ```
 
 ```bash
-$ tree
+tree
 .
 ├── docs
 ├── galaxy.yml
@@ -108,16 +108,17 @@ $ tree
         └── vars
             └── main.yml
 
-*$ ansible-galaxy collection build
+ansible-galaxy collection build
 ```
 
 🖥️ **[kiosk@foundation]**
 
 ```bash
-*$ scp student@workstation:custom_collection/rhel/user/rhel-user-1.0.0.tar.gz .
+scp student@workstation:custom_collection/rhel/user/rhel-user-1.0.0.tar.gz .
 ```
 
 `🦊firefox` 🌐 [http://hub.lab.example.com](http://hub.lab.example.com)
+https://hub.lab.example.com:18444/
 Username `admin`
 Password `redhat`
 
