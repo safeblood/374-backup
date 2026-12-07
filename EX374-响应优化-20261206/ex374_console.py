@@ -321,10 +321,13 @@ class StatusProbe(QThread):
         self.env = env
 
     def run(self):
-        rc, _ = subprocess.run(["ssh", *SSH_OPTS, FOUNDATION, "true"],
+        try:
+            r = subprocess.run(["ssh", *SSH_OPTS, FOUNDATION, "true"],
                                capture_output=True, env=self.env, timeout=15,
                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        f_ok = rc == 0
+            f_ok = r.returncode == 0
+        except Exception:
+            f_ok = False
         self.result.emit("foundation", f_ok)
         for name, url in WEB_URLS.items():
             code = http_status(url, timeout=6) if f_ok else 0
