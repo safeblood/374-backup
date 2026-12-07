@@ -15,7 +15,7 @@
 git clone http://git.lab.example.com/student/httpd_alias.git
 
 cd httpd_alias
-$ ls
+ls
 alias.conf  ansible.cfg  install_httpd_alias.yml  inventory
 
 vim install_httpd_alias.yml

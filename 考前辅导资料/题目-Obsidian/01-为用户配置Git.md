@@ -21,18 +21,18 @@
 💻 **[student@workstation]**
 
 ```bash
-*$ git config --global user.name student
-*$ git config --global user.email student@lab.example.com
-*$ git config --global push.default simple
+git config --global user.name student
+git config --global user.email student@lab.example.com
+git config --global push.default simple
 
-$ git config --global -l
+git config --global -l
 user.name=student
 user.email=student@lab.example.com
 push.default=simple
 
-建议操作
-$ man git
-$ man git-credential-cache | grep cache
-$ git config --global credential.helper 'cache --timeout=7200'
+# 建议操作
+man git
+man git-credential-cache | grep cache
+git config --global credential.helper 'cache --timeout=7200'
 
 ```
