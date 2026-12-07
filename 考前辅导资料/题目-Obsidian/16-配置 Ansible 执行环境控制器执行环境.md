@@ -1,9 +1,7 @@
 # 16. 配置 Ansible 执行环境控制器执行环境
 
 > - [ ] 在 Ansible automation controller 中使用 `hub.lab.example.com/ee-user-supported:2.2` 执行镜像
-> - [ ] 创建一个名为 `DO374 custom user execution environment` 的执行环境
->
->     如果在运行前镜像不存在，请先下载
+> - [ ] 创建一个名为 `DO374 custom user execution environment` 的执行环境如果在运行前镜像不存在，请先下载
 
 🖥️ **[kiosk@foundation]**
 
