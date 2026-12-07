@@ -12,11 +12,19 @@
 Username `admin`
 Password `redhat`
 
+![登录页](attachments/07-hub-download/01-hub-login.png)
+![登录信息已填写](attachments/07-hub-download/02-login-filled.png)
+
 ---
 
 `Collections` / `Collections` /
 `Red Hat Certified` /
 rhel_system_roles / `Download tarball`
+
+![Hub 首页](attachments/07-hub-download/03-hub-home.png)
+![Red Hat Certified 仓库](attachments/07-hub-download/04-red-hat-certified.png)
+![rhel_system_roles 下载页](attachments/07-hub-download/05-rhel-system-roles-download.png)
+![点击 Download tarball](attachments/07-hub-download/06-download-clicked.png)
 
 ```bash
 scp Downloads/redhat-rhel_system_roles-1.20.0.tar.gz workstation:

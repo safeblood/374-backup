@@ -126,9 +126,27 @@ Password `redhat`
     Name：`rhel`
     Namespace owners：`Content Developers` / `Create`
     PS: 考试时，名字空间已存在
+
+    ![创建命名空间表单](attachments/08-hub-collection/02-namespace-name-filled.png)
+    ![Namespace owner 已选择](attachments/08-hub-collection/03-namespace-owner-selected.png)
+    ![rhel 命名空间已创建](attachments/08-hub-collection/04-namespace-created.png)
+
 1. `Collections` / `Namespaces` / rhel / `Upload collection` /
 
     `Select file` / 📂 rhel-user-1.0.0.tar.gz / `Upload`
+
+    ![Collection 文件已选择](attachments/08-hub-collection/07-collection-file-selected.png)
+    ![上传完成、等待导入](attachments/08-hub-collection/08-collection-uploaded.png)
+
 2. `Collections` / `Approval` /
 
     rhel user 1.0.0 a few seconds ago Needs review `Approve`
+
+    > Approval 为空时，先到 `My imports` 等导入状态变为 Completed 再回来审批。
+
+    ![Approval 等待导入完成](attachments/08-hub-collection/09-approval-pending.png)
+    ![My imports 显示 Completed](attachments/08-hub-collection/10-import-completed.png)
+    ![Approval 已显示 rhel.user 1.0.0](attachments/08-hub-collection/11-approval-ready.png)
+    ![审批确认](attachments/08-hub-collection/12-approval-confirmation.png)
+    ![审批完成](attachments/08-hub-collection/13-approval-completed.png)
+    ![published 仓库中的 rhel.user](attachments/08-hub-collection/14-published-collection.png)
