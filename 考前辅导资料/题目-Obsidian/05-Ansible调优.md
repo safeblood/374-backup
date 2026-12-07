@@ -11,21 +11,21 @@
 **💻 [student@workstation]**
 
 ```bash
-$ rpm -qa | grep ansible
-$ rpm -qc ansible-core
-$ head /etc/ansible/ansible.cfg
-$ ansible-config init --disabled | less
+rpm -qa | grep ansible
+rpm -qc ansible-core
+head /etc/ansible/ansible.cfg
+ansible-config init --disabled | less
 /forks
 /gather
 <q>
 
-*$ git clone https://git.lab.example.com/student/tune_ansible.git 
+git clone https://git.lab.example.com/student/tune_ansible.git 
 
-*$ cd tune_ansible
-$ ls
+cd tune_ansible
+ls
 ansible.cfg  inventory
 
-*$ vim ansible.cfg
+vim ansible.cfg
 ```
 
 ```ini
@@ -46,9 +46,9 @@ become_ask_pass = false
 ```
 
 ```bash
-*$ git add .
-*$ git commit -m 5
-*$ git push
+git add .
+git commit -m 5
+git push
 
-*$ cd
+cd
 ```

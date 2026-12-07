@@ -12,13 +12,13 @@
 **💻 [student@workstation ~]**
 
 ```bash
-*$ git clone http://git.lab.example.com/student/httpd_alias.git
+git clone http://git.lab.example.com/student/httpd_alias.git
 
-*$ cd httpd_alias
+cd httpd_alias
 $ ls
 alias.conf  ansible.cfg  install_httpd_alias.yml  inventory
 
-*$ vim install_httpd_alias.yml
+vim install_httpd_alias.yml
 ```
 
 ```yaml
@@ -42,19 +42,19 @@ alias.conf  ansible.cfg  install_httpd_alias.yml  inventory
 ```
 
 ```bash
-*$ ansible-navigator run install_httpd_alias.yml -m stdout
+ansible-navigator run install_httpd_alias.yml -m stdout
 ...
 serverb : ok=3 changed=`2`    ...
 
-*$ ansible-navigator run install_httpd_alias.yml -m stdout
+ansible-navigator run install_httpd_alias.yml -m stdout
 ...
 serverb : ok=2 changed=`0`    ...
 ```
 
 ```bash
-*$ git add .
-*$ git commit -m 3
-*$ git push
+git add .
+git commit -m 3
+git push
 
-*$ cd
+cd
 ```

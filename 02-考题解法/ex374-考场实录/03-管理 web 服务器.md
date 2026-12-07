@@ -14,10 +14,10 @@ tags:
 在 Git 仓库 httpd_alias 中管理的 Web 服务器，添加别名： Git 项目在 https://git.lab.example.com/student/httpd_alias.git 部署新别名的剧本文件是 install_httpd_alias.yml 只有在安装别名时，才会重启 httpd 服务器。也就是说，如果已经安装了别名，再运行剧本，则不会重新启动 httpd 服务 commit 并 push 变更到 git 仓库 除上面列出的以外，请勿进行任何其他更改 [student@workstation ~]
 
 ```bash
-[student@workstation ~]$ cd
-$ git clone http://git.lab.example.com/student/httpd_alias.git
-$ cd httpd_alias
-$ vim install_httpd_alias.yml
+[student@workstation ~]cd
+git clone http://git.lab.example.com/student/httpd_alias.git
+cd httpd_alias
+vim install_httpd_alias.yml
 ```
 
 ```yaml
@@ -50,14 +50,14 @@ $ vim install_httpd_alias.yml
 ```
 
 ```bash
-$ ansible-navigator run install_httpd_alias.yml
+ansible-navigator run install_httpd_alias.yml
 ```
 
 ```bash
-$ git add .
-$ git commit -m 3
-$ git push
-$ cd
+git add .
+git commit -m 3
+git push
+cd
 ```
 
 ## 关联
