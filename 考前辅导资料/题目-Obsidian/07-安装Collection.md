@@ -38,7 +38,7 @@ ansible-galaxy collection install \
      -p /home/student/mycollections \
      redhat-rhel_system_roles-1.20.0.tar.gz
 
-$ ansible-galaxy collection list -p /home/student/mycollections
+ansible-galaxy collection list -p /home/student/mycollections
 # /home/student/mycollections/ansible_collections
 Collection               Version
 ------------------------ -------
