@@ -75,7 +75,7 @@ vim meta/runtime.yml
 ```
 
 ```yaml
-requires_ansible: ">=2.90"
+requires_ansible: ">=2.9.0"
 ```
 
 ```bash
