@@ -41,7 +41,7 @@ scp Downloads/redhat-rhel_system_roles-1.20.0.tar.gz workstation:
 ```
 
 **💻 [student@workstation]**
-
+Collection 安装在 `/home/student/mycollections` 目录中
 ```bash
 mkdir -p /home/student/mycollections
 
