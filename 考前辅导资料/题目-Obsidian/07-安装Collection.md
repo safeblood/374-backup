@@ -40,8 +40,8 @@ scp "C:\Users\83773\Downloads\redhat-rhel_system_roles-1.20.0.tar.gz" kiosk@172.
 scp Downloads/redhat-rhel_system_roles-1.20.0.tar.gz workstation:
 ```
 
-<details>
-<summary>标准答案</summary>
+## 参考答案
+
 
 **💻 [student@workstation]**
 Collection 安装在 `/home/student/mycollections` 目录中
@@ -62,6 +62,3 @@ Collection               Version
 ------------------------ -------
 redhat.rhel_system_roles 1.16.2
 ```
-
-
-</details>

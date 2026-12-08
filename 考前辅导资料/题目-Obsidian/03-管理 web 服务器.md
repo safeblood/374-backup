@@ -9,8 +9,8 @@
 >
 > 除上面列出的以外，请勿进行任何其他更改
 
-<details>
-<summary>标准答案</summary>
+## 参考答案
+
 
 **💻 [student@workstation ~]**
 
@@ -61,6 +61,3 @@ git push
 
 cd
 ```
-
-
-</details>

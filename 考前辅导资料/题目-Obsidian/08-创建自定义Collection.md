@@ -111,8 +111,8 @@ tree
 ansible-galaxy collection build
 ```
 
-<details>
-<summary>标准答案</summary>
+## 参考答案
+
 
 🖥️ **[kiosk@foundation]**
 
@@ -156,6 +156,3 @@ Password `redhat`
     ![审批确认](attachments/08-hub-collection/12-approval-confirmation.png)
     
     ![published 仓库中的 rhel.user](attachments/08-hub-collection/14-published-collection.png)
-
-
-</details>

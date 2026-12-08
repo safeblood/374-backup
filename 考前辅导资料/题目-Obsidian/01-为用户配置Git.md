@@ -18,8 +18,8 @@
 >
 > 除上述要求外，请勿做任何更改
 
-<details>
-<summary>标准答案</summary>
+## 参考答案
+
 
 💻 **[student@workstation]**
 
@@ -39,6 +39,3 @@ man git-credential-cache | grep cache
 git config --global credential.helper 'cache --timeout=7200'
 
 ```
-
-
-</details>
