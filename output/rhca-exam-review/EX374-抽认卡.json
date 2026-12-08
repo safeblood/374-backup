@@ -510,7 +510,7 @@
         "flashcardContentBlock": [
           {
             "type": "text",
-            "content": "\u81ea\u5b9a\u4e49 Collection \u76ee\u5f55\u4e2d\u7684 meta/runtime.yml \u6587\u4ef6\uff0c\u914d\u7f6e\u6700\u4f4e Ansible \u7248\u672c\u8981\u6c42\u4e3a 2.90 \u7684 YAML \u5199\u6cd5\u662f\u4ec0\u4e48\uff1f"
+            "content": "\u81ea\u5b9a\u4e49 Collection \u76ee\u5f55\u4e2d\u7684 meta/runtime.yml \u6587\u4ef6\uff0c\u914d\u7f6e\u6700\u4f4e Ansible \u7248\u672c\u8981\u6c42\u4e3a 2.9.0 \u7684 YAML \u5199\u6cd5\u662f\u4ec0\u4e48\uff1f"
           }
         ]
       },
@@ -518,7 +518,7 @@
         "flashcardContentBlock": [
           {
             "type": "text",
-            "content": "requires_ansible: \">=2.90\""
+            "content": "requires_ansible: \">=2.9.0\""
           }
         ]
       }
