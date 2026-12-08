@@ -30,6 +30,7 @@ tree
 ├── tasks_main.yml
 └── users.conf
 # 上传 Collection `rhel.user` 到http://hub.lab.example.com的 rhel 命名空间下
+# Collection 名称叫做 `rhel.user`
 ansible-galaxy collection init rhel.user
 cd rhel/user/
 tree
