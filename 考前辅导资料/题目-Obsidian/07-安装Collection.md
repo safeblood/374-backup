@@ -27,7 +27,7 @@ Password `redhat`
 ![登录信息已填写](attachments/07-hub-download/02-login-filled.png)
 
 ---
-
+安装 [hub.lab.example.com](http://hub.lab.example.com) 上的 `redhat-rhel_system_roles` Collection
 `Collections` / `Collections` /
 `Red Hat Certified` /
 rhel_system_roles / `Download tarball`
