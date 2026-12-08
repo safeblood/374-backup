@@ -152,7 +152,7 @@ Password `redhat`
 
     ![Approval 等待导入完成](attachments/08-hub-collection/09-approval-pending.png)
     ![My imports 显示 Completed](attachments/08-hub-collection/10-import-completed.png)
-    ![Approval 已显示 rhel.user 1.0.0](attachments/08-hub-collection/11-approval-ready.png)
+    
     ![审批确认](attachments/08-hub-collection/12-approval-confirmation.png)
     
     ![published 仓库中的 rhel.user](attachments/08-hub-collection/14-published-collection.png)
