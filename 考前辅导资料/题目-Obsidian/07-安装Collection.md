@@ -31,8 +31,6 @@ Password `redhat`
 `Collections` / `Collections` /
 `Red Hat Certified` /
 rhel_system_roles / `Download tarball`
-
-![Hub 首页](attachments/07-hub-download/03-hub-home.png)
 ![Red Hat Certified 仓库](attachments/07-hub-download/04-red-hat-certified.png)
 ![rhel_system_roles 下载页](attachments/07-hub-download/05-rhel-system-roles-download.png)
 
