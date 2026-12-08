@@ -69,12 +69,13 @@ ansible-galaxy role init newuser --init-path roles
 
 cp ../../tasks_main.yml roles/newuser/tasks/main.yml
 cp ../../users.conf roles/newuser/files/
-
+#/usr/share/ansible/collections/ansible_collections/redhat/rhel_system_roles/meta/runtime.yml
 mkdir meta
 vim meta/runtime.yml
 ```
 
 ```yaml
+
 requires_ansible: ">=2.9.0"
 ```
 
