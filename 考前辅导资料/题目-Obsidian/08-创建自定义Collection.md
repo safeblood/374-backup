@@ -40,7 +40,7 @@ tree
 │   └── README.md
 ├── README.md
 └── roles
-
+# Collection 包含一个角色叫做 `newuser`
 ansible-galaxy role init newuser --init-path roles
 .
 ├── docs
