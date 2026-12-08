@@ -3,6 +3,9 @@
 > - [ ] 在 Ansible automation controller 中使用 `hub.lab.example.com/ee-user-supported:2.2` 执行镜像
 > - [ ] 创建一个名为 `DO374 custom user execution environment` 的执行环境如果在运行前镜像不存在，请先下载
 
+<details>
+<summary>标准答案</summary>
+
 🖥️ **[kiosk@foundation]**
 
 `🦊firefox` 🌐 [https://controller.lab.example.com](https://controller.lab.example.com)
@@ -18,3 +21,6 @@ Registry credential: `Default Execution Environment Registry credential`
 
 ![自定义 EE 填表](attachments/16-controller-ee/01-custom-ee-filled.png)
 ![自定义 EE 保存及字段核验](attachments/16-controller-ee/02-custom-ee-saved.png)
+
+
+</details>
