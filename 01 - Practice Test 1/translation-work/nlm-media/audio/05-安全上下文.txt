@@ -1,0 +1,1 @@
+KCSA 知识域五：安全上下文 SecurityContext。逐项讲解 runAsUser/runAsNonRoot、readOnlyRootFilesystem、allowPrivilegeEscalation、privileged、capabilities drop ALL、hostPID、hostNetwork。结合题库真题解析。

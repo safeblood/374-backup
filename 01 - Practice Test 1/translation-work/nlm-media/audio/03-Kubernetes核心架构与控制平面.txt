@@ -1,0 +1,1 @@
+KCSA 知识域三：Kubernetes 核心架构与控制平面。讲解 kube-apiserver、etcd、controller-manager、scheduler、kubelet、kube-proxy、静态 Pod、PKI/TLS、OIDC、认证与授权、准入控制与 Webhook。结合题库真题解析。
