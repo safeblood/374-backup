@@ -38,5 +38,13 @@
     "video_task": "2a6fc548-1d18-4702-b169-16dfbe7f19af",
     "zh": "安全上下文",
     "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\sources\\05-安全上下文.md"
+  },
+  "06": {
+    "notebook": "fe0f2fc3-ecca-4459-b1f4-d602a26440f7",
+    "title": "KCSA 06 Pod网络与存储安全 · 分域视频音频 20261217",
+    "audio_task": "80468a46-cf0e-41b6-a6ef-850cecd08bd6",
+    "video_task": "395977f9-c621-4c27-9b9b-0e44f0e6f8bc",
+    "zh": "Pod网络与存储安全",
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\sources\\06-Pod网络与存储安全.md"
   }
 }
