@@ -9,5 +9,16 @@
     "video_title": "KCNA 核心概念解析：精通容器化",
     "audio_artifact": "7bc30d0e-49a0-4c69-abfd-d9ac1c129624",
     "audio_title": "K8s节点底层运行原理"
+  },
+  "02": {
+    "num": "02",
+    "zh": "核心概念",
+    "id": "1f9a8b5f",
+    "video_task": "f4f22519-af5f-4b44-871c-35d571161eb8",
+    "audio_task": "23544af5-0f70-4b68-9cad-5a34d5d8807e",
+    "video_artifact": "f4f22519-af5f-4b44-871c-35d571161eb8",
+    "video_title": "KCNA核心概念大师课：解码考试",
+    "audio_artifact": "23544af5-0f70-4b68-9cad-5a34d5d8807e",
+    "audio_title": "K8s底层逻辑与排障"
   }
 }
