@@ -1,1 +1,0 @@
-KCSA 知识域七：供应链安全与审计监控。讲解 SBOM、Cosign/Sigstore 镜像签名、SLSA、SAST 与漏洞扫描、IaC、审计策略四级日志与外发、Falco 运行时监控、CIS Benchmark 与 kube-bench。结合题库真题解析。
