@@ -20,5 +20,16 @@
     "video_title": "KCNA核心概念大师课：解码考试",
     "audio_artifact": "23544af5-0f70-4b68-9cad-5a34d5d8807e",
     "audio_title": "K8s底层逻辑与排障"
+  },
+  "03": {
+    "num": "03",
+    "zh": "调度",
+    "id": "66b05a3a",
+    "video_task": "199c2570-619b-456f-bad3-d01579e5fc72",
+    "audio_task": "90bce65d-2123-4c28-bffc-fee0ed33d7e8",
+    "video_artifact": "199c2570-619b-456f-bad3-d01579e5fc72",
+    "video_title": "KCNA考点：调度、伸缩与节点管理",
+    "audio_artifact": "90bce65d-2123-4c28-bffc-fee0ed33d7e8",
+    "audio_title": "K8s调度与弹性伸缩"
   }
 }
