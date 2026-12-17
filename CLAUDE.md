@@ -2,66 +2,76 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Repository overview
+## What This Workspace Is
 
-This workspace is an **Obsidian vault** (`.obsidian/`) for studying KCSA (Kubernetes and Cloud Native Security Associate) practice exams. The actual study content and tooling live in `01 - Practice Test 1/`:
+This is **not a Git repository or application codebase** — it is an **Obsidian study vault and NotebookLM media-generation pipeline** for the **CNCF Kubernetes and Cloud Native Associate (KCNA)** exam: 5 practice exams × 64 single-choice questions = **320 questions**, 75% pass mark.
 
-- `001 Practice Test 1.html` – `004 Practice Test 4.html` (+ same-named PDFs): original English, self-contained offline quizzes (inline CSS/JS + embedded JSON question bank; 208 questions total).
-- `zh-CN/`: Simplified Chinese interactive HTML quizzes, Obsidian Markdown exports (`obsidian/`), the canonical terminology table (`术语表.md`), and the research report (`研究报告.md`).
-- `translation-work/`: Python 3 scripts for extracting, building, validating, and exporting translations, plus generating domain-based NotebookLM study media (`nlm-media/`).
+- **No build, lint, or test suite exists.** Validation is structural: verify wikilinks resolve, `#kcna/...` tags match the taxonomy, and `build_kcna_domain_sources.py` exports all 320 questions across the 10 domain files.
+- **No version control.** Backups are local snapshots (`.obsidian-backup-YYYYMMDD-HHMM/`, `.obsidian/plugins/*/*.bak-*`, `_staging_notebooklm/*.json`). Inspect before overwriting generated content or plugin state.
+- **Canonical vault root:** `01 - Kubernetes and Cloud Native Associate (KCNA) Practice Exam 1/Obsidian/`. The root-level `Knowledge Cards/Container Runtime Interface (CRI).md` is an empty stray file — always create and edit cards under `Obsidian/Knowledge Cards/`.
 
-There is **no package manager, build system, linter, or unit-test framework**, and the directory is not a Git repository. Validation is performed by the Python scripts in `translation-work/` and by opening the generated HTML files in a browser.
+## Directory Roles
 
-## Common commands
+- `01 - Kubernetes and Cloud Native Associate (KCNA) Practice Exam 1/`
+  - Raw sources: `001`–`005 Kubernetes and Cloud Native Associate (KCNA) Practice Exam N.html` / `.pdf`
+  - `Obsidian/`:
+    - `00 - KCNA Practice Exams Index.md`: exam overview and per-domain question distribution
+    - `00 - KCNA Knowledge Graph MOC.md`: **115** deduplicated atomic knowledge cards grouped into 10 `### <Domain> · <Subtopic>` sections
+    - `KCNA Knowledge Graph.canvas`: Obsidian JSON Canvas graph (126 nodes, 201 edges)
+    - `01`–`05 - KCNA Practice Exam N.md`: interactive exams with collapsed per-option explanations
+    - `Knowledge Cards/`: 115 atomic concept cards
+  - `.mellos/pages/kcna-knowledge-graph.json`: completed Mellos map documenting how the 115 cards, MOC, Canvas, and 320 exam backlinks were generated and validated.
+- `_staging_notebooklm/`: Python 3 scripts and state files (`notebooks.json`, `gen_status.json`) that compile vault notes into 10 domain sources (`KCNA-01-...md` … `KCNA-10-...md`) and drive the `notebooklm` CLI.
+- `KCNA 视频音频/<num>-<中文域>/`: downloaded NotebookLM explainer videos (`.mp4`) and deep-dive podcasts (`.m4a`). `*.tmp` files are in-progress downloads.
+- `.agents/skills/termy-obsidian-context/SKILL.md`: when launched from the Termy Obsidian plugin, read the JSON at `TERMY_CONTEXT_PATH` for `vaultRoot`, `activeFile`, `openFiles`, and `selection` before answering note-dependent questions.
+- `.obsidian/`, `.grimoire/`: local Obsidian and Grimoire (Codex sidebar chat) plugin state. **Never print or commit secrets:** `.grimoire/grimoire-settings.json` stores an API token in `providerConfigs.claude.environmentHash`.
 
-All pipeline commands below are run from `01 - Practice Test 1/translation-work/` using Python 3.14 (NotebookLM scripts hardcode `C:\Users\83773\AppData\Local\Programs\Python\Python314\...`). Validation scripts also require `node` on `PATH`.
+## Domain Taxonomy (4 Exam Domains → 10 Subtopics)
+
+All scripts, exam tags, MOC sections, and knowledge card frontmatter key off these 10 subtopics:
+
+| # | MOC section suffix | Exam tag (`#kcna/...`) | Staged file (`KCNA-<#>-...`) |
+|---|---|---|---|
+| 01 | K8s Fundamentals · Containerization | `k8s-fundamentals/containerization` | `Containerization` |
+| 02 | K8s Fundamentals · Core Concepts | `k8s-fundamentals/core-concepts` | `Core-Concepts` |
+| 03 | K8s Fundamentals · Scheduling | `k8s-fundamentals/scheduling` | `Scheduling` |
+| 04 | Container Orchestration · K8s Networking | `container-orchestration/networking` | `K8s-Networking` |
+| 05 | Container Orchestration · K8s Storage | `container-orchestration/storage` | `K8s-Storage` |
+| 06 | Container Orchestration · K8s Security | `container-orchestration/security` | `K8s-Security` |
+| 07 | K8s Fundamentals · Administration | `k8s-fundamentals/administration` | `Administration` |
+| 08 | Cloud Native App Delivery · App Delivery | `cloud-native-app-delivery/app-delivery` | `App-Delivery` |
+| 09 | Cloud Native Architecture · Cloud Native Ecosystem | `cloud-native-architecture/ecosystem` | `Cloud-Native-Ecosystem` |
+| 10 | Cloud Native Architecture · Observability | `cloud-native-architecture/observability` | `Observability` |
+
+Exam domain weights: K8s Fundamentals 44%, Container Orchestration 28%, Cloud Native App Delivery 16%, Cloud Native Architecture 12%.
+
+## Markdown Parsing Contracts (Fragile)
+
+`_staging_notebooklm/build_kcna_domain_sources.py` relies on exact regex matches when aggregating content:
+
+1. **MOC (`00 - KCNA Knowledge Graph MOC.md`)**: Keep `## 全部知识卡片` followed by `### <Domain> · <Subtopic>` headers containing the English subtopic string. Card filenames are extracted from `[[Card File Stem|Display Alias]]` wikilinks. If you rename a card file, update the MOC table, `KCNA Knowledge Graph.canvas`, and the exam `> [!tip] 知识图谱关联` backlinks together.
+2. **Exams (`0N - KCNA Practice Exam N.md`)**:
+   - Questions are split on `## Question <N>` and truncated at `\n---`. Keep the `---` separator between questions.
+   - Every question block must include its bare `#kcna/<domain>/<subtopic>` tag line; otherwise it is silently skipped in the domain export.
+   - Preserve the callout structure: `> [!question]`, `- [ ] A. ...` options, and collapsed `> [!success]- Answer & Explanation` with `✅`/`❌` analysis for all 4 options.
+3. **Knowledge Cards**: UTF-8 Markdown with YAML frontmatter (`title`, `aliases`, `tags: [kcna/knowledge-card, kcna/<domain>/<subtopic>]`, `domain`, `subtopic`, `question_count`). Frontmatter is stripped via `^---\n.*?\n---\n`. Body sections: `一句话定义`, `核心要点`, `易错辨析（避坑指南）`, `知识图谱关联`, and `相关题目` (backlinks formatted as `[[0N - KCNA Practice Exam N#Question M|Exam N QM]]`).
+
+## Commands: NotebookLM Source & Media Pipeline
+
+Scripts hardcode the vault path (`D:/dive-into-kubernetes-and-cloud-native-associate-kcna-practice-exams`) and the CLI binary (`C:/Users/83773/AppData/Local/Programs/Python/Python314/Scripts/notebooklm.exe`):
 
 ```bash
-cd "01 - Practice Test 1/translation-work"
+# 1. Rebuild the 10 domain source files from MOC + Knowledge Cards + Exams
+python _staging_notebooklm/build_kcna_domain_sources.py
 
-# 1. Extract embedded quiz JSON from English HTML into research Markdown + sources/manifest.json
-python extract_quizzes.py --source .. --out sources
+# 2. Create notebooks and upload the 10 source files -> writes notebooks.json
+#    WARNING: NOT idempotent. Only 01 has a hardcoded ID (a449df10); re-running creates duplicate 02-10 notebooks.
+python _staging_notebooklm/setup_notebooks.py
 
-# 2. Build localized Chinese standalone HTML into ../zh-CN/ from translated zh-json/*.json
-python build_chinese.py --source .. --translations zh-json --out ../zh-CN
-
-# 3. Validate Chinese HTML (answer keys, code blocks, HTML tags, NBSP, UI strings, node --check)
-python validate_chinese.py --english .. --chinese ../zh-CN
-
-# 4. Export Chinese quiz JSON to Obsidian Markdown (../zh-CN/obsidian/)
-python export_obsidian.py --translations zh-json --out ../zh-CN/obsidian
-
-# 5. Validate Obsidian Markdown (frontmatter, headings, collapsed callouts, raw content preservation)
-python validate_obsidian.py --translations zh-json --markdown ../zh-CN/obsidian
-
-# 6. Regenerate the 7 knowledge-domain Markdown sources for NotebookLM
-python build_domain_sources.py
-
-# 7. NotebookLM media pipeline (state tracked in nlm-media/state.json)
-python run_domain_generation.py     # create notebooks + submit audio/video generation
-python resume_domain_generation.py  # resubmit only missing tasks, reusing existing notebooks
-python download_domain_media.py     # poll tasks and download completed mp4/m4a into nlm-media/{video,audio}/
+# 3. Submit zh_Hans explainer video + deep-dive audio generation and download results -> writes gen_status.json
+#    WARNING: NOT idempotent. Only 01 is skipped; re-running resubmits generation for 02-10.
+python _staging_notebooklm/generate_all.py
 ```
 
-`validate_chinese.py` writes `translation-work/validation-report.json`; `validate_obsidian.py` writes `translation-work/obsidian-validation-report.json`. Both exit with code 1 on failure. For browser checks on Windows, open a quiz directly with `cmd.exe /c start "" "zh-CN/001 Practice Test 1.html"`.
-
-## Architecture and data flow
-
-### Quiz engine (shared across HTML files)
-Each HTML quiz is fully standalone. Its `<script>` has two parts:
-1. `const quiz = {...};\n` on a single line (matched by `QUIZ_PATTERN = re.compile(r"const quiz = (.*?);\n", re.DOTALL)` across the pipeline).
-2. A vanilla JS renderer (`main()`, `formatSingleQuestionData()`, `renderSingleQuestion()`, `submitButtonListener()`, `updateScore()`, `handleSelect()`). Grading compares the lowercased selected option-letter set exactly against `correct_response`; `"multi-select"` renders checkboxes, everything else renders radio buttons.
-
-See `01 - Practice Test 1/CLAUDE.md` for the detailed embedded quiz schema and renderer rules. Any change to shared quiz behavior must be applied consistently across all four English HTML files, then propagated to `zh-CN/` via `build_chinese.py`.
-
-### Translation pipeline (English HTML -> Chinese HTML & Obsidian)
-- **English HTML and PDFs are immutable source artifacts.** Do not hand-edit them to fix translation issues; make content changes in `translation-work/zh-json/00N Practice Test N.json` and re-run steps 2–5 above.
-- **`build_chinese.py`** validates that `id`, `assessment_type`, `correct_response`, question keys, and answer/feedback counts match the English source, replaces hardcoded English UI template fragments (failing if a fragment is missing), and swaps in the serialized Chinese JSON.
-- **`export_obsidian.py`** converts Chinese quiz JSON into Obsidian-flavored Markdown with YAML frontmatter, `## 第 N 题` headings, and collapsed `> [!success]- 答案与解析` callouts. Raw HTML inside prompts/options is preserved intentionally.
-- **`glossary.md`** (mirrored in `zh-CN/术语表.md`) is the authoritative terminology mapping. Preserve `<code>`/`<pre>` contents verbatim (including whitespace and `&nbsp;`), HTML tag order, Kubernetes API field names, and CLI flags. Duplicate English questions must receive identical Chinese translations. Do not silently "fix" known source-question inconsistencies (e.g. Test 4 Q46/Q49).
-
-### Domain study media pipeline (`translation-work/nlm-media/`)
-- **`build_domain_sources.py`** groups all 208 Chinese questions into 7 knowledge domains: Tests 1/2/4 come from the `| **...` table in `notebooklm-research-1.md`; Test 3 has no explicit mapping there and is classified by Chinese keyword scoring (`KW` dict).
-- **`run_domain_generation.py` / `resume_domain_generation.py`** call the NotebookLM CLI (`--language zh_Hans`, audio `deep-dive/long`, video `explainer/classic`) and persist notebook IDs and task IDs to `nlm-media/state.json`.
-- **`download_domain_media.py`** polls `state.json` and downloads artifacts. If a task is stuck in quota queue, `resume_domain07_video.py` or `wait_domain07_video.py` polls a single artifact to completion.
-- **NotebookLM CLI quirk:** `notebooklm download <type> <path> --force` may ignore the requested filename and save the artifact under its own title in the current working directory; move/rename the downloaded file to `NN-<domain>.{mp4,m4a}` afterward if that happens.
+- Before re-running `setup_notebooks.py` or `generate_all.py`, check `notebooks.json` and `gen_status.json` for existing notebook/task/artifact IDs and guard completed domains.
+- `generate_all.py` uses per-domain Chinese prompts in `POINTS`, polls `notebooklm artifact list` every 15 seconds (12-minute timeout per artifact), and downloads finished media to `KCNA 视频音频/<num>-<zh>/`.

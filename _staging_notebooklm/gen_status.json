@@ -31,5 +31,25 @@
     "video_title": "KCNA考点：调度、伸缩与节点管理",
     "audio_artifact": "90bce65d-2123-4c28-bffc-fee0ed33d7e8",
     "audio_title": "K8s调度与弹性伸缩"
+  },
+  "04": {
+    "num": "04",
+    "zh": "K8s 网络",
+    "id": "fea11f5f",
+    "video_task": "88b5d192-11a8-4015-bb9a-bf844114c942",
+    "audio_task": "48371c43-8d34-43f4-9db3-ed8f9e2ce40b",
+    "video_artifact": null,
+    "audio_artifact": "48371c43-8d34-43f4-9db3-ed8f9e2ce40b",
+    "audio_title": "K8s网络底层逻辑"
+  },
+  "05": {
+    "num": "05",
+    "zh": "K8s 存储",
+    "id": "78716bf3",
+    "video_task": "beea919f-10cb-4e39-acb5-2c602165813c",
+    "audio_task": "4ff320ab-1c8e-4171-b82c-241cc6e793a5",
+    "video_artifact": null,
+    "audio_artifact": "4ff320ab-1c8e-4171-b82c-241cc6e793a5",
+    "audio_title": "KCNA必考的K8s存储避坑指南"
   }
 }
