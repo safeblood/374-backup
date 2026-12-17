@@ -1,0 +1,51 @@
+[
+  {
+    "num": "01",
+    "zh": "云原生安全基础",
+    "en": "Cloud Native Security Fundamentals",
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\sources\\01-云原生安全基础.md",
+    "questions": 33
+  },
+  {
+    "num": "02",
+    "zh": "容器安全",
+    "en": "Container Security",
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\sources\\02-容器安全.md",
+    "questions": 21
+  },
+  {
+    "num": "03",
+    "zh": "Kubernetes核心架构与控制平面",
+    "en": "Kubernetes Architecture & Control Plane",
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\sources\\03-Kubernetes核心架构与控制平面.md",
+    "questions": 28
+  },
+  {
+    "num": "04",
+    "zh": "RBAC与授权控制",
+    "en": "RBAC & Authorization",
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\sources\\04-RBAC与授权控制.md",
+    "questions": 20
+  },
+  {
+    "num": "05",
+    "zh": "安全上下文",
+    "en": "Security Context",
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\sources\\05-安全上下文.md",
+    "questions": 20
+  },
+  {
+    "num": "06",
+    "zh": "Pod网络与存储安全",
+    "en": "Pod, Network & Storage Security",
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\sources\\06-Pod网络与存储安全.md",
+    "questions": 48
+  },
+  {
+    "num": "07",
+    "zh": "供应链安全与审计监控",
+    "en": "Supply Chain Security & Audit",
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\sources\\07-供应链安全与审计监控.md",
+    "questions": 31
+  }
+]

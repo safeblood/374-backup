@@ -1,0 +1,34 @@
+{
+  "01": {
+    "notebook": "770b87f8-9f84-438e-b358-3b64d64dbfa0",
+    "title": "KCSA 01 云原生安全基础 · 分域视频音频 20261217",
+    "audio_task": "7b487aba-8612-4fb0-8d44-634862f4658d",
+    "video_task": "5c012a2b-ece5-4ff6-84cb-ed71dbd302a1",
+    "zh": "云原生安全基础",
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\sources\\01-云原生安全基础.md"
+  },
+  "02": {
+    "notebook": "e61a81d4-2a48-46fa-9b93-dbd196b66f3e",
+    "title": "KCSA 02 容器安全 · 分域视频音频 20261217",
+    "audio_task": "243e5fc6-b2df-4253-b958-bdd3cea2506f",
+    "video_task": "2d580e5d-456f-4ca7-add2-332f9ae8d97f",
+    "zh": "容器安全",
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\sources\\02-容器安全.md"
+  },
+  "03": {
+    "notebook": "c896136b-708e-4a3d-b24d-816052460b29",
+    "title": "KCSA 03 Kubernetes核心架构与控制平面 · 分域视频音频 20261217",
+    "audio_task": "5609779d-f8bd-4b8d-bafd-1e3cb02eb4df",
+    "video_task": "19cb072c-a06a-4ebb-9020-60a62222601b",
+    "zh": "Kubernetes核心架构与控制平面",
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\sources\\03-Kubernetes核心架构与控制平面.md"
+  },
+  "04": {
+    "notebook": "f7d21f83-78bf-4dce-9d65-cea9862993bd",
+    "title": "KCSA 04 RBAC与授权控制 · 分域视频音频 20261217",
+    "audio_task": "76fe3001-7ec2-47ab-983f-b6b7e35fe5a9",
+    "video_task": "5187177f-cdab-43e1-91ee-d73e4b2a1291",
+    "zh": "RBAC与授权控制",
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\sources\\04-RBAC与授权控制.md"
+  }
+}
