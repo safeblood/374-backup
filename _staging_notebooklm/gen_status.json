@@ -1,0 +1,13 @@
+{
+  "01": {
+    "num": "01",
+    "zh": "容器化",
+    "id": "a449df10",
+    "video_task": "7b6cdad4-70f6-4efd-ad50-f8d159760ef8",
+    "audio_task": "7bc30d0e-49a0-4c69-abfd-d9ac1c129624",
+    "video_artifact": "7b6cdad4-70f6-4efd-ad50-f8d159760ef8",
+    "video_title": "KCNA 核心概念解析：精通容器化",
+    "audio_artifact": "7bc30d0e-49a0-4c69-abfd-d9ac1c129624",
+    "audio_title": "K8s节点底层运行原理"
+  }
+}
