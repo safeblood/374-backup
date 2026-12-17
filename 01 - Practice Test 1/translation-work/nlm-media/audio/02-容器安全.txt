@@ -1,0 +1,1 @@
+KCSA 知识域二：容器安全。讲解 Distroless 极简镜像、Docker 多阶段构建、Linux Namespaces/Capabilities、AppArmor、gVisor/Kata/runC 沙箱运行时与容器逃逸风险。结合题库真题解析。

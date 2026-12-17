@@ -1,0 +1,1 @@
+KCSA 知识域六：Pod、网络与存储安全。讲解 PSS 三级标准与 PSA 命名空间标签、NetworkPolicy 默认拒绝与 Ingress/Egress、CNI 兼容性、服务网格 mTLS、云元数据服务、Secrets 静态加密与 PV/PVC 回收策略。结合题库真题解析。

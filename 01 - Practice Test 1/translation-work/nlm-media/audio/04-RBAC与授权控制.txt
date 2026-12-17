@@ -1,0 +1,1 @@
+KCSA 知识域四：RBAC 与授权控制。讲解 Role/ClusterRole/RoleBinding/ClusterRoleBinding 组合与权限并集、Node Authorizer 与 NodeRestriction、system:masters、imagePullSecrets 最小权限。结合题库真题解析。
