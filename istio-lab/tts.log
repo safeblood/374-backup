@@ -1,0 +1,111 @@
+zh：待合成 96 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth o1 4.582
+synth o4 3.02
+synth o3 3.133
+synth o2 5.158
+synth w3 4.333
+synth w2 4.946
+synth w4 4.52
+synth w5 4.871
+synth w6 4.795
+synth o5 4.158
+synth w1 4.871
+synth w8 4.583
+synth p2 4.446
+synth w7 4.595
+synth p1 5.095
+synth p4 4.995
+synth p3 5.095
+synth p7 5.083
+synth p6 4.246
+synth p5 3.545
+synth p8 5.045
+synth h1 3.645
+synth h3 2.508
+synth h4 3.295
+synth h5 2.445
+synth h7 2.233
+synth h2 4.383
+synth h6 3.008
+synth h9 4.371
+synth h8 3.945
+synth h11 4.82
+synth h10 4.408
+synth h14 4.82
+synth h12 3.295
+synth h13 3.07
+synth a2 2.658
+synth a1 4.295
+synth a3 2.345
+synth h15 3.758
+synth a5 5.345
+synth a6 2.283
+synth a7 4.108
+synth a8 2.271
+synth a4 4.295
+synth a11 2.958
+synth a10 4.47
+synth a9 3.758
+synth t1 3.483
+synth t2 2.282
+synth t3 2.733
+synth t4 4.595
+synth t5 4.783
+synth t7 5.058
+synth a12 2.707
+synth t9 3.033
+synth t8 2.671
+synth t12 3.958
+synth t10 4.208
+synth t6 4.908
+synth t11 5.308
+synth t13 1.896
+synth k2 3.008
+synth k4 3.308
+synth k1 3.496
+synth k5 3.233
+synth k8 2.008
+synth k6 2.308
+synth k3 3.258
+synth k10 5.882
+synth k11 3.083
+synth k9 3.308
+synth k13 3.783
+synth k14 4.42
+synth k12 2.133
+synth v1 5.108
+synth v2 4.47
+synth v3 2.608
+synth k7 4.82
+synth v4 3.508
+synth v7 3.621
+synth v8 3.908
+synth v5 2.871
+synth l2 3.508
+synth l3 3.008
+synth l1 1.833
+synth l5 2.996
+synth v6 2.595
+synth l4 2.633
+synth l6 5.395
+synth l8 1.846
+synth l7 3.933
+synth l12 1.783
+synth l10 1.646
+synth l13 3.583
+synth l9 3.758
+synth l11 5.608
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 96 (synthesized 96, cached 0)  speech 357.8s  5.85 chars/s
+zh：1 个静默句按时长记入（无旁白，时长即声明的停顿）
+总长 430.3 s = 7:10
+场景        起点    终点    时长  章节
+  open         0.0    24.0   24.0s 
+  why         24.0    67.8   43.9s 01 横切的难题，抽成一层
+  planes      67.8   111.8   44.0s 02 谁决策，谁执行
+  hijack     111.8   174.8   63.0s 03 不改代码的根因
+  ambient    174.8   223.7   48.9s 04 不用 Sidecar 行不行
+  traffic    223.7   280.7   57.0s 05 同一份流量，策略说了算
+  security   280.7   337.1   56.4s 06 加密，不等于授权
+  observe    337.1   371.7   34.6s 07 代理顺带把眼睛睁开了
+  limits     371.7   421.0   49.3s 08 它不是万能入口
+  credits    421.0   430.3    9.3s 
