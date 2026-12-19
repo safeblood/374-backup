@@ -7,3 +7,5 @@
 - 入口文件：`videos/standalone/istio/research/FACTS.md`、`MATERIALS.md`、`notebooklm-deep-research.md`、`notebooklm-verify-qa.md`、`materials/`
 
 详见该视频目录的 `README.md`（简报 / 交接）与项目日志 `.workbuddy/memory/2026-12-19.md`。
+
+- 实机实验回显：`videos/standalone/istio/research/lab/out_01_env.txt`–`out_08_authz.txt`（kind + Istio 1.32.2 minimal）；集群 `kind-istio-lab` 仍在运行，清理用 `lab/09_cleanup.sh`。
