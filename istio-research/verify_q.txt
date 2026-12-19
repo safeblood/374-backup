@@ -1,9 +1,0 @@
-请只依据本笔记本中的来源逐条核对以下问题，明确回答「来源支持 / 来源不支持 / 来源冲突 / 来源未提及」，并给出引用来源的标题与要点（不要用常识补充）：
-1. Istio 被 CNCF 接受为 Incubating 项目的准确日期是哪天？（有说 2022-09-07，也有说 2022-09-30）毕业日期呢？
-2. Istio 1.24 发布及 Ambient 模式 GA 的准确日期是哪天？（有说 2024-11-05，也有说 2024-11-07）
-3. Istio 默认是否会自动重试 HTTP 请求？默认重试策略是什么？有没有官方来源说明「默认不重试 POST 等非幂等请求」？
-4. 「Ambient 模式内存可节省 90%（仅 L4）/80%（开启 L7）」「每个空载 Sidecar 需 50MB+ 内存」分别出自哪些来源？是否为 Istio 官方数据？
-5. 截至 2026-12，Istio 最新稳定版本与仍受支持的版本是哪些？1.30 的 EOL 日期？
-6. AuthorizationPolicy 的 CUSTOM/DENY/ALLOW 评估顺序、PeerAuthentication 的三种模式、Ambient 下 DISABLE 是否支持，来源原文怎么说？
-7. SPIFFE 身份格式与默认 trust domain 在来源里的原文表述（是 spiffe://cluster.local/ns/... 还是 cluster.local/ns/...）？
-8. Sidecar 劫持的 iptables 链名（ISTIO_INBOUND / ISTIO_OUTPUT / ISTIO_REDIRECT 等）与端口 15001/15006/15021、UID 1337 的依据分别来自哪些来源？
