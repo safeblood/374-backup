@@ -1,0 +1,299 @@
+1
+00:00:00,000 --> 00:00:01,759
+Hi everyone and welcome back.
+
+2
+00:00:01,759 --> 00:00:06,539
+In today's video, we are going to discuss at an overview about the supply chain security.
+
+3
+00:00:06,539 --> 00:00:10,560
+Now let us understand this topic with a simple analogy and the example that we are going
+
+4
+00:00:10,560 --> 00:00:13,479
+to use is related to a high-end restaurant.
+
+5
+00:00:13,479 --> 00:00:18,879
+So let's consider that you are a world-class chef and you have your own high-end restaurant here.
+
+6
+00:00:18,879 --> 00:00:23,239
+Now the thing is that even if you are a world-class chef, but if you buy the ingredients that
+
+7
+00:00:23,239 --> 00:00:27,959
+are of bad quality or even if you have bought the ingredients of good quality but the supplier
+
+8
+00:00:27,959 --> 00:00:32,159
+has given you a bad quality ingredient or the supplier has given you a good quality
+
+9
+00:00:32,159 --> 00:00:36,740
+ingredient but the delivery driver has tampered with the items and replaced it with the bad
+
+10
+00:00:36,740 --> 00:00:38,279
+quality ingredients.
+
+11
+00:00:38,279 --> 00:00:41,439
+In such cases, your final dish will be affected.
+
+12
+00:00:41,439 --> 00:00:46,319
+So it will still make the people unsatisfied even if you have a kitchen that is spotless
+
+13
+00:00:46,319 --> 00:00:48,119
+and you are a world-class chef.
+
+14
+00:00:48,119 --> 00:00:52,580
+So just being a world-class chef does not really complete the entire purpose.
+
+15
+00:00:52,580 --> 00:00:57,560
+You still have the entire supply chain like the ingredients and everything should be perfect
+
+16
+00:00:57,560 --> 00:00:59,319
+for the people to be satisfied.
+
+17
+00:00:59,319 --> 00:01:04,000
+So this is what the supply chain security is primarily about.
+
+18
+00:01:04,000 --> 00:01:08,360
+Now note that supply chain security means realizing that you are not just responsible
+
+19
+00:01:08,360 --> 00:01:12,379
+for what you build but you are also responsible for everything you use.
+
+20
+00:01:12,379 --> 00:01:17,080
+For example, let's say that you have built a very hardened Kubernetes cluster.
+
+21
+00:01:17,080 --> 00:01:19,000
+Now the question is, is this enough?
+
+22
+00:01:19,000 --> 00:01:20,480
+And the answer is no.
+
+23
+00:01:20,480 --> 00:01:23,239
+You are also responsible for everything you use.
+
+24
+00:01:23,239 --> 00:01:27,919
+So let's consider that as part of the hardened Kubernetes cluster, a developer has gone ahead
+
+25
+00:01:27,919 --> 00:01:32,199
+and he has launched a malicious container that he found from the internet.
+
+26
+00:01:32,199 --> 00:01:36,360
+So in such cases also, your application will be impacted.
+
+27
+00:01:36,360 --> 00:01:41,360
+So this is what the supply chain security primarily aims to solve.
+
+28
+00:01:41,360 --> 00:01:45,959
+Now when we discuss about a high-level supply chain, it can be composed of a Git repository
+
+29
+00:01:45,959 --> 00:01:49,319
+where your application source code is retrieved from.
+
+30
+00:01:49,319 --> 00:01:54,239
+Then it can also be third-party libraries that your application may use.
+
+31
+00:01:54,239 --> 00:01:58,239
+This is also very important because various third-party libraries, it comes with various
+
+32
+00:01:58,239 --> 00:01:59,680
+security vulnerabilities.
+
+33
+00:01:59,680 --> 00:02:04,040
+So even though your application code might be secured, but because of the insecure third-party
+
+34
+00:02:04,040 --> 00:02:07,400
+libraries, your website ends up being compromised.
+
+35
+00:02:07,400 --> 00:02:11,600
+Then Docker images that are hosting your application, this is also important.
+
+36
+00:02:11,600 --> 00:02:16,259
+And also the YAML manifest file that tell Kubernetes to create the required resources.
+
+37
+00:02:16,259 --> 00:02:20,660
+So there are a lot of aspects to the Kubernetes security and you have to take care of the
+
+38
+00:02:20,660 --> 00:02:22,419
+entire supply chain.
+
+39
+00:02:22,419 --> 00:02:26,300
+Now let's say from Kubernetes perspective, you have performed various hardening steps.
+
+40
+00:02:26,300 --> 00:02:30,059
+You have hardened the cluster, you have run the vulnerability scans, you have set up the
+
+41
+00:02:30,059 --> 00:02:34,820
+appropriate level of admission controllers, network policies, maybe real-time threat detection
+
+42
+00:02:34,820 --> 00:02:36,259
+with Falco and so on.
+
+43
+00:02:36,259 --> 00:02:38,740
+However, this again is not enough.
+
+44
+00:02:38,740 --> 00:02:41,220
+There are other areas that also you have to secure.
+
+45
+00:02:41,220 --> 00:02:44,660
+For example, developer will be committing the code to Git.
+
+46
+00:02:44,660 --> 00:02:48,419
+In such case, you have to scan, for example, there might be a Docker file.
+
+47
+00:02:48,419 --> 00:02:50,100
+So you'll have to scan the Docker file.
+
+48
+00:02:50,100 --> 00:02:51,940
+Then you'll have to scan the source code.
+
+49
+00:02:51,940 --> 00:02:54,199
+You have to perform static code analysis.
+
+50
+00:02:54,199 --> 00:02:58,100
+And in case if you're pushing the image, then image signing is also very important.
+
+51
+00:02:58,100 --> 00:03:02,619
+Now once the code or the image goes to the container registry, in such case, container
+
+52
+00:03:02,619 --> 00:03:04,820
+image scanning is very important.
+
+53
+00:03:04,820 --> 00:03:08,559
+Having a container with lot of CVE is something that you want to avoid.
+
+54
+00:03:08,559 --> 00:03:12,740
+So this is also a very important step before you deploy it to the Kubernetes.
+
+55
+00:03:12,740 --> 00:03:17,500
+And also, once your application is deployed in Kubernetes and there are end users who
+
+56
+00:03:17,500 --> 00:03:21,899
+wants to use it, between here also there are multiple set of security steps that you might
+
+57
+00:03:21,899 --> 00:03:23,059
+want to implement.
+
+58
+00:03:23,059 --> 00:03:28,259
+For example, web application, firewall, TLS and various others. Alright.
+
+59
+00:03:28,259 --> 00:03:34,179
+Now the aim of this video was to understand that just by hardening your Kubernetes cluster is not enough.
+
+60
+00:03:34,179 --> 00:03:36,580
+You have to look into end-to-end setup.
+
+61
+00:03:36,580 --> 00:03:41,539
+From the time the developer is committing the code to the time end user is fetching
+
+62
+00:03:41,539 --> 00:03:45,699
+your application from the Kubernetes cluster, everything has to be secured.
+
+63
+00:03:45,699 --> 00:03:49,660
+Many times, it is observed that developers will directly run Helm install.
+
+64
+00:03:49,660 --> 00:03:51,660
+And they'll configure lot of things to Helm.
+
+65
+00:03:51,660 --> 00:03:56,380
+But they never review what exactly is getting deployed as part of Kubernetes cluster.
+
+66
+00:03:56,380 --> 00:04:00,860
+This is very important and specifically with Helm, lot of reviews are not really done.
+
+67
+00:04:00,860 --> 00:04:03,179
+The configurations are insecure.
+
+68
+00:04:03,179 --> 00:04:07,460
+Even the developers do not know what exactly a specific Helm chart is doing behind the
+
+69
+00:04:07,460 --> 00:04:08,660
+scenes in detail.
+
+70
+00:04:08,660 --> 00:04:12,139
+So everything you'll have to review for the end-to-end security.
+
+71
+00:04:12,139 --> 00:04:17,420
+In case if you're using some third party application, then you'll also have to ensure that application is trusted.
+
+72
+00:04:17,420 --> 00:04:20,500
+If it is not trusted, then maybe you can run it as part of sandbox.
+
+73
+00:04:20,500 --> 00:04:25,540
+So in such cases, you can make use of gVisor or Kata or Firecracker that can also help.
+
+74
+00:04:25,540 --> 00:04:27,940
+So this is one important point to note.
+
+75
+00:04:27,940 --> 00:04:30,220
+That's the overview and with this, we'll conclude today's video.

@@ -1,0 +1,323 @@
+1
+00:00:00,000 --> 00:00:01,759
+Hi everyone and welcome back.
+
+2
+00:00:01,759 --> 00:00:06,039
+In today's video, at a high level overview, we are going to discuss about Falco.
+
+3
+00:00:06,039 --> 00:00:11,399
+Now one thing that we have to keep a note of is that in an idle scenario in an organization,
+
+4
+00:00:11,399 --> 00:00:15,939
+you should have both the detection as well as prevention related capabilities.
+
+5
+00:00:15,939 --> 00:00:20,840
+Now in Kubernetes, we use various features like network policies, RBAC and they are used
+
+6
+00:00:20,840 --> 00:00:27,700
+to prevent certain actions by unauthorized users or any kind of actions that are not really allowed.
+
+7
+00:00:27,700 --> 00:00:32,099
+So the prevention kind of capability is something that we have been following.
+
+8
+00:00:32,099 --> 00:00:35,880
+But the detection is also equivalently important.
+
+9
+00:00:35,880 --> 00:00:41,860
+And in many of the organizations, it has been seen that the detection measures are quite less.
+
+10
+00:00:41,860 --> 00:00:47,459
+So if an attacker is trying to break into the environment, the organization do not really know.
+
+11
+00:00:47,459 --> 00:00:52,220
+Only after the attacker has managed to break into the system and maybe they have defaced
+
+12
+00:00:52,220 --> 00:00:56,259
+the page, they have changed the binaries, then the organization will come to know that
+
+13
+00:00:56,259 --> 00:00:57,599
+something is wrong.
+
+14
+00:00:57,599 --> 00:01:02,759
+So it is important to have a very robust detection related capabilities as well.
+
+15
+00:01:02,759 --> 00:01:05,279
+And this is where Falco comes into picture.
+
+16
+00:01:05,279 --> 00:01:10,919
+At a high level overview, Falco is an open source runtime security tool that allows you
+
+17
+00:01:10,919 --> 00:01:16,540
+to define a certain set of rules based on what you want to detect and Falco will give
+
+18
+00:01:16,540 --> 00:01:19,319
+you an alert as the conditions are met.
+
+19
+00:01:19,319 --> 00:01:23,800
+For example, if you look into the sample rules over here, you have a shell inside a container.
+
+20
+00:01:23,800 --> 00:01:29,319
+So if someone tries to exec into a container or if some sensitive files like ATC shadow
+
+21
+00:01:29,319 --> 00:01:34,839
+are being read or maybe curl wget commands are used, again, this is not a big security
+
+22
+00:01:34,839 --> 00:01:39,419
+issue but something on a similar line like a new package is installed.
+
+23
+00:01:39,419 --> 00:01:45,760
+So based on whatever you want to be alerted on, you can write the appropriate Falco rule
+
+24
+00:01:45,760 --> 00:01:48,120
+and Falco will do the rest for you.
+
+25
+00:01:48,120 --> 00:01:50,720
+So let's go ahead and quickly look into it.
+
+26
+00:01:50,720 --> 00:01:55,239
+Now one of the great benefits of Falco is that you can go ahead and capture events based
+
+27
+00:01:55,239 --> 00:01:56,760
+on wide variety of sources.
+
+28
+00:01:56,760 --> 00:02:00,080
+For example, you can capture the host based events.
+
+29
+00:02:00,080 --> 00:02:04,959
+So if someone is trying to access sensitive data in the host system, for example, ATC
+
+30
+00:02:04,959 --> 00:02:11,419
+shadow file, so this can easily be captured or you can also capture container based events.
+
+31
+00:02:11,419 --> 00:02:16,600
+If someone is trying to exec into a container, so all of those events can also be captured
+
+32
+00:02:16,839 --> 00:02:21,440
+and if it is installed in Kubernetes, then you can also capture Kubernetes specific events
+
+33
+00:02:21,440 --> 00:02:23,199
+based on the requirements.
+
+34
+00:02:23,199 --> 00:02:27,360
+Let's go ahead and look into it from the demo perspective so it makes better sense to us.
+
+35
+00:02:27,360 --> 00:02:30,660
+Now for today's demo, I have Falco installed in the system.
+
+36
+00:02:30,660 --> 00:02:33,039
+So I'll just start Falco over here.
+
+37
+00:02:33,039 --> 00:02:34,960
+At this stage, there are no events.
+
+38
+00:02:34,960 --> 00:02:40,240
+Now the events or some kind of alert will be generated when we do some activity that
+
+39
+00:02:40,240 --> 00:02:43,839
+matches the rules that are associated with Falco.
+
+40
+00:02:43,839 --> 00:02:45,259
+So let's go ahead and try it out.
+
+41
+00:02:45,259 --> 00:02:49,899
+So I'll quickly say cat on ETC shadow before I run this command.
+
+42
+00:02:49,899 --> 00:02:53,979
+At this stage, as we see, there are no events.
+
+43
+00:02:53,979 --> 00:02:58,440
+Now as soon as we ran the command, you see we got an event over here.
+
+44
+00:02:58,440 --> 00:02:59,699
+What exactly it is stating?
+
+45
+00:02:59,699 --> 00:03:06,380
+It is stating sensitive file opened and it is showing you the details of the file, which is ETC shadow.
+
+46
+00:03:06,380 --> 00:03:13,460
+It is showing you the exact event type, the user and the exact command that was used.
+
+47
+00:03:13,460 --> 00:03:18,899
+The parent is batch as we know and the command that we had used was cat ETC shadow.
+
+48
+00:03:18,899 --> 00:03:20,220
+This is one part.
+
+49
+00:03:20,220 --> 00:03:22,580
+Now let's also take few more examples.
+
+50
+00:03:22,580 --> 00:03:25,580
+Currently, I have some pods that are running.
+
+51
+00:03:25,580 --> 00:03:30,699
+Let's exec into one of the pod.
+
+52
+00:03:30,699 --> 00:03:34,679
+Once I've done that, if you see, we got one more alert.
+
+53
+00:03:34,679 --> 00:03:35,679
+What was the alert?
+
+54
+00:03:35,679 --> 00:03:41,339
+A shell was spawned in a container with an attached terminal and within here, it is also
+
+55
+00:03:41,660 --> 00:03:47,259
+showing you the container ID and it is also showing you the container name.
+
+56
+00:03:47,259 --> 00:03:52,539
+So using this, it becomes much more easier for us to understand what exactly is happening.
+
+57
+00:03:52,539 --> 00:03:56,619
+So not only it will alert you, but it will give you a wide variety of details on what
+
+58
+00:03:56,619 --> 00:04:00,460
+exactly happened that led to an alert.
+
+59
+00:04:00,460 --> 00:04:04,220
+Now the question that comes is how does Falco know when to alert?
+
+60
+00:04:04,220 --> 00:04:07,300
+And the answer is there are some Falco rules that are configured.
+
+61
+00:04:07,300 --> 00:04:13,020
+It comes with default set of rules and whenever activities performed that triggers the rule,
+
+62
+00:04:13,020 --> 00:04:14,380
+we get an alert.
+
+63
+00:04:14,380 --> 00:04:15,940
+In fact, let me also quickly show you.
+
+64
+00:04:15,940 --> 00:04:16,940
+So I'll quickly exit.
+
+65
+00:04:16,940 --> 00:04:22,739
+I'll go to ETC Falco and within here, generally when you install Falco, it comes with the
+
+66
+00:04:22,739 --> 00:04:24,600
+default set of rules.
+
+67
+00:04:24,600 --> 00:04:32,859
+So if I quickly do a nano on falcorules.yaml, here you see that there are so many rules
+
+68
+00:04:32,859 --> 00:04:38,100
+that are available by default and based on these rules, the alerting will take place.
+
+69
+00:04:38,100 --> 00:04:39,859
+Now again, the rule can be simple.
+
+70
+00:04:39,859 --> 00:04:44,820
+It can also be complicated because Falco can go ahead and also tap into the system calls
+
+71
+00:04:44,820 --> 00:04:47,700
+and based on system calls, it can also alert you.
+
+72
+00:04:47,700 --> 00:04:53,059
+So it is very detailed and based on the exact requirement, you can go ahead and create the
+
+73
+00:04:53,059 --> 00:04:55,619
+appropriate rule set. Great.
+
+74
+00:04:55,619 --> 00:05:01,459
+So I hope with this at a very high level overview, you have started to understand what feature Falco provides.
+
+75
+00:05:01,459 --> 00:05:05,500
+Now again, you can go ahead and explore the documentation related to Falco.
+
+76
+00:05:05,500 --> 00:05:10,420
+The documentation is very detailed and you will get all of the details like how to create
+
+77
+00:05:10,420 --> 00:05:13,260
+rules, various important concepts, etc.
+
+78
+00:05:13,260 --> 00:05:18,500
+However, today the main aim of the video was to understand the basic requirement of Falco
+
+79
+00:05:18,500 --> 00:05:22,420
+in a large scale organization and this was an overview video.
+
+80
+00:05:22,420 --> 00:05:26,140
+So in the upcoming set of videos, we'll be discussing about Falco in more detail.
+
+81
+00:05:26,140 --> 00:05:28,299
+However, with this, we'll conclude today's video.

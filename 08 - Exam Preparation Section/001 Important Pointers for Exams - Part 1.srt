@@ -1,0 +1,1839 @@
+1
+00:00:00,000 --> 00:00:04,800
+Hi everyone and welcome to one of the most favorite sections among all of our students
+大家好，欢迎来到我们所有学生最喜欢的部分之一
+
+2
+00:00:04,800 --> 00:00:08,640
+as part of this course, which is important pointers for exams.
+作为本课程的一部分，这些内容对考试很重要。
+
+3
+00:00:08,640 --> 00:00:13,159
+Now before we start with this videos, there is one point that we have to be aware of is
+在开始这些视频之前，有一点我们必须注意，那就是
+
+4
+00:00:13,159 --> 00:00:16,680
+that this is not a direct replacement for the entire course.
+它不能直接替代整个课程。
+
+5
+00:00:16,680 --> 00:00:20,520
+So in the course, we discuss about all of the points that are part of the blueprint
+在课程中，我们非常详细地讨论了
+
+6
+00:00:20,520 --> 00:00:22,020
+in great detail.
+考试大纲中的所有要点。
+
+7
+00:00:22,020 --> 00:00:26,840
+So it is essential that you first complete the course and before you set for the exams,
+所以，你一定要先完成课程，在参加考试之前，
+
+8
+00:00:26,840 --> 00:00:30,559
+let's say that you are planning to set for the exams this week, make sure that you cover
+比如说你计划这周参加考试，一定要确保你把
+
+9
+00:00:30,559 --> 00:00:35,500
+all of the pointers that we mentioned as part of these set of videos very thoroughly.
+这组视频中提到的所有要点都彻底过一遍。
+
+10
+00:00:35,500 --> 00:00:37,360
+This is definitely going to help you.
+这肯定会对你们有帮助。
+
+11
+00:00:37,360 --> 00:00:39,919
+So with this, let's get started.
+那么，我们开始吧。
+
+12
+00:00:39,919 --> 00:00:44,680
+Now the first important area that you must be aware of is related to the four C's.
+现在，你们必须了解的第一个重要领域与四个C有关。
+
+13
+00:00:44,680 --> 00:00:45,799
+What are four C's?
+哪四个C？
+
+14
+00:00:45,799 --> 00:00:49,419
+You have cloud layer, cluster layer, container layer and code layer.
+分别是云层、集群层、容器层和代码层。
+
+15
+00:00:49,419 --> 00:00:54,119
+So it is important for you to understand the benefit that each layer provides and also
+所以，了解每一层带来的好处很重要，同时也要
+
+16
+00:00:54,119 --> 00:00:59,200
+note that the four C's, it focuses on defense in depth based approach.
+注意，四个C采用的是基于纵深防御的方法。
+
+17
+00:00:59,200 --> 00:01:02,919
+This term defense in depth for four C's is important to know.
+四个C中的“纵深防御”这个术语很重要，需要了解。
+
+18
+00:01:02,919 --> 00:01:06,800
+Sometimes in exams, you might see a use case where they'll give you a description and they'll
+有时候在考试中，你们可能会看到一个用例，他们会给你一段描述，然后
+
+19
+00:01:06,800 --> 00:01:11,120
+ask you to which layer that specific description or scenario belongs to.
+问你这个具体描述或场景属于哪一层。
+
+20
+00:01:11,120 --> 00:01:14,760
+So at an overview, you have to understand each of this layer.
+所以总体上，你必须理解这些层级中的每一层。
+
+21
+00:01:14,760 --> 00:01:18,559
+The next pointer is related to the cloud workload protection platform.
+下一点与云工作负载保护平台有关。
+
+22
+00:01:18,559 --> 00:01:23,959
+So this provides lot of benefits, for example, threat detection, compliance and monitoring,
+所以它提供了很多好处，比如威胁检测、合规和监控，
+
+23
+00:01:23,959 --> 00:01:26,800
+network segmentation, runtime protection and so on.
+网络分段、运行时保护等等。
+
+24
+00:01:26,800 --> 00:01:29,000
+So this is one point that you have to note.
+所以这是你需要注意的一点。
+
+25
+00:01:29,000 --> 00:01:33,480
+Also note that it can protect the container workloads from vulnerability exploits and
+还要注意，它可以保护容器工作负载免受漏洞利用和
+
+26
+00:01:33,480 --> 00:01:34,760
+malware threats.
+恶意软件威胁。
+
+27
+00:01:34,760 --> 00:01:37,959
+This second pointer is also very important point to note.
+这第二点也是非常重要、需要注意的一点。
+
+28
+00:01:37,959 --> 00:01:39,959
+So make sure that you remember it.
+所以一定要记住它。
+
+29
+00:01:39,959 --> 00:01:44,959
+The next point is related to the shared responsibility model, specifically when we discuss about
+下一点与共享责任模型有关，特别是当我们讨论
+
+30
+00:01:44,959 --> 00:01:47,319
+the managed Kubernetes clusters.
+托管 Kubernetes 集群时。
+
+31
+00:01:47,319 --> 00:01:52,879
+Now whenever you are using any managed Kubernetes cluster, be it in AWS, be it in Digital Ocean,
+现在，无论你使用哪种托管 Kubernetes 集群，无论是在 AWS、DigitalOcean，
+
+32
+00:01:52,879 --> 00:01:57,360
+Azure, GCP etc. the responsibilities are always divided.
+Azure、GCP 等等，责任总是会被划分。
+
+33
+00:01:57,360 --> 00:02:02,540
+For example, the cloud provider takes care of various aspects including the security,
+例如，云服务商负责多个方面，包括安全性、
+
+34
+00:02:02,540 --> 00:02:08,440
+the high availability and other areas related to the control plane components like API server,
+高可用性，以及与 API server 等控制平面组件相关的其他领域，
+
+35
+00:02:08,440 --> 00:02:11,839
+scheduler, HCD, you have the controller, manager etc.
+scheduler、HCD、controller manager 等等。
+
+36
+00:02:11,839 --> 00:02:15,440
+But the customers are also responsible for wide variety of things.
+但客户也要负责很多事情。
+
+37
+00:02:15,440 --> 00:02:23,399
+For example, the network policies, the RBAC related rules, the port security related configurations etc.
+例如网络策略、RBAC 相关规则、端口安全相关配置等等。
+
+38
+00:02:23,399 --> 00:02:25,600
+This is the responsibility of the customer.
+这些是客户的责任。
+
+39
+00:02:25,600 --> 00:02:30,639
+So you have to understand what area is the responsibility of a cloud provider, what area
+所以你必须了解哪些领域由云服务商负责，哪些领域
+
+40
+00:02:30,639 --> 00:02:33,199
+is the responsibility of a customer.
+由客户负责。
+
+41
+00:02:33,199 --> 00:02:37,800
+Sometimes in exams, they will give you a small scenario and they will say whether it is responsibility
+有时候在考试中，他们会给你一个小的场景，然后问这是谁的责任，
+
+42
+00:02:37,800 --> 00:02:39,339
+of customer or AWS.
+客户还是AWS的。
+
+43
+00:02:39,339 --> 00:02:41,880
+So in such case, you will have to answer that.
+所以在这种情况下，你就得回答这个问题。
+
+44
+00:02:41,880 --> 00:02:45,839
+The next important area is related to container sandboxing.
+下一个重要的领域与容器沙箱有关。
+
+45
+00:02:45,839 --> 00:02:50,360
+At this stage, note that it acts as a boundary between the container and the host kernel
+在这个阶段，要注意它充当容器和主机内核之间的边界，
+
+46
+00:02:50,360 --> 00:02:55,919
+and when we discuss about the container sandboxing, there are multiple different ways to achieve this.
+当我们讨论容器沙箱时，有多种不同的方法可以实现这一点。
+
+47
+00:02:55,919 --> 00:03:00,039
+For example, one of the very popular way is based on GVisor where you have a user space
+例如，一种非常流行的方法是基于GVisor，其中有一个用户空间，
+
+48
+00:03:00,039 --> 00:03:04,720
+kernel which is introduced and the application connects to the user space kernel and from
+引入的内核，应用程序连接到这个用户空间内核，然后从
+
+49
+00:03:04,720 --> 00:03:08,160
+here the system calls goes to host kernel.
+这里系统调用会进入主机内核。
+
+50
+00:03:08,160 --> 00:03:12,440
+Along with this, you have another approach which is based on Firecracker.
+除此之外，还有另一种基于Firecracker的方法。
+
+51
+00:03:12,440 --> 00:03:17,000
+Firecracker makes use of a virtualization based model where you have a host kernel,
+Firecracker使用一种基于虚拟化的模型，其中有主机内核，
+
+52
+00:03:17,000 --> 00:03:22,000
+you have a VMM, you have a guest kernel and then you run the untrusted code.
+有VMM，有客户机内核，然后运行不可信代码。
+
+53
+00:03:22,000 --> 00:03:26,679
+So both of them, although they follow different set of approaches, but they are used for overall
+所以这两者虽然采用的是不同的方法，但都用于整体的
+
+54
+00:03:26,679 --> 00:03:31,639
+container sandboxing where the untrusted code that is running as part of the container,
+容器沙箱，其中作为容器一部分运行的不可信代码，
+
+55
+00:03:31,639 --> 00:03:35,179
+it never directly makes a call to the host kernel.
+永远不会直接调用主机内核。
+
+56
+00:03:35,179 --> 00:03:39,600
+Along with that, at a overview, you should know the difference between the GVisor and Firecracker.
+除此之外，总体上你应该知道GVisor和Firecracker之间的区别。
+
+57
+00:03:39,600 --> 00:03:45,479
+For example, the core technique in GVisor, it primarily intercepts the system calls and user space.
+例如，GVisor的核心技术主要是在用户空间拦截系统调用。
+
+58
+00:03:45,479 --> 00:03:49,279
+In Firecracker, it creates minimalist micro VMs.
+在Firecracker中，它会创建极简的微型虚拟机。
+
+59
+00:03:49,279 --> 00:03:53,240
+Isolation level in GVisor is software based because the sentry is used.
+GVisor中的隔离级别是基于软件的，因为使用了sentry。
+
+60
+00:03:53,240 --> 00:03:58,520
+However, in Firecracker, since it primarily makes use of virtualization, the overall isolation
+不过，在Firecracker中，由于它主要使用虚拟化，整体隔离
+
+61
+00:03:58,520 --> 00:04:01,320
+is much more higher when compared with GVisor.
+与 GVisor 相比要高得多。
+
+62
+00:04:01,320 --> 00:04:06,300
+Now the performance in GVisor can be a little slow for various applications that are system
+现在，对于那些系统
+
+63
+00:04:06,300 --> 00:04:07,619
+call heavy apps.
+调用密集型应用来说，GVisor 的性能可能会有点慢。
+
+64
+00:04:07,619 --> 00:04:12,839
+So this is one point to note and also the use cases, GVisor can be used for multi-tenant
+所以这是需要注意的一点，还有使用场景，GVisor 可用于多租户
+
+65
+00:04:12,839 --> 00:04:17,359
+SaaS and when we discuss about Firecracker, you have to note about function as a service
+SaaS。当我们讨论 Firecracker 时，你要注意函数即服务
+
+66
+00:04:17,359 --> 00:04:24,200
+for example AWS Lambda and others, Firecracker is used extensively but note this term function as a service.
+比如 AWS Lambda 等，Firecracker 被广泛使用，但要注意“函数即服务”这个术语。
+
+67
+00:04:24,200 --> 00:04:29,600
+If you see this term somewhere, Firecracker is the right answer and not the GVisor.
+如果你在某处看到这个术语，正确答案就是 Firecracker，而不是 GVisor。
+
+68
+00:04:29,600 --> 00:04:33,320
+Along with that, you also need to understand about the basics of multistage build and the
+除此之外，你还需要理解多阶段构建的基础知识，以及它
+
+69
+00:04:33,320 --> 00:04:35,079
+benefit that it offers.
+带来的好处。
+
+70
+00:04:35,079 --> 00:04:38,859
+The second point is important which states that the multistage build allows creation
+第二点很重要，它说明多阶段构建可以创建
+
+71
+00:04:38,859 --> 00:04:42,160
+of smaller and more optimized images.
+更小、更优化的镜像。
+
+72
+00:04:42,160 --> 00:04:46,959
+You also have to be aware about the Kubernetes architecture and about various components
+你还必须了解 Kubernetes 架构，以及组成控制平面节点的各种组件
+
+73
+00:04:46,959 --> 00:04:52,179
+that form the control plane node and components that are part of the worker nodes.
+和工作节点中的组件。
+
+74
+00:04:52,179 --> 00:04:53,959
+This is very important.
+这非常重要。
+
+75
+00:04:53,959 --> 00:04:58,359
+Now for your revision, I have also added a description associated with each component
+现在为了复习，我还为每个组件添加了相关说明
+
+76
+00:04:58,359 --> 00:05:02,519
+that are part of the control plane node and also that of the worker node.
+这些组件属于控制平面节点，也属于工作节点。
+
+77
+00:05:02,519 --> 00:05:03,880
+This is very important.
+这非常重要。
+
+78
+00:05:03,880 --> 00:05:09,720
+Sometimes in exams, they'll give you a specific component and they'll ask you what exactly it is used for.
+有时在考试中，他们会给你一个特定的组件，然后问你它到底是做什么用的。
+
+79
+00:05:09,720 --> 00:05:14,200
+So it is important that you have to be aware of each component and what is the importance
+所以重要的是，你必须了解每个组件，以及它们的重要性
+
+80
+00:05:14,200 --> 00:05:18,079
+of these as part of the Kubernetes clusters.
+作为 Kubernetes 集群一部分的重要性。
+
+81
+00:05:18,079 --> 00:05:22,239
+Now discussing about the controller manager component, at an overview, you also have to
+现在来讨论控制器管理器组件，总体来说，你还需要
+
+82
+00:05:22,239 --> 00:05:26,880
+be aware on what are the different controllers that are part of the controller manager.
+了解控制器管理器中包含哪些不同的控制器。
+
+83
+00:05:26,880 --> 00:05:31,760
+For example, service account controller, replication controller, deployment, job, namespace and
+例如，服务账号控制器、副本控制器、部署控制器、任务控制器、命名空间控制器和
+
+84
+00:05:31,760 --> 00:05:33,140
+endpoint controllers.
+端点控制器。
+
+85
+00:05:33,140 --> 00:05:37,040
+So just keep a note that as part of controller manager service, there are so many controllers
+所以只要记住，作为控制器管理器服务的一部分，有很多控制器
+
+86
+00:05:37,040 --> 00:05:38,179
+that are available.
+是可用的。
+
+87
+00:05:38,179 --> 00:05:42,739
+Each controller has its own set of use case but sometimes in exams, they'll ask you that
+每个控制器都有自己的一组使用场景，但有时在考试中，他们会问你
+
+88
+00:05:42,739 --> 00:05:47,500
+as part of controller manager, which of the following options are the list of valid controllers
+作为控制器管理器的一部分，以下哪些选项是有效控制器的列表
+
+89
+00:05:47,500 --> 00:05:48,700
+that are available.
+可用项。
+
+90
+00:05:48,700 --> 00:05:52,619
+So in such case, at an overview, you have to keep a note of this.
+所以在这种情况中，总体上你需要记住这一点。
+
+91
+00:05:52,619 --> 00:05:57,260
+Apart from that, you also have to be aware of the kubescheduler security, primarily the
+除此之外，你还需要了解 kube-scheduler 的安全性，主要是
+
+92
+00:05:57,260 --> 00:06:02,980
+importance of disabling the profiling which is using the hyphen hyphen profiling option.
+禁用性能分析的重要性，它使用的是双横线 profiling 选项。
+
+93
+00:06:02,980 --> 00:06:07,459
+So this first pointer is also important and also as part of kubescheduler, you can also
+所以这第一个要点也很重要，而且作为 kube-scheduler 的一部分，你还可以
+
+94
+00:06:07,459 --> 00:06:12,440
+secure the kubeconfig file because it contains its own set of certificate and private key
+保护 kubeconfig 文件，因为它包含自己的证书和私钥
+
+95
+00:06:12,440 --> 00:06:14,299
+to connect to the API server.
+用于连接到 API 服务器。
+
+96
+00:06:14,299 --> 00:06:18,980
+But the profiling argument you have to understand on why it should be disabled.
+但性能分析参数，你必须理解为什么应该禁用它。
+
+97
+00:06:18,980 --> 00:06:23,019
+The next important area is related to kubelet security, again here you have to understand
+下一个重要领域与 kubelet 安全有关，这里同样需要理解
+
+98
+00:06:23,019 --> 00:06:24,019
+various options.
+各种选项。
+
+99
+00:06:24,019 --> 00:06:29,260
+For example, anonymous authentication is a very important option that must be disabled
+例如，匿名身份验证是一个非常重要的选项，必须禁用
+
+100
+00:06:29,260 --> 00:06:31,679
+otherwise your cluster can be breached.
+否则你的集群可能会被攻破。
+
+101
+00:06:31,679 --> 00:06:36,380
+Along with that, you have to keep a note that TLS is possible as part of kubelet.
+除此之外，你还要注意，kubelet 中可以使用 TLS。
+
+102
+00:06:36,380 --> 00:06:41,059
+So using the TLS cert file and the TLS private key file, it allows you to specify the path
+所以通过使用 TLS 证书文件和 TLS 私钥文件，你可以指定路径
+
+103
+00:06:41,059 --> 00:06:45,760
+of certificate and key used for serving HTTP request at kubelet.
+该路径用于指定 kubelet 处理 HTTP 请求时使用的证书和密钥。
+
+104
+00:06:45,760 --> 00:06:49,260
+So this part, HTTP request at kubelet is supported.
+所以这一部分，也就是 kubelet 的 HTTP 请求，是受支持的。
+
+105
+00:06:49,260 --> 00:06:53,140
+So this point is one thing that you have to keep a note of.
+所以这一点是你必须记住的。
+
+106
+00:06:53,140 --> 00:06:57,380
+Along with that, you also have to keep a note on what is the default location for the kubeconfig
+除此之外，你还要注意 kubeconfig 的默认位置是什么，
+
+107
+00:06:57,380 --> 00:07:02,260
+file which is in the home and the .kube directory.
+这个文件位于 home 目录下的 .kube 目录中。
+
+108
+00:07:02,260 --> 00:07:07,140
+So this part remains to be same irrespective of the operating system whether it is Linux,
+所以无论操作系统是什么，这一点都是一样的，无论是 Linux、
+
+109
+00:07:07,140 --> 00:07:09,980
+Windows as well as Mac.
+Windows 还是 Mac。
+
+110
+00:07:09,980 --> 00:07:13,040
+The next important point is related to the static pods.
+下一个重点与静态 Pod 有关。
+
+111
+00:07:13,040 --> 00:07:17,519
+At an overview, you have to understand the workflow of static pods and also note that
+总体上，你需要理解静态 Pod 的工作流程，并且还要注意，
+
+112
+00:07:17,519 --> 00:07:23,059
+the static pods are managed directly by the kubelet and within here there is no kubescheduler
+静态 Pod 是直接由 kubelet 管理的，这里没有 kubescheduler
+
+113
+00:07:23,059 --> 00:07:25,940
+component that is involved.
+组件参与其中。
+
+114
+00:07:25,940 --> 00:07:30,260
+Apart from that, at an overview, you also have to understand the basics of config maps
+除此之外，总体上你还需要理解 ConfigMap 的基础知识，
+
+115
+00:07:30,260 --> 00:07:34,019
+and what are the benefits associated with it.
+以及它有哪些好处。
+
+116
+00:07:34,019 --> 00:07:38,179
+Apart from this, you also have to understand about the security considerations primarily
+除此之外，你还需要了解安全方面的注意事项，主要是
+
+117
+00:07:38,179 --> 00:07:40,739
+related to config maps and secrets.
+与 ConfigMap 和 Secret 相关的内容。
+
+118
+00:07:40,739 --> 00:07:45,859
+Now here first point is that storing sensitive data as part of config maps is not recommended.
+这里第一点是，不建议把敏感数据存储在 ConfigMap 中。
+
+119
+00:07:45,859 --> 00:07:50,820
+It can expose the information because the data is stored as part of plain text and it
+这可能会泄露信息，因为数据是以纯文本形式存储的，而且它
+
+120
+00:07:50,820 --> 00:07:53,940
+might be accessed by the unauthorized users.
+可能会被未经授权的用户访问。
+
+121
+00:07:53,940 --> 00:07:58,260
+So do not store any sensitive information as part of config maps.
+所以不要把任何敏感信息作为 ConfigMap 的一部分来存储。
+
+122
+00:07:58,260 --> 00:08:02,859
+Along with this, note that when you create a secret in Kubernetes, the API server requires
+除此之外，要注意，当你在 Kubernetes 中创建一个 Secret 时，API 服务器会要求
+
+123
+00:08:02,859 --> 00:08:08,859
+the data to be base64 encoded as part of the YAML JSON request and then it is stored in
+作为 YAML/JSON 请求一部分的数据先经过 base64 编码，然后以这种格式存储在
+
+124
+00:08:08,859 --> 00:08:11,380
+HCD in that encoded format.
+HCD 中。
+
+125
+00:08:11,380 --> 00:08:14,619
+So within here, you have to understand the basics of base64 encoding.
+所以在这里，你需要理解 base64 编码的基础知识。
+
+126
+00:08:14,619 --> 00:08:16,559
+Note that this is not encryption.
+注意，这并不是加密。
+
+127
+00:08:16,559 --> 00:08:19,320
+This can easily be decoded over here.
+它在这里可以很容易地被解码。
+
+128
+00:08:19,320 --> 00:08:22,980
+So this is also an important thing to note.
+所以这也是需要注意的重要一点。
+
+129
+00:08:22,980 --> 00:08:27,579
+Along with this, you also have to be aware of the network policies and the basics on
+除此之外，你还需要了解网络策略，以及关于
+
+130
+00:08:27,579 --> 00:08:29,579
+what it allows you to do.
+它能让你做什么的基础知识。
+
+131
+00:08:29,579 --> 00:08:33,299
+Discussing about network policies, there are two terms that you need to be aware.
+说到网络策略，有两个术语你需要注意。
+
+132
+00:08:33,299 --> 00:08:35,159
+Ingress and Egress.
+Ingress 和 Egress。
+
+133
+00:08:35,159 --> 00:08:38,500
+Ingress basically means incoming or inbound traffic.
+Ingress 基本上是指进入或入站流量。
+
+134
+00:08:38,500 --> 00:08:41,260
+Egress basically means outgoing or outbound traffic.
+Egress 基本上是指发出或出站流量。
+
+135
+00:08:41,260 --> 00:08:45,179
+So these terms are important for you to keep a note of.
+所以这些术语对你来说很重要，要记下来。
+
+136
+00:08:45,179 --> 00:08:49,219
+Discussing about network policies, very important point here to note is that not all of the
+说到网络策略，这里有一个非常重要的点需要注意，那就是并非所有的
+
+137
+00:08:49,219 --> 00:08:52,780
+Kubernetes network plugins support network policies.
+Kubernetes 网络插件都支持网络策略。
+
+138
+00:08:52,780 --> 00:08:57,700
+So in case if you want to implement network policies, then it must be enforced using the
+所以如果你想实现网络策略，就必须使用
+
+139
+00:08:57,700 --> 00:09:00,739
+appropriate CNI plugin that supports it.
+支持它的合适 CNI 插件来强制实施。
+
+140
+00:09:00,739 --> 00:09:05,900
+For example, some network plugins like Calico, Celium, etc. it supports network policy.
+例如，一些网络插件，比如 Calico、Cilium 等，支持网络策略。
+
+141
+00:09:05,900 --> 00:09:11,479
+However, other plugins like Kubernetes or Flannel, it does not support network policy.
+不过，像 Kubernetes 或 Flannel 这样的其他插件，并不支持网络策略。
+
+142
+00:09:11,479 --> 00:09:16,140
+So if you use Flannel and you create network policy, it is not going to work in your Kubernetes
+所以如果你使用 Flannel，然后创建了网络策略，它在你的 Kubernetes 里是不会生效的，
+
+143
+00:09:16,140 --> 00:09:19,000
+cluster even though your network policies are correct.
+即使你的网络策略本身是正确的，也不会在整个集群中起作用。
+
+144
+00:09:19,000 --> 00:09:22,719
+So the right set of network plugins are very important.
+所以选择合适的网络插件非常重要。
+
+145
+00:09:22,719 --> 00:09:25,500
+The next important area is related to RBAC.
+下一个重要领域与 RBAC 有关。
+
+146
+00:09:25,500 --> 00:09:29,359
+So within here you have to be aware of role and role binding.
+在这里，你需要了解 Role 和 Role Binding。
+
+147
+00:09:29,359 --> 00:09:34,859
+Within role, you can set the permission, for example get pods, list pods, create pods, etc.
+在 Role 里，你可以设置权限，例如获取 Pod、列出 Pod、创建 Pod 等等。
+
+148
+00:09:34,859 --> 00:09:38,919
+And role binding, it associates roles with the users, groups, or service accounts as
+而 Role Binding 会把 Role 和用户、组或服务账号关联起来，
+
+149
+00:09:38,919 --> 00:09:40,659
+you can see over here.
+就像你在这里看到的这样。
+
+150
+00:09:40,659 --> 00:09:44,799
+One very important point as part of role and role binding is that it grants the defined
+关于 Role 和 Role Binding，有一点非常重要，那就是它会把定义好的权限授予
+
+151
+00:09:44,799 --> 00:09:49,539
+permission to the subjects in that namespace where the role and role bindings are created.
+创建 Role 和 Role Binding 的那个命名空间中的主体。
+
+152
+00:09:49,539 --> 00:09:52,059
+So these are namespaced scope.
+所以它们是命名空间级别的。
+
+153
+00:09:52,059 --> 00:09:55,359
+Then you also have the cluster role and cluster role binding.
+此外，还有 Cluster Role 和 Cluster Role Binding。
+
+154
+00:09:55,359 --> 00:09:59,679
+The main difference here is that a permission that you grant by the cluster role, it applies
+这里的主要区别在于，通过 Cluster Role 授予的权限会适用于
+
+155
+00:09:59,679 --> 00:10:02,719
+across all of the namespaces in the cluster.
+集群中的所有命名空间。
+
+156
+00:10:02,719 --> 00:10:07,159
+This is a big difference and this is something that you have to be aware of.
+这是一个很大的区别，也是你必须要注意的地方。
+
+157
+00:10:07,159 --> 00:10:10,679
+Along with that, one consideration that you have to keep a note is that let's assume that
+除此之外，还有一点需要注意，我们假设一下，
+
+158
+00:10:10,679 --> 00:10:14,460
+you have a cluster role and you associate it with a role binding.
+你有一个 Cluster Role，然后把它和一个 Role Binding 关联起来。
+
+159
+00:10:14,460 --> 00:10:19,619
+In such case, it will give control over the resources in the role bindings namespace only
+在这种情况下，它只会控制 Role Binding 所在命名空间中的资源，
+
+160
+00:10:19,919 --> 00:10:23,799
+because ultimately the role binding will be created as part of a given namespace.
+因为最终 Role Binding 是创建在某个特定命名空间里的。
+
+161
+00:10:23,799 --> 00:10:29,840
+So only for that namespace, whatever permissions that are part of cluster role will be provided.
+所以只有在那个命名空间里，才会提供集群角色中包含的那些权限。
+
+162
+00:10:29,840 --> 00:10:33,919
+Apart from this, you also have to be aware at an overview about the trust boundaries
+除此之外，你还需要大致了解信任边界
+
+163
+00:10:33,919 --> 00:10:35,359
+and the data flow.
+以及数据流。
+
+164
+00:10:35,359 --> 00:10:40,979
+So trust boundaries basically allows you to see on where exactly the data or control transitions
+信任边界基本上能让你看到，数据或控制到底在哪里发生转换
+
+165
+00:10:40,979 --> 00:10:44,400
+between components that have different level of trust.
+也就是在具有不同信任级别的组件之间。
+
+166
+00:10:44,400 --> 00:10:49,820
+For example, kubectl to the API server, you have a data flow that is going.
+比如，从 kubectl 到 API 服务器，就有一条数据流。
+
+167
+00:10:49,820 --> 00:10:54,419
+So you have a different level of trust because kubectl might be in the laptop of the user
+这里的信任级别不同，因为 kubectl 可能在用户的笔记本电脑上
+
+168
+00:10:54,419 --> 00:10:56,559
+which might not be very hardened.
+而这台电脑的安全加固程度可能并不高。
+
+169
+00:10:56,559 --> 00:11:00,520
+So from here, the data is going to the API server which is a highly trusted environment
+所以数据从这里流向 API 服务器，而那是一个高度可信的环境
+
+170
+00:11:00,520 --> 00:11:02,820
+and also a highly hardened environment.
+也是一个经过高度安全加固的环境。
+
+171
+00:11:02,820 --> 00:11:04,719
+So this is one point to note.
+这是需要注意的一点。
+
+172
+00:11:04,719 --> 00:11:10,000
+Second is between the kubectl server and the kubelet because this is also where the data
+第二点是 kubectl 服务器和 kubelet 之间，因为这里也是数据
+
+173
+00:11:10,000 --> 00:11:14,340
+transitions between environments that might have different level of trust.
+在信任级别可能不同的环境之间发生转换的地方。
+
+174
+00:11:14,340 --> 00:11:16,460
+So this is also one point to note.
+所以这也是需要注意的一点。
+
+175
+00:11:16,460 --> 00:11:20,219
+Many times what happens, API server scheduler, HCD controller manager, these are part of
+很多时候，API 服务器、调度器、etcd、控制器管理器，这些都属于
+
+176
+00:11:20,219 --> 00:11:21,739
+the same set of systems.
+同一组系统。
+
+177
+00:11:21,739 --> 00:11:24,359
+So here you have a high trust environment.
+所以这里是一个高信任环境。
+
+178
+00:11:24,359 --> 00:11:27,840
+But the kubelet kube proxy might be in a different network.
+但 kubelet、kube-proxy 可能位于不同的网络中。
+
+179
+00:11:27,840 --> 00:11:31,580
+So the level of trust will differ over here.
+所以这里的信任级别也会不同。
+
+180
+00:11:31,580 --> 00:11:35,299
+Apart from that, you also have to be aware of the basics of the image signing process
+除此之外，你还需要了解镜像签名流程的基础知识
+
+181
+00:11:35,299 --> 00:11:37,460
+and the benefit that it offers.
+以及它带来的好处。
+
+182
+00:11:37,460 --> 00:11:43,260
+Note two very important keyword over here which is the integrity and the authenticity.
+注意这里有两个非常重要的关键词，就是完整性和真实性。
+
+183
+00:11:43,260 --> 00:11:48,380
+Image signing allows you to ensure that the integrity and the authenticity associated
+镜像签名可以让你确保相关的完整性和真实性
+
+184
+00:11:48,380 --> 00:11:51,619
+with the images are intact or not.
+对于镜像来说是否保持完好。
+
+185
+00:11:51,619 --> 00:11:56,940
+Apart from this, note that in order to verify the signed images, there are two things that you require.
+除此之外，注意，要验证已签名的镜像，你需要两样东西。
+
+186
+00:11:56,940 --> 00:12:01,619
+One is the image's digital signature, if you see in the diagram also, this digital signature
+一个是镜像的数字签名，如果你看图中，这个数字签名
+
+187
+00:12:01,619 --> 00:12:04,380
+is required as well as the public key.
+和公钥一样都是必需的。
+
+188
+00:12:04,380 --> 00:12:08,260
+So over here you see, user pulls the image and verifies the digital signature.
+所以这里你会看到，用户拉取镜像并验证数字签名。
+
+189
+00:12:08,260 --> 00:12:10,659
+How he can verify the digital signature?
+他如何验证数字签名呢？
+
+190
+00:12:10,659 --> 00:12:13,020
+By using the public key.
+通过使用公钥。
+
+191
+00:12:13,020 --> 00:12:17,179
+Apart from this, you also have to be aware of the basics of service mesh and the benefit
+除此之外，你还必须了解服务网格的基础知识，以及它带来的好处
+
+192
+00:12:17,179 --> 00:12:18,500
+that it provides.
+。
+
+193
+00:12:18,500 --> 00:12:24,340
+Also note that service mesh allows customers to apply security policy at application layer as well.
+还要注意，服务网格也允许客户在应用层应用安全策略。
+
+194
+00:12:24,340 --> 00:12:27,580
+So this second point, just keep a note of it.
+所以这第二点，记住就可以了。
+
+195
+00:12:27,580 --> 00:12:30,760
+The next area is related to PCI DSS.
+下一个领域与PCI DSS有关。
+
+196
+00:12:30,760 --> 00:12:35,859
+You should know for which specific set of requirements the PCI DSS compliance is required.
+你应该知道，在哪些具体要求下需要满足PCI DSS合规。
+
+197
+00:12:35,859 --> 00:12:41,580
+Primarily, it is required for any organization that stores, processes or transmits credit card data.
+主要是针对任何存储、处理或传输信用卡数据的组织。
+
+198
+00:12:41,580 --> 00:12:45,659
+In any exam question, if you see that there is a requirement to store, process or transmit
+在任何考试题中，如果你看到有存储、处理或传输
+
+199
+00:12:45,659 --> 00:12:50,500
+credit card data, PCI DSS is a mandatory compliance there.
+信用卡数据的要求，那么PCI DSS就是必须满足的合规要求。
+
+200
+00:12:50,500 --> 00:12:54,859
+Apart from that, you also have to be aware of the basics of the STRIDE model.
+除此之外，你还必须了解STRIDE模型的基础知识。
+
+201
+00:12:54,859 --> 00:12:56,739
+What does the STRIDE stands for?
+STRIDE 代表什么？
+
+202
+00:12:56,739 --> 00:13:03,219
+Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service and Escalation of Privileges.
+欺骗、篡改、抵赖、信息泄露、拒绝服务和权限提升。
+
+203
+00:13:03,219 --> 00:13:08,080
+So in exams, you might see a scenario and you have to select appropriate area of STRIDE.
+所以在考试中，你可能会看到一个场景，然后需要选择 STRIDE 中合适的类别。
+
+204
+00:13:08,080 --> 00:13:12,799
+So for this, you have to understand what each one of this specific aspect means.
+要做到这一点，你必须理解每一个具体方面是什么意思。
+
+205
+00:13:12,799 --> 00:13:17,119
+Let's say that there is a docker image that is infected by a trojan horse.
+假设有一个 Docker 镜像被木马感染了。
+
+206
+00:13:17,119 --> 00:13:22,039
+So which of the STRIDE model covers that and the answer to that is tampering.
+那么 STRIDE 模型中哪一项涵盖这种情况呢？答案是篡改。
+
+207
+00:13:22,039 --> 00:13:25,280
+So similar to this, there can be multiple set of use cases.
+类似这样的用例可以有很多组。
+
+208
+00:13:25,280 --> 00:13:28,159
+You have to understand each of these aspects.
+你必须理解其中的每一个方面。
+
+209
+00:13:28,159 --> 00:13:32,080
+Now for the revision also, I have added what each one of this means.
+现在为了复习，我也加入了每一项的含义。
+
+210
+00:13:32,080 --> 00:13:34,960
+So make sure that you understand it.
+所以一定要确保你理解了它。
+
+211
+00:13:35,119 --> 00:13:39,679
+Apart from that, you also have to be aware about the MITRE ATT&CK and at an overview,
+除此之外，你还需要了解 MITRE ATT&CK，概括来说，
+
+212
+00:13:39,679 --> 00:13:44,280
+it is a globally accessed knowledge base that maps the real-world tactics, techniques and
+它是一个全球可访问的知识库，用来映射现实世界中的战术、技术和
+
+213
+00:13:44,280 --> 00:13:46,760
+procedures that are used by attackers.
+攻击者所使用的程序。
+
+214
+00:13:46,760 --> 00:13:50,000
+So it focuses on offensive tools, techniques and procedures.
+所以它关注的是攻击性的工具、技术和程序。
+
+215
+00:13:50,000 --> 00:13:54,119
+This second point, just keep a note before you sit for the exams.
+这第二点，在考试前一定要记下来。
+
+216
+00:13:54,119 --> 00:13:58,760
+Apart from that, at an overview, you also have to understand what a container breakout means.
+除此之外，概括来说，你还需要理解容器逃逸是什么意思。
+
+217
+00:13:58,760 --> 00:14:03,359
+It basically means that a process inside a container manages to break through the isolation
+它基本上是指容器内的一个进程设法突破了隔离
+
+218
+00:14:03,359 --> 00:14:08,119
+boundaries and gains unauthorized access to the underlying host or operating system
+边界，并未经授权访问底层主机或操作系统，
+
+219
+00:14:08,119 --> 00:14:10,880
+or other containers running on the same host.
+或者同一主机上运行的其他容器。
+
+220
+00:14:10,880 --> 00:14:14,880
+For example, you have a container that is compromised and if the attacker is able to
+例如，你有一个容器被攻陷了，如果攻击者能够
+
+221
+00:14:14,880 --> 00:14:19,159
+connect to the underlying host system and maybe to the other containers that are running
+连接到底层主机系统，甚至可能连接到其他正在运行的容器
+
+222
+00:14:19,159 --> 00:14:24,119
+as part of the environment, this can be referred to as container breakout or container escape
+在这种环境中，这被称为容器突破或容器逃逸
+
+223
+00:14:24,119 --> 00:14:27,080
+because you are breaking out of the container.
+因为你突破了容器的限制。
+
+224
+00:14:27,080 --> 00:14:30,940
+Apart from that, you also have to be aware of the port security standards.
+除此之外，你还需要注意端口安全标准。
+
+225
+00:14:30,940 --> 00:14:32,179
+This is important.
+这很重要。
+
+226
+00:14:32,179 --> 00:14:38,080
+Also note about the policies, privileged, baseline and restricted and what it means.
+还要注意这些策略：privileged、baseline 和 restricted，以及它们的含义。
+
+227
+00:14:38,080 --> 00:14:41,580
+You also have to be aware on where do you define such policies.
+你还需要知道在哪里定义这些策略。
+
+228
+00:14:41,580 --> 00:14:45,979
+The primary way in which you can define it is at the namespace level.
+最主要的定义方式是在命名空间级别。
+
+229
+00:14:45,979 --> 00:14:50,059
+So for production namespace, you can apply a restricted policy, for development namespace
+所以对于生产命名空间，可以应用 restricted 策略；对于开发命名空间
+
+230
+00:14:50,059 --> 00:14:53,500
+you can apply a privileged policy and so on.
+可以应用 privileged 策略，等等。
+
+231
+00:14:53,500 --> 00:14:56,799
+Along with this, you also have to be aware of the basic label format.
+与此同时，你还需要了解基本的标签格式。
+
+232
+00:14:56,799 --> 00:15:02,679
+So here you have pod-security.kubernetes.io slash mode then you have the profile.
+这里你有 pod-security.kubernetes.io，斜杠后面是模式，然后是配置文件。
+
+233
+00:15:02,679 --> 00:15:09,080
+So example, pod-security.kubernetes.io then you have the enforce mode over here and then
+举个例子，pod-security.kubernetes.io，然后这里是 enforce 模式，接着
+
+234
+00:15:09,080 --> 00:15:11,020
+the profile is restricted.
+配置文件是 restricted。
+
+235
+00:15:11,020 --> 00:15:14,840
+So you have to understand about the mode as well as the profiles.
+所以你需要理解模式以及配置文件。
+
+236
+00:15:14,840 --> 00:15:19,219
+So discussing about the modes, there are three modes, enforce, audit and warn.
+说到模式，一共有三种：enforce、audit 和 warn。
+
+237
+00:15:19,219 --> 00:15:21,760
+So just also keep a note of it.
+所以也记住这一点。
+
+238
+00:15:21,760 --> 00:15:25,219
+Along with this, also note that multiple set of modes can be used.
+此外，还要注意可以使用多组模式。
+
+239
+00:15:25,219 --> 00:15:30,700
+So if you see in this namespace of secure-ns, you have a enforce mode for the privileged
+所以如果你看这个 secure-ns 命名空间，它有一个针对 privileged 的 enforce 模式
+
+240
+00:15:30,700 --> 00:15:33,400
+and warn mode for the restricted.
+以及针对 restricted 的 warn 模式。
+
+241
+00:15:33,400 --> 00:15:37,140
+So this set of combination is also something that you can do.
+所以这组组合也是你可以做的一种操作。
+
+242
+00:15:37,140 --> 00:15:40,700
+Make sure that you understand this specific syntax.
+一定要理解这个具体的语法。
+
+243
+00:15:40,700 --> 00:15:43,500
+You also have to be aware of pod security admission.
+你还需要了解 Pod 安全准入。
+
+244
+00:15:43,500 --> 00:15:48,039
+So PSA is a controller that enforces the pod security standards.
+PSA 是一个用来强制执行 Pod 安全标准的控制器。
+
+245
+00:15:48,039 --> 00:15:49,539
+This is very important.
+这一点非常重要。
+
+246
+00:15:49,539 --> 00:15:53,979
+So when a pod is created, the PSA checks if it complies with the security policy that
+所以当 Pod 被创建时，PSA 会检查它是否符合
+
+247
+00:15:53,979 --> 00:15:55,780
+is set at the namespace level.
+在命名空间级别设置的安全策略。
+
+248
+00:15:55,780 --> 00:16:02,299
+So this pod security admission controller is very important for the pod security standards to work.
+所以这个 Pod 安全准入控制器对于 Pod 安全标准能否生效非常重要。
+
+249
+00:16:02,299 --> 00:16:06,299
+Along with this, you also have to be aware of the high availability topology.
+除此之外，你还需要了解高可用拓扑。
+
+250
+00:16:06,299 --> 00:16:11,859
+For example, you have multiple set of control plane nodes over here where your API server,
+比如，这里有多组控制平面节点，其中有你的 API 服务器、
+
+251
+00:16:11,859 --> 00:16:14,719
+controller manager, scheduler and HCD over here.
+控制器管理器、调度器，还有这里的 HCD。
+
+252
+00:16:14,719 --> 00:16:20,260
+So whenever data comes, it gets load balance between multiple set of control plane nodes.
+所以每当数据进来时，它会在多组控制平面节点之间进行负载均衡。
+
+253
+00:16:20,260 --> 00:16:21,580
+This is quite useful.
+这非常有用。
+
+254
+00:16:21,580 --> 00:16:26,460
+So the aim here is that it helps distribute request across multiple set of nodes so that
+这里的目标是帮助把请求分发到多组节点上，从而
+
+255
+00:16:26,460 --> 00:16:29,140
+no single node is overloaded.
+避免单个节点过载。
+
+256
+00:16:29,140 --> 00:16:33,140
+Along with this, you also have to be aware about different types of admission controllers
+除此之外，你还需要了解不同类型的准入控制器，
+
+257
+00:16:33,140 --> 00:16:35,979
+specifically the validating and mutating.
+特别是验证型和变更型。
+
+258
+00:16:35,979 --> 00:16:40,979
+So validating ones, this can only allow or deny request based on custom rules.
+验证型的只能根据自定义规则允许或拒绝请求。
+
+259
+00:16:40,979 --> 00:16:43,940
+Mutating can modify the request before they are processed.
+变更型的可以在请求被处理之前修改请求。
+
+260
+00:16:43,940 --> 00:16:48,659
+So this is very important and also note that mutating admission controllers runs before
+所以这一点非常重要，还要注意，变更型准入控制器会在之前运行
+
+261
+00:16:48,659 --> 00:16:51,559
+validating admission controllers.
+验证准入控制器。
+
+262
+00:16:51,559 --> 00:16:55,239
+Along with that, you also have to keep a note is that in the Kubernetes cluster, it can
+除此之外，你还要注意，在 Kubernetes 集群中，可能会
+
+263
+00:16:55,239 --> 00:16:57,760
+happen that you have multiple set of runtime.
+存在多套运行时。
+
+264
+00:16:57,760 --> 00:17:01,479
+For example, you have runc, you have runsc and so on.
+比如有 runc、runsc 等等。
+
+265
+00:17:01,479 --> 00:17:05,959
+So in case, let's say you want to run a sandbox containers, maybe you can use runsc.
+所以假设你想运行沙箱容器，也许可以使用 runsc。
+
+266
+00:17:05,959 --> 00:17:10,619
+So when you have multiple set of runtimes, you can go ahead and create the pod defining
+所以当你有多套运行时，可以继续创建 Pod，并定义
+
+267
+00:17:10,619 --> 00:17:14,760
+the specific runtime handler using the runtime class over here.
+这里使用 RuntimeClass 来指定具体的运行时处理程序。
+
+268
+00:17:14,760 --> 00:17:21,599
+So for example, gVisor, gVisor in turn might be associated with the runsc runtime over here.
+例如 gVisor，而这里的 gVisor 可能对应 runsc 运行时。
+
+269
+00:17:21,599 --> 00:17:26,040
+So you have to keep a note of this specific one which is runtime class name.
+所以你要特别注意这个，也就是 RuntimeClass 名称。
+
+270
+00:17:26,040 --> 00:17:29,959
+Apart from that, at an overview, you also have to be aware of the difference between
+除此之外，总体上你还要了解
+
+271
+00:17:29,959 --> 00:17:36,439
+the soft multi-tenancy and the hard multi-tenancy and in which use case each one of them is required.
+软多租户和硬多租户之间的区别，以及各自适用于哪些使用场景。
+
+272
+00:17:36,439 --> 00:17:41,119
+So soft multi-tenancy is primarily when you have multiple set of teams and you want to
+软多租户主要用于你有多个团队，并且想要
+
+273
+00:17:41,119 --> 00:17:42,680
+share the clusters.
+共享集群的情况。
+
+274
+00:17:42,680 --> 00:17:46,900
+Hard multi-tenancy is primarily used if you require a very strong isolation.
+硬多租户主要用于需要非常强隔离的场景。
+
+275
+00:17:46,900 --> 00:17:51,500
+So in this case, you can have multiple set of dedicated clusters or virtual clusters.
+这种情况下，你可以使用多套专用集群或虚拟集群。
+
+276
+00:17:51,500 --> 00:17:56,300
+You can also go ahead and implement sandbox runtimes as part of this.
+你也可以在此基础上实现沙箱运行时。
+
+277
+00:17:56,300 --> 00:18:01,339
+Apart from this, you also have to be aware of auditing in Kubernetes and just at an overview,
+除此之外，你还要了解 Kubernetes 中的审计，简单概览一下，
+
+278
+00:18:01,339 --> 00:18:06,859
+keep a note of various audit levels none, metadata, request and request response, specifically
+记住各种审计级别：None、Metadata、Request 和 RequestResponse，特别要
+
+279
+00:18:06,859 --> 00:18:13,819
+here note that when you enable request response, it logs the event metadata request and response bodies.
+注意，这里启用 RequestResponse 时，它会记录事件元数据、请求和响应体。
+
+280
+00:18:13,819 --> 00:18:17,979
+So in such case, when you have request response in a production clusters, it will require
+所以在这种情况下，如果在生产集群中使用 RequestResponse，它将需要
+
+281
+00:18:17,979 --> 00:18:20,300
+good amount of storage space as well.
+也需要相当多的存储空间。
+
+282
+00:18:20,300 --> 00:18:24,939
+So although it records lot of things, but the disadvantage here is again the storage
+所以虽然它会记录很多东西，但这里的缺点还是存储
+
+283
+00:18:24,939 --> 00:18:26,459
+space will be required.
+空间要求。
+
+284
+00:18:26,459 --> 00:18:29,140
+So this is also one point to note.
+所以这也是需要注意的一点。
+
+285
+00:18:29,140 --> 00:18:33,339
+Discussing about the soft multi-tenancy, in such cases, it assumes that the tenants are
+说到软多租户，在这种情况下，它假设租户是
+
+286
+00:18:33,339 --> 00:18:37,900
+users or teams and these are trusted and part of the same organization.
+用户或团队，并且这些租户是可信的，属于同一个组织。
+
+287
+00:18:37,900 --> 00:18:41,300
+So to achieve soft multi-tenancy, there are multiple ways that you can use.
+所以要实现软多租户，有多种方法可以使用。
+
+288
+00:18:41,300 --> 00:18:46,380
+For example, you can separate teams using namespace, you have RBAC, network policies,
+例如，可以用命名空间来隔离团队，还可以使用 RBAC、网络策略、
+
+289
+00:18:46,380 --> 00:18:50,699
+you have resource quota limit ranges, port security standards and so on.
+资源配额限制范围、端口安全标准等等。
+
+290
+00:18:50,699 --> 00:18:55,660
+And then you also have the hard multi-tenancy and in such cases, it assumes that the tenants
+然后还有硬多租户，在这种情况下，它假设租户
+
+291
+00:18:55,660 --> 00:18:59,459
+are untrusted, may be different customers in the SaaS platform.
+是不可信的，可能是 SaaS 平台上的不同客户。
+
+292
+00:18:59,459 --> 00:19:03,739
+So in such cases, having a separate cluster per tenant is one of the strongest and the
+所以在这些情况下，为每个租户配置一个独立集群，是最强、
+
+293
+00:19:03,739 --> 00:19:05,380
+simplest hard boundary.
+也是最简单的硬边界之一。
+
+294
+00:19:05,380 --> 00:19:11,099
+Also, you can use sandbox runtimes like gVisor or Firecracker as well.
+另外，你也可以使用像 gVisor 或 Firecracker 这样的沙箱运行时。
+
+295
+00:19:11,099 --> 00:19:15,459
+Apart from that, you also have to be aware of Grafana at a very high level overview.
+除此之外，你还需要对 Grafana 有一个高层次的了解。
+
+296
+00:19:15,459 --> 00:19:19,540
+Just from the definition perspective, you have to know what exactly this does.
+仅从定义的角度来看，你需要知道它到底是做什么的。
+
+297
+00:19:19,540 --> 00:19:24,459
+Also note that it allows you to monitor and visualize the time series data.
+还要注意，它可以让你监控并可视化时间序列数据。
+
+298
+00:19:24,459 --> 00:19:28,060
+Along with this, you also have to be aware at a very high level overview about a public
+与此同时，你还需要对一个公共
+
+299
+00:19:28,060 --> 00:19:32,979
+key infrastructure also referred to as a PKI, which is a set of role policies, hardware,
+密钥基础设施有一个高层次的了解，它也叫 PKI，是一组角色策略、硬件、
+
+300
+00:19:32,979 --> 00:19:37,780
+software and procedures needed to create, manage and distribute, use, store and revoke
+软件和流程，用于创建、管理、分发、使用、存储和吊销
+
+301
+00:19:37,780 --> 00:19:39,619
+the digital certificates.
+数字证书。
+
+302
+00:19:39,619 --> 00:19:42,979
+So here you have certificate authority and various others.
+所以这里有证书颁发机构和其他各种组件。
+
+303
+00:19:42,979 --> 00:19:48,900
+So entire life cycle of creation of certificate, revoking of digital certificate and others,
+所以证书的创建、数字证书的吊销等等整个生命周期，
+
+304
+00:19:48,900 --> 00:19:51,020
+this is part of the PKI.
+都是 PKI 的一部分。
+
+305
+00:19:51,020 --> 00:19:53,739
+So just from a definition perspective, you have to keep a note.
+所以从定义的角度来看，你需要记住这一点。
+
+306
+00:19:53,739 --> 00:19:58,500
+So anything related to certificates management is part of PKI.
+也就是说，任何与证书管理相关的内容都属于 PKI。
+
+307
+00:19:58,500 --> 00:20:01,339
+Along with this, you also have to be aware of Node Authorizers.
+除此之外，你还需要了解 Node Authorizers。
+
+308
+00:20:01,339 --> 00:20:06,660
+It is a specialized authorization mode designed to restrict the Kubelet's access because ultimately
+它是一种专门的授权模式，用来限制 Kubelet 的访问，因为归根结底，
+
+309
+00:20:06,660 --> 00:20:10,859
+Kubelet connects with the API server and it will require some permissions as well.
+Kubelet 会连接 API 服务器，因此它也需要一些权限。
+
+310
+00:20:10,859 --> 00:20:13,979
+So this is where the Node Authorizers can come into picture.
+所以这时 Node Authorizers 就可以发挥作用了。
+
+311
+00:20:13,979 --> 00:20:18,500
+So it ensures that Kubelet can only access information related to the pods, secrets and
+它可以确保 Kubelet 只能访问与其所在特定节点相关的 Pod、Secret 和
+
+312
+00:20:18,500 --> 00:20:22,099
+config maps that are actually assigned to its specific node.
+ConfigMap 的信息。
+
+313
+00:20:22,099 --> 00:20:26,699
+So this way ensures that even if the Kubelet gets compromised, it will not be able to fetch
+这样可以确保即使 Kubelet 被攻破，它也无法获取
+
+314
+00:20:26,699 --> 00:20:31,579
+the data that does not belong to the node related pods.
+不属于该节点相关 Pod 的数据。
+
+315
+00:20:31,579 --> 00:20:35,459
+Along with this, you also have to be aware at a high level overview about the Host PID
+除此之外，你还需要大体了解一下 Host PID
+
+316
+00:20:35,459 --> 00:20:37,219
+and Capsys Ptrace.
+以及 CapSys Ptrace。
+
+317
+00:20:37,219 --> 00:20:42,099
+So when you enable the Host PID, it allows the containers to share the Host Process ID
+所以当你启用 Host PID 时，它允许容器共享宿主机的进程 ID
+
+318
+00:20:42,099 --> 00:20:47,020
+namespace and in such case, the container can now see every process that is running
+命名空间，在这种情况下，容器现在可以看到运行在
+
+319
+00:20:47,020 --> 00:20:50,219
+on the worker node including those running as a root.
+工作节点上的每一个进程，包括那些以 root 身份运行的进程。
+
+320
+00:20:50,219 --> 00:20:54,579
+So unless and until it is not required, never enable the Host PID.
+所以除非确实需要，否则永远不要启用 Host PID。
+
+321
+00:20:54,579 --> 00:20:59,780
+Apart from that, note that the Capsys Ptrace is a Linux capability and it allows the container
+除此之外，要注意 Capsys Ptrace 是一项 Linux 能力，它允许容器
+
+322
+00:20:59,900 --> 00:21:05,739
+to use the Ptrace system call to monitor and control other processes primarily for debugging.
+使用 Ptrace 系统调用来监控和控制其他进程，主要用于调试。
+
+323
+00:21:05,739 --> 00:21:10,060
+So unless and until both of these are not required, you should never enable those.
+所以，除非确实不需要这两项，否则你绝不应该启用它们。
+
+324
+00:21:10,060 --> 00:21:14,280
+Before we conclude this video, few more miscellaneous pointers that we have to be aware of.
+在结束本视频之前，还有几点杂项提示需要我们注意。
+
+325
+00:21:14,280 --> 00:21:18,040
+First one, you have to understand the basics on what a data exfiltration means.
+第一点，你必须了解数据泄露的基本概念。
+
+326
+00:21:18,040 --> 00:21:22,699
+At an overview, it is unauthorized and intentional transfer or removal of sensitive data from
+简单来说，它是指未经授权、故意将敏感数据从
+
+327
+00:21:22,699 --> 00:21:24,540
+computer system or network.
+计算机系统或网络中转移或移除。
+
+328
+00:21:24,540 --> 00:21:27,260
+For example, let's say that your container is breached.
+例如，假设你的容器被攻破了。
+
+329
+00:21:27,260 --> 00:21:29,300
+So what an attacker will do?
+那么攻击者会做什么呢？
+
+330
+00:21:29,300 --> 00:21:33,819
+The attacker will perform the data exfiltration where he'll start sending all of the sensitive
+攻击者会进行数据泄露，开始把所有敏感的
+
+331
+00:21:33,819 --> 00:21:37,900
+data as part of an environment to his set of servers.
+数据作为环境的一部分发送到他自己的服务器群。
+
+332
+00:21:37,900 --> 00:21:43,319
+Second point is you also have to be aware is that this specific repository k8s.gcr.io,
+第二点，你还需要注意，这个特定的仓库 k8s.gcr.io，
+
+333
+00:21:43,319 --> 00:21:47,660
+this used to be older image registry but now it is deprecated.
+过去是旧的镜像仓库，但现在已经被弃用了。
+
+334
+00:21:47,660 --> 00:21:52,180
+Apart from that, note that Supply Chain Risk Management plan is a control according to
+除此之外，要注意供应链风险管理计划是一项控制措施，依据
+
+335
+00:21:52,180 --> 00:21:54,859
+the NIST 800-53.
+NIST 800-53。
+
+336
+00:21:54,859 --> 00:21:56,699
+Next set of miscellaneous pointers.
+下一组杂项提示。
+
+337
+00:21:56,699 --> 00:22:02,380
+First one is that before port security standard was introduced because now this is very essential.
+第一点是在端口安全标准引入之前，因为现在它非常重要。
+
+338
+00:22:02,380 --> 00:22:08,339
+Before this was present, earlier we had port security policy also referred to as PSP and
+在它出现之前，早些时候我们有 Pod 安全策略，也称为 PSP，并且
+
+339
+00:22:08,339 --> 00:22:11,219
+this is not present in the newer set of versions.
+它在较新的版本中已经不存在了。
+
+340
+00:22:11,219 --> 00:22:12,660
+So this is deprecated.
+所以它已经被弃用了。
+
+341
+00:22:12,660 --> 00:22:16,859
+Now you have a much more better approach using port security standard.
+现在你有了更好的方法，就是使用端口安全标准。
+
+342
+00:22:16,859 --> 00:22:22,979
+Second point is in the kubeadm base clusters, by default following authentication methods are enabled.
+第二点，在基于 kubeadm 的集群中，默认启用了以下认证方法。
+
+343
+00:22:22,979 --> 00:22:25,380
+First one is the X.509 client certificates.
+第一种是 X.509 客户端证书。
+
+344
+00:22:25,380 --> 00:22:29,060
+You have bootstrap tokens and the service account tokens.
+还有引导令牌和服务账号令牌。
+
+345
+00:22:29,060 --> 00:22:33,660
+Also note that the base64 encoding does not encrypt the content of the secret as we know
+还要注意，众所周知，base64 编码不会加密 secret 的内容，
+
+346
+00:22:33,660 --> 00:22:37,380
+secret stores the data in base64 encoded format.
+secret 只是以 base64 编码格式存储数据。
+
+347
+00:22:37,380 --> 00:22:39,579
+This is not the encryption.
+这并不是加密。
+
+348
+00:22:39,579 --> 00:22:43,500
+Along with that, note that you can also use the validating admission controller webhook
+除此之外，还要注意，你也可以使用验证准入控制器 webhook，
+
+349
+00:22:43,500 --> 00:22:49,540
+to verify the container runtime based on application label and reject the request that do not comply
+根据应用标签验证容器运行时，并拒绝不符合要求的请求，
+
+350
+00:22:49,540 --> 00:22:50,739
+with the standard.
+也就是不符合标准的请求。
+
+351
+00:22:50,739 --> 00:22:52,560
+So various use cases are possible.
+所以可以有各种使用场景。
+
+352
+00:22:52,560 --> 00:22:53,560
+This is one of the use cases.
+这是其中一个使用场景。
+
+353
+00:22:53,560 --> 00:22:56,359
+Just as an overview, just keep a note of it.
+这里只是简要介绍，大家了解一下就行。
+
+354
+00:22:56,359 --> 00:23:01,520
+Second is that using a declarative approach to define the security policy is generally
+第二点，使用声明式方法来定义安全策略通常
+
+355
+00:23:01,520 --> 00:23:05,619
+recommended and it is much more better than the manual approach over here.
+是推荐的，而且比这里的手动方法要好得多。
+
+356
+00:23:05,619 --> 00:23:07,819
+So declarative approach has benefits.
+所以声明式方法有好处。
+
+357
+00:23:07,819 --> 00:23:13,479
+For example, it leads to consistency, reduce misconfiguration, auditability and so on.
+比如，它能带来一致性、减少错误配置、提高可审计性等等。
+
+358
+00:23:13,479 --> 00:23:16,739
+So just keep a note of this declarative approach.
+所以大家记住这种声明式方法。
+
+359
+00:23:16,739 --> 00:23:21,339
+And then the last one is attacker starting manual process in running container will give
+最后一点是，攻击者在运行中的容器里启动手动进程，会带来
+
+360
+00:23:21,339 --> 00:23:25,099
+temporary foothold in the cluster but no long term persistence.
+集群中的临时立足点，但不会形成长期持久化。
+
+361
+00:23:25,099 --> 00:23:28,780
+We have already discussed about this in the persistence related video.
+我们已经在持久性相关的视频中讨论过这个问题了。
+
+362
+00:23:28,780 --> 00:23:32,780
+So sometimes in exams they'll give you a scenario, for example, attacker is starting a manual
+所以有时候在考试中，他们会给你一个场景，比如攻击者正在手动启动一个
+
+363
+00:23:32,780 --> 00:23:34,760
+process in a running container.
+正在运行的容器中的进程。
+
+364
+00:23:34,760 --> 00:23:39,140
+So is it part of a long term persistence or it is temporary?
+那么这属于长期持久性的一部分，还是临时的？
+
+365
+00:23:39,140 --> 00:23:43,599
+In such case, you have to keep a note that it is temporary foothold and it is not a longer
+在这种情况下，你必须记住，这是临时立足点，而不是更长期的
+
+366
+00:23:43,599 --> 00:23:46,099
+term persistence. Great.
+持久性。很好。
+
+367
+00:23:46,099 --> 00:23:49,900
+So these are some of the very important pointers that you have to keep a note before you set
+所以这些都是在参加KCSA考试之前必须记住的一些非常重要的要点，
+
+368
+00:23:49,900 --> 00:23:53,099
+for the KCSA exams and with this we will conclude today's video.
+到这里我们就结束今天的视频。

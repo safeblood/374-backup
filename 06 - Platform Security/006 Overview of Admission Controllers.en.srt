@@ -1,0 +1,683 @@
+1
+00:00:00,000 --> 00:00:01,600
+Hi everyone and welcome back.
+
+2
+00:00:01,600 --> 00:00:05,320
+In today's video we are going to discuss about the Admission Controllers.
+
+3
+00:00:05,320 --> 00:00:11,520
+So at a high level overview, Admission Controllers, they allow you to intercept, validate and
+
+4
+00:00:11,520 --> 00:00:18,379
+even modify the request to the API server before they are persisted as objects in the HCD.
+
+5
+00:00:18,379 --> 00:00:22,680
+So let's take an example where you have a client and you have a Kubernetes object that
+
+6
+00:00:22,680 --> 00:00:25,020
+needs to be persisted in HCD.
+
+7
+00:00:25,020 --> 00:00:29,520
+So maybe client is trying to create a secret or client is trying to create a namespace
+
+8
+00:00:29,520 --> 00:00:31,780
+or client is trying to create a pod.
+
+9
+00:00:31,780 --> 00:00:35,779
+Ultimately the data has to be persisted as part of the HCD.
+
+10
+00:00:35,779 --> 00:00:40,740
+Now between both of them, there are three important stages that comes into picture.
+
+11
+00:00:40,740 --> 00:00:46,439
+First one is the authentication stage, second one is the authorization stage, third one
+
+12
+00:00:46,439 --> 00:00:48,919
+is the admission controller stage.
+
+13
+00:00:48,919 --> 00:00:54,479
+Now discussing about the first part, whenever client makes a request, it goes towards the
+
+14
+00:00:54,479 --> 00:00:56,279
+authentication stage.
+
+15
+00:00:56,279 --> 00:01:01,400
+Now in the authentication stage, it will verify whether the credentials that are being
+
+16
+00:01:01,400 --> 00:01:08,040
+provided by the client are correct or not, whether the certificate is right, the token is right etc.
+
+17
+00:01:08,040 --> 00:01:12,839
+Once the authentication stage completes, the request goes to the authorization stage.
+
+18
+00:01:12,839 --> 00:01:18,400
+Now the token provided by the client is good, but whether client itself has permission to
+
+19
+00:01:18,400 --> 00:01:22,879
+create a pod or create a namespace in Kubernetes, that is the question.
+
+20
+00:01:22,879 --> 00:01:28,519
+So this is where you have multiple areas like RBAC that comes into picture.
+
+21
+00:01:28,519 --> 00:01:33,559
+And once authorization stage also completes, you have one more stage that comes into picture
+
+22
+00:01:33,559 --> 00:01:38,440
+which allows you to have a lot of flexibility, which is the admission controller.
+
+23
+00:01:38,440 --> 00:01:44,260
+And post admission controller, the resources can be persisted as part of the HCD.
+
+24
+00:01:44,260 --> 00:01:49,559
+So in today's video, our main aim is to understand this admission controller stage and we'll
+
+25
+00:01:49,559 --> 00:01:54,059
+see on what flexibility it allows us to achieve.
+
+26
+00:01:54,059 --> 00:01:59,199
+Now in Kubernetes, there are two primary types of admission controllers that you will see.
+
+27
+00:01:59,199 --> 00:02:03,400
+One is the validating type, second is the mutating type.
+
+28
+00:02:03,400 --> 00:02:10,600
+So validating type of admission controllers, they can allow or deny request based on custom rules.
+
+29
+00:02:10,600 --> 00:02:15,320
+Whatever rules that you set, based on those rules, it can either allow or deny the request.
+
+30
+00:02:15,320 --> 00:02:17,039
+A very simple type.
+
+31
+00:02:17,039 --> 00:02:20,320
+Second one and more advanced one is the mutating type.
+
+32
+00:02:20,320 --> 00:02:25,600
+So these can also modify the request before they are processed in addition to allowing
+
+33
+00:02:25,600 --> 00:02:26,979
+or denying them.
+
+34
+00:02:26,979 --> 00:02:32,039
+So in case if you want to modify any kind of requests based on the requirements, the
+
+35
+00:02:32,039 --> 00:02:35,440
+mutating admission controller type helps over here.
+
+36
+00:02:35,440 --> 00:02:39,559
+So let's go ahead and take few examples which will make better sense.
+
+37
+00:02:39,559 --> 00:02:45,919
+The example number one of the admission controller that is available is namespace auto provision.
+
+38
+00:02:45,919 --> 00:02:51,559
+Now in Kubernetes by default, whenever you try to create a resource in a non-existent
+
+39
+00:02:51,559 --> 00:02:55,080
+namespace, you will immediately encounter an error.
+
+40
+00:02:55,080 --> 00:02:59,080
+For example, if you see in the screenshot, you are trying to create a simple pod in a
+
+41
+00:02:59,080 --> 00:03:03,039
+namespace called as unknown namespace which does not really exist.
+
+42
+00:03:03,039 --> 00:03:08,199
+So immediately Kubernetes gives an error stating that this namespace is not found.
+
+43
+00:03:08,199 --> 00:03:14,199
+Now using the namespace auto provision admission controller, it will inspect all of the request
+
+44
+00:03:14,199 --> 00:03:20,720
+for the namespace resources and it will also verify whether the reference namespace exists.
+
+45
+00:03:20,720 --> 00:03:25,559
+In case if it does not exist, the controller can automatically create it for you.
+
+46
+00:03:25,559 --> 00:03:30,880
+So in such cases, you don't really have to worry whether the namespace exists or not.
+
+47
+00:03:30,880 --> 00:03:35,919
+Even if it does not exist and if this specific admission controller is enabled, the life
+
+48
+00:03:35,919 --> 00:03:42,360
+is simple specifically when we discuss about the errors related to namespace is not found.
+
+49
+00:03:42,360 --> 00:03:43,360
+So let's do one thing.
+
+50
+00:03:43,360 --> 00:03:47,800
+Before we explore one more admission controller, let's have a quick demo that will give us
+
+51
+00:03:47,800 --> 00:03:51,240
+better sense on what admission controller allows us to do.
+
+52
+00:03:51,240 --> 00:03:54,759
+Now for today's demo, I have two terminal tabs open.
+
+53
+00:03:54,759 --> 00:03:59,919
+One is where I am connected to a managed Kubernetes cluster based on DigitalOcean.
+
+54
+00:03:59,919 --> 00:04:03,820
+Second is where I have a Kubernetes cluster based on QBDM.
+
+55
+00:04:03,820 --> 00:04:06,039
+Now note that this is going to be a demo video.
+
+56
+00:04:06,119 --> 00:04:12,399
+Aim is to understand the concept of admission controllers and will have a practical when required.
+
+57
+00:04:12,399 --> 00:04:17,799
+So at this stage, first part that we were discussing is that whenever you try to create
+
+58
+00:04:17,799 --> 00:04:25,320
+a pod in a namespace that is not present, when I press enter, as expected, it says unknown
+
+59
+00:04:25,320 --> 00:04:27,320
+namespace not found.
+
+60
+00:04:27,320 --> 00:04:32,440
+So for example, when you do a kubectl get namespace, you will see that within here there
+
+61
+00:04:32,440 --> 00:04:35,239
+is no unknown namespace that is available.
+
+62
+00:04:35,239 --> 00:04:39,959
+So in case if you like a little amount of customization where even if the namespace
+
+63
+00:04:39,959 --> 00:04:46,399
+is not found, you do not really want to get an error, as we know the admission controller helps.
+
+64
+00:04:46,399 --> 00:04:52,679
+Now, in a QBDM based environment, I already have the admission controller of namespace
+
+65
+00:04:52,679 --> 00:04:57,000
+auto provision enabled and will run the same command over here.
+
+66
+00:04:57,000 --> 00:05:02,600
+Before we do that, when I do a kubectl get namespace over here, there are multiple namespace
+
+67
+00:05:02,880 --> 00:05:07,000
+but the unknown namespace over here is not really present.
+
+68
+00:05:07,000 --> 00:05:14,799
+So now when you go ahead and when you copy the same command in QBDM based cluster, let's
+
+69
+00:05:14,799 --> 00:05:17,440
+run it over here.
+
+70
+00:05:17,440 --> 00:05:21,519
+This time you see you did not really get an error and the pod is created.
+
+71
+00:05:21,519 --> 00:05:26,959
+Now when you go ahead and do a kubectl get namespace, you see a new namespace called
+
+72
+00:05:26,959 --> 00:05:30,480
+as unknown namespace was created six seconds back.
+
+73
+00:05:30,880 --> 00:05:36,480
+Alright, so I hope with this you understood what this specific admission controller allows you to do.
+
+74
+00:05:36,480 --> 00:05:39,839
+Now note that admission controller is not just one.
+
+75
+00:05:39,839 --> 00:05:44,040
+There are multiple set of controllers that are available.
+
+76
+00:05:44,040 --> 00:05:49,739
+Depending upon the requirement, you can enable or disable the controller in your environment.
+
+77
+00:05:49,739 --> 00:05:55,119
+Now generally the admission controllers are enabled or disabled at a Kube API server level.
+
+78
+00:05:55,119 --> 00:06:01,200
+For example, if you look into the Kube API server that I have and the associated configuration,
+
+79
+00:06:01,200 --> 00:06:06,160
+there is one specific one which is this one which is enable admission plugins and this
+
+80
+00:06:06,160 --> 00:06:11,760
+is where I have one controller enable call as namespace auto provision and because of
+
+81
+00:06:11,760 --> 00:06:14,279
+this the entire demo is working.
+
+82
+00:06:14,279 --> 00:06:18,679
+If I do not have it enabled, then this specific part will not work.
+
+83
+00:06:18,679 --> 00:06:21,839
+Something similar to the managed Kubernetes cluster that we saw.
+
+84
+00:06:21,839 --> 00:06:24,720
+Now again note that this is a demo video.
+
+85
+00:06:24,720 --> 00:06:30,480
+Just for simplicity, I'll go ahead and I'll remove that specific admission controller.
+
+86
+00:06:30,480 --> 00:06:38,559
+Let me go ahead and do that and we'll see the aftermath when the controller is removed.
+
+87
+00:06:38,559 --> 00:06:44,119
+So now when you try to create a new pod in say unknown namespace number two, similar
+
+88
+00:06:44,119 --> 00:06:48,880
+to the managed Kubernetes cluster, you are getting an error stating namespace unknown
+
+89
+00:06:48,880 --> 00:06:51,079
+namespace to not found.
+
+90
+00:06:51,079 --> 00:06:56,720
+The example number two is related to a very important admission controller of pod security.
+
+91
+00:06:56,720 --> 00:07:00,119
+This is used quite extensively in the production environments.
+
+92
+00:07:00,119 --> 00:07:01,880
+So let's go ahead and look into it.
+
+93
+00:07:01,880 --> 00:07:07,200
+So at a high level overview, the pod security admission controller, it enforces the pod
+
+94
+00:07:07,200 --> 00:07:08,920
+security standards.
+
+95
+00:07:08,920 --> 00:07:15,160
+So by enforcing the pod security standards, it ensures that whatever pod that gets deployed
+
+96
+00:07:15,160 --> 00:07:20,399
+in say a namespace, it follows the defined security best practices.
+
+97
+00:07:20,399 --> 00:07:24,920
+So let's take an example where you have a production environment and production namespaces.
+
+98
+00:07:24,920 --> 00:07:27,640
+So the workloads are very critical in nature.
+
+99
+00:07:27,640 --> 00:07:33,640
+You don't really want an application to run in a pod that has too much permissions over the cluster.
+
+100
+00:07:33,640 --> 00:07:39,239
+So in this specific screenshot you see, you have a Nginx pod and this Nginx pod has a
+
+101
+00:07:39,239 --> 00:07:42,119
+security context of privileged as true.
+
+102
+00:07:42,119 --> 00:07:46,720
+So this is more of a privileged container and in most of the scenarios, you will not
+
+103
+00:07:46,720 --> 00:07:48,279
+really require that.
+
+104
+00:07:48,279 --> 00:07:53,000
+So you are giving more permissions to this specific pod than it actually requires.
+
+105
+00:07:53,000 --> 00:07:58,320
+Now when you have a pod admission controller and whenever a pod is trying to be created
+
+106
+00:07:58,320 --> 00:08:04,000
+as part of a namespace, as an example, the Kubernetes will verify whether the pod and
+
+107
+00:08:04,000 --> 00:08:09,279
+its associated specifications are good to be scheduled in a specific namespace, let's
+
+108
+00:08:09,279 --> 00:08:11,200
+say production namespace.
+
+109
+00:08:11,200 --> 00:08:17,320
+And pod security admission controller, depending upon the appropriate standards that are set,
+
+110
+00:08:17,359 --> 00:08:20,640
+it will either allow or it will deny.
+
+111
+00:08:20,640 --> 00:08:25,519
+And based on that, the pod will be created or it will be rejected.
+
+112
+00:08:25,519 --> 00:08:27,000
+So this is one part.
+
+113
+00:08:27,000 --> 00:08:32,599
+Let's go ahead and also look into it from a demo perspective so that we understand what is happening.
+
+114
+00:08:32,599 --> 00:08:36,840
+Let's quickly go ahead and do a kubectl get namespaces.
+
+115
+00:08:36,840 --> 00:08:43,039
+I have certain namespaces that are available like the restricted namespace where the appropriate
+
+116
+00:08:43,679 --> 00:08:49,719
+security standards are set and the pod security admission controller will inspect the request
+
+117
+00:08:49,719 --> 00:08:53,719
+and it will either allow or it will either block it.
+
+118
+00:08:53,719 --> 00:08:55,359
+So let's take an example.
+
+119
+00:08:55,359 --> 00:09:02,280
+Now whenever I go ahead and try to run a pod, let's say kubectl run nginx image equals to
+
+120
+00:09:02,280 --> 00:09:10,599
+nginx I'll say privileged and I'll schedule it in the namespace of restricted hyphen namespace.
+
+121
+00:09:10,599 --> 00:09:13,080
+See here you see, we are getting an error.
+
+122
+00:09:13,080 --> 00:09:14,080
+What is the error?
+
+123
+00:09:14,080 --> 00:09:19,900
+Error is forbidden and it states that it violates the pod security over here.
+
+124
+00:09:19,900 --> 00:09:24,260
+So this again is a very interesting and an important admission controllers.
+
+125
+00:09:24,260 --> 00:09:30,820
+So at this stage, what is happening is, even after the request is authenticated, the request is authorized.
+
+126
+00:09:30,820 --> 00:09:37,039
+But if the actual object that has been created does not confirm to the appropriate standards
+
+127
+00:09:37,039 --> 00:09:40,780
+that the pod security admission controller requires.
+
+128
+00:09:40,780 --> 00:09:48,000
+So in this third stage, the request gets blocked and this is the true power of admission controllers in Kubernetes.
+
+129
+00:09:48,000 --> 00:09:53,080
+Now if you'll explore the admission controllers related documentation in Kubernetes, you'll
+
+130
+00:09:53,080 --> 00:09:57,679
+see that there are multiple set of admission controllers that are available.
+
+131
+00:09:57,679 --> 00:10:02,359
+For example, you see these are the admission controllers that are available.
+
+132
+00:10:02,679 --> 00:10:07,239
+You don't have one or two, there are multiple set of admission controllers available and
+
+133
+00:10:07,239 --> 00:10:13,559
+depending upon the exact requirement, you can enable or disable the admission controllers over here.
+
+134
+00:10:13,559 --> 00:10:18,559
+For example, the admission controllers that we had demonstrated in today's video, let's
+
+135
+00:10:18,559 --> 00:10:20,159
+try to find them.
+
+136
+00:10:20,159 --> 00:10:22,200
+The list is quite extensive.
+
+137
+00:10:22,200 --> 00:10:27,799
+So this is one of the admission controllers that we had demonstrated and there is also
+
+138
+00:10:28,039 --> 00:10:34,719
+one more admission controller, the very important one nowadays, is the pod security.
+
+139
+00:10:34,719 --> 00:10:41,359
+Now one point that we had discussed earlier is that there are two primary types of admission controllers.
+
+140
+00:10:41,359 --> 00:10:44,799
+One is the validating type, second one is the mutating type.
+
+141
+00:10:44,799 --> 00:10:50,559
+Now in a validating type, these controllers allow or deny requests based on custom rules.
+
+142
+00:10:50,559 --> 00:10:56,280
+Similar to the pod security admission controller, if you'll see, generally for each admission
+
+143
+00:10:56,280 --> 00:11:00,280
+controller, the documentation will clearly state what is the type.
+
+144
+00:11:00,280 --> 00:11:03,820
+So the pod security is of type validating.
+
+145
+00:11:03,820 --> 00:11:08,020
+Some admission controllers are both mutating as well as validating.
+
+146
+00:11:08,020 --> 00:11:11,960
+So depending upon the controller, the appropriate type will change.
+
+147
+00:11:11,960 --> 00:11:17,520
+Now if you'll explore one more, which is the namespace auto provision, you see this is
+
+148
+00:11:17,520 --> 00:11:19,640
+of type mutating.
+
+149
+00:11:19,640 --> 00:11:24,559
+Now one more pointer to note is that in Kubernetes, there are many admission controllers that
+
+150
+00:11:24,559 --> 00:11:26,559
+are enabled by default.
+
+151
+00:11:26,559 --> 00:11:34,280
+For example, if you look into the APA server manifest, if you'll see, the enable admission
+
+152
+00:11:34,280 --> 00:11:37,559
+plugins at this stage, it is node restriction only.
+
+153
+00:11:37,559 --> 00:11:43,000
+So does this mean that this is the only admission controller that is enabled? Answer is not.
+
+154
+00:11:43,000 --> 00:11:48,440
+There are certain default admission controllers that are enabled by default, even if you do
+
+155
+00:11:48,440 --> 00:11:51,140
+not explicitly specify it.
+
+156
+00:11:51,140 --> 00:11:57,700
+The node restriction over here, you see, this is of type validating and this was explicitly enabled.
+
+157
+00:11:57,700 --> 00:12:03,700
+However, if you look into the default admission plugins over here, so which plugins are enabled
+
+158
+00:12:03,700 --> 00:12:09,619
+by default, you will see that for a specific version, as of now for 1.32, these are the
+
+159
+00:12:09,619 --> 00:12:12,659
+plugins that are enabled by default.
+
+160
+00:12:12,659 --> 00:12:18,580
+You see, so many of them are enabled by default and in case if you require additional set
+
+161
+00:12:18,580 --> 00:12:24,340
+of admission controllers enabled, you can go ahead and explicitly add it as part of
+
+162
+00:12:24,340 --> 00:12:26,659
+the APA server related configuration.
+
+163
+00:12:26,659 --> 00:12:32,200
+Again, note that it is not 100% that you will be able to enable all of the admission controllers
+
+164
+00:12:32,200 --> 00:12:35,700
+specifically if you're using a managed Kubernetes cluster.
+
+165
+00:12:35,700 --> 00:12:40,059
+If you are using your own set of Kubernetes cluster where you have complete control on
+
+166
+00:12:40,059 --> 00:12:44,140
+all of the components like the API server, you can go ahead and enable it.
+
+167
+00:12:44,140 --> 00:12:49,460
+However, for managed Kubernetes clusters, based on the overall provider, the approach
+
+168
+00:12:49,460 --> 00:12:54,299
+will either be allowed based on certain controller plugins or it will be rejected.
+
+169
+00:12:54,299 --> 00:12:56,859
+So that is something that you will have to keep a note of.
+
+170
+00:12:56,859 --> 00:13:02,500
+But at a high level overview, I hope you understood what admission controllers are allowing us to do.
+
+171
+00:13:02,500 --> 00:13:04,059
+And with this, we'll conclude today's video.

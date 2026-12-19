@@ -1,0 +1,719 @@
+1
+00:00:00,000 --> 00:00:05,059
+Hi everyone and welcome to the part two of the important pointers for the KCSA exams.
+大家好，欢迎来到 KCSA 考试重要提示的第二部分。
+
+2
+00:00:05,059 --> 00:00:07,559
+So with this, let's get started.
+那么，我们就从这里开始吧。
+
+3
+00:00:07,559 --> 00:00:11,800
+Now the first thing that you have to remember over here is the list of verbs that are available
+现在，你这里首先要记住的是可用的动词列表，
+
+4
+00:00:11,800 --> 00:00:15,359
+that you can add when you create a RBAC set of rules.
+也就是在创建一组基于角色的访问控制规则时，你可以添加的那些动词。
+
+5
+00:00:15,359 --> 00:00:20,120
+For example, you have various verbs like get, list, watch, create, update, patch, delete
+比如，有各种动词，像 get、list、watch、create、update、patch、Delete，
+
+6
+00:00:20,120 --> 00:00:21,739
+and delete collection.
+还有 deletecollection。
+
+7
+00:00:21,739 --> 00:00:27,219
+At an overview, you have to keep a note on what are the verbs that are available as part of RBAC.
+大致来说，你需要留意基于角色的访问控制中有哪些可用的动词。
+
+8
+00:00:27,219 --> 00:00:30,840
+The next thing that you have to be aware of is related to reclaim policy.
+接下来你需要注意的内容与回收策略有关。
+
+9
+00:00:30,840 --> 00:00:33,580
+Primarily, there are two types of reclaim policy.
+主要有两种类型的回收策略。
+
+10
+00:00:33,580 --> 00:00:36,479
+One is the delete, second is the retain.
+一个是 Delete，第二个是 Retain。
+
+11
+00:00:36,479 --> 00:00:41,040
+Along with that, you also have to be aware at a high level overview where exactly can you define it.
+除此之外，你还需要大致了解具体可以在哪里定义它。
+
+12
+00:00:41,040 --> 00:00:43,880
+So in the storage class, you can define the reclaim policy.
+所以，在 StorageClass 中，你可以定义回收策略。
+
+13
+00:00:43,880 --> 00:00:48,700
+For example, here you have retain or in a persistent volume also you can define the
+比如，这里有 Retain，或者在持久卷中也可以定义
+
+14
+00:00:48,700 --> 00:00:52,099
+policy over here like persistent volume reclaim policy.
+这里的策略，比如持久卷回收策略。
+
+15
+00:00:52,099 --> 00:00:53,099
+Here you have recycle.
+这里有 Recycle。
+
+16
+00:00:53,099 --> 00:00:54,340
+Recycle was deprecated.
+Recycle 已经被弃用了。
+
+17
+00:00:54,340 --> 00:00:57,299
+So primarily, now you have retain and delete.
+所以现在主要就是 Retain 和 Delete。
+
+18
+00:00:57,299 --> 00:01:02,000
+Along with that, you have to be aware on what are the best ways to mount a secret to a pod.
+除此之外，你还需要了解把 Secret 挂载到 Pod 的最佳方式有哪些。
+
+19
+00:01:02,000 --> 00:01:05,180
+So primarily, there can be multiple ways to mount the secret.
+一般来说，挂载 Secret 可以有多种方式。
+
+20
+00:01:05,180 --> 00:01:09,580
+For example, you can mount secret as volumes inside the pod or you can mount secrets as
+例如，你可以把 Secret 作为卷挂载到 Pod 里，或者把 Secret 挂载为
+
+21
+00:01:09,580 --> 00:01:11,139
+environment variables.
+环境变量。
+
+22
+00:01:11,139 --> 00:01:16,019
+So in case in exams, you see that among this way which is a much more better way to mount
+所以万一考试中，你看到这种方式，也就是一种更好的挂载方式，
+
+23
+00:01:16,019 --> 00:01:20,220
+a secret, the answer would be through the volumes based approach.
+挂载 Secret 的方式，答案就是通过基于卷的方式。
+
+24
+00:01:20,220 --> 00:01:24,339
+Now one of the disadvantages related to the environment variable based approach is that
+现在，基于环境变量的方式有一个缺点，那就是
+
+25
+00:01:24,339 --> 00:01:28,680
+sometimes the environment variables are leaked as part of the application logs.
+有时环境变量会作为应用日志的一部分被泄露出去。
+
+26
+00:01:28,680 --> 00:01:33,500
+So when you mount a secret as environment variable, it is not that secure when compared
+所以当你把 Secret 挂载为环境变量时，相比之下它没有那么安全，
+
+27
+00:01:33,500 --> 00:01:36,500
+to mounting secrets as volumes.
+相比把 Secret 挂载为卷来说。
+
+28
+00:01:36,500 --> 00:01:40,379
+Along with that, you have to be aware of the basics of Linux namespaces.
+除此之外，你还需要了解 Linux 命名空间的基础知识。
+
+29
+00:01:40,379 --> 00:01:44,620
+For example, you have various namespace like PID which is the process, you have the network
+比如，你有各种命名空间，像 PID，也就是进程，还有网络，
+
+30
+00:01:44,620 --> 00:01:51,180
+IPC UTS mount and associated with the namespace, you can also add the configuration in pod.
+IPC、UTS、mount，和命名空间相关的配置，你也可以在 Pod 中添加。
+
+31
+00:01:51,180 --> 00:01:57,099
+For example, for PID namespace, you can add host PID as true in case if you want to use it.
+例如，对于 PID 命名空间，如果你想使用它，可以添加 host PID 为 true。
+
+32
+00:01:57,099 --> 00:02:01,059
+For network namespace, if you want to use, you can use host network as true and so on.
+对于网络命名空间，如果你想使用，可以使用 host network 为 true，诸如此类。
+
+33
+00:02:01,059 --> 00:02:06,860
+Now at a overview, Linux namespaces, it allows you to partition the system resources allowing
+现在总体上来看，Linux 命名空间可以让你划分系统资源，从而让
+
+34
+00:02:06,860 --> 00:02:12,339
+the group of processes to be isolated instances of the global resource for various areas like
+一组进程在不同领域拥有全局资源的隔离实例，比如
+
+35
+00:02:12,460 --> 00:02:16,860
+the network, the UTS, the file system and so on.
+网络、UTS、文件系统等等。
+
+36
+00:02:16,860 --> 00:02:21,619
+Along with this, you also have to be aware on the security implications of the host network.
+与此同时，你还需要了解主机网络的安全影响。
+
+37
+00:02:21,619 --> 00:02:26,179
+So whenever you enable host network as true as part of the pod spec, it tells Kubernetes
+所以当你在 Pod 规约中启用 host network 为 true 时，它是在告诉 Kubernetes，
+
+38
+00:02:26,179 --> 00:02:32,460
+to run the pod inside the node's network namespace instead of giving the pod its own isolated network.
+要在节点的网络命名空间中运行 Pod，而不是给 Pod 自己独立的隔离网络。
+
+39
+00:02:32,460 --> 00:02:37,220
+So when you have host network as true, the isolation layer is removed and the pod will
+所以当 host network 为 true 时，隔离层就被移除了，Pod 将会
+
+40
+00:02:37,220 --> 00:02:39,619
+have the direct access to the host network.
+直接访问主机网络。
+
+41
+00:02:39,619 --> 00:02:42,160
+So this can lead to security issues also.
+所以这也可能带来安全问题。
+
+42
+00:02:42,160 --> 00:02:46,559
+So unless and until this is not required, avoid setting the host network as true for
+所以，除非确实不需要这样做，否则要避免将主机网络设置为 true，用于
+
+43
+00:02:46,559 --> 00:02:48,600
+the production environments.
+生产环境。
+
+44
+00:02:48,600 --> 00:02:52,679
+Now just for reference, I have also added the advantage and disadvantage related to
+现在仅供参考，我也添加了与
+
+45
+00:02:52,679 --> 00:02:54,300
+setting host network as true.
+将主机网络设置为 true 相关的优点和缺点。
+
+46
+00:02:54,300 --> 00:02:59,279
+So make sure that you are aware of this, specifically make sure that you are aware of the disadvantage.
+所以一定要了解这一点，尤其是要了解缺点。
+
+47
+00:02:59,279 --> 00:03:05,039
+Apart from this, you also have to be aware of the basics of the OASP top 10 Kubernetes RISC.
+除此之外，你还需要了解 OASP top 10 Kubernetes RISC 的基础知识。
+
+48
+00:03:05,039 --> 00:03:06,440
+You should know on what these are.
+你应该知道这些是什么。
+
+49
+00:03:06,440 --> 00:03:11,880
+At a very high level overview, there are no complicated questions, but you have to be aware of this.
+从宏观层面来看，不会有什么复杂的问题，但你必须了解这一点。
+
+50
+00:03:11,880 --> 00:03:14,839
+Along with this, you also have to be aware of the build attestation.
+除此之外，你还需要了解构建证明。
+
+51
+00:03:14,839 --> 00:03:17,259
+We have already discussed about this in course.
+我们已经在课程中讨论过这一点。
+
+52
+00:03:17,259 --> 00:03:19,759
+As part of this, you have two primary areas.
+作为其中一部分，你有两个主要方面。
+
+53
+00:03:19,759 --> 00:03:22,380
+One is the SBOM and second is the provenance.
+一个是软件物料清单，第二个是来源证明。
+
+54
+00:03:22,380 --> 00:03:25,559
+You need to understand the difference between both of them.
+你需要理解这两者之间的区别。
+
+55
+00:03:25,559 --> 00:03:27,919
+Provenance basically is how an image was built.
+来源证明基本上就是镜像是如何构建的。
+
+56
+00:03:27,919 --> 00:03:33,539
+It can give us great proof related to build time, related to the docker file that was used and so on.
+它可以为我们提供很好的证明，比如构建时间、使用的 Docker 文件等等。
+
+57
+00:03:33,539 --> 00:03:38,460
+And SBOM is basically the list of software artifacts that a image contains.
+而软件物料清单基本上就是一个镜像所包含的软件制品列表。
+
+58
+00:03:38,460 --> 00:03:42,179
+Along with this, you also have to be aware of the system masters group in Kubernetes.
+除此之外，你还需要了解 Kubernetes 中的 system:masters 组。
+
+59
+00:03:42,179 --> 00:03:47,300
+It is a built-in group that grants absolute power like a super admin access to the resources
+它是一个内置组，会授予绝对权限，比如像超级管理员一样访问资源
+
+60
+00:03:47,300 --> 00:03:49,220
+in your Kubernetes environments.
+在你的 Kubernetes 环境中。
+
+61
+00:03:49,220 --> 00:03:53,380
+So it is highly recommended to not use the certificates that are tied to the system masters
+所以强烈建议不要使用绑定到系统 master 的证书，
+
+62
+00:03:53,380 --> 00:03:54,860
+group for daily work.
+来用于日常工作。
+
+63
+00:03:54,860 --> 00:03:59,679
+Instead, it is recommended to use individual user accounts with specific cluster role binding
+相反，建议为个人用户账号配置特定的 ClusterRoleBinding，
+
+64
+00:03:59,679 --> 00:04:01,759
+and the cluster role.
+以及 ClusterRole。
+
+65
+00:04:01,759 --> 00:04:03,380
+This is much more better.
+这样要好得多。
+
+66
+00:04:03,380 --> 00:04:07,539
+Apart from that, related to authentication, note that Kubernetes has a native support
+除此之外，关于认证，要注意 Kubernetes 原生支持
+
+67
+00:04:07,539 --> 00:04:11,460
+for JWT and OpenID Connect which is the OIDC.
+JWT 和 OpenID Connect，也就是 OIDC。
+
+68
+00:04:11,460 --> 00:04:15,979
+And the second point is also important which states that integration with other authentication
+第二点也很重要，它说明与其他认证
+
+69
+00:04:15,979 --> 00:04:21,059
+protocols, for example LDAP, SAML, Kerberos, although it is supported, but for integration
+协议的集成，例如 LDAP、SAML、Kerberos，虽然是支持的，但要让集成
+
+70
+00:04:21,059 --> 00:04:27,980
+to work, you need to go ahead and use an authentication proxy or by integrating it with authentication webhook.
+正常工作，你需要使用认证代理，或者通过集成认证 Webhook 来实现。
+
+71
+00:04:27,980 --> 00:04:32,119
+However, when we discuss about OIDC, then you do not really need the authentication
+不过，当我们讨论 OIDC 时，其实并不需要认证
+
+72
+00:04:32,119 --> 00:04:33,880
+proxy or authentication webhook.
+代理或认证 Webhook。
+
+73
+00:04:33,880 --> 00:04:36,480
+This is one point that you have to keep a note.
+这一点你必须记下来。
+
+74
+00:04:36,480 --> 00:04:41,559
+Along with this, you also have to be aware of the security context and the importance related to it.
+除此之外，你还必须了解安全上下文以及它的重要性。
+
+75
+00:04:41,559 --> 00:04:46,399
+For example, in the security context, you can say run as user, run as group, and so on.
+例如，在安全上下文中，你可以设置 runAsUser、runAsGroup 等等。
+
+76
+00:04:46,399 --> 00:04:51,339
+Apart from this, make sure that you know that the root user has a UID of 0.
+除此之外，要确保你知道 root 用户的 UID 是 0。
+
+77
+00:04:51,339 --> 00:04:54,959
+So when you say run as user 0, it means run as root.
+所以当你说 runAsUser 0 时，意思就是以 root 身份运行。
+
+78
+00:04:54,959 --> 00:05:00,920
+If you say run as user 1000, this means run as normal user and do not run it as root.
+如果你设置 runAsUser 1000，这表示以普通用户身份运行，而不是以 root 身份运行。
+
+79
+00:05:00,920 --> 00:05:04,880
+So this part, this numbering part, you have to be aware of it.
+所以这一部分，也就是这个数字编号，你必须要注意。
+
+80
+00:05:04,880 --> 00:05:08,279
+Along with this, you also have to be aware at a overview about AppArmor.
+除此之外，你还需要对 AppArmor 有一个总体了解。
+
+81
+00:05:08,279 --> 00:05:13,920
+Specifically, there are two steps that you need to be aware for end-to-end workflow to work.
+具体来说，要让整个端到端流程正常工作，你需要注意两个步骤。
+
+82
+00:05:13,920 --> 00:05:18,119
+First is, once you have the AppArmor profile, you have to load the profiles on all of the
+第一步是，一旦有了 AppArmor 配置文件，你就必须在所有
+
+83
+00:05:18,119 --> 00:05:23,640
+nodes and then you also have to add the AppArmor profile in the pod spec, something similar
+节点上加载这些配置文件，然后还必须在 Pod 规约中添加 AppArmor 配置文件，类似
+
+84
+00:05:23,640 --> 00:05:25,880
+to what you see in the screenshot.
+于你在截图中看到的内容。
+
+85
+00:05:25,880 --> 00:05:30,359
+Sometimes you might see question in exams where it would state that there is AppArmor
+有时候你可能会在考试中看到这样的题目，题目说 Pod 中已经添加了 AppArmor
+
+86
+00:05:30,359 --> 00:05:35,239
+profile in pod that is already added but still, the effect is not really coming into picture.
+配置文件，但效果仍然没有真正生效。
+
+87
+00:05:35,239 --> 00:05:39,559
+Then most probably it would mean that in the worker node, the profiles are not really loaded.
+那么很可能意味着工作节点上并没有真正加载这些配置文件。
+
+88
+00:05:39,559 --> 00:05:44,040
+So in such case, you'll have to load the profile also in the worker node where the pod is running.
+所以在这种情况下，你还必须在 Pod 运行所在的工作节点上加载该配置文件。
+
+89
+00:05:44,040 --> 00:05:47,519
+So these two steps are very important.
+所以这两个步骤非常重要。
+
+90
+00:05:47,519 --> 00:05:51,739
+Along with this, you also have to be aware of the NSA CISA Hardening Guidance.
+除此之外，你还需要了解 NSA/CISA 加固指南。
+
+91
+00:05:51,739 --> 00:05:56,040
+So it is a comprehensive technical report designed to help organizations secure their
+它是一份全面的技术报告，旨在帮助组织保护它们的
+
+92
+00:05:56,040 --> 00:05:58,179
+containerized environments.
+容器化环境。
+
+93
+00:05:58,179 --> 00:06:02,339
+And one of the areas as part of this states that three common source of compromise in
+其中一部分内容指出，在
+
+94
+00:06:02,339 --> 00:06:09,260
+Kubernetes environments are the supply chain risk, malicious threat actors, and the insider threats.
+Kubernetes 环境中，三种常见的入侵来源是供应链风险、恶意威胁行为者和内部威胁。
+
+95
+00:06:09,260 --> 00:06:14,299
+Apart from this, you have to be aware of the cloud metadata and the disadvantages that it offers.
+除此之外，你还需要了解云元数据以及它带来的不利影响。
+
+96
+00:06:14,299 --> 00:06:18,260
+This primarily is applicable whenever you have a Kubernetes environment deployed in
+这主要适用于你把 Kubernetes 环境部署在
+
+97
+00:06:18,260 --> 00:06:20,660
+a cloud, for example, AWS.
+云端的情况，例如 AWS。
+
+98
+00:06:20,660 --> 00:06:22,459
+And again, this is very common.
+同样，这也很常见。
+
+99
+00:06:22,459 --> 00:06:26,619
+So generally what happens is, whenever you create a servers in AWS, you will have the
+一般来说，当你在 AWS 中创建服务器时，会有
+
+100
+00:06:26,619 --> 00:06:28,940
+cloud metadata that would be accessible.
+可以访问的云元数据。
+
+101
+00:06:28,940 --> 00:06:32,739
+So in case if pods are running on the VMs in the cloud environment, they'll also have
+所以，如果 Pod 运行在云环境中的虚拟机上，它们也会有
+
+102
+00:06:32,739 --> 00:06:37,440
+access to the sensitive cloud metadata service, which should ideally be avoided.
+访问敏感的云元数据服务的权限，理想情况下应该避免这种情况。
+
+103
+00:06:37,440 --> 00:06:42,299
+So in such case, if you want to block the access to the cloud metadata service, then
+所以在这种情况下，如果你想阻止访问云元数据服务，那么
+
+104
+00:06:42,299 --> 00:06:45,619
+the best way is to use the network policies.
+最好的办法就是使用 NetworkPolicy。
+
+105
+00:06:45,619 --> 00:06:51,859
+So you can directly block the IP address of the cloud metadata as part of the network policies.
+所以你可以直接在 NetworkPolicy 中阻止云元数据的 IP 地址。
+
+106
+00:06:51,859 --> 00:06:55,220
+Along with this, at a high level overview, you have to understand about the infrastructure
+除此之外，从高层概览来看，你需要了解基础设施
+
+107
+00:06:55,339 --> 00:06:58,059
+as code and the benefit that it provides.
+即代码以及它带来的好处。
+
+108
+00:06:58,059 --> 00:07:04,579
+And also note that infrastructure as code is recommended method over manual provisioning of resources.
+还要注意，相比手工配置资源，更推荐使用基础设施即代码。
+
+109
+00:07:04,579 --> 00:07:05,820
+Infrastructure as code can be anything.
+基础设施即代码可以是任何东西。
+
+110
+00:07:05,820 --> 00:07:10,720
+It can be cloud formation, it can be Ansible, it can be Terraform, and so on.
+可以是 CloudFormation，可以是 Ansible，也可以是 Terraform，等等。
+
+111
+00:07:10,720 --> 00:07:14,100
+The main aim is you have to understand it at a high level overview what infrastructure
+主要目的是你需要从高层概览上理解基础设施
+
+112
+00:07:14,100 --> 00:07:19,739
+as code means and also that it is a recommended way over manual provisioning of resources
+即代码意味着什么，以及相比手工配置资源，它是一种推荐方式
+
+113
+00:07:19,739 --> 00:07:21,700
+in Kubernetes environments.
+在 Kubernetes 环境中。
+
+114
+00:07:21,899 --> 00:07:26,760
+Apart from that, you have to keep a note related to the client certificates as part of Kubelet.
+除此之外，你还需要记住与 kubelet 中客户端证书相关的内容。
+
+115
+00:07:26,760 --> 00:07:31,220
+So whenever a client, for example, Kube API server wants to connect to the Kubelet, it
+所以每当一个客户端，例如 API 服务器，想要连接到 kubelet 时，它
+
+116
+00:07:31,220 --> 00:07:38,019
+must present its own set of TLS certificate and the Kubelet will verify it against the client CA file.
+必须提供自己的 TLS 证书，而 kubelet 会根据客户端 CA 文件对其进行验证。
+
+117
+00:07:38,019 --> 00:07:43,059
+Now you don't really have to remember in detail on what is the exact option over here.
+现在你其实不需要详细记住这里具体的选项是什么。
+
+118
+00:07:43,059 --> 00:07:47,660
+The main aim here is to understand that in order to authenticate with the Kubelet, the
+这里的主要目的是理解，为了向 kubelet 进行身份验证，
+
+119
+00:07:47,660 --> 00:07:52,459
+appropriate entity must supply its own set of client TLS certificates.
+相应的实体必须提供自己的客户端证书。
+
+120
+00:07:52,459 --> 00:07:55,459
+This is the only thing that you have to keep a note.
+这是你唯一需要记住的内容。
+
+121
+00:07:55,459 --> 00:07:59,859
+Along with this, one important point to note is that a denial of service has more effect
+与此同时，有一点需要注意，拒绝服务的影响会更大
+
+122
+00:07:59,859 --> 00:08:04,260
+when the attacker gain access to the worker node compared to the attacker executing a
+当攻击者获得工作节点的访问权限时，相比攻击者执行
+
+123
+00:08:04,260 --> 00:08:06,100
+malicious code in the pod.
+Pod 中的恶意代码。
+
+124
+00:08:06,100 --> 00:08:10,820
+So for example, let's say a question states that which will have more effect for denial of service.
+举个例子，假设有道题问，哪种情况对拒绝服务的影响更大。
+
+125
+00:08:10,820 --> 00:08:16,100
+If attacker gain access to the worker node or if attacker executes malicious code in the pod.
+是攻击者获得工作节点的访问权限，还是攻击者在 Pod 中执行恶意代码。
+
+126
+00:08:16,220 --> 00:08:20,940
+Within these two options, the first one has more effect where attacker gains access to
+在这两个选项中，第一种影响更大，也就是攻击者获得
+
+127
+00:08:20,940 --> 00:08:22,779
+the worker node.
+工作节点的访问权限。
+
+128
+00:08:22,779 --> 00:08:27,500
+Second is you have to be aware on the basic definition related to the privilege escalation.
+第二，你需要了解与权限提升相关的基本定义。
+
+129
+00:08:27,500 --> 00:08:32,179
+At an overview, it is the act of user or a process gaining higher level of permissions
+总体来说，它是指用户或进程获得更高权限级别的行为
+
+130
+00:08:32,179 --> 00:08:35,179
+than what they were originally granted.
+高于他们最初被授予的权限。
+
+131
+00:08:35,179 --> 00:08:39,539
+Apart from this, you also have to be aware on the basics of pipeline attestation.
+除此之外，你还需要了解流水线证明的基础知识。
+
+132
+00:08:39,539 --> 00:08:44,559
+It is the process of generating and verifying the cryptographic proof which are the attestation
+它是生成并验证加密证明的过程，这些证明也就是
+
+133
+00:08:44,559 --> 00:08:51,359
+that a software artifact was built in a secure trusted environment and has passed the necessary security gates.
+证明软件制品是在安全可信的环境中构建，并且已经通过必要安全关卡的证明。
+
+134
+00:08:51,359 --> 00:08:55,239
+Along with this, you have to be aware on the difference between the static code analysis
+与此同时，你还需要了解静态代码分析
+
+135
+00:08:55,239 --> 00:08:57,020
+and the vulnerability scanning.
+和漏洞扫描之间的区别。
+
+136
+00:08:57,020 --> 00:09:01,840
+The static code analysis primarily happens at the code layer where the actual source
+静态代码分析主要发生在代码层，在这一层会分析实际的源码
+
+137
+00:09:01,840 --> 00:09:09,039
+code, the YAML files are analyzed for security related bad practices, hard coded secrets and so on.
+代码和 YAML 文件，查找与安全相关的不良做法、硬编码的 Secret 等等。
+
+138
+00:09:09,039 --> 00:09:12,880
+Vulnerability scanning generally, it works at a container layer where a vulnerability
+漏洞扫描通常在容器层工作，在这一层，漏洞
+
+139
+00:09:13,359 --> 00:09:17,520
+scanner tool can look into the docker image or it can look into the bill of materials
+扫描工具可以查看 Docker 镜像，也可以查看物料清单
+
+140
+00:09:17,520 --> 00:09:23,239
+and compare them against the database of known vulnerabilities such as CVE and based on that,
+并将它们与 CVE 等已知漏洞数据库进行比对，然后基于这些结果，
+
+141
+00:09:23,239 --> 00:09:24,919
+you will get the appropriate results.
+你就会得到相应的结果。
+
+142
+00:09:24,919 --> 00:09:29,119
+So you have to understand the difference between both of them. Great!
+所以你得理解这两者之间的区别。很好！
+
+143
+00:09:29,119 --> 00:09:32,400
+So these are some of the important pointers that you have to be aware associated with
+所以这些就是你需要了解的一些重要要点，和
+
+144
+00:09:32,400 --> 00:09:35,559
+the KCSA exams and with this, we'll conclude today's video.
+KCSA 考试相关的。到这里，我们今天的视频就结束了。

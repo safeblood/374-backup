@@ -1,0 +1,869 @@
+1
+00:00:00,000 --> 00:00:01,899
+Hi everyone and welcome back.
+大家好，欢迎回来。
+
+2
+00:00:01,899 --> 00:00:06,320
+In today's video at a high level overview, we are going to discuss about Istio.
+在今天的视频中，我们将从高层概览的角度讨论 Istio。
+
+3
+00:00:06,320 --> 00:00:11,420
+Now Istio is an open source service mesh platform and this is one of the reasons why it is so
+Istio 是一个开源服务网格平台，这也是它如此
+
+4
+00:00:11,420 --> 00:00:16,940
+popular in the industry and similar to what service mesh does, it is primarily designed
+受欢迎的原因之一。与服务网格的作用类似，它主要用于
+
+5
+00:00:16,940 --> 00:00:21,940
+to manage the microservices particularly within the Kubernetes environment.
+管理微服务，尤其是在 Kubernetes 环境中。
+
+6
+00:00:21,940 --> 00:00:27,040
+Now within here, one important part that needs to be noted is that Istio uses the proxy to
+在这里，有一点需要注意，Istio 使用代理来
+
+7
+00:00:27,040 --> 00:00:32,759
+intercept all of the network traffic and due to this, it allows us to have various
+拦截所有网络流量，因此，它让我们能够拥有各种
+
+8
+00:00:32,759 --> 00:00:34,560
+application aware features.
+应用感知功能。
+
+9
+00:00:34,560 --> 00:00:37,479
+So the overall architecture would look something similar to this.
+所以整体架构大致会像这样。
+
+10
+00:00:37,479 --> 00:00:40,680
+Again, we'll be discussing it in more detail in just a moment.
+同样，我们稍后会更详细地讨论它。
+
+11
+00:00:40,680 --> 00:00:45,319
+But you have a control plane, data plane, and you have a sidecar proxy that gets injected
+但你有控制平面、数据平面，还有一个会被注入的 Sidecar 代理，
+
+12
+00:00:45,319 --> 00:00:52,099
+in every pod and based on the rules that you set, the sidecar proxy will behave accordingly.
+它会注入到每个 Pod 中，并根据你设置的规则，Sidecar 代理会相应地运行。
+
+13
+00:00:52,099 --> 00:00:56,560
+Now before we proceed further, one point that we have to keep a note is that it was founded
+在继续之前，有一点需要注意，它是在 2016 年由
+
+14
+00:00:56,560 --> 00:01:04,559
+by Google, IBM, and Lyft in 2016 and slowly it has graduated to a CNCF project alongside
+Google、IBM 和 Lyft 创立的，后来它逐渐成长为 CNCF 项目，与
+
+15
+00:01:04,559 --> 00:01:06,300
+Kubernetes and Prometheus.
+Kubernetes 和 Prometheus 并列。
+
+16
+00:01:06,300 --> 00:01:10,800
+So again, this is one of the reasons why it is so popular in the industry.
+所以这也是它在业界如此受欢迎的原因之一。
+
+17
+00:01:10,800 --> 00:01:16,160
+Now when we discuss about the high level architecture of Istio, you have two primary components.
+现在，当我们讨论 Istio 的高层架构时，它有两个主要组件。
+
+18
+00:01:16,160 --> 00:01:20,800
+One is the control plane where you have the Istio D and then you have the data plane.
+一个是控制平面，其中有 Istiod，另一个是数据平面。
+
+19
+00:01:20,800 --> 00:01:26,180
+So within the data plane, primarily you have the Envoy proxy over here and all of the ingress
+所以在数据平面中，这里主要有 Envoy 代理，以及所有进入
+
+20
+00:01:26,300 --> 00:01:28,379
+traffic to a specific pod.
+特定 Pod 的入口流量。
+
+21
+00:01:28,379 --> 00:01:30,699
+Let's say you have an application that is running in a pod.
+假设你有一个应用程序运行在 Pod 中。
+
+22
+00:01:30,699 --> 00:01:32,699
+You have a proxy that gets injected.
+有一个代理被注入进来。
+
+23
+00:01:32,699 --> 00:01:35,540
+So the traffic first reaches the proxy.
+所以流量首先到达代理。
+
+24
+00:01:35,540 --> 00:01:38,220
+From the proxy, it reaches your actual application.
+然后从代理到达你真正的应用程序。
+
+25
+00:01:38,220 --> 00:01:43,900
+Similarly, when your application, for example, service A wants to communicate to the service
+同样，当你的应用程序，比如服务 A，想与服务
+
+26
+00:01:43,900 --> 00:01:49,779
+B, then the traffic has to go through the Envoy proxy and from the proxy, it goes to
+B 通信时，流量必须经过 Envoy 代理，然后从代理去往
+
+27
+00:01:49,779 --> 00:01:55,699
+the other Envoy proxy associated with the service B and then it reaches the actual application.
+与服务 B 关联的另一个 Envoy 代理，最后到达真正的应用程序。
+
+28
+00:01:55,699 --> 00:02:01,400
+So here it is divided into two primary components, the control plane and the data plane.
+所以这里主要分为两个核心组件：控制平面和数据平面。
+
+29
+00:02:01,400 --> 00:02:02,400
+So let's quickly revise.
+我们快速回顾一下。
+
+30
+00:02:02,400 --> 00:02:08,100
+When we discuss about data plane, it is composed of a set of intelligent proxies which is Envoy
+说到数据平面，它由一组智能代理组成，也就是 Envoy
+
+31
+00:02:08,100 --> 00:02:11,020
+and these proxies are deployed as sidecars.
+这些代理以 Sidecar 的形式部署。
+
+32
+00:02:11,020 --> 00:02:15,139
+We'll be discussing this from demo perspective again in just a moment.
+稍后我们会再从演示的角度讨论这一点。
+
+33
+00:02:15,139 --> 00:02:19,699
+The second point is these proxies mediate and control all of the network communication
+第二点是，这些代理会调解并控制所有的网络通信
+
+34
+00:02:19,699 --> 00:02:21,100
+between microservices.
+也就是微服务之间的通信。
+
+35
+00:02:21,100 --> 00:02:25,979
+This is something that we just saw theoretically as well and they also collect and report the
+这一点我们刚才也从理论上讲过，而且它们还会收集并上报
+
+36
+00:02:25,979 --> 00:02:29,460
+telemetry on all of the mesh traffic. Why?
+所有网格流量的遥测数据。为什么？
+
+37
+00:02:29,460 --> 00:02:33,100
+Because all of the traffic is going through the proxy and then you have the control plane
+因为所有流量都会经过代理，然后还有控制平面
+
+38
+00:02:33,100 --> 00:02:39,259
+and the control plane manages and configures the proxy to route traffic based on the requirement.
+控制平面会根据需求管理和配置代理，让它们按指定方式路由流量。
+
+39
+00:02:39,259 --> 00:02:45,020
+Discussing about this proxy, you have Envoy that is used over here and Istio uses an extended
+说到这个代理，这里使用的是 Envoy，而 Istio 使用的是一个扩展
+
+40
+00:02:45,020 --> 00:02:47,300
+version of Envoy proxy over here.
+版本的 Envoy 代理。
+
+41
+00:02:47,300 --> 00:02:53,100
+Again, Envoy is a high performance proxy developed in C++ and it is used to mediate all of the
+同样，Envoy 是一个用 C++ 开发的高性能代理，用于作为服务网格的一部分，调解所有
+
+42
+00:02:53,100 --> 00:02:58,460
+inbound as well as outbound traffic for all of the services as part of the service mesh.
+服务的入口和出口流量。
+
+43
+00:02:58,460 --> 00:03:01,660
+Now when we discuss about Envoy, there are various built-in features.
+现在，当我们讨论 Envoy 时，它有许多内置功能。
+
+44
+00:03:01,660 --> 00:03:06,779
+For example, you have dynamic service discovery, you have load balancing, you have TLS termination,
+例如，它有动态服务发现、负载均衡、TLS 终止，
+
+45
+00:03:06,779 --> 00:03:09,460
+health check, fault injection and so many others.
+健康检查、故障注入，以及很多其他功能。
+
+46
+00:03:09,460 --> 00:03:13,740
+So Envoy again, it is not just used as part of Istio.
+所以还是那句话，Envoy 并不只是作为 Istio 的一部分使用。
+
+47
+00:03:13,740 --> 00:03:19,339
+There are various other areas where or other service mesh platforms where Envoy is also used.
+它还在许多其他领域或其他服务网格平台中使用。
+
+48
+00:03:19,339 --> 00:03:20,580
+For example, Consul.
+例如 Consul。
+
+49
+00:03:20,580 --> 00:03:25,059
+Now when we explore the website associated with Envoy, if you look into the description,
+现在，如果我们查看 Envoy 相关的网站，看一下它的描述，
+
+50
+00:03:25,059 --> 00:03:30,059
+it is an open source agent service proxy designed for cloud native applications.
+它是一个为云原生应用设计的开源代理服务。
+
+51
+00:03:30,059 --> 00:03:34,460
+As we were discussing, Envoy is not directly just related with Istio but there are other
+正如我们刚才讨论的，Envoy 并不只是直接和 Istio 相关，它还有其他
+
+52
+00:03:34,460 --> 00:03:37,139
+areas where Envoy is extensively used.
+被广泛使用的领域。
+
+53
+00:03:37,139 --> 00:03:39,339
+For example, we were discussing Consul.
+例如，我们刚才提到了 Consul。
+
+54
+00:03:39,339 --> 00:03:44,139
+Consul is also a service mesh platform and if you'll see, Consul service mesh has a first
+Consul 也是一个服务网格平台，如果你去看的话，Consul 服务网格对使用 Envoy 作为代理提供了原生
+
+55
+00:03:44,139 --> 00:03:46,899
+class support for using Envoy as a proxy.
+一等支持。
+
+56
+00:03:46,899 --> 00:03:50,860
+So there are lot of configuration related to Envoy that you can also use over here.
+所以这里也有很多与 Envoy 相关的配置可以使用。
+
+57
+00:03:50,860 --> 00:03:52,899
+So this is one point to note.
+所以这是需要注意的一点。
+
+58
+00:03:52,899 --> 00:03:57,220
+Now one of the very important points of any service mesh platform that you should be aware
+现在，任何服务网格平台都有一个非常重要的点，你应该知道，
+
+59
+00:03:57,220 --> 00:04:03,460
+is that using the sidecar proxy model, it allows you to add the Istio capabilities to
+那就是使用 sidecar 代理模型，可以让你把 Istio 的能力添加到
+
+60
+00:04:03,460 --> 00:04:08,220
+an existing deployment without requiring you to re-architect or rewrite the code.
+现有部署中，而不需要重新设计架构或重写代码。
+
+61
+00:04:08,220 --> 00:04:12,460
+So here whatever functionality you might need, for example, TLS termination and so
+所以在这里，无论你需要什么功能，比如 TLS 终止等等
+
+62
+00:04:12,460 --> 00:04:17,220
+many others, you don't really have to touch your application or the main container of
+很多其他功能，你其实都不用改动你的应用，也不用动应用的主容器
+
+63
+00:04:17,220 --> 00:04:18,660
+your application.
+。
+
+64
+00:04:18,660 --> 00:04:22,980
+Everything can be configured as part of the sidecar proxy and we'll be discussing about
+所有东西都可以作为 sidecar 代理的一部分来配置，我们稍后会再
+
+65
+00:04:22,980 --> 00:04:25,019
+this again in a moment here.
+讨论一下这个。
+
+66
+00:04:25,019 --> 00:04:31,179
+Now one more advantage related to Istio is that it acts as a certificate authority as well.
+现在，和 Istio 相关的另一个优点是，它还可以充当证书颁发机构。
+
+67
+00:04:31,179 --> 00:04:36,940
+So you can generate the certificates and you can secure the MTLS communication in the data plane.
+所以你可以生成证书，并保护数据平面中的 MTLS 通信。
+
+68
+00:04:36,940 --> 00:04:41,859
+For example, the Istio-D that is running as part of the control plane, it has various features.
+例如，作为控制平面一部分运行的 Istio-D，它有各种功能。
+
+69
+00:04:41,859 --> 00:04:43,579
+It can act as a certificate authority.
+它可以充当证书颁发机构。
+
+70
+00:04:43,579 --> 00:04:48,700
+You can have authentication policies, authorization policies, network configuration and so on.
+你可以配置认证策略、授权策略、网络配置等等。
+
+71
+00:04:48,700 --> 00:04:54,239
+And from here, you can control the data plane related configurations over here.
+从这里，你可以控制这里与数据平面相关的配置。
+
+72
+00:04:54,239 --> 00:05:00,160
+You can have a MTLS so that data can be encrypted and it can also be authenticated depending
+你可以使用 MTLS，这样数据就可以被加密，并且也可以根据需求
+
+73
+00:05:00,160 --> 00:05:02,380
+upon the requirement.
+进行身份验证。
+
+74
+00:05:02,380 --> 00:05:07,420
+One more very important benefit of Istio is that it provides you with a dashboard so it
+Istio 还有一个非常重要的好处，就是它为你提供了一个仪表板，所以它可以
+
+75
+00:05:07,420 --> 00:05:12,820
+can monitor all of the traffic between the microservices and you can use the Istio dashboard
+监控微服务之间的所有流量，你可以使用 Istio 仪表板
+
+76
+00:05:12,820 --> 00:05:14,220
+to gain the visibility.
+来获得可见性。
+
+77
+00:05:14,220 --> 00:05:16,500
+Again Istio has a lot of features.
+同样，Istio 有很多功能。
+
+78
+00:05:16,500 --> 00:05:21,700
+We are just discussing it at an overview so that we can get started in terms of understanding
+我们只是做一个概览性的讨论，这样我们就能开始理解
+
+79
+00:05:21,700 --> 00:05:23,619
+on what it might be.
+它大概是什么。
+
+80
+00:05:23,619 --> 00:05:28,579
+Now for today's demo, I have an application that is currently available and created in
+现在，对于今天的演示，我有一个现在已经可用的应用，它是在
+
+81
+00:05:28,579 --> 00:05:30,179
+Kubernetes environment.
+Kubernetes 环境。
+
+82
+00:05:30,179 --> 00:05:33,179
+And this is one of the sample apps that Istio provides.
+这是 Istio 提供的示例应用之一。
+
+83
+00:05:33,179 --> 00:05:37,540
+Along with that, I also have a Istio dashboard that is currently available.
+除此之外，我现在还有一个可用的 Istio 仪表盘。
+
+84
+00:05:37,540 --> 00:05:39,660
+It shows you all of their details.
+它会向你展示它们的所有详细信息。
+
+85
+00:05:39,660 --> 00:05:42,700
+So in here, you see in total, you have five applications.
+所以在这里，你可以看到总共有五个应用。
+
+86
+00:05:42,700 --> 00:05:45,019
+If I'll open this, it gives you the details.
+如果我打开这个，它就会显示详细信息。
+
+87
+00:05:45,019 --> 00:05:47,700
+So you can either go to applications over here.
+所以你可以在这里进入 applications。
+
+88
+00:05:47,700 --> 00:05:49,420
+You can get detailed information.
+你可以获取详细的信息。
+
+89
+00:05:49,420 --> 00:05:54,059
+For example, reviews application, if you would like to see, you have three deployments, reviews
+例如，如果你想查看 reviews 应用，这里有三个部署，reviews
+
+90
+00:05:54,059 --> 00:05:56,220
+one, reviews two, reviews three.
+reviews one、reviews two、reviews three。
+
+91
+00:05:56,220 --> 00:05:58,220
+It gives you a nice little workflow.
+它会给你展示一个很方便的小工作流。
+
+92
+00:05:58,260 --> 00:06:00,980
+You will also be able to monitor the traffic.
+你还可以监控流量。
+
+93
+00:06:00,980 --> 00:06:03,380
+What is the percentage success over here?
+这里的成功率是多少？
+
+94
+00:06:03,380 --> 00:06:05,059
+You can look into the matrix.
+你可以查看这个矩阵。
+
+95
+00:06:05,059 --> 00:06:06,859
+This proves to be very important.
+这一点证明非常重要。
+
+96
+00:06:06,859 --> 00:06:10,700
+Then you can also look into the workloads that are available.
+然后你还可以查看可用的工作负载。
+
+97
+00:06:10,700 --> 00:06:16,220
+For example, when we discuss about reviews over here, now you can look into the traffic.
+例如，当我们在这里讨论 reviews 时，现在你可以查看流量。
+
+98
+00:06:16,220 --> 00:06:17,899
+You can look into the logs.
+你可以查看日志。
+
+99
+00:06:17,899 --> 00:06:20,519
+So all of the logs are available over here.
+所以所有日志都可以在这里查看。
+
+100
+00:06:20,519 --> 00:06:23,220
+So this again proves to be very useful.
+所以这再次证明非常有用。
+
+101
+00:06:23,220 --> 00:06:30,220
+For each workload, you can look into the inbound, outbound matrix and the Envoy related data over here.
+对于每个工作负载，你可以在这里查看入站、出站矩阵以及 Envoy 相关数据。
+
+102
+00:06:30,220 --> 00:06:34,179
+So in Envoy also, you can see the listener routes, bootstrap, etc.
+在 Envoy 里，你也可以看到监听器、路由、启动配置等。
+
+103
+00:06:34,179 --> 00:06:38,820
+So a lot of configuration flexibility is available as part of this.
+所以这里面提供了很多配置上的灵活性。
+
+104
+00:06:38,820 --> 00:06:40,980
+The next part is the services.
+下一部分是服务。
+
+105
+00:06:40,980 --> 00:06:44,059
+Now within here, there are multiple services that are available.
+在这里面，有多个可用的服务。
+
+106
+00:06:44,059 --> 00:06:46,140
+Let's look into the reviews service.
+我们来看看 reviews 服务。
+
+107
+00:06:46,140 --> 00:06:50,980
+As we were discussing, this has three deployment, reviews one, reviews two, reviews three.
+正如我们刚才讨论的，它有三个部署，reviews one、reviews two、reviews three。
+
+108
+00:06:50,980 --> 00:06:55,059
+It shows you the endpoints and also from here, you can do various things.
+它会显示端点，而且从这里你可以做各种操作。
+
+109
+00:06:55,059 --> 00:07:01,660
+For example, you can do request routing and the routing can be based on headers, URI method, etc.
+例如，你可以做请求路由，路由可以基于请求头、URI、方法等。
+
+110
+00:07:01,660 --> 00:07:03,480
+So huge amount of flexibility is available.
+所以可用的灵活性非常大。
+
+111
+00:07:03,480 --> 00:07:08,260
+You can also do fault injection where you can add the HTTP delay.
+你还可以做故障注入，在其中添加 HTTP 延迟。
+
+112
+00:07:08,260 --> 00:07:12,700
+So what this basically does, if you see, it delays the request before forwarding and it
+基本上它的作用，如果你看这里，是在转发之前延迟请求，并且它
+
+113
+00:07:12,700 --> 00:07:18,019
+allows you to emulate various failures such as network issues, overloaded upstreams, etc.
+可以让你模拟各种故障，比如网络问题、上游过载等。
+
+114
+00:07:18,019 --> 00:07:20,500
+So this is also very useful in testing.
+所以这在测试中也非常有用。
+
+115
+00:07:20,500 --> 00:07:25,619
+You can have the HTTP abort and there are various advanced options that are available.
+你可以设置 HTTP 中止，也有各种高级选项可用。
+
+116
+00:07:25,619 --> 00:07:27,619
+Now you can also do traffic shifting.
+现在你还可以做流量转移。
+
+117
+00:07:27,619 --> 00:07:29,459
+This is also important.
+这也很重要。
+
+118
+00:07:29,459 --> 00:07:33,600
+So you have a traffic weight 33, 33 and 34.
+你可以设置流量权重 33、33 和 34。
+
+119
+00:07:33,600 --> 00:07:37,540
+So in total, as we were discussing, there are three deployments and this is how the
+所以总的来说，正如我们刚才讨论的，有三个部署，这就是
+
+120
+00:07:37,540 --> 00:07:38,779
+traffic shifting works.
+流量转移的工作方式。
+
+121
+00:07:38,779 --> 00:07:42,339
+In total, this constitutes to be 100%.
+总的来说，这构成了100%。
+
+122
+00:07:42,339 --> 00:07:47,899
+For example, when I go ahead and I run kubectl get deployments over here, you will see that
+比如，我在这里运行 kubectl get deployments，你会看到
+
+123
+00:07:47,899 --> 00:07:54,739
+I have reviews 1, reviews 2, reviews 3 and in each deployment, we have one pod available.
+我有 reviews 1、reviews 2、reviews 3，每个 Deployment 里都有一个可用的 Pod。
+
+124
+00:07:54,739 --> 00:07:59,399
+So using traffic shifting, you can go ahead and shift the traffic to a specific pod if
+所以使用流量转移，你可以把流量转移到某个特定的 Pod，如果
+
+125
+00:07:59,399 --> 00:08:00,399
+you want to test.
+你想测试的话。
+
+126
+00:08:00,399 --> 00:08:02,940
+So lot of flexibility is available in the longer run.
+所以从长远来看，这提供了很大的灵活性。
+
+127
+00:08:02,940 --> 00:08:07,720
+For example, if you want to do canary and so on, so all of these can be made possible.
+比如，如果你想做金丝雀发布之类的操作，这些都可以实现。
+
+128
+00:08:07,720 --> 00:08:09,940
+So this is also one point to note.
+所以这也是需要注意的一点。
+
+129
+00:08:09,940 --> 00:08:13,260
+You have various other things like the request timeouts and others.
+你还有其他各种功能，比如请求超时等。
+
+130
+00:08:13,260 --> 00:08:15,500
+So this is also quite useful.
+所以这也非常有用。
+
+131
+00:08:15,500 --> 00:08:16,980
+You can also look into the traffic.
+你还可以查看流量。
+
+132
+00:08:16,980 --> 00:08:20,540
+This is something that we already saw at a service level.
+这一点我们已经在服务级别看过了。
+
+133
+00:08:20,540 --> 00:08:24,820
+Now one more important thing over here we were discussing is that one of the most important
+现在我们讨论的另外一个重要点是，最重要的
+
+134
+00:08:24,820 --> 00:08:29,420
+component of Istio, apart from the control plane, is this Envoy proxy.
+Istio 组件之一，除了控制平面之外，就是这个 Envoy 代理。
+
+135
+00:08:29,420 --> 00:08:35,140
+So this proxy gets injected in all of the pods and it works as a sidecar and using this
+这个代理会被注入到所有 Pod 中，并作为 Sidecar 运行，通过这个
+
+136
+00:08:35,140 --> 00:08:40,900
+proxy, you are able to do a lot of things, for example, MTLS, if you want to do monitoring
+代理，你可以做很多事情，比如 mTLS，如果你想做监控，
+
+137
+00:08:40,900 --> 00:08:44,260
+without touching your actual application code.
+而无需改动你的实际应用代码。
+
+138
+00:08:44,260 --> 00:08:49,700
+Now for example, let me clear the screen, when I run kubectl get pods over here, I have
+例如，我先清一下屏幕，当我在这里运行 kubectl get pods 时，我有
+
+139
+00:08:49,700 --> 00:08:57,380
+multiple pods that are running and you will see you have 2 out of 2, 2 out of 2, 2 out of 2. Why 2 out of 2?
+多个正在运行的 Pod，你会看到都是 2 out of 2、2 out of 2、2 out of 2。为什么是 2 out of 2？
+
+140
+00:08:57,380 --> 00:08:59,979
+Because there is a proxy injection.
+因为进行了代理注入。
+
+141
+00:08:59,979 --> 00:09:08,460
+So whenever I even run a new pod, so let's deploy a new pod, say kubectl run nginx image as nginx.
+所以每当我运行一个新的 Pod 时，我们来部署一个新的 Pod，比如用 kubectl run nginx，镜像设置为 nginx。
+
+142
+00:09:08,460 --> 00:09:10,500
+Alright, let's clear the screen.
+好，我们先清一下屏幕。
+
+143
+00:09:10,500 --> 00:09:13,260
+Let's run the kubectl get pods again.
+我们再运行一次 kubectl get pods。
+
+144
+00:09:13,260 --> 00:09:18,059
+Even for nginx, you see, it is 1 out of 2, currently it is pod initializing and if I
+即使是 nginx，你看，它也是 1 个中的 2 个，目前是 Pod 正在初始化，如果我
+
+145
+00:09:18,059 --> 00:09:21,340
+run it again, even for nginx, it is 2 out of 2.
+再运行一次，即使是 nginx，也是 2 个中的 2 个。
+
+146
+00:09:21,340 --> 00:09:26,700
+So it is automatic proxy injection in terms of sidecar, when you describe it.
+所以这是 Sidecar 方面的自动代理注入，当你查看它的描述时就能看到。
+
+147
+00:09:26,700 --> 00:09:33,940
+For example, kubectl describe pod nginx, within here, if you look into the events, the container
+例如，kubectl describe pod nginx，在这里面，如果你查看事件，容器的
+
+148
+00:09:33,940 --> 00:09:40,780
+image of Istio proxy, this is currently used and then you are pulling the nginx image and
+镜像是 Istio proxy，目前正在使用，然后你在拉取 nginx 镜像，并且
+
+149
+00:09:40,780 --> 00:09:42,900
+then you are starting the nginx container.
+然后你启动 nginx 容器。
+
+150
+00:09:42,900 --> 00:09:46,299
+And same thing, you will see there are so many, you have Istio Envoy, there are so many
+同样地，你会看到有很多，你有 Istio Envoy，还有很多
+
+151
+00:09:46,299 --> 00:09:50,659
+configuration related to Istio and the Envoy that is being used.
+与 Istio 和正在使用的 Envoy 相关的配置。
+
+152
+00:09:50,659 --> 00:09:55,979
+So if you go a bit down, you have the Istio proxy and it uses this specific image of Istio
+所以如果你往下看一点，你会看到 Istio proxy，它使用了这个特定的 Istio
+
+153
+00:09:55,979 --> 00:09:57,859
+proxy version 2 at this stage.
+代理版本 2 的镜像，在当前这个阶段。
+
+154
+00:09:57,859 --> 00:10:02,700
+So the proxy is the most important component as part of data plane.
+所以代理是数据平面中最重要的组件。
+
+155
+00:10:02,700 --> 00:10:06,619
+Now when we discuss about the features of Istio, again it allows you to do a lot of
+现在我们讨论 Istio 的功能时，它同样允许你做很多
+
+156
+00:10:06,619 --> 00:10:12,059
+things and if you want to discuss most of the features, it will require a dedicated long course.
+事情，如果你想讨论大部分功能，那就需要一门专门的长课程。
+
+157
+00:10:12,059 --> 00:10:15,219
+So one point to note is that you can do traffic management.
+所以需要注意的一点是，你可以做流量管理。
+
+158
+00:10:15,219 --> 00:10:19,179
+So if you go a bit down, you have virtual services, you have destination rules, you
+所以如果你往下看一点，你有 Virtual Services，有 Destination Rules，你还有
+
+159
+00:10:19,179 --> 00:10:21,940
+have gateways, sidecar is something that we saw.
+Gateway，Sidecar 是我们刚才看到的内容。
+
+160
+00:10:21,940 --> 00:10:27,179
+So for Istio, you can have virtual services over here and again, this is slight similar
+所以对于 Istio，你可以在这里有 Virtual Services，同样，这有点类似
+
+161
+00:10:27,179 --> 00:10:31,340
+to Kubernetes service, but you can do much more than what you might be able to do in
+用于 Kubernetes 服务，但你能做的事情远不止在
+
+162
+00:10:31,340 --> 00:10:34,380
+the default Kubernetes service related configurations.
+默认的 Kubernetes 服务相关配置中所能做到的。
+
+163
+00:10:34,380 --> 00:10:37,619
+Then security, again this is an important part.
+然后是安全性，这同样是很重要的一部分。
+
+164
+00:10:37,619 --> 00:10:41,460
+So you have a certificate management, we saw this in the diagram.
+比如证书管理，我们在图中看到过这个。
+
+165
+00:10:41,460 --> 00:10:47,460
+You have authentication, so you can have MTLS, you can have authorization, TLS configuration, etc.
+还有身份验证，比如可以使用 mTLS、授权、TLS 配置等等。
+
+166
+00:10:47,460 --> 00:10:51,659
+Observability is something that we already saw, where you can capture the matrix and
+可观测性我们之前也已经看过，你可以在其中捕获指标和
+
+167
+00:10:51,659 --> 00:10:53,260
+all of the important data.
+所有重要的数据。
+
+168
+00:10:53,260 --> 00:10:58,059
+So in case if you are using it as part of the ingress gateway, you will get a nice dashboard
+所以如果你把它用作 ingress gateway 的一部分，你会得到一个很好用的仪表盘，
+
+169
+00:10:58,059 --> 00:11:02,739
+that will allow you to look into things in more detail and definitely the access logs
+让你可以更详细地查看各种情况，当然，访问日志
+
+170
+00:11:02,739 --> 00:11:04,820
+is also very important.
+也非常重要。
+
+171
+00:11:04,820 --> 00:11:08,340
+So that's a very high level overview about Istio.
+以上就是关于 Istio 的一个高层概览。
+
+172
+00:11:08,340 --> 00:11:12,979
+And we'll be discussing about this in more detail as and when required, but today I want
+后面有需要时，我们会更详细地讨论这些内容，但今天我想
+
+173
+00:11:12,979 --> 00:11:17,059
+to keep it at a high level overview to keep it simple initially.
+先保持在高层概览的层面，让一开始理解起来更简单。
+
+174
+00:11:17,059 --> 00:11:18,940
+So with this, we'll conclude today's video.
+那么到这里，我们今天的视频就结束了。

@@ -15,3 +15,4 @@
 - 收官实验 E13–E16：`research/lab/out_15_retry_runtime.txt`–`out_18_original_dst.txt`（运行时重试/熔断/指标/原始目的地）；辅助脚本 `flaky_server.py`。
 
 - 5 项缺口补齐笔记：`videos/standalone/istio/research/gap-verification-2026-12-19.md`。
+- 制作进度：中文文案已确认（21:17），配音/九章场景/配乐/混音/封面完成；最终渲染中（447.1s，1080p60）。成片出来后跑 finish.js 与 check.js --final。

@@ -1,0 +1,904 @@
+1
+00:00:00,000 --> 00:00:02,039
+Hi everyone and welcome back.
+大家好，欢迎回来。
+
+2
+00:00:02,039 --> 00:00:05,840
+In today's video, at a overview, we are going to discuss about the attestations that you
+在今天的视频中，简单来说，我们将讨论你可以
+
+3
+00:00:05,840 --> 00:00:11,680
+can add as part of the container image and we are also going to discuss about provenance.
+作为容器镜像一部分添加的证明，也会讨论来源证明。
+
+4
+00:00:11,680 --> 00:00:16,000
+Now before we discuss about this topic, there are few areas that we have to be aware of.
+在讨论这个话题之前，有几个方面我们需要了解。
+
+5
+00:00:16,000 --> 00:00:22,479
+First one is that in the modern software supply chains, simply having an image isn't enough to trust it.
+第一点是，在现代软件供应链中，仅仅拥有一个镜像并不足以信任它。
+
+6
+00:00:22,479 --> 00:00:26,559
+Along with the container image that you might have, you might also want to fetch additional
+除了你拥有的容器镜像之外，你可能还想要获取额外的
+
+7
+00:00:26,559 --> 00:00:28,360
+data related to it.
+与之相关的数据。
+
+8
+00:00:28,360 --> 00:00:33,000
+For example, associated with the image, you might want to know, did this image actually
+例如，针对这个镜像，你可能想知道：这个镜像是否真的
+
+9
+00:00:33,000 --> 00:00:38,400
+come from the trusted CICD pipeline of your organization or did a developer build that
+来自你组织可信的 CI/CD 流水线，还是某个开发者构建的
+
+10
+00:00:38,400 --> 00:00:41,240
+image on his compromised laptop potentially.
+potentially 这个镜像是在他被入侵的笔记本上构建的。
+
+11
+00:00:41,240 --> 00:00:46,639
+Second, does this image contain list of all of the software dependencies or an SBOM related
+第二，这个镜像是否包含所有软件依赖项的列表，或者相关的 SBOM
+
+12
+00:00:46,639 --> 00:00:52,080
+data or for an example, does this image pass a vulnerability scan before it was pushed
+数据？又比如，这个镜像在被推送之前是否通过了漏洞扫描，
+
+13
+00:00:52,080 --> 00:00:53,919
+to a container registry?
+推送到了容器镜像仓库？
+
+14
+00:00:53,919 --> 00:00:58,040
+Similar to this, there are lot of questions that you might want to know associated with
+类似这样的问题有很多，你可能都想知道，它们都与
+
+15
+00:00:58,040 --> 00:01:03,479
+the container image and this is where the attestation really proves to be useful.
+容器镜像相关，而这时证明机制就真正派上用场了。
+
+16
+00:01:03,479 --> 00:01:07,559
+First we are going to discuss about the build attestation at a docker level.
+首先，我们将讨论 Docker 层面的构建证明。
+
+17
+00:01:07,559 --> 00:01:13,199
+At an overview, build attestation describes how the image was built and what it contains.
+简单来说，构建证明描述了这个镜像是如何构建的，以及它包含了什么。
+
+18
+00:01:13,199 --> 00:01:18,040
+So these attestations can be created at a build time by the build kit and it becomes
+这些证明可以在构建时由 BuildKit 创建，然后它会成为
+
+19
+00:01:18,040 --> 00:01:20,120
+attached to the final images metadata.
+附加到最终镜像元数据上的一部分。
+
+20
+00:01:20,120 --> 00:01:24,879
+We are going to discuss this from a demo perspective in just a moment but let's consider that you
+我们稍后会从演示的角度来讨论这一点，但先假设你
+
+21
+00:01:24,879 --> 00:01:27,680
+have a container image in say docker hub.
+比如，在 Docker Hub 上有一个容器镜像。
+
+22
+00:01:27,680 --> 00:01:32,160
+Now in case if you have added the appropriate set of attestation, this container image can
+现在，如果你添加了相应的证明信息，这个容器镜像可以
+
+23
+00:01:32,160 --> 00:01:35,839
+give you lot of other information, for example, the SBOM.
+为你提供很多其他信息，例如 SBOM。
+
+24
+00:01:35,839 --> 00:01:39,879
+So you will be able to see the dependency list, what are the packages, you will be able
+所以你可以看到依赖列表、有哪些软件包，你还可以
+
+25
+00:01:39,879 --> 00:01:41,639
+to also see the provenance.
+查看来源信息。
+
+26
+00:01:41,639 --> 00:01:46,680
+For example, what is the time when the image was built, what was the builder that was used
+例如，镜像是什么时候构建的，使用了什么构建器
+
+27
+00:01:46,680 --> 00:01:51,699
+and various other information related to that image, you will be able to find it.
+以及与该镜像相关的各种其他信息，你都能找到。
+
+28
+00:01:51,699 --> 00:01:57,360
+So these two are very important, along with that you will also be able to add other attestations
+所以这两点非常重要，除此之外，你还可以添加其他证明信息
+
+29
+00:01:57,440 --> 00:01:59,599
+we will be discussing about that again.
+我们后面还会再次讨论。
+
+30
+00:01:59,599 --> 00:02:04,400
+So before we explore the demo perspective, there are two type of build attestations that
+在开始演示之前，默认有两种构建证明信息
+
+31
+00:02:04,400 --> 00:02:06,400
+are available by default.
+是可用的。
+
+32
+00:02:06,400 --> 00:02:09,000
+One is the SBOM, second is the provenance.
+一种是 SBOM，另一种是来源信息。
+
+33
+00:02:09,000 --> 00:02:13,839
+SBOM, as we know, it is the list of software artifacts that image contains or that were
+众所周知，SBOM 是镜像包含的软件制品列表，或者是
+
+34
+00:02:13,839 --> 00:02:18,399
+used to build a image and provenance is basically how an image was built.
+用于构建镜像的软件制品列表，而来源信息基本上就是镜像是如何构建的。
+
+35
+00:02:18,399 --> 00:02:22,919
+With this said, let's go ahead and have a demo where we have a container image in the
+说到这里，我们接下来做一个演示，假设 Docker Hub 中有一个
+
+36
+00:02:22,919 --> 00:02:29,199
+docker hub and we are going to see both of these details that are added as part of the attestation.
+容器镜像，我们将查看作为证明信息一部分添加的这两类细节。
+
+37
+00:02:29,199 --> 00:02:33,119
+Now as part of docker hub, I have a custom image that is available over here called as
+现在在 Docker Hub 中，我这里有一个自定义镜像，叫做
+
+38
+00:02:33,119 --> 00:02:36,479
+mykplabs slash attestation hyphen demo.
+mykplabs 斜杠 attestation 连字符 demo。
+
+39
+00:02:36,479 --> 00:02:42,039
+Now when this image was built, I had added few build attestation primarily related to
+这个镜像构建时，我添加了一些构建证明信息，主要与
+
+40
+00:02:42,039 --> 00:02:47,960
+both the SBOM and provenance and we are going to see how exactly it looks like.
+SBOM 和来源信息都有关，接下来我们看看它具体是什么样子。
+
+41
+00:02:47,960 --> 00:02:53,639
+Now from my test server, we are going to run a specific command of docker scout attestation list.
+现在，在我的测试服务器上，我们要运行一个具体命令：docker scout attestation list。
+
+42
+00:02:53,639 --> 00:02:58,000
+So what we are trying to find is the list of attestation that are available associated
+所以我们想查找的是可用的证明列表，这些证明与
+
+43
+00:02:58,000 --> 00:03:00,679
+with this image that I have.
+我拥有的这个镜像相关联。
+
+44
+00:03:00,679 --> 00:03:03,720
+Let's go ahead and find that out. Great!
+我们来看看吧。很好！
+
+45
+00:03:03,720 --> 00:03:04,860
+We got the output.
+我们拿到了输出结果。
+
+46
+00:03:04,860 --> 00:03:07,839
+Now if I go a bit up, it looks something similar to this.
+现在如果我往上看一点，它大概是这样子的。
+
+47
+00:03:07,839 --> 00:03:08,839
+So this is the command.
+这就是那个命令。
+
+48
+00:03:08,839 --> 00:03:11,759
+Again note, this is a demo video, aim is to understand.
+再次提醒，这是一个演示视频，目的是为了理解。
+
+49
+00:03:11,759 --> 00:03:15,440
+So when we ran this command, it gave us the details about the image.
+所以我们运行这个命令后，它给了我们关于这个镜像的详细信息。
+
+50
+00:03:15,440 --> 00:03:20,000
+For example, this is the image that was used and on that image, there are two attestations
+例如，这是使用的镜像，在这个镜像上有两个证明
+
+51
+00:03:20,000 --> 00:03:21,320
+that are available.
+是可用的。
+
+52
+00:03:21,320 --> 00:03:24,240
+This is the first attestation, this is the second one.
+这是第一个证明，这是第二个。
+
+53
+00:03:24,240 --> 00:03:30,800
+Now the first one is associated with the SLSA provenance and second one is associated with SBOM.
+现在，第一个与 SLSA 来源信息相关，第二个与 SBOM 相关。
+
+54
+00:03:30,800 --> 00:03:36,160
+We were discussing that a container image at this stage has SBOM which contains various
+我们之前讨论过，容器镜像在这个阶段有 SBOM，其中包含各种
+
+55
+00:03:36,160 --> 00:03:41,520
+details like the dependencies and others and the provenance information as well.
+详细信息，比如依赖项等等，也包括来源信息。
+
+56
+00:03:41,520 --> 00:03:43,839
+So both of this information is available.
+所以这两类信息都是可用的。
+
+57
+00:03:43,839 --> 00:03:47,880
+Now you can also go ahead and read all of this data.
+现在你也可以继续读取所有这些数据。
+
+58
+00:03:47,880 --> 00:03:51,979
+Now first let's go ahead and explore the provenance part here.
+首先，我们来看看这里的来源信息部分。
+
+59
+00:03:51,979 --> 00:03:56,880
+So let's go ahead and run a command where we are more interested in the provenance.
+所以我们来运行一个命令，这个命令更关注来源信息。
+
+60
+00:03:56,880 --> 00:04:02,000
+If you see, we are more interested in the provenance over here associated with the image.
+如果你看到了，我们这里更关注的是与这个镜像相关联的来源信息。
+
+61
+00:04:02,000 --> 00:04:07,479
+Now if I'll press enter, this is going to give you a lot of details associated with it.
+现在如果我按下回车，它就会显示很多与之相关的详细信息。
+
+62
+00:04:07,479 --> 00:04:10,639
+So let's quickly wait. Great!
+所以我们稍等一下。好了！
+
+63
+00:04:10,639 --> 00:04:12,919
+So all of these details are available.
+所有这些详细信息都在这里了。
+
+64
+00:04:12,919 --> 00:04:16,640
+Now one thing that you will see, it contains lot of interesting contents.
+现在你会看到一点，它里面包含很多有趣的内容。
+
+65
+00:04:16,640 --> 00:04:20,239
+For example, let's go a bit up.
+比如，我们往上看一点。
+
+66
+00:04:20,239 --> 00:04:23,839
+It shows you the file name which was dockerfile.
+它显示的文件名是 dockerfile。
+
+67
+00:04:23,839 --> 00:04:25,880
+Then it also shows you the data.
+然后它还显示了数据。
+
+68
+00:04:25,880 --> 00:04:29,299
+So this is the exact dockerfile that was used to build the image.
+所以这就是用来构建镜像的那个原始 dockerfile。
+
+69
+00:04:29,299 --> 00:04:30,399
+This is very interesting.
+这很有意思。
+
+70
+00:04:30,399 --> 00:04:33,119
+So this is basically a base64.
+所以这基本上是一个 base64。
+
+71
+00:04:33,119 --> 00:04:38,279
+So if you find any base64 decode tool over here, let's add the input and you see, it
+所以如果你在这里找一个 base64 解码工具，把输入加进去，你就会看到，它
+
+72
+00:04:38,279 --> 00:04:40,239
+shows you the exact dockerfile.
+会显示出原始的 dockerfile。
+
+73
+00:04:40,239 --> 00:04:44,399
+So here you have from instruction, you have label, you have run instruction which was
+所以这里有 from 指令，有 label，还有 run 指令，它是
+
+74
+00:04:44,399 --> 00:04:47,440
+curl and you have the cmd.
+curl，另外还有 cmd。
+
+75
+00:04:47,440 --> 00:04:49,200
+So this is very useful.
+所以这非常有用。
+
+76
+00:04:49,200 --> 00:04:54,239
+Along with that, if you go a bit down, it shows you the start line, the end line, then
+除此之外，如果你往下看一点，它会显示起始行、结束行，然后
+
+77
+00:04:54,239 --> 00:04:59,720
+it shows you that build kit was used, the important part, it shows you when exactly
+它会显示使用了 build kit，重要的是，它会显示具体在什么时候
+
+78
+00:04:59,720 --> 00:05:05,959
+the build was started on, when was the build finished and so many important details related to it.
+开始构建，构建什么时候完成，以及很多与之相关的重要细节。
+
+79
+00:05:05,959 --> 00:05:10,160
+For example, this was one of the commands that was added as part of the dockerfile.
+比如，这是作为 dockerfile 一部分添加的命令之一。
+
+80
+00:05:10,160 --> 00:05:12,980
+So this was one of the run commands that was available.
+所以这是其中一个 run 命令。
+
+81
+00:05:12,980 --> 00:05:17,779
+This is the architecture and various other details related to the image.
+这是与镜像相关的架构以及其他各种细节。
+
+82
+00:05:17,779 --> 00:05:24,820
+Alright, so this is the provenance part and from the demo, I hope you understand how useful this can be.
+好的，这就是来源信息部分，通过这个演示，希望大家能理解它有多有用。
+
+83
+00:05:24,820 --> 00:05:28,299
+Then you also have sbomb that is available.
+然后你还可以使用 sbomb。
+
+84
+00:05:28,299 --> 00:05:29,619
+So let's clear the screen.
+所以我们先把屏幕清空。
+
+85
+00:05:29,619 --> 00:05:34,260
+This time we are going to go ahead and in the predicate type, we are more interested
+这次我们要继续操作，在 predicate type 里，我们更感兴趣的是
+
+86
+00:05:34,260 --> 00:05:36,799
+in the sbomb related data.
+与 sbomb 相关的数据。
+
+87
+00:05:36,799 --> 00:05:42,540
+So let's quickly wait for the output.
+我们稍等一下输出结果。
+
+88
+00:05:42,540 --> 00:05:46,059
+And here you see, you are getting all of the output over here.
+这里你可以看到，所有输出都显示在这里。
+
+89
+00:05:46,059 --> 00:05:49,980
+So you have a relationship type, you have multiple details of the packages like for
+所以这里有一个 relationship type，还有多个软件包的详细信息，比如
+
+90
+00:05:49,980 --> 00:05:57,820
+example SSL client, you have Zlib and if you go a bit down, you have libssl3, libcurl and various others.
+例如 SSL client，还有 Zlib；再往下看，还有 libssl3、libcurl 以及其他很多内容。
+
+91
+00:05:57,820 --> 00:06:00,820
+So lot of information will be made available to you.
+所以你会获得大量信息。
+
+92
+00:06:00,820 --> 00:06:02,820
+This can also be very useful.
+这也会非常有用。
+
+93
+00:06:02,820 --> 00:06:08,359
+Alright, so I hope at a high level overview, you understood about the sbomb and the provenance
+好的，希望通过这个高层概览，大家已经理解了 sbomb 和来源信息
+
+94
+00:06:08,359 --> 00:06:10,859
+as part of the attestation.
+作为证明信息一部分的内容。
+
+95
+00:06:10,859 --> 00:06:14,859
+Now whenever we discuss about attestation, from the perspective of docker, there are
+现在，每当我们讨论证明信息时，从 Docker 的角度来看，有
+
+96
+00:06:14,859 --> 00:06:16,820
+two important areas over here.
+两个重要方面。
+
+97
+00:06:16,820 --> 00:06:21,420
+So whenever you create the attestation, for example, you have a docker buildx build, then
+所以当你创建证明信息时，例如使用 docker buildx build，然后
+
+98
+00:06:21,420 --> 00:06:26,299
+you can specify the sbomb as true and the provenance as true and then whatever docker
+你可以把 sbomb 指定为 true，把 provenance 也指定为 true，然后无论你有什么样的 Docker
+
+99
+00:06:26,299 --> 00:06:31,299
+file that you might have available, the image will be built from that docker file and along
+文件，镜像都会基于那个 Docker 文件来构建，并且同时
+
+100
+00:06:31,299 --> 00:06:35,720
+with that, the most important part, this part, the attestation will also be added.
+这样，最重要的部分，也就是这一部分，证明信息也会被添加进去。
+
+101
+00:06:35,720 --> 00:06:40,119
+So whenever you push that image to the container registry, you will also have the necessary
+所以，当你把那个镜像推送到容器仓库时，你也会有必要的
+
+102
+00:06:40,119 --> 00:06:44,760
+attestation related to the provenance and sbomb considering that you have enabled it
+与来源和软件物料清单相关的证明，前提是你已经启用了它
+
+103
+00:06:44,760 --> 00:06:47,880
+as part of the docker build. Great!
+作为 Docker 构建的一部分。很好！
+
+104
+00:06:47,880 --> 00:06:52,440
+So this is the basics of the build attestation whenever you are building the image.
+所以这就是构建镜像时构建证明的基础知识。
+
+105
+00:06:52,440 --> 00:06:57,160
+Along with this, as part of attestation, there can be a lot of interesting things that you can add.
+除此之外，作为证明的一部分，你还可以添加很多有意思的内容。
+
+106
+00:06:57,160 --> 00:07:02,660
+For example, you can add the vulnerability scan report, the virus scan report and so many others.
+例如，你可以添加漏洞扫描报告、病毒扫描报告，以及很多其他内容。
+
+107
+00:07:02,660 --> 00:07:05,679
+Let's also go ahead and look into it.
+我们也继续来看一看。
+
+108
+00:07:05,679 --> 00:07:09,760
+So for this specific demo, we are going to explore the docker hard-earned images.
+在这个具体演示中，我们要来探索 Docker 强化镜像。
+
+109
+00:07:09,760 --> 00:07:13,839
+There are multiple set of docker hard-earned images that are available over here.
+这里有多组 Docker 强化镜像可用。
+
+110
+00:07:13,839 --> 00:07:16,600
+We are going to explore the PHP one.
+我们要探索 PHP 这一个。
+
+111
+00:07:16,600 --> 00:07:21,619
+Now in docker, depending upon which image that you use, it can happen that attestations
+在 Docker 中，根据你使用的镜像不同，可能会有证明
+
+112
+00:07:21,619 --> 00:07:24,839
+are present, it can happen attestations are not present.
+存在，也可能没有证明。
+
+113
+00:07:24,839 --> 00:07:25,839
+This is very important.
+这一点非常重要。
+
+114
+00:07:25,839 --> 00:07:31,040
+It is not compulsory to have attestation on a container image but generally for enterprises,
+容器镜像并不是必须有证明，但通常对企业来说，
+
+115
+00:07:31,040 --> 00:07:33,320
+this is very important to have.
+拥有它非常重要。
+
+116
+00:07:33,320 --> 00:07:38,079
+Now depending upon the image, what attestations are available can differ.
+现在，根据镜像不同，可用的证明也会不同。
+
+117
+00:07:38,079 --> 00:07:42,760
+For example, if you will see, there can be various different set of attestations for
+例如，你会看到，针对 Docker 强化镜像，
+
+118
+00:07:42,760 --> 00:07:44,519
+docker hard-earned images.
+可以有各种不同的证明集合。
+
+119
+00:07:44,519 --> 00:07:49,679
+So for example, you can have stick scan report or if you go a bit down, you can have secret
+比如说，你可以有静态扫描报告，或者再往下看，你可以有密钥
+
+120
+00:07:49,679 --> 00:07:56,299
+scan report, virus scan report again is very useful in enterprises, the SLSA provenance
+扫描报告，病毒扫描报告在企业中也很有用，还有 SLSA 来源信息
+
+121
+00:07:56,299 --> 00:08:01,760
+is something that we just looked into it, you can have the FIPS compliance details and so on.
+这是我们刚刚看过的，你可以获取 FIPS 合规性详情之类的信息。
+
+122
+00:08:01,760 --> 00:08:03,760
+So all of these things are available.
+所以这些内容都是可以获取的。
+
+123
+00:08:03,760 --> 00:08:06,220
+Let's have a demo, this will give us better clarity.
+我们来看个演示，这样会更清楚一些。
+
+124
+00:08:06,220 --> 00:08:11,500
+Now for this specific demo, again note this is not a practical video, we are understanding the concept.
+对于这个具体的演示，再次提醒一下，这不是实操视频，我们是在理解概念。
+
+125
+00:08:11,500 --> 00:08:16,459
+So what we are going to do, we are going to explore the PHP related hard-earned image.
+所以接下来我们要做的是，查看与 PHP 相关的强化镜像。
+
+126
+00:08:16,459 --> 00:08:21,260
+Now from a different tab, let's go ahead and look into the attestations that are available
+现在换到另一个标签页，我们来看一下可用的证明
+
+127
+00:08:21,260 --> 00:08:24,739
+for this hard-earned image of PHP.
+是针对这个 PHP 强化镜像的。
+
+128
+00:08:24,739 --> 00:08:28,980
+Now generally for docker hard-earned images, the number of attestations will be much more
+通常对于 Docker 强化镜像来说，证明的数量会多得多，
+
+129
+00:08:28,980 --> 00:08:34,179
+higher than the two attestations of svarm and provenance that we just discussed.
+远远高于我们刚才讨论的 SBOM 和来源证明这两项。
+
+130
+00:08:34,179 --> 00:08:36,460
+So let's quickly wait for the output.
+所以我们稍等一下输出结果。
+
+131
+00:08:36,460 --> 00:08:39,320
+Alright, so we got the output.
+好了，输出结果出来了。
+
+132
+00:08:39,320 --> 00:08:40,979
+Now let's go a bit up.
+现在我们往上看一点。
+
+133
+00:08:40,979 --> 00:08:45,059
+You see there are so many attestations that are available on this image.
+你可以看到，这个镜像上有非常多的证明。
+
+134
+00:08:45,059 --> 00:08:49,859
+Let's go a bit up. Great!
+再往上一点。很好！
+
+135
+00:08:49,859 --> 00:08:53,299
+So this is the subject, so this is the image that was used.
+这是主体，也就是所使用的镜像。
+
+136
+00:08:53,299 --> 00:08:58,260
+Now associated with this, there are multiple set of attestations over here, some can be
+与它相关的，这里有多组证明，有些可能
+
+137
+00:08:58,260 --> 00:08:59,460
+very interesting.
+非常有意思。
+
+138
+00:08:59,460 --> 00:09:03,380
+Let's look into the interesting part first.
+我们先看有趣的部分。
+
+139
+00:09:03,380 --> 00:09:06,299
+So you have the vulnerability related details.
+这里有漏洞相关的详细信息。
+
+140
+00:09:06,299 --> 00:09:13,780
+If we go a bit down, you have the sbomb related details, you have the secret scan details,
+如果再往下看，有 SBOM 相关的详细信息，还有密钥扫描详情，
+
+141
+00:09:13,780 --> 00:09:15,539
+the test report.
+测试报告。
+
+142
+00:09:15,539 --> 00:09:21,179
+This can be important, the malware report, the scout vulnerabilities, the SLSA provenance
+这些可能很重要，比如恶意软件报告、Scout 漏洞、SLSA 来源证明
+
+143
+00:09:21,179 --> 00:09:24,260
+and you also have the SPDX sbomb.
+还有 SPDX 软件物料清单。
+
+144
+00:09:24,260 --> 00:09:26,099
+So lot of details are available.
+所以有很多详细信息可用。
+
+145
+00:09:26,099 --> 00:09:31,940
+Now first what we are going to do, we are going to look into the virus scan. This one.
+首先我们要做的是查看病毒扫描。就是这个。
+
+146
+00:09:32,099 --> 00:09:36,659
+Alright, let's see what data is available as part of this.
+好，我们来看看其中有哪些可用数据。
+
+147
+00:09:36,659 --> 00:09:42,380
+So let's clear the screen and as part of the predicate type, we are interested in the virus
+我们先清屏，然后在谓词类型里，我们关注与病毒相关的
+
+148
+00:09:42,380 --> 00:09:45,200
+related information from this image.
+这个镜像的信息。
+
+149
+00:09:45,200 --> 00:09:47,940
+So let's go ahead and press enter.
+我们继续，按回车。
+
+150
+00:09:47,940 --> 00:09:51,780
+Now till the time it works, let's discuss about the attestations.
+在它运行的时候，我们来讨论一下证明。
+
+151
+00:09:51,780 --> 00:09:57,059
+So in the image attestations over here, there are multiple predicate types that are available,
+在这里的镜像证明中，有多种可用的谓词类型，
+
+152
+00:09:57,059 --> 00:09:59,500
+each associated with the attestation type.
+每一种都对应一种证明类型。
+
+153
+00:09:59,500 --> 00:10:03,020
+For example, we were discussing about secret scan, virus scan.
+比如我们刚才讨论的密钥扫描、病毒扫描。
+
+154
+00:10:03,020 --> 00:10:07,299
+So before you deploy the image, you would like to see the virus scan report, the secret
+所以在部署镜像之前，你会想查看病毒扫描报告、密钥
+
+155
+00:10:07,299 --> 00:10:08,919
+scan report and so on.
+扫描报告等等。
+
+156
+00:10:08,919 --> 00:10:13,340
+So for this, you'll have to use the associated predicate type that is available.
+为此，你需要使用对应的可用谓词类型。
+
+157
+00:10:13,340 --> 00:10:18,539
+Alright, so here we got an error primarily because of a typo.
+好，这里出现错误主要是因为拼写错误。
+
+158
+00:10:18,539 --> 00:10:19,960
+So let's go ahead and fix it.
+我们来修正一下。
+
+159
+00:10:19,960 --> 00:10:22,700
+It should be FPM at the end.
+结尾应该是 FPM。
+
+160
+00:10:22,700 --> 00:10:29,479
+Alright, so we got the output and within here you see, it gives you the report over here
+好，现在我们拿到了输出，在这里你可以看到，它给出了报告
+
+161
+00:10:30,460 --> 00:10:33,840
+and the URI is ClamAV.
+URI 是 ClamAV。
+
+162
+00:10:33,840 --> 00:10:35,979
+So ClamAV was used.
+所以使用的是 ClamAV。
+
+163
+00:10:35,979 --> 00:10:37,080
+Now let's copy this.
+现在我们来复制这个。
+
+164
+00:10:37,080 --> 00:10:39,679
+This is the base64 encoded data.
+这是经过 base64 编码的数据。
+
+165
+00:10:39,679 --> 00:10:42,239
+Let's copy this.
+我们来复制这个。
+
+166
+00:10:42,239 --> 00:10:47,719
+And in any base64 decode website, you can just add the base64 details and this is the
+在任意 base64 解码网站上，你只需添加 base64 内容，这就是
+
+167
+00:10:47,719 --> 00:10:49,719
+output of the scan.
+扫描的输出结果。
+
+168
+00:10:49,719 --> 00:10:56,640
+So here it is scanning for lot of information and the most important part of ClamAV is the scan summary.
+这里它扫描了很多信息，ClamAV 最重要的部分是扫描摘要。
+
+169
+00:10:56,640 --> 00:11:01,159
+So in total, these are the known viruses, not the viruses that are part of the image.
+总的来说，这些是已知病毒，并不是镜像中包含的病毒。
+
+170
+00:11:01,159 --> 00:11:06,760
+So scanned files is 30 and the most important part that is highlighted here is the infected
+扫描的文件数是 30，这里突出显示的最重要部分是受感染的
+
+171
+00:11:06,760 --> 00:11:08,760
+files and this is 0.
+文件数，这里是 0。
+
+172
+00:11:08,760 --> 00:11:11,799
+It should always be 0 before you use that image.
+在你使用该镜像之前，它应该始终是 0。
+
+173
+00:11:11,799 --> 00:11:16,760
+It shows you the start date of the scan and the end date of the scan and all of these
+它会显示扫描的开始日期和结束日期，所有这些
+
+174
+00:11:16,760 --> 00:11:21,479
+details are very useful generally when we discuss about enterprises and various custom
+细节通常都非常有用，尤其是在我们讨论企业以及各种自定义
+
+175
+00:11:21,479 --> 00:11:23,159
+solutions can be created.
+解决方案时，可以创建这些方案。
+
+176
+00:11:23,159 --> 00:11:28,719
+For example, before the image can be used, your custom solution can verify the attestation
+例如，在镜像被使用之前，你的自定义解决方案可以验证与病毒相关的证明，
+
+177
+00:11:28,719 --> 00:11:33,640
+related to virus is the attestation related to secrets and based on that, the image can
+以及与密钥相关的证明，然后基于此，镜像可以
+
+178
+00:11:33,640 --> 00:11:35,479
+either be allowed or denied.
+被允许或被拒绝。
+
+179
+00:11:35,479 --> 00:11:38,520
+So lot of flexibility is available. Great!
+所以有很大的灵活性。很好！
+
+180
+00:11:38,520 --> 00:11:42,280
+So that's a very high level overview about the attestation and the provenance and with
+这就是关于证明和来源的概览，属于比较高层的内容，并且通过
+
+181
+00:11:42,280 --> 00:11:43,880
+this we'll conclude today's video.
+这样，我们就结束今天的视频。

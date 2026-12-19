@@ -1,0 +1,587 @@
+1
+00:00:00,000 --> 00:00:01,919
+Hi everyone and welcome back.
+
+2
+00:00:01,919 --> 00:00:05,519
+In today's video, we are going to discuss at an overview about some of the important
+
+3
+00:00:05,519 --> 00:00:10,199
+compliance that you have to keep a note and also some of the important security frameworks.
+
+4
+00:00:10,199 --> 00:00:12,439
+So with this, let's get started.
+
+5
+00:00:12,439 --> 00:00:16,760
+Now before we discuss about the compliance and its importance and various compliance
+
+6
+00:00:16,760 --> 00:00:22,280
+that are available, let's take a simple analogy that will make things easier for us to understand.
+
+7
+00:00:22,280 --> 00:00:25,520
+So the analogy is that you are walking into a new restaurant.
+
+8
+00:00:25,520 --> 00:00:28,840
+Now whenever you're going to a new restaurant, one of the first question that comes is, is
+
+9
+00:00:28,840 --> 00:00:30,319
+it going to be hygienic?
+
+10
+00:00:30,319 --> 00:00:31,959
+Is it going to be good?
+
+11
+00:00:31,959 --> 00:00:32,959
+And this is very common.
+
+12
+00:00:32,959 --> 00:00:37,159
+However, while entering the restaurant, you see a large grade A sticker from the health
+
+13
+00:00:37,159 --> 00:00:41,240
+department in the window, which indicates the compliance status.
+
+14
+00:00:41,240 --> 00:00:44,799
+So something similar to this, you see A plus health department.
+
+15
+00:00:44,799 --> 00:00:49,200
+So just by looking into the sticker, you are now very confident that the restaurant is
+
+16
+00:00:49,200 --> 00:00:53,400
+following all of the best practices and you don't really have to inspect the kitchen for
+
+17
+00:00:53,400 --> 00:00:58,799
+yourself because the auditor has already checked all of the aspects of the restaurant, whether
+
+18
+00:00:58,799 --> 00:01:01,400
+it is according to the rules and regulations.
+
+19
+00:01:01,400 --> 00:01:06,319
+So this compliance status is extremely important and the main aim here is that it gives customers
+
+20
+00:01:06,319 --> 00:01:07,879
+the peace of mind.
+
+21
+00:01:07,879 --> 00:01:14,239
+Just by looking into the compliance, the customers can be assured of security and overall hygiene.
+
+22
+00:01:14,239 --> 00:01:18,220
+Now let us take one more important use case related to credit card details.
+
+23
+00:01:18,220 --> 00:01:22,760
+So whenever you log into a website and you want to purchase a product, so while purchasing
+
+24
+00:01:22,760 --> 00:01:26,120
+a product, you'll have to enter your credit card information.
+
+25
+00:01:26,120 --> 00:01:30,800
+Now one of the first things that everyone is going to think, is it going to be safe?
+
+26
+00:01:30,800 --> 00:01:34,959
+Because what happens if you add your credit card information and the website stores it
+
+27
+00:01:34,959 --> 00:01:36,839
+in plain text in their server?
+
+28
+00:01:36,839 --> 00:01:38,760
+And in fact, this has happened.
+
+29
+00:01:38,760 --> 00:01:41,120
+So this is something that you do not really want.
+
+30
+00:01:41,120 --> 00:01:45,839
+You want that whatever application that is taking your credit card information, that
+
+31
+00:01:45,839 --> 00:01:50,260
+application is following all of the best security practices in the industry.
+
+32
+00:01:50,260 --> 00:01:54,559
+So this is where a one more compliance comes into picture which is PCI DSS compliance.
+
+33
+00:01:55,000 --> 00:01:58,120
+PCI DSS, again, we'll be discussing about this in just a moment.
+
+34
+00:01:58,120 --> 00:02:02,800
+So if the organization is PCI DSS compliant, now you can be rest assured that they are
+
+35
+00:02:02,800 --> 00:02:08,300
+following all of the good security best practices and you can enter your credit card information.
+
+36
+00:02:08,300 --> 00:02:09,960
+So let us take few examples.
+
+37
+00:02:09,960 --> 00:02:16,320
+So Shopify again is a very popular solution and users can purchase the products from various Shopify stores.
+
+38
+00:02:16,320 --> 00:02:20,119
+So as we're discussing, since credit card information dealing is required as part of
+
+39
+00:02:20,119 --> 00:02:24,479
+this, you see Shopify is compliant against PCI DSS.
+
+40
+00:02:24,479 --> 00:02:28,080
+So all stores powered by Shopify are PCI compliant by default.
+
+41
+00:02:28,080 --> 00:02:31,240
+So you keep payment info and business data safe.
+
+42
+00:02:31,240 --> 00:02:34,220
+So you will be able to read all of these details over here.
+
+43
+00:02:34,220 --> 00:02:39,119
+So you have to ensure that before you add any credit card information, whether the website
+
+44
+00:02:39,119 --> 00:02:42,119
+is PCI DSS compliant or not.
+
+45
+00:02:42,119 --> 00:02:46,679
+In a similar way, when we discuss about AWS, AWS is also PCI DSS compliant.
+
+46
+00:02:46,679 --> 00:02:54,240
+You see, AWS demonstrates adherence to various PCI standards and is regularly assessed by the PCI QSA.
+
+47
+00:02:54,240 --> 00:03:00,000
+And you have the PCI DSS standard and the related information that is available over here.
+
+48
+00:03:00,000 --> 00:03:03,720
+So let's discuss about some of the important compliance that you should be aware of.
+
+49
+00:03:03,720 --> 00:03:06,520
+PCI DSS is one of them as we were discussing.
+
+50
+00:03:06,520 --> 00:03:11,479
+At an overview, it is a global set of security standards and requirements for any organization
+
+51
+00:03:11,479 --> 00:03:15,679
+that wants to store, process or transmit the credit card data.
+
+52
+00:03:15,679 --> 00:03:19,240
+For example, if you want to process the credit card payments or if you want to store the
+
+53
+00:03:19,240 --> 00:03:23,720
+cardholder data, if you want to transmit the card data, you want to accept the payments,
+
+54
+00:03:23,720 --> 00:03:25,600
+you have to be PCI DSS compliant.
+
+55
+00:03:25,600 --> 00:03:27,240
+This is very important.
+
+56
+00:03:27,240 --> 00:03:32,000
+Now at a personal level, I would say in almost 90% of the organization that I have worked
+
+57
+00:03:32,000 --> 00:03:36,839
+with, one of the major aspects of my work is related to PCI DSS.
+
+58
+00:03:36,839 --> 00:03:39,759
+So PCI DSS again is a very stringent compliance.
+
+59
+00:03:39,759 --> 00:03:44,080
+You need to have a very strict set of security controls and regulations if you want to pass
+
+60
+00:03:44,080 --> 00:03:45,919
+the PCI DSS audit.
+
+61
+00:03:45,919 --> 00:03:49,179
+Now let me also quickly show you a few more things related to this.
+
+62
+00:03:49,179 --> 00:03:53,000
+So let's say that your organization wants to store some credit card data.
+
+63
+00:03:53,000 --> 00:03:56,960
+Now directly it cannot store, you have to be PCI DSS compliant.
+
+64
+00:03:56,960 --> 00:04:00,759
+Now PCI DSS has multiple set of requirements.
+
+65
+00:04:00,759 --> 00:04:06,600
+For example, here you see, from requirement 1 to requirement 12 and also in each requirement,
+
+66
+00:04:06,600 --> 00:04:09,119
+you have multiple set of sub-pointers.
+
+67
+00:04:09,119 --> 00:04:11,820
+For example, let's look into requirement number 10.
+
+68
+00:04:11,820 --> 00:04:16,179
+In requirement 10 also, you have 10.1, 10.2, 10.3 and so on.
+
+69
+00:04:16,179 --> 00:04:20,839
+So you have to ensure that your organization is compliant against each requirement and
+
+70
+00:04:20,839 --> 00:04:24,160
+each sub-pointer associated with the requirement.
+
+71
+00:04:24,160 --> 00:04:28,320
+And generally what happens is when you go through an audit, so auditor is going to visit
+
+72
+00:04:28,320 --> 00:04:32,720
+your organization, he is going to sit with you, he is going to analyze your code base,
+
+73
+00:04:32,720 --> 00:04:37,160
+he is going to analyze your cloud environment, he is going to look into the firewall rules
+
+74
+00:04:37,160 --> 00:04:38,920
+and various other things.
+
+75
+00:04:38,920 --> 00:04:44,320
+If he is confident that your organization has met all of the requirements successfully,
+
+76
+00:04:44,320 --> 00:04:48,359
+then your organization can be PCI DSS compliant over here.
+
+77
+00:04:48,359 --> 00:04:50,200
+Again this is a very extensive compliant.
+
+78
+00:04:50,200 --> 00:04:53,660
+It takes a lot of preparation before the audit takes place.
+
+79
+00:04:53,660 --> 00:04:58,720
+So this is also a very interesting and important compliance for organizations.
+
+80
+00:04:58,720 --> 00:05:01,239
+The second one is related to HEPA.
+
+81
+00:05:01,239 --> 00:05:06,920
+HEPA primarily aims to protect the sensitive patient information which is the PHI from the disclosure.
+
+82
+00:05:06,920 --> 00:05:10,959
+So if you are handling patient information, providing healthcare services and so on, HEPA
+
+83
+00:05:10,959 --> 00:05:13,260
+compliance is also very important.
+
+84
+00:05:13,260 --> 00:05:16,079
+This is primarily based on US.
+
+85
+00:05:16,079 --> 00:05:21,440
+So when you are into EU, then GDPR again is a very strict and important regulation and
+
+86
+00:05:21,440 --> 00:05:26,279
+the primary aim here is to strengthen the data privacy for individuals and it aims to
+
+87
+00:05:26,279 --> 00:05:29,239
+set strict rules for organization handling the personal data.
+
+88
+00:05:29,239 --> 00:05:33,739
+So if you are collecting the personal data, processing EU resident data and so on, then
+
+89
+00:05:33,739 --> 00:05:36,920
+you have to be GDPR compliant.
+
+90
+00:05:36,920 --> 00:05:40,640
+Now generally when we discuss about compliance, you have a pass or fail.
+
+91
+00:05:40,640 --> 00:05:42,899
+You either pass, you either fail.
+
+92
+00:05:42,899 --> 00:05:47,500
+So over here, some compliance are regulatory, some compliance are contractual.
+
+93
+00:05:47,500 --> 00:05:50,779
+So for example, HEPA, GDPR, these are regulatory compliance.
+
+94
+00:05:50,779 --> 00:05:57,140
+PCI DSS is primarily the contractual compliance and it is primarily aimed to secure the organization
+
+95
+00:05:57,140 --> 00:05:59,820
+that handles the credit card information.
+
+96
+00:05:59,820 --> 00:06:05,739
+Also note that failing to comply can lead to legal fines or loss of the ability to process the payments.
+
+97
+00:06:05,739 --> 00:06:10,220
+So it is very important and in fact most of the enterprises, they go through multiple
+
+98
+00:06:10,220 --> 00:06:11,739
+set of compliances.
+
+99
+00:06:11,739 --> 00:06:16,459
+They have a dedicated team that is responsible to ensure that the organization is compliant
+
+100
+00:06:16,459 --> 00:06:20,019
+against the compliances at an annual level.
+
+101
+00:06:20,019 --> 00:06:23,299
+Along with that, there are few more important areas that you have to be aware of.
+
+102
+00:06:23,299 --> 00:06:24,899
+Again, these are not compliance.
+
+103
+00:06:24,899 --> 00:06:29,100
+So we are discussing about some of the cyber security frameworks, for example, NIST.
+
+104
+00:06:29,100 --> 00:06:33,880
+It provides the NIST cyber security framework which provides voluntary set of guidelines
+
+105
+00:06:33,880 --> 00:06:36,100
+for managing the cyber security risk.
+
+106
+00:06:36,100 --> 00:06:37,899
+You also have to be aware of CIS.
+
+107
+00:06:38,380 --> 00:06:44,579
+CIS is primarily known for benchmarks and it provides detailed guidelines to secure the IT systems.
+
+108
+00:06:44,579 --> 00:06:48,820
+For example, hardening the Linux servers, hardening the Windows servers, hardening AWS
+
+109
+00:06:48,820 --> 00:06:51,019
+database and so on.
+
+110
+00:06:51,019 --> 00:06:55,220
+So when we discuss about NIST, you have the cyber security framework that is available.
+
+111
+00:06:55,220 --> 00:06:57,140
+You have CSF 2.0 and others.
+
+112
+00:06:57,140 --> 00:06:58,700
+This is also important.
+
+113
+00:06:58,700 --> 00:07:01,679
+And one more very important one is the CIS benchmarks.
+
+114
+00:07:01,679 --> 00:07:03,899
+This is very useful in organizations.
+
+115
+00:07:03,899 --> 00:07:09,420
+For example, let's say that you are using Amazon Linux, then you have benchmarks that
+
+116
+00:07:09,420 --> 00:07:11,420
+are available for Amazon Linux.
+
+117
+00:07:11,420 --> 00:07:15,739
+Each benchmark will provide you detailed steps that you have to implement in order to harden
+
+118
+00:07:15,739 --> 00:07:19,179
+the appropriate infrastructure or operating system over here.
+
+119
+00:07:19,179 --> 00:07:21,739
+So you have CIS benchmarks that are quite extensive.
+
+120
+00:07:21,739 --> 00:07:28,380
+For example, you have CIS benchmark for Linux, CIS benchmark for AWS, CIS benchmark for Apache,
+
+121
+00:07:28,380 --> 00:07:29,820
+Tomcat and so on.
+
+122
+00:07:29,820 --> 00:07:32,380
+This is very useful.
+
+123
+00:07:32,380 --> 00:07:37,100
+For example, when we discuss about CIS AWS foundation benchmark, then there are multiple
+
+124
+00:07:37,100 --> 00:07:38,100
+set of controls.
+
+125
+00:07:38,100 --> 00:07:42,500
+For example, CloudTrail should be enabled, then you have to ensure S3 bucket access logging
+
+126
+00:07:42,500 --> 00:07:47,260
+is enabled, VPC default security group should not allow inbound and outbound traffic.
+
+127
+00:07:47,260 --> 00:07:51,739
+So you have to implement each one of these that are mentioned as part of the benchmark.
+
+128
+00:07:51,739 --> 00:07:56,299
+Now again there are multiple detailed set of benchmarks that are available as part of CIS.
+
+129
+00:07:56,299 --> 00:08:00,459
+Now generally what happens is, let me give you a practical example because our organization
+
+130
+00:08:00,459 --> 00:08:04,700
+we were PCI DSS compliant and our audits were very strict.
+
+131
+00:08:04,700 --> 00:08:10,459
+Now in terms of security, for example security of AWS, security of Nginx, security of the
+
+132
+00:08:10,459 --> 00:08:13,420
+Linux servers, the Windows servers and so on.
+
+133
+00:08:13,420 --> 00:08:18,500
+Now either we can go ahead and create own set of rules for hardening, this is one aspect
+
+134
+00:08:18,500 --> 00:08:21,820
+but auditors in such areas are not too happy.
+
+135
+00:08:21,820 --> 00:08:26,500
+If you tell to auditors that we are following the CIS benchmarks for hardening, in such
+
+136
+00:08:26,500 --> 00:08:32,340
+case auditors are much more happy because they know that CIS benchmarks are very extensive
+
+137
+00:08:32,340 --> 00:08:37,380
+and in case if your organization is compliant against the CIS benchmark for AWS, Linux and
+
+138
+00:08:37,380 --> 00:08:42,260
+all other technologies that you use, then the overall audit is also much more easier.
+
+139
+00:08:42,260 --> 00:08:46,380
+Now again they'll check whether your organization is compliant against CIS benchmarks because
+
+140
+00:08:46,380 --> 00:08:52,299
+there are tools that will allow you to verify if all of the rules of CIS benchmarks are
+
+141
+00:08:52,299 --> 00:08:54,059
+compliant or not compliant.
+
+142
+00:08:54,059 --> 00:08:58,900
+So that tool will connect to your AWS environment, they'll check against each rule of CIS benchmark
+
+143
+00:08:58,900 --> 00:09:01,340
+and it will give you the compliant status.
+
+144
+00:09:01,340 --> 00:09:06,140
+So auditors will check all of those, if they see that all of the rules are compliant, then
+
+145
+00:09:06,140 --> 00:09:11,520
+majority of the areas related to hardening, you will be able to clear without much issues.
+
+146
+00:09:11,520 --> 00:09:15,820
+So these are some of the important areas related to compliance and security frameworks at a
+
+147
+00:09:15,820 --> 00:09:20,059
+high level overview that you should be aware of and with this we'll conclude today's video.

@@ -1,0 +1,889 @@
+1
+00:00:00,000 --> 00:00:01,600
+Hi everyone and welcome back.
+大家好，欢迎回来。
+
+2
+00:00:01,600 --> 00:00:05,900
+In today's video, we are going to discuss about the topic of BOM and SBOM.
+在今天的视频中，我们要讨论 BOM 和 SBOM 这个主题。
+
+3
+00:00:05,900 --> 00:00:08,699
+So, let us understand this with a simple example.
+那么，让我们通过一个简单的例子来理解它。
+
+4
+00:00:08,699 --> 00:00:16,100
+So, the full form of BOM is Build of Materials and it is basically a recipe or a blueprint for building a product.
+BOM 的全称是 Build of Materials，也就是物料清单，它基本上就是制造产品的配方或蓝图。
+
+5
+00:00:16,100 --> 00:00:18,899
+For example, let's say that you are building a car.
+例如，假设你正在制造一辆汽车。
+
+6
+00:00:18,899 --> 00:00:22,700
+Now, in order to build a car, there are so many components that are needed.
+为了制造一辆汽车，需要非常多的组件。
+
+7
+00:00:22,700 --> 00:00:25,799
+So, this is where the Build of Materials comes into picture.
+所以，这就是物料清单派上用场的地方。
+
+8
+00:00:25,799 --> 00:00:30,700
+Basically, it is a list of all of the components that are required to build a product.
+基本上，它就是制造一个产品所需全部组件的列表。
+
+9
+00:00:30,700 --> 00:00:34,900
+It can also include the quantity associated with each item,
+它还可以包含每个物品对应的数量，
+
+10
+00:00:34,900 --> 00:00:39,500
+maybe the manufacture details associated with who is producing the item, etc.
+可能还包括与谁生产该物品相关的制造细节等等。
+
+11
+00:00:39,500 --> 00:00:44,599
+So that, at an overview, you have the complete blueprint on the items required,
+这样一来，从总体上看，你就能掌握所需物品的完整蓝图，
+
+12
+00:00:44,599 --> 00:00:50,200
+from which manufacturer you are getting the items, the quantity of items that are available, and so on.
+包括从哪家制造商采购这些物品、可用的物品数量等等。
+
+13
+00:00:50,200 --> 00:00:56,500
+Now, you can create a Build of Materials, maybe in a dedicated application or maybe within the Excel sheet also.
+现在，你可以创建一个物料清单，可以在专门的应用程序里创建，也可以在 Excel 表格里创建。
+
+14
+00:00:56,500 --> 00:01:01,500
+If you do that, it is fine, as long as you have all of the details that are available.
+如果你这样做也没问题，只要你能掌握所有可用的细节信息就行。
+
+15
+00:01:01,500 --> 00:01:07,800
+Now, in a similar way of Build of Materials that we just discussed and we refer it to as BOM,
+现在，和我们刚才讨论并简称为 BOM 的物料清单类似，
+
+16
+00:01:07,800 --> 00:01:13,800
+you also have a concept of Software Build of Materials, also referred to as SBOM.
+你还会听到一个概念，叫软件物料清单，也称为 SBOM。
+
+17
+00:01:13,800 --> 00:01:16,699
+Very similar to that of Build of Materials.
+它和物料清单非常相似。
+
+18
+00:01:16,699 --> 00:01:22,300
+However, SBOM is the detailed list of components that make up a software application.
+不过，SBOM 是构成某个软件应用的所有组件的详细列表。
+
+19
+00:01:22,300 --> 00:01:24,199
+So, this is the primary difference.
+所以，这就是主要区别。
+
+20
+00:01:24,199 --> 00:01:27,099
+So, let's assume that you have a Nginx binary.
+那么，假设你有一个 Nginx 二进制文件。
+
+21
+00:01:27,099 --> 00:01:33,400
+Now, is Nginx binary a single application or it is dependent on lot of things?
+那么，Nginx 的二进制文件是一个单独的应用程序，还是依赖很多东西呢？
+
+22
+00:01:33,400 --> 00:01:39,400
+And the answer is, behind the scenes, it is dependent on many libraries, many packages, etc.
+答案是，在幕后，它依赖很多库、很多软件包等等。
+
+23
+00:01:39,400 --> 00:01:43,000
+So, whenever you are using Nginx in production environments,
+所以，当你在生产环境中使用 Nginx 时，
+
+24
+00:01:43,000 --> 00:01:49,164
+behind the scenes, it is also important for us to understand the package relationship that your
+在幕后，我们也需要理解你的
+
+25
+00:01:49,164 --> 00:01:51,435
+software application requires here.
+软件应用程序在这里所需的软件包关系。
+
+26
+00:01:51,500 --> 00:01:56,000
+For example, it would require OpenSSL, PCRE, curl, bash, etc.
+例如，它可能需要 OpenSSL、PCRE、curl、bash 等等。
+
+27
+00:01:56,000 --> 00:02:02,900
+Whatever it may be, ultimately, you should have details of all of the components that makes up a software application.
+无论是什么，最终你都应该掌握构成一个软件应用程序的所有组件的详细信息。
+
+28
+00:02:02,900 --> 00:02:06,699
+It can be Nginx, it can be any other software application as well.
+它可以是 Nginx，也可以是任何其他软件应用程序。
+
+29
+00:02:06,699 --> 00:02:10,100
+So, ultimately, a SBOM document would look something similar to this.
+所以，最终，SBOM 文档看起来会类似于这样。
+
+30
+00:02:10,100 --> 00:02:16,600
+So, whenever you analyze, say, a container image, what are the relationship with respect to other packages?
+所以，当你分析比如一个容器镜像时，它与其他软件包之间有什么关系？
+
+31
+00:02:16,600 --> 00:02:24,100
+For example, you have, say, debconf, you have, say, curl, you have core-utils, you might have netbase, etc.
+例如，你有 debconf，有 curl，有 core-utils，可能还有 netbase 等等。
+
+32
+00:02:24,100 --> 00:02:26,600
+OpenSSL also is quite important.
+OpenSSL 也相当重要。
+
+33
+00:02:26,600 --> 00:02:30,100
+So, ultimately, this information is extremely important.
+所以，最终，这些信息非常重要。
+
+34
+00:02:30,100 --> 00:02:31,600
+Why it is important?
+为什么它很重要？
+
+35
+00:02:31,600 --> 00:02:38,600
+First is, first, you should know on what are the related packages that are required to build up a software application
+首先，第一，你应该知道构建一个软件应用程序需要哪些相关软件包
+
+36
+00:02:38,600 --> 00:02:42,600
+and then it also helps to understand wide variety of things.
+然后，它也有助于理解很多方面的事情。
+
+37
+00:02:42,600 --> 00:02:48,418
+For example, if it requires the Zlib package of 1.2.10, you can use that to see if there are any
+例如，如果它需要 1.2.10 版本的 Zlib 软件包，你可以用它来查看是否有任何
+
+38
+00:02:48,418 --> 00:02:50,539
+vulnerabilities associated with it.
+与之相关的漏洞。
+
+39
+00:02:50,600 --> 00:02:55,600
+You can use that to see what is the licensing related information associated with it.
+你可以用它来查看与之相关的许可信息。
+
+40
+00:02:55,600 --> 00:02:59,600
+For example, if you are taking a software and using it in an enterprise,
+例如，如果你拿一款软件并在企业中使用它，
+
+41
+00:02:59,600 --> 00:03:02,600
+enterprise generally are very strict with perspective of licensing.
+企业在授权许可方面通常都非常严格。
+
+42
+00:03:02,600 --> 00:03:06,600
+So, if you are aware about all of the packages that makes up a software application,
+所以，如果你清楚一个软件应用由哪些软件包组成，
+
+43
+00:03:06,600 --> 00:03:11,600
+and you know that the licensing terms are also maybe open source, then it is all good.
+并且知道这些许可条款可能也是开源的，那就没问题。
+
+44
+00:03:11,600 --> 00:03:16,600
+But, if a license has certain restrictions, then the enterprise should be aware of that.
+但是，如果某个许可证有某些限制，企业就应该注意到这一点。
+
+45
+00:03:16,600 --> 00:03:19,600
+So, all of these details you can get through SBOM.
+所以，所有这些细节都可以通过 SBOM 获得。
+
+46
+00:03:19,600 --> 00:03:25,600
+Now, one point that we need to keep a note of is that, if you try to manually generate this document,
+现在，有一点我们需要注意，如果你尝试手动生成这份文档，
+
+47
+00:03:25,600 --> 00:03:27,600
+it is going to take you months.
+那可能会花上你几个月的时间。
+
+48
+00:03:27,600 --> 00:03:31,600
+And, if you have hundreds of softwares that you are using as part of your enterprises,
+而且，如果你的企业里使用了数百个软件，
+
+49
+00:03:31,600 --> 00:03:35,600
+this manual approach is very difficult and very time consuming.
+这种手动方式就非常困难，也非常耗时。
+
+50
+00:03:35,600 --> 00:03:41,600
+So, ideally you will require some form of software that can analyze a software application
+所以，理想情况下，你需要某种软件来分析一个软件应用，
+
+51
+00:03:41,600 --> 00:03:44,600
+and all of its dependencies and the components.
+以及它的所有依赖项和组件。
+
+52
+00:03:44,600 --> 00:03:48,600
+So, basically you need some tool that can generate the SBOM for you.
+基本上，你需要一个可以为你生成 SBOM 的工具。
+
+53
+00:03:48,600 --> 00:03:53,600
+Now, fortunately in the industry, there are many tools that are available that can do the job.
+现在，幸运的是，行业里有很多工具都能完成这项工作。
+
+54
+00:03:53,600 --> 00:03:56,600
+You have Trivy, which is very popular. You have SIFT.
+比如很受欢迎的 Trivy，还有 SIFT。
+
+55
+00:03:56,600 --> 00:03:59,600
+You also have a BOM-based utility that is available.
+也有基于 BOM 的实用工具。
+
+56
+00:03:59,600 --> 00:04:01,600
+All of them can generate SBOM for us.
+它们都可以为我们生成 SBOM。
+
+57
+00:04:01,600 --> 00:04:06,600
+So, ultimately, if you want to generate SBOM, maybe for, say, an application,
+所以，最终如果你想为某个应用生成 SBOM，
+
+58
+00:04:06,600 --> 00:04:09,600
+you can use Trivy, you can use SIFT, etc.
+你可以使用 Trivy、SIFT 等等。
+
+59
+00:04:09,600 --> 00:04:13,600
+And, all of them can generate this specific document for you.
+它们都可以为你生成这份具体的文档。
+
+60
+00:04:13,600 --> 00:04:14,600
+So, let us do one thing.
+那么，我们来做一件事。
+
+61
+00:04:14,600 --> 00:04:17,600
+Let's have a quick demo so that we understand this in better terms.
+我们快速演示一下，这样能更清楚地理解这个内容。
+
+62
+00:04:17,600 --> 00:04:20,600
+Post-switch will be discussing few things in more detail.
+切换之后，我们会更详细地讨论几个方面。
+
+63
+00:04:20,600 --> 00:04:24,600
+So, let's take an example where you have, say, a Docker image
+举个例子，假设你有一个 Docker 镜像，
+
+64
+00:04:24,600 --> 00:04:28,600
+and you want to see that this Nginx image, what are the dependencies,
+你想看看这个 Nginx 镜像有哪些依赖，
+
+65
+00:04:28,600 --> 00:04:30,600
+what are the packages that it requires.
+以及它需要哪些软件包。
+
+66
+00:04:30,600 --> 00:04:36,600
+Because, ultimately, Nginx will require a lot of dependent packages for it to work.
+因为说到底，Nginx 要正常运行，会需要很多依赖包。
+
+67
+00:04:36,600 --> 00:04:41,600
+So, if you want to generate SBOM related to that, we can use various softwares.
+所以，如果你想生成相关的 SBOM，可以使用各种软件。
+
+68
+00:04:41,600 --> 00:04:45,600
+In today's demo, we'll be discussing about Trivy and we'll have a separate practical video.
+在今天的演示中，我们会讨论 Trivy，另外还会有单独的实操视频。
+
+69
+00:04:45,600 --> 00:04:47,600
+We'll be discussing things in more detail.
+到时候会更详细地讲解。
+
+70
+00:04:47,600 --> 00:04:51,600
+So, I'll quickly run this specific command which will generate the SBOM for us.
+我先快速运行这个命令，它会为我们生成 SBOM。
+
+71
+00:04:51,600 --> 00:04:56,600
+Now, if you'll see, I have a specific JSON file that is available.
+现在你可以看到，这里有一个特定的 JSON 文件。
+
+72
+00:04:56,600 --> 00:05:01,600
+And, if I'll quickly do a cat on this and we'll just pipe it to jq.
+我快速用 cat 查看一下，再通过管道传给 jq。
+
+73
+00:05:01,600 --> 00:05:05,600
+You see, we are getting so much information associated with it.
+你可以看到，我们得到了很多与之相关的信息。
+
+74
+00:05:05,600 --> 00:05:10,600
+Now, if you go a bit down, so, here you see, this is the name of one of the packages.
+现在往下看一点，这里看到的是其中一个软件包的名称。
+
+75
+00:05:10,600 --> 00:05:12,600
+This is the version.
+这是版本。
+
+76
+00:05:12,600 --> 00:05:14,600
+You also get details about the supplier.
+你还能看到关于供应商的详细信息。
+
+77
+00:05:14,600 --> 00:05:16,600
+Who exactly is the supplier of this package?
+这个软件包的具体供应商是谁？
+
+78
+00:05:16,600 --> 00:05:20,600
+You also get the license related information and others.
+你还能看到许可证相关信息等内容。
+
+79
+00:05:20,600 --> 00:05:23,600
+And, if you go further up, you have one more.
+再往上一点，还有一个。
+
+80
+00:05:23,600 --> 00:05:26,600
+Then, you get the supplier information, the version info.
+然后你会看到供应商信息和版本信息。
+
+81
+00:05:26,600 --> 00:05:28,600
+So, this is the supplier name.
+所以，这是供应商名称。
+
+82
+00:05:28,600 --> 00:05:30,600
+This is the email address of that supplier.
+这是该供应商的电子邮件地址。
+
+83
+00:05:30,600 --> 00:05:34,600
+And, also the license related information like GPL only and so on.
+另外，还有与许可证相关的信息，比如仅限 GPL 等等。
+
+84
+00:05:34,600 --> 00:05:38,600
+So, again, this is a very lengthy document which gives you a very complete package
+所以，这同样是一份很长的文档，它为你提供了一套非常完整的信息包，
+
+85
+00:05:38,600 --> 00:05:41,600
+on what are the actual components of Nginx.
+其中说明了 Nginx 的实际组件有哪些。
+
+86
+00:05:41,600 --> 00:05:44,600
+Now, one more thing that I wanted to share you is that,
+现在，我还想和大家分享一点，
+
+87
+00:05:44,600 --> 00:05:49,600
+since you have a complete information about the constituents of a specific image,
+由于你已经掌握了某个特定镜像组成成分的完整信息，
+
+88
+00:05:49,600 --> 00:05:54,600
+you can use this because the version number of the actual packages are also available.
+你可以利用这一点，因为其中也提供了实际软件包的版本号。
+
+89
+00:05:54,600 --> 00:05:59,600
+So, you can use the tools to analyze this and also share if there are any vulnerabilities
+所以，你可以使用工具来分析这些信息，并查看是否存在任何漏洞，
+
+90
+00:05:59,600 --> 00:06:03,600
+associated with the packages that are used as part of Nginx.
+这些漏洞与 Nginx 中使用的软件包相关。
+
+91
+00:06:03,600 --> 00:06:05,600
+For example, again note that this is a demo video.
+例如，再次提醒一下，这是一个演示视频。
+
+92
+00:06:05,600 --> 00:06:08,600
+I just wanted to share what are the possibilities over here.
+我只是想分享这里都有哪些可能性。
+
+93
+00:06:08,600 --> 00:06:11,600
+So, I'll quickly say triviasbomb.
+所以，我快速运行一下 trivy sbom。
+
+94
+00:06:11,600 --> 00:06:13,600
+Let's specify the document.
+我们来指定这个文档。
+
+95
+00:06:13,600 --> 00:06:16,600
+And, now it will analyze it and you see for various packages,
+现在它会进行分析，你会看到对于各种软件包，
+
+96
+00:06:16,600 --> 00:06:19,600
+it is showing you that there are some critical vulnerabilities,
+它显示出有一些严重漏洞，
+
+97
+00:06:19,600 --> 00:06:23,600
+some vulnerabilities are high, some vulnerabilities are medium and so on.
+有些漏洞是高危的，有些是中危的，等等。
+
+98
+00:06:23,600 --> 00:06:27,600
+So, ultimately, if you have a detailed information about the constituents
+所以，归根结底，如果你拥有关于组成成分的详细信息和
+
+99
+00:06:27,600 --> 00:06:31,600
+of a specific software application, not only it will help you quite easily
+某个特定软件应用的信息，这不仅会让你很容易
+
+100
+00:06:31,600 --> 00:06:34,600
+to find what are the vulnerabilities associated with it,
+来找出与之相关的漏洞，
+
+101
+00:06:34,600 --> 00:06:38,600
+but also as we're discussing, it shows you license related information
+而且正如我们刚才讨论的，它还会显示与许可证相关的信息，
+
+102
+00:06:38,600 --> 00:06:43,600
+to ensure that the enterprise is not using some application that is not open source
+用来确保企业没有使用某些并非开源的应用，
+
+103
+00:06:43,600 --> 00:06:45,600
+and they are not also paying for it.
+而且也没有为此付费。
+
+104
+00:06:45,600 --> 00:06:49,600
+So, many times in organizations, they go through an audit.
+所以，在很多组织里，他们都会进行审计。
+
+105
+00:06:49,600 --> 00:06:52,600
+In fact, in the organizations that I was working with,
+事实上，在我曾经合作过的组织里，
+
+106
+00:06:52,600 --> 00:06:56,600
+we used to have a yearly audit where they would scan the entire code base,
+我们过去每年都会进行一次审计，他们会扫描整个代码库，
+
+107
+00:06:56,600 --> 00:07:00,600
+what developers used to write and they used to give us a report stating that
+扫描开发人员写过的代码，然后给我们一份报告，说明
+
+108
+00:07:00,600 --> 00:07:05,600
+whether open source code have been used or some proprietor related codes have been used and so on.
+是否使用了开源代码，或者是否使用了某些专有代码等等。
+
+109
+00:07:05,600 --> 00:07:10,600
+So, for larger organization, this legal compliance audit is extremely important.
+所以，对于较大的组织来说，这种法律合规审计非常重要。
+
+110
+00:07:10,600 --> 00:07:14,600
+Now, one more thing that we need to keep a note of is that when we discuss about SBOM,
+现在，还有一点我们需要注意，那就是当我们讨论 SBOM 时，
+
+111
+00:07:14,600 --> 00:07:17,600
+there are two primary formats that you will generally see.
+通常会看到两种主要格式。
+
+112
+00:07:17,600 --> 00:07:21,600
+One is the SPDX, which is the Software Package Data Exchange
+一种是 SPDX，也就是软件包数据交换格式，
+
+113
+00:07:21,600 --> 00:07:24,600
+and second is the Cyclone DX over here.
+第二种是这里的 Cyclone DX。
+
+114
+00:07:24,600 --> 00:07:27,600
+Both of them are popular and they have the advantages and disadvantages.
+这两种都很流行，各有优点和缺点。
+
+115
+00:07:27,600 --> 00:07:29,600
+Let's quickly explore this.
+我们快速来看一下。
+
+116
+00:07:29,600 --> 00:07:34,600
+Now, at a overview, when we discuss about the difference between SPDX and Cyclone DX,
+现在，总体上来看，当我们讨论 SPDX 和 Cyclone DX 的区别时，
+
+117
+00:07:34,600 --> 00:07:40,600
+the SPDX was developed by Linux Foundation and the Cyclone DX was developed by OASP.
+SPDX 是由 Linux 基金会开发的，而 Cyclone DX 是由 OASP 开发的。
+
+118
+00:07:40,600 --> 00:07:47,600
+The focus area of SPDX primarily is more towards license compliance, intellectual property and security.
+SPDX 关注的领域主要是许可证合规、知识产权和安全。
+
+119
+00:07:47,600 --> 00:07:53,600
+However, the primary focus of Cyclone DX is security, software supply chain risk management.
+不过，Cyclone DX 的主要关注点是安全和软件供应链风险管理。
+
+120
+00:07:54,600 --> 00:08:00,600
+Now, generally, SPDX format is used quite extensively when you go through compliances and legal audits
+一般来说，在进行合规和法律审计时，SPDX 格式使用得非常广泛，
+
+121
+00:08:00,600 --> 00:08:06,600
+and Cyclone DX is primarily focused towards the security and vulnerability management over here.
+而 Cyclone DX 这里主要侧重于安全和漏洞管理。
+
+122
+00:08:06,600 --> 00:08:10,600
+In fact, let's also quickly look into the difference between both of them.
+其实，我们也来快速看一下这两者之间的区别。
+
+123
+00:08:10,600 --> 00:08:16,600
+Now, in fact, this specific output that you see over here, this is based on SPDX.
+实际上，你在这里看到的这个具体输出，是基于 SPDX 的。
+
+124
+00:08:16,600 --> 00:08:21,600
+You can also use tools like Trivy to generate the format based on Cyclone DX.
+你也可以使用像 Trivy 这样的工具来生成基于 Cyclone DX 的格式。
+
+125
+00:08:21,600 --> 00:08:24,600
+So now, if I do a LS over here, you have two formats.
+所以现在，如果我在这里执行一下 ls，你会看到两种格式。
+
+126
+00:08:24,600 --> 00:08:30,600
+One based on Cyclone DX and second based on SPDX on the same Nginx image.
+一种是同一 Nginx 镜像基于 Cyclone DX 的格式，另一种是基于 SPDX 的格式。
+
+127
+00:08:30,600 --> 00:08:35,599
+Now, for example, when you look into, say, the Cyclone based file,
+比如，当你查看这个基于 Cyclone 的文件时，
+
+128
+00:08:35,599 --> 00:08:38,599
+within here, the format would be a little different.
+里面的格式会有些不同。
+
+129
+00:08:38,599 --> 00:08:44,599
+For example, in the components over here, you have DBN, you have the version associated with it
+比如，在这里的组件中，你会看到 DBN，以及与之关联的版本
+
+130
+00:08:44,599 --> 00:08:46,599
+and then you have a high level information.
+然后你会看到一些高层级的信息。
+
+131
+00:08:46,599 --> 00:08:48,599
+For example, you have ad user.
+比如，你会看到 ad user。
+
+132
+00:08:48,599 --> 00:08:49,599
+This is the version.
+这是版本。
+
+133
+00:08:49,599 --> 00:08:50,599
+This is the license.
+这是许可证。
+
+134
+00:08:50,599 --> 00:08:53,599
+And then you have another package that has been used.
+然后你会看到另一个被使用的软件包。
+
+135
+00:08:53,599 --> 00:08:58,599
+So formatting might be a little different based on the format that you use.
+所以格式可能会根据你使用的格式而有所不同。
+
+136
+00:08:58,599 --> 00:09:04,599
+As we were discussing, SPDX is generally more detailed when compared to the Cyclone DX.
+正如我们刚才讨论的，与 Cyclone DX 相比，SPDX 通常更详细。
+
+137
+00:09:04,599 --> 00:09:08,599
+So in case if you would like to understand more in detail about each format,
+所以如果你想更详细地了解每种格式，
+
+138
+00:09:08,599 --> 00:09:11,599
+you can go ahead and look into the respective project websites.
+可以去查看各自的项目网站。
+
+139
+00:09:11,599 --> 00:09:13,599
+So this is basically the SPDX.
+所以这基本上就是 SPDX。
+
+140
+00:09:13,599 --> 00:09:16,599
+It is managed by Linux Foundation.
+它由 Linux 基金会管理。
+
+141
+00:09:16,599 --> 00:09:18,599
+And then you also have the Cyclone DX.
+然后还有 Cyclone DX。
+
+142
+00:09:18,599 --> 00:09:23,599
+Primarily, OS is one of the important manager here. Great.
+首先，OS 是这里重要的管理器之一。很好。
+
+143
+00:09:23,599 --> 00:09:25,599
+So that's a very high level overview.
+所以这是一个非常高层级的概览。
+
+144
+00:09:25,599 --> 00:09:29,599
+Now, one more thing that I wanted to share before we conclude this video is that
+现在，在结束这个视频之前，我还想分享一点，
+
+145
+00:09:29,599 --> 00:09:34,599
+when we discuss about exams of Linux Foundation, in such cases,
+当我们讨论 Linux Foundation 的考试时，在这种情况下，
+
+146
+00:09:34,599 --> 00:09:38,599
+the primary importance will be given to the SPDX format only.
+最重要的是只会重点关注 SPDX 格式。
+
+147
+00:09:38,599 --> 00:09:45,599
+So since say CKAD or CKA or CKS, these are certifications that comes under the Linux Foundation.
+比如说 CKAD、CKA 或 CKS，这些都是属于 Linux Foundation 的认证。
+
+148
+00:09:45,599 --> 00:09:49,599
+So here the Cyclone DX is not really given the primary importance.
+所以在这里，Cyclone DX 并不是重点关注的对象。
+
+149
+00:09:49,599 --> 00:09:52,599
+They want users to know specifically the SPDX format.
+他们希望用户专门了解 SPDX 格式。
+
+150
+00:09:52,599 --> 00:09:57,599
+So this is going to be the area of focus and also the tools that we will be using.
+所以这将是我们的重点领域，也是我们会使用的工具。
+
+151
+00:09:57,599 --> 00:09:59,599
+Will we be using Trivy?
+我们会使用 Trivy 吗？
+
+152
+00:09:59,599 --> 00:10:01,599
+Will we be using SIFT, etc.?
+我们会使用 SIFT 之类的工具吗？
+
+153
+00:10:01,599 --> 00:10:03,599
+It depends on the exam as well.
+这也取决于具体的考试。
+
+154
+00:10:03,599 --> 00:10:06,599
+For example, in order to generate SBOM,
+例如，为了生成 SBOM，
+
+155
+00:10:06,599 --> 00:10:09,599
+there is also one more tool of BOM that is available.
+还有另一个可用的 BOM 工具。
+
+156
+00:10:09,599 --> 00:10:12,599
+And in fact, this is also a Linux Foundation.
+事实上，这也是 Linux Foundation 的项目。
+
+157
+00:10:12,599 --> 00:10:16,599
+So if you see, BOM is a project incubating in Linux Foundations.
+所以如果你看一下，BOM 是一个在 Linux Foundation 孵化的项目。
+
+158
+00:10:16,599 --> 00:10:20,599
+So generally, when you discuss about exams like CKS, etc.,
+所以一般来说，当你讨论像 CKS 这样的考试时，
+
+159
+00:10:20,599 --> 00:10:24,599
+although these tools are very important and more popular in the industry,
+虽然这些工具非常重要，并且在行业中更受欢迎，
+
+160
+00:10:24,599 --> 00:10:28,599
+but the exams will ask you to maybe focus on utility like BOM.
+但考试可能会要求你重点关注像 BOM 这样的工具。
+
+161
+00:10:28,599 --> 00:10:33,599
+Although it is not as popular, but from the exam perspective, you have to remember it.
+虽然它没那么流行，但从考试的角度来看，你必须记住它。
+
+162
+00:10:33,599 --> 00:10:35,599
+So let's take one more example.
+所以我们再举一个例子。
+
+163
+00:10:35,599 --> 00:10:37,599
+So if you look into this specific utility,
+所以如果你看看这个具体的工具，
+
+164
+00:10:37,599 --> 00:10:40,599
+because there were questions on this in the CKS exam.
+因为CKS考试中会考到这方面的内容。
+
+165
+00:10:40,599 --> 00:10:44,599
+So this is the reason why we are just discussing it in more detail.
+所以我们才会更详细地讨论它。
+
+166
+00:10:44,599 --> 00:10:49,599
+Now, although it allows you to generate the SPDX compliant manifest file,
+现在，虽然它可以让你生成符合SPDX标准的清单文件，
+
+167
+00:10:49,599 --> 00:10:52,599
+if you see, the number of contributors are quite less.
+但你可以看到，贡献者数量相当少。
+
+168
+00:10:52,599 --> 00:10:54,599
+So you have 34 contributors.
+只有34个贡献者。
+
+169
+00:10:54,599 --> 00:10:58,599
+And the issues also you see, the issue is quite less.
+而且问题数量也很少。
+
+170
+00:10:58,599 --> 00:11:02,599
+However, when you discuss about SIFT, so this is by Anchor,
+不过，说到SIFT，这是Anchor开发的，
+
+171
+00:11:02,599 --> 00:11:06,599
+and again, a very popular tool for generating the SBOM.
+同样，它也是一款非常流行的SBOM生成工具。
+
+172
+00:11:06,599 --> 00:11:11,599
+One thing that you will see is that the number of contributors is 176.
+你会看到的一点是，它有176个贡献者。
+
+173
+00:11:11,599 --> 00:11:15,599
+And also, the issues here you see, 403.
+而且这里的问题数量，你可以看到是403。
+
+174
+00:11:15,599 --> 00:11:20,599
+So these tools are much more better than that of a typical BOM.
+所以这些工具比普通的BOM要好得多。
+
+175
+00:11:20,599 --> 00:11:23,599
+But generally, from the exam perspective, as we are discussing,
+但一般来说，从考试的角度来看，就像我们刚才说的，
+
+176
+00:11:23,599 --> 00:11:30,599
+you have to focus more towards the tools that are being managed under the Linux Foundation project.
+你需要更关注那些由Linux Foundation项目管理的工具。
+
+177
+00:11:30,599 --> 00:11:32,599
+So that's a quick high-level overview.
+以上就是快速的高层次概览。
+
+178
+00:11:32,599 --> 00:11:34,599
+And with this, we conclude today's video.
+到这里，今天的视频就结束了。

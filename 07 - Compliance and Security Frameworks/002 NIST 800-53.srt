@@ -1,0 +1,234 @@
+1
+00:00:00,000 --> 00:00:01,919
+Hi everyone and welcome back.
+大家好，欢迎回来。
+
+2
+00:00:01,919 --> 00:00:05,699
+In today's video, we are going to discuss about one of the NIST special publication
+在今天的视频中，我们要讨论一份 NIST 特别出版物
+
+3
+00:00:05,699 --> 00:00:08,079
+which is related to 853.
+它与 NIST 800-53 相关。
+
+4
+00:00:08,079 --> 00:00:11,439
+This again is very useful and a extensive set of framework.
+这也是一套非常有用且内容广泛的框架。
+
+5
+00:00:11,439 --> 00:00:13,600
+So with this, let's get started.
+那么，我们就开始吧。
+
+6
+00:00:13,600 --> 00:00:19,100
+At an overview, the NIST 853 framework, it's a regulatory standard that defines the minimum
+总体来看，NIST 800-53 框架是一项监管标准，它定义了最低限度的
+
+7
+00:00:19,100 --> 00:00:23,520
+baseline of security controls for US federal information systems.
+baseline，用于美国联邦信息系统的安全控制。
+
+8
+00:00:23,520 --> 00:00:28,399
+Again, this set of framework is very extensive and I would say it is one of the most comprehensive
+同样，这套框架非常广泛，我认为它是最全面的框架之一
+
+9
+00:00:28,399 --> 00:00:30,520
+ones that are available in the industry.
+之一，在行业中可以找到。
+
+10
+00:00:30,520 --> 00:00:35,040
+So not only for US federal information systems, even the medium to large scale organizations
+所以不仅适用于美国联邦信息系统，即使是中型到大型组织
+
+11
+00:00:35,040 --> 00:00:39,240
+that belongs to different set of countries, they go ahead and implement the controls that
+属于不同国家，它们也会去实施那些
+
+12
+00:00:39,240 --> 00:00:42,159
+are part of this very extensively.
+作为其中一部分的安全控制，而且应用得非常广泛。
+
+13
+00:00:42,159 --> 00:00:46,840
+Now as part of this, in the NIST 853, there are multiple set of revision.
+作为其中一部分，在 NIST 800-53 中有多个不同版本。
+
+14
+00:00:46,840 --> 00:00:49,900
+At this stage, the latest one is revision number 5.
+目前最新的版本是第 5 版。
+
+15
+00:00:49,900 --> 00:00:55,459
+So when you go ahead and download this specific one, this is how it looks like.
+所以当你去下载这个特定版本时，它看起来是这样的。
+
+16
+00:00:55,459 --> 00:01:00,700
+Now the main area as part of this framework is related to the controls.
+这个框架的主要部分与控制相关。
+
+17
+00:01:00,700 --> 00:01:08,180
+So if we go a bit down over here, let's go a bit down, this part you see, the controls.
+所以如果我们往下看一点，往下看一点，你看到的这部分就是控制。
+
+18
+00:01:08,180 --> 00:01:10,680
+This is the most important part of the framework.
+这是框架中最重要的部分。
+
+19
+00:01:10,680 --> 00:01:15,660
+At this stage, there are 20 controls that are available from access control to the supply
+目前有 20 类控制，从访问控制到供应链
+
+20
+00:01:15,660 --> 00:01:17,540
+chain risk management.
+风险管理。
+
+21
+00:01:17,540 --> 00:01:22,040
+Supply chain risk management is the newer set of control family that was added.
+供应链风险管理是新加入的一组控制族。
+
+22
+00:01:22,040 --> 00:01:23,180
+So this is the newer one.
+所以这是一个较新的控制族。
+
+23
+00:01:23,180 --> 00:01:27,419
+Again, this is very important because nowadays there are so many compromise that are happening
+同样，这非常重要，因为现在发生了很多入侵事件
+
+24
+00:01:27,419 --> 00:01:30,819
+because there is a weakness in the supply chain security.
+这是因为供应链安全存在薄弱环节。
+
+25
+00:01:30,819 --> 00:01:33,099
+So this is also very important.
+所以这一点也非常重要。
+
+26
+00:01:33,099 --> 00:01:37,940
+Apart from that, for each control, there is a very detailed set of guidelines that are provided.
+除此之外，针对每一项控制措施，都提供了一套非常详细的指南。
+
+27
+00:01:37,940 --> 00:01:43,580
+For example, when I discuss about 3.1 access control, within here you will set a detailed
+例如，当我讨论3.1访问控制时，在这里你会看到一组详细的
+
+28
+00:01:43,580 --> 00:01:47,699
+set of guidelines over here on what are the things that you have to ensure.
+指南，说明你需要确保哪些事项。
+
+29
+00:01:47,699 --> 00:01:52,339
+If you will see, it is very very detailed. Alright.
+如果你去看，内容非常非常详细。好的。
+
+30
+00:01:52,339 --> 00:01:59,620
+So again, you can create an entire dedicated course on this NIST 800-53 which can be very extensive.
+所以，你完全可以围绕NIST 800-53开设一整门专门课程，内容可以非常广泛。
+
+31
+00:01:59,620 --> 00:02:02,019
+So this is one thing that you have to be aware of.
+所以这是你需要注意的一点。
+
+32
+00:02:02,019 --> 00:02:07,059
+Now discussing about the controls, there are in total of 20 controls and I have created
+现在讨论这些控制措施，总共有20项控制，我创建了
+
+33
+00:02:07,059 --> 00:02:11,419
+a table with the name of the control family and the purpose of each control.
+一个表格，列出了控制族的名称以及每项控制的用途。
+
+34
+00:02:11,419 --> 00:02:13,339
+For example, awareness and training.
+例如，意识与培训。
+
+35
+00:02:13,339 --> 00:02:18,199
+So it ensures personnel are trained on security risk policies and procedures before granting
+它确保人员在授予
+
+36
+00:02:18,199 --> 00:02:21,220
+access and also periodically thereafter.
+访问权限之前接受安全风险政策和程序培训，之后也会定期培训。
+
+37
+00:02:21,220 --> 00:02:25,259
+Similarly, each control, I have added the appropriate purpose.
+同样，针对每一项控制，我都添加了相应的用途。
+
+38
+00:02:25,259 --> 00:02:28,580
+At this stage, you have to understand the purpose about each control.
+在这个阶段，你需要理解每一项控制的用途。
+
+39
+00:02:28,580 --> 00:02:34,059
+You can go ahead and read it at a later stage in detail and one specific one is the supply
+你可以在之后再详细阅读，其中有一项特别的是供应链
+
+40
+00:02:34,059 --> 00:02:35,240
+chain risk management.
+风险管理。
+
+41
+00:02:35,240 --> 00:02:39,259
+As we're discussing, this is a newer control family that was introduced and the primary
+正如我们讨论的，这是一个新引入的控制族，其主要
+
+42
+00:02:39,259 --> 00:02:43,839
+purpose here was to manage the risk associated with the suppliers, vendors and third party
+目的是管理与供应商、销售商和第三方相关的风险，这些
+
+43
+00:02:43,839 --> 00:02:47,259
+components that are entering your environment. Alright.
+组件正在进入你的环境。好的。
+
+44
+00:02:47,259 --> 00:02:51,860
+So make sure just at a high level overview, just read through the control family names,
+所以在宏观概览层面，一定要通读一遍控制族名称，
+
+45
+00:02:51,860 --> 00:02:55,259
+the high level control family names and the associated purpose.
+也就是高层级的控制族名称及其相关目的。
+
+46
+00:02:55,259 --> 00:02:56,259
+So that's the overview.
+这就是概览内容。
+
+47
+00:02:56,259 --> 00:02:57,899
+With this, we'll conclude today's video.
+到这里，我们今天的视频就结束了。

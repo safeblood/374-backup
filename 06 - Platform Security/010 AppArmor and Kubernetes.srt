@@ -1,0 +1,359 @@
+1
+00:00:00,000 --> 00:00:01,600
+Hi everyone and welcome back.
+大家好，欢迎回来。
+
+2
+00:00:01,600 --> 00:00:06,880
+In today's video we are going to discuss about the integration of AppArmor with Kubernetes.
+在今天的视频中，我们要讨论 AppArmor 与 Kubernetes 的集成。
+
+3
+00:00:06,880 --> 00:00:11,279
+Now one of the good things here is that in case if you are using AppArmor quite extensively
+这里的好处之一是，如果你在组织中
+
+4
+00:00:11,279 --> 00:00:16,120
+in the organization, you can also integrate it as part of the Kubernetes where you can
+大量使用 AppArmor，也可以将它作为 Kubernetes 的一部分集成起来，从而
+
+5
+00:00:16,120 --> 00:00:19,840
+apply the appropriate AppArmor profile to the pods and containers.
+将合适的 AppArmor 配置文件应用到 Pod 和容器上。
+
+6
+00:00:19,840 --> 00:00:22,520
+Now the approach to this is quite simple.
+这个做法很简单。
+
+7
+00:00:22,520 --> 00:00:28,000
+In the security context, you define the AppArmor profile, the appropriate profile type and
+在安全上下文中，你定义 AppArmor 配置文件、合适的配置文件类型，以及
+
+8
+00:00:28,000 --> 00:00:29,879
+then the appropriate name.
+然后定义合适的名称。
+
+9
+00:00:29,879 --> 00:00:35,119
+So let's take an example where in the pod manifest here, in the security context AppArmor
+我们来看一个例子，在这个 Pod 清单的安全上下文中，AppArmor
+
+10
+00:00:35,119 --> 00:00:40,400
+profile, you have the appropriate type and then you can give the name of the AppArmor
+配置文件，你需要指定合适的类型，然后给出 AppArmor
+
+11
+00:00:40,400 --> 00:00:41,680
+profile over here.
+配置文件的名称。
+
+12
+00:00:41,680 --> 00:00:47,560
+So when we discuss about this, the type here, one of the type that is available is localhost
+所以我们讨论这个时，这里的类型，其中一个可用类型是 localhost
+
+13
+00:00:47,560 --> 00:00:53,319
+but there are other types also available like you can use the runtime default, the localhost and unconfined.
+但还有其他类型可用，比如可以使用 runtime/default、localhost 和 unconfined。
+
+14
+00:00:53,319 --> 00:00:57,959
+When you are using localhost, then you have to ensure that whatever profile that you have
+当你使用 localhost 时，必须确保你添加的
+
+15
+00:00:57,959 --> 00:01:03,959
+added, that profile must be stored on the nodes file system for it to be accessible.
+任何配置文件都存储在节点的文件系统上，这样它才能被访问。
+
+16
+00:01:03,959 --> 00:01:05,279
+So this is the basics.
+所以这些就是基础内容。
+
+17
+00:01:05,279 --> 00:01:06,720
+Let's go ahead and try it out.
+我们继续来试一下。
+
+18
+00:01:06,720 --> 00:01:12,120
+Now for today's practical, I have a sample AppArmor profile that is available. What it does?
+在今天的实操中，我有一个示例 AppArmor 配置文件。它是做什么的呢？
+
+19
+00:01:12,120 --> 00:01:14,800
+It denies all the file rights over here.
+它在这里拒绝所有文件权限。
+
+20
+00:01:14,800 --> 00:01:19,239
+Now again, you don't really need to know on how to create AppArmor profiles.
+同样，你其实不需要知道如何创建 AppArmor 配置文件。
+
+21
+00:01:19,239 --> 00:01:22,879
+This is one of the samples that I have taken directly from the documentation so that we
+这是我从文档里直接拿过来的一个示例，这样我们
+
+22
+00:01:22,879 --> 00:01:25,620
+can demonstrate the overall approach.
+就能演示一下整体的方法。
+
+23
+00:01:25,620 --> 00:01:26,620
+So let's do one thing.
+那我们来做一件事。
+
+24
+00:01:26,620 --> 00:01:28,419
+Let's go ahead and copy this.
+我们先把这个复制下来。
+
+25
+00:01:28,419 --> 00:01:30,540
+Let's go ahead and run this.
+然后运行一下。
+
+26
+00:01:30,540 --> 00:01:34,580
+Once I've done that, the name of the profile, if you see the name of the profile is this
+做完之后，这个配置文件的名字，如果你看到这个名字是这个
+
+27
+00:01:34,580 --> 00:01:38,300
+K8sAppArmorExampleDenyRight.
+K8sAppArmorExampleDenyRight。
+
+28
+00:01:38,300 --> 00:01:44,860
+Now when you run aa-status command, just verify whether you can see the profile and also whether
+现在当你运行 aa-status 命令时，验证一下你能不能看到这个配置文件，还有是否
+
+29
+00:01:44,860 --> 00:01:47,400
+it is in the enforcing mode or not.
+处于强制模式。
+
+30
+00:01:47,400 --> 00:01:50,580
+So let's go a bit up.
+我们往上看一下。
+
+31
+00:01:50,580 --> 00:01:56,379
+So within the enforce mode over here, you see K8sAppArmorExampleDenyRight.
+在这里的强制模式下面，你可以看到 K8sAppArmorExampleDenyRight。
+
+32
+00:01:56,379 --> 00:01:58,419
+So this is the profile available.
+所以这个配置文件是可用的。
+
+33
+00:01:58,419 --> 00:02:02,940
+Now what we are going to do, we are going to create a simple pod manifest over here.
+接下来我们要做的是，在这里创建一个简单的 Pod 清单。
+
+34
+00:02:02,940 --> 00:02:09,380
+The name of the pod is HelloAppArmor and the container that we are going to use is Busybox
+这个 Pod 的名字是 HelloAppArmor，我们要使用的容器是 Busybox
+
+35
+00:02:09,380 --> 00:02:14,500
+and all we are doing is we are echoing HelloAppArmor and sleep for one hour.
+我们做的就是输出 HelloAppArmor，然后睡眠一个小时。
+
+36
+00:02:14,500 --> 00:02:19,380
+Now within here, in the security context, we are defining AppArmor profile, type is
+在这里，在安全上下文中，我们定义了 AppArmor 配置文件，类型是
+
+37
+00:02:19,380 --> 00:02:22,580
+localhost and this is the localhost profile.
+localhost，这就是 localhost 配置文件。
+
+38
+00:02:22,580 --> 00:02:24,539
+Now again, you don't really have to remember this.
+再说一次，你其实不用记住这些。
+
+39
+00:02:24,539 --> 00:02:26,779
+The documentation is quite good enough.
+文档已经写得足够好了。
+
+40
+00:02:26,779 --> 00:02:31,199
+For example, if you look into this specific page which states restrict a container's access
+比如，你看这个具体的页面，它讲的是限制容器的访问
+
+41
+00:02:31,199 --> 00:02:38,740
+to resource with AppArmor, within here you will see in securing a pod, this is a simple
+到使用 AppArmor 保护资源的部分，在这里你会看到保护 Pod 的一个简单
+
+42
+00:02:38,740 --> 00:02:44,820
+example and if you go a bit down, we have also added this which denies all rights and
+示例，如果你往下看一点，我们还加了这个，它会拒绝所有权限，并且
+
+43
+00:02:44,820 --> 00:02:50,779
+then if you go a bit down, this is the simple pod manifest, HelloAppArmor sleep one hour
+然后如果你再往下看一点，这就是简单的 Pod 清单，HelloAppArmor 休眠一小时
+
+44
+00:02:50,779 --> 00:02:56,740
+and this entire part is available in the documentation so you don't have to remember this. Alright.
+这整个部分都在文档里，所以你不用记住它。好的。
+
+45
+00:02:56,740 --> 00:02:57,979
+So let's go ahead and do that.
+那么我们就继续来做吧。
+
+46
+00:02:57,979 --> 00:03:05,660
+Let's create a new file of HelloAppArmor. I'll copy this.
+我们来创建一个 HelloAppArmor 的新文件。我把这个复制下来。
+
+47
+00:03:05,660 --> 00:03:12,259
+Once then, you can just go ahead and create the pod from this manifest file.
+完成后，你就可以直接用这个清单文件创建 Pod。
+
+48
+00:03:12,259 --> 00:03:18,759
+Once I've done that, you can do kubectl get pods and we have HelloAppArmor pod that is running.
+我做完之后，你可以运行 kubectl get pods，就能看到 HelloAppArmor Pod 正在运行。
+
+49
+00:03:18,759 --> 00:03:25,619
+Now since our AppArmor profile of example deny right is denying right to all the files,
+现在，由于我们的 example deny right 这个 AppArmor 配置文件拒绝所有文件的写入权限，
+
+50
+00:03:25,619 --> 00:03:31,660
+what we are going to do, as part of verification, first we'll connect inside the AppArmor pod
+接下来我们要做的是，作为验证的一部分，先连接到 AppArmor Pod 里面
+
+51
+00:03:31,660 --> 00:03:34,160
+and then we'll try to create a new file.
+然后我们尝试创建一个新文件。
+
+52
+00:03:34,160 --> 00:03:39,820
+So let's connect here and now let's try to create a new file in the TMP.
+所以我们在这里连接，现在尝试在 TMP 里创建一个新文件。
+
+53
+00:03:39,820 --> 00:03:45,020
+Let's just call it as test.txt and as expected, you are getting permission denied.
+我们就把它命名为 test.txt，如预期一样，你会得到权限被拒绝的提示。
+
+54
+00:03:45,020 --> 00:03:46,580
+In fact, not in TMP.
+事实上，不只是在 TMP 里。
+
+55
+00:03:46,580 --> 00:03:48,139
+You can try anywhere.
+你可以在任何地方尝试。
+
+56
+00:03:48,139 --> 00:03:51,259
+You will get the same issue over here. Alright.
+在这里你都会遇到同样的问题。好的。
+
+57
+00:03:51,259 --> 00:03:53,419
+Once then, you can just quickly log out.
+完成后，你就可以快速退出。
+
+58
+00:03:53,419 --> 00:03:57,460
+Now one more thing that you have to be careful here, specifically, let's say that you are
+现在还有一件事你在这里要小心，具体来说，假设你正在
+
+59
+00:03:57,460 --> 00:04:02,580
+using a local host profile and in case if this profile is not really available, then
+使用本地主机配置文件，如果这个文件实际上不可用，那么
+
+60
+00:04:02,580 --> 00:04:03,979
+your pod will not start.
+你的 Pod 就不会启动。
+
+61
+00:04:03,979 --> 00:04:07,020
+In fact, let me also quickly show you.
+事实上，我再快速给大家看一下。
+
+62
+00:04:07,020 --> 00:04:13,259
+So let's create a file called as test.yaml and I'll just specify two.
+所以我们创建一个叫 test.yaml 的文件，我就指定两个。
+
+63
+00:04:13,259 --> 00:04:17,040
+Now we know that there is no AppArmor profile called as this.
+现在我们知道，并不存在叫这个名字的 AppArmor 配置文件。
+
+64
+00:04:17,040 --> 00:04:21,940
+So this pod, let's see what will happen here.
+那么这个 Pod，我们来看看这里会发生什么。
+
+65
+00:04:21,940 --> 00:04:26,019
+Let's do a kubectl create on the test.yaml.
+我们对 test.yaml 执行一下 kubectl create。
+
+66
+00:04:26,019 --> 00:04:32,980
+Once this is done, when you do a kubectl get pods, for the HelloAppArmor2, you got a create
+完成后，当你执行 kubectl get pods 时，对于 HelloAppArmor2，你会看到一个 create
+
+67
+00:04:32,980 --> 00:04:42,299
+container error and when you do a kubectl describe pod, let's look into this specific pod here.
+container error，然后当你执行 kubectl describe pod 时，我们来看一下这个具体的 Pod。
+
+68
+00:04:42,299 --> 00:04:47,220
+The error is over here, fail to generate AppArmor, AppArmor profile not found.
+错误就在这里，生成 AppArmor 失败，AppArmor 配置文件未找到。
+
+69
+00:04:47,220 --> 00:04:48,980
+This is the name of the profile.
+这就是这个配置文件的名字。
+
+70
+00:04:48,980 --> 00:04:53,339
+So this is one part that you have to be a little careful for. Great.
+所以这是你需要稍微注意的一点。很好。
+
+71
+00:04:53,339 --> 00:04:57,260
+So that's a quick high level overview on how you can integrate AppArmor profile as part
+以上就是关于如何将 AppArmor 配置文件作为其中一部分集成的快速概览。
+
+72
+00:04:57,260 --> 00:05:00,019
+of the pod manifest and with this, we'll conclude today's video.
+也就是集成到 Pod 清单中，到这里我们就结束今天的视频。

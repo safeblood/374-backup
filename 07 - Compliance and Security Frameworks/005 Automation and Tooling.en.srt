@@ -1,0 +1,459 @@
+1
+00:00:00,000 --> 00:00:02,039
+Hi everyone and welcome back.
+
+2
+00:00:02,039 --> 00:00:05,760
+In today's video, we are going to discuss about the topic of automation and tooling.
+
+3
+00:00:05,760 --> 00:00:08,359
+So with this, let's get started.
+
+4
+00:00:08,359 --> 00:00:12,680
+Now before we discuss about various tools that can be used, it is important for us to
+
+5
+00:00:12,680 --> 00:00:17,559
+understand the overall stages as part of the cloud-native security lifecycle.
+
+6
+00:00:17,559 --> 00:00:20,079
+Now there are four primary phases over here.
+
+7
+00:00:20,079 --> 00:00:24,600
+One is Develop, second is the Distribute phase, then you have the Deploy phase, and then you
+
+8
+00:00:24,600 --> 00:00:25,920
+have the Runtime phase.
+
+9
+00:00:25,920 --> 00:00:31,360
+Runtime is the last phase where your actual application is running within the Kubernetes cluster.
+
+10
+00:00:31,360 --> 00:00:37,040
+Now when we discuss about security, the model emphasizes shifting lift, which is injecting
+
+11
+00:00:37,040 --> 00:00:42,400
+security early and throughout the lifecycle rather than separate intervention at the end.
+
+12
+00:00:42,400 --> 00:00:48,040
+So generally what happens is that the security is not really a focus on the Develop stage,
+
+13
+00:00:48,040 --> 00:00:50,799
+Distribute stage, and maybe Deploy stage.
+
+14
+00:00:50,799 --> 00:00:53,419
+It is only a focus at a Runtime phase.
+
+15
+00:00:53,419 --> 00:00:55,119
+So this is not the right way.
+
+16
+00:00:55,119 --> 00:01:00,279
+It has to be from the Develop stage itself where the security has to be kept in mind
+
+17
+00:01:00,279 --> 00:01:04,959
+and throughout the stages, various security considerations, various security tools should
+
+18
+00:01:04,959 --> 00:01:10,099
+be used to ensure end-to-end security for your infrastructure and the application.
+
+19
+00:01:10,099 --> 00:01:12,400
+Now the first one is the Development phase.
+
+20
+00:01:12,400 --> 00:01:17,480
+So this is the initial phase where the artifacts like maybe infrastructure code, application
+
+21
+00:01:17,480 --> 00:01:20,480
+code or maybe container manifests are created.
+
+22
+00:01:20,480 --> 00:01:25,639
+So the primary aim from security point of view is to prevent misconfiguration and vulnerabilities
+
+23
+00:01:25,639 --> 00:01:28,680
+from becoming part of the permanent code base.
+
+24
+00:01:28,680 --> 00:01:32,959
+So within here, you can use various aspects, for example, pre-commit hook where you can
+
+25
+00:01:32,959 --> 00:01:39,440
+use static analysis, IAC scans, then vulnerability scans, workload manifest scans, and so on.
+
+26
+00:01:39,440 --> 00:01:45,519
+And then before the code is committed to your version control, you can perform various static analysis.
+
+27
+00:01:45,519 --> 00:01:48,440
+If everything works, then it may be committed.
+
+28
+00:01:48,440 --> 00:01:52,000
+So as part of the development phase, various tools can be used.
+
+29
+00:01:52,000 --> 00:01:56,680
+For example, when we discuss about IAC and manifest scanning, in such case, the Chekhov
+
+30
+00:01:56,680 --> 00:01:57,980
+is very popular.
+
+31
+00:01:57,980 --> 00:02:00,319
+You have Terascan, Kubelinter, and so on.
+
+32
+00:02:00,319 --> 00:02:05,080
+When we discuss about the static analysis, then SonarQube is also very popular.
+
+33
+00:02:05,080 --> 00:02:07,199
+And you also have to discuss about secret scanning.
+
+34
+00:02:07,199 --> 00:02:10,619
+You don't really want the credentials to be committed as part of Git.
+
+35
+00:02:10,619 --> 00:02:14,600
+So in such cases, GitLeaks is also a very popular tool.
+
+36
+00:02:14,600 --> 00:02:16,320
+So we were discussing about Chekhov.
+
+37
+00:02:16,320 --> 00:02:21,119
+Chekhov is again very popular, even we used to use it in our organization, and it scans
+
+38
+00:02:21,119 --> 00:02:25,880
+your cloud infrastructure configuration to find misconfiguration before they are deployed.
+
+39
+00:02:25,880 --> 00:02:28,000
+So this is also quite useful.
+
+40
+00:02:28,000 --> 00:02:32,080
+And good thing is, it supports wide variety of infrastructure as code solutions.
+
+41
+00:02:32,080 --> 00:02:36,639
+For example, for platforms like Terraform, CloudFormation, Kubernetes, Helm, and so on,
+
+42
+00:02:36,639 --> 00:02:38,600
+this can be used.
+
+43
+00:02:38,600 --> 00:02:40,559
+Then the second one is SonarQube.
+
+44
+00:02:40,559 --> 00:02:42,559
+Lot of organization makes use of that.
+
+45
+00:02:42,559 --> 00:02:46,080
+So this is primarily for code quality and security.
+
+46
+00:02:46,080 --> 00:02:51,679
+So it can find various security issues as part of the code during the development phase itself.
+
+47
+00:02:51,679 --> 00:02:55,000
+So you can go ahead and write much more secure code over here.
+
+48
+00:02:55,000 --> 00:02:56,800
+Then one more tool is GitLeaks.
+
+49
+00:02:56,800 --> 00:03:03,600
+So even GitLeaks is used for detecting secrets like password, API keys, tokens in the Git repositories.
+
+50
+00:03:03,600 --> 00:03:07,080
+So this is very useful as part of the development phase itself.
+
+51
+00:03:07,080 --> 00:03:11,440
+The second phase is the distribute phase, and it involves building artifacts such as
+
+52
+00:03:11,440 --> 00:03:16,800
+containers or VM images from definitions that are created in the development phase.
+
+53
+00:03:16,800 --> 00:03:22,020
+So as part of this, once the artifacts like container or VM images are built, then in
+
+54
+00:03:22,020 --> 00:03:27,320
+such case, various aspects like container image vulnerability scan can be used, and
+
+55
+00:03:27,320 --> 00:03:32,139
+you can also go ahead and sign the images as part of this phase.
+
+56
+00:03:32,139 --> 00:03:36,600
+So some of the important tools that you can use, for example, in vulnerability scan, TreeView
+
+57
+00:03:36,600 --> 00:03:38,399
+is very commonly used.
+
+58
+00:03:38,399 --> 00:03:41,300
+You can also generate the software build of materials.
+
+59
+00:03:41,300 --> 00:03:45,259
+So in this case, also there are multiple tools that are available.
+
+60
+00:03:45,259 --> 00:03:50,100
+Image signing is very common where you cryptographically sign the images to ensure the integrity.
+
+61
+00:03:50,100 --> 00:03:55,300
+So here, Cosign is also a very popular tool that can be used, and in Kubernetes, the right
+
+62
+00:03:55,300 --> 00:03:58,259
+set of admission controllers can be enabled.
+
+63
+00:03:58,259 --> 00:04:01,100
+So one of the tools that we were discussing is TreeView.
+
+64
+00:04:01,100 --> 00:04:06,179
+So TreeView allows you to find the vulnerabilities and misconfigurations within various aspects
+
+65
+00:04:06,179 --> 00:04:08,119
+including the container images.
+
+66
+00:04:08,119 --> 00:04:10,740
+So this can be very useful.
+
+67
+00:04:10,740 --> 00:04:13,300
+Then we were also discussing about Cosign.
+
+68
+00:04:13,300 --> 00:04:18,500
+Cosign allows you to sign the container images, and this will allow you to verify before the
+
+69
+00:04:18,500 --> 00:04:22,619
+container images are deployed as part of the production environments to ensure that there
+
+70
+00:04:22,619 --> 00:04:24,820
+are no tampering or changes that has happened.
+
+71
+00:04:24,820 --> 00:04:30,220
+Alright, I have also added the image related to the signing process and how it can be verified.
+
+72
+00:04:30,220 --> 00:04:33,559
+Again, we have already discussed about this in the earlier set of videos.
+
+73
+00:04:33,559 --> 00:04:37,260
+So this is primarily like a revision slide.
+
+74
+00:04:37,260 --> 00:04:38,859
+Then you have the deploy phase.
+
+75
+00:04:38,859 --> 00:04:43,059
+In the deploy phase, it can act as a final pre-flight check to ensure that only compliant
+
+76
+00:04:43,059 --> 00:04:46,380
+and authorized workloads enter the production environments.
+
+77
+00:04:46,380 --> 00:04:51,500
+For example, before you go ahead and deploy the pods, you have to verify the image signatures,
+
+78
+00:04:51,500 --> 00:04:55,380
+whether they are successfully validated or there are any tampering.
+
+79
+00:04:55,380 --> 00:04:57,220
+So this is also very important.
+
+80
+00:04:57,220 --> 00:05:02,220
+You can also ensure container runtime policies like privileged limits are met.
+
+81
+00:05:02,220 --> 00:05:06,619
+Then binary authorization is very important where you can enforce the policies that only
+
+82
+00:05:06,619 --> 00:05:09,420
+allow signed and vetted artifacts to be deployed.
+
+83
+00:05:09,420 --> 00:05:13,579
+And also at the admission controller level, you can go ahead and control lot of things
+
+84
+00:05:13,579 --> 00:05:18,739
+to enforce built-in security policies are present at the time of deployment.
+
+85
+00:05:18,739 --> 00:05:23,739
+For example, in the deploy phase, if the admission controllers are enabled with the appropriate
+
+86
+00:05:23,739 --> 00:05:29,100
+mutating and validating plugins enabled, then you can use various tools like KeyVerno.
+
+87
+00:05:29,100 --> 00:05:35,100
+KeyVerno can verify the image signature and if it matches the one, then the pod is approved
+
+88
+00:05:35,100 --> 00:05:36,640
+and it can be created.
+
+89
+00:05:36,640 --> 00:05:40,140
+If there are any signature mismatches, then the pod can be rejected.
+
+90
+00:05:40,140 --> 00:05:45,579
+So all of this can be automated and various tools like KeyVerno can help over here.
+
+91
+00:05:45,579 --> 00:05:48,000
+Then the last phase is the runtime phase.
+
+92
+00:05:48,000 --> 00:05:52,459
+So runtime phase covers the actual execution of the application and it consists of three
+
+93
+00:05:52,459 --> 00:05:56,279
+critical areas, compute, access, and storage.
+
+94
+00:05:56,279 --> 00:06:01,380
+So as part of runtime phase, one of the very important tool that must be used is related
+
+95
+00:06:01,380 --> 00:06:05,380
+to threat detection where you can monitor the system calls and kernel events for the
+
+96
+00:06:05,380 --> 00:06:07,260
+anomalous behavior.
+
+97
+00:06:07,260 --> 00:06:11,540
+In such case, Falco is a very important tool and is used quite extensively.
+
+98
+00:06:11,540 --> 00:06:12,779
+This is one point.
+
+99
+00:06:12,779 --> 00:06:17,540
+Then in network security, you have to enforce micro-segmentation and zero-trust networking.
+
+100
+00:06:17,540 --> 00:06:21,579
+So in this, Seleum, Calico, Istio, and others can be used.
+
+101
+00:06:21,579 --> 00:06:26,279
+Then in secrets management, you have to ensure that the secrets are injected into running
+
+102
+00:06:26,279 --> 00:06:28,380
+workloads and they are not hard-coded.
+
+103
+00:06:28,380 --> 00:06:32,299
+So in such case, HashiCorp Vault is very useful.
+
+104
+00:06:32,299 --> 00:06:37,260
+So we were discussing about Falco, again in the course also we have already discussed about Falco.
+
+105
+00:06:37,260 --> 00:06:39,980
+So it allows you to detect the threats in real time.
+
+106
+00:06:39,980 --> 00:06:41,799
+So this is also very important.
+
+107
+00:06:41,799 --> 00:06:47,140
+It is essential that you create right set of Falco rules that can monitor various threats.
+
+108
+00:06:47,140 --> 00:06:52,420
+Then from the perspective of security, the HashiCorp Vault is very important or any other
+
+109
+00:06:52,420 --> 00:06:57,320
+tools is also fine as long as the secrets are not directly hard-coded anywhere.
+
+110
+00:06:57,320 --> 00:07:02,279
+So this is also an important area that you have to keep a note of. Great!
+
+111
+00:07:02,279 --> 00:07:05,839
+So these are some of the tools that can be used as part of the overall security from
+
+112
+00:07:05,839 --> 00:07:08,000
+the development phase to the runtime phase.
+
+113
+00:07:08,000 --> 00:07:12,279
+Again, there are a plethora of tools that can be used, we were only able to cover some
+
+114
+00:07:12,279 --> 00:07:14,880
+of the important ones just for reference.
+
+115
+00:07:14,880 --> 00:07:17,600
+So that's the overview and with this we'll conclude today's video.

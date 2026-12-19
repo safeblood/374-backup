@@ -1,0 +1,895 @@
+1
+00:00:00,000 --> 00:00:02,000
+Hi everyone and welcome back.
+
+2
+00:00:02,000 --> 00:00:04,000
+In today's video, at a high level overview,
+
+3
+00:00:04,000 --> 00:00:06,000
+we are going to discuss about the OASP
+
+4
+00:00:06,000 --> 00:00:08,000
+Kubernetes Top 10 Risk.
+
+5
+00:00:08,000 --> 00:00:10,000
+So let's get started.
+
+6
+00:00:10,000 --> 00:00:12,000
+Now, as the name suggests, as part of the
+
+7
+00:00:12,000 --> 00:00:14,000
+OASP Top 10 Risk, there are in
+
+8
+00:00:14,000 --> 00:00:16,000
+total of 10 categories and each
+
+9
+00:00:16,000 --> 00:00:18,000
+categories can have multiple set
+
+10
+00:00:18,000 --> 00:00:20,000
+of areas that are covered. For example,
+
+11
+00:00:20,000 --> 00:00:22,000
+insecure workload configurations
+
+12
+00:00:22,000 --> 00:00:24,000
+will have multiple set of sub areas
+
+13
+00:00:24,000 --> 00:00:26,000
+and same for other categories as well.
+
+14
+00:00:26,000 --> 00:00:28,000
+Let's go ahead and first look into
+
+15
+00:00:28,000 --> 00:00:30,000
+where do we find all of this information
+
+16
+00:00:30,000 --> 00:00:32,000
+post which, we are going to discuss about
+
+17
+00:00:32,000 --> 00:00:34,000
+some of the important risk categories
+
+18
+00:00:34,000 --> 00:00:36,000
+to be aware of. Now, within
+
+19
+00:00:36,000 --> 00:00:38,000
+the OASP website, you have the
+
+20
+00:00:38,000 --> 00:00:40,000
+Top 10 Kubernetes Risks that are
+
+21
+00:00:40,000 --> 00:00:42,000
+available. At this stage, it is not
+
+22
+00:00:42,000 --> 00:00:44,000
+very updated and this is the thing
+
+23
+00:00:44,000 --> 00:00:46,000
+about OASP. From the perspective of
+
+24
+00:00:46,000 --> 00:00:48,000
+Kubernetes, I would say that it is not
+
+25
+00:00:48,000 --> 00:00:50,000
+100% up to date on the recent
+
+26
+00:00:50,000 --> 00:00:52,000
+events. However, still it is important
+
+27
+00:00:52,000 --> 00:00:54,000
+for us to understand because
+
+28
+00:00:54,000 --> 00:00:56,000
+even some of the older categories over here,
+
+29
+00:00:56,000 --> 00:00:58,000
+these are quite significant
+
+30
+00:00:58,000 --> 00:01:00,000
+and again, from the exam perspective,
+
+31
+00:01:00,000 --> 00:01:02,000
+it is important for us to know. So, this
+
+32
+00:01:02,000 --> 00:01:04,000
+is one of the primary reasons why we are
+
+33
+00:01:04,000 --> 00:01:06,000
+covering. At the stage of recording
+
+34
+00:01:06,000 --> 00:01:08,000
+the video, the newer set
+
+35
+00:01:08,000 --> 00:01:10,000
+of Top 10 Risks are not yet
+
+36
+00:01:10,000 --> 00:01:12,000
+available. Maybe after few months, when
+
+37
+00:01:12,000 --> 00:01:14,000
+you open and go through the website, the
+
+38
+00:01:14,000 --> 00:01:16,000
+newer ones will be available. So, for today's
+
+39
+00:01:16,000 --> 00:01:18,000
+video, we are going to cover the high level categories
+
+40
+00:01:18,000 --> 00:01:20,000
+over here. So, here you see,
+
+41
+00:01:20,000 --> 00:01:22,000
+you have K01 to K10.
+
+42
+00:01:22,000 --> 00:01:24,000
+K01 being the insecure
+
+43
+00:01:24,000 --> 00:01:28,000
+workload configuration. Let's open this and within
+
+44
+00:01:28,000 --> 00:01:30,000
+here, you have the overview,
+
+45
+00:01:30,000 --> 00:01:32,000
+you have the description and then
+
+46
+00:01:32,000 --> 00:01:34,000
+for the insecure workload configuration,
+
+47
+00:01:34,000 --> 00:01:36,000
+they have given you example reference
+
+48
+00:01:36,000 --> 00:01:38,000
+yaml files also.
+
+49
+00:01:38,000 --> 00:01:40,000
+So, you can go ahead and look into
+
+50
+00:01:40,000 --> 00:01:42,000
+this. Similar for all of the
+
+51
+00:01:42,000 --> 00:01:44,000
+10 categories that are available.
+
+52
+00:01:44,000 --> 00:01:46,000
+So, make sure that you just go through all
+
+53
+00:01:46,000 --> 00:01:48,000
+of this as well.
+
+54
+00:01:48,000 --> 00:01:50,000
+Now, for today's video, at a high level overview,
+
+55
+00:01:50,000 --> 00:01:52,000
+we are going to discuss about some of the
+
+56
+00:01:52,000 --> 00:01:54,000
+important categories. First being
+
+57
+00:01:54,000 --> 00:01:56,000
+the insecure workload configuration.
+
+58
+00:01:56,000 --> 00:01:58,000
+So, within here, you have various insecure
+
+59
+00:01:58,000 --> 00:02:00,000
+configurations, for example, host network,
+
+60
+00:02:00,000 --> 00:02:02,000
+host IPC, host PID,
+
+61
+00:02:02,000 --> 00:02:04,000
+privileged as true, host
+
+62
+00:02:04,000 --> 00:02:06,000
+path with a path of root. So, all of
+
+63
+00:02:06,000 --> 00:02:08,000
+these things, ideally, you should not add
+
+64
+00:02:08,000 --> 00:02:10,000
+unless and until it is strictly required.
+
+65
+00:02:10,000 --> 00:02:12,000
+If it is not required and then
+
+66
+00:02:12,000 --> 00:02:14,000
+you are adding it, then in case if
+
+67
+00:02:14,000 --> 00:02:16,000
+there is a container compromise,
+
+68
+00:02:16,000 --> 00:02:18,000
+then it will give attacker much more
+
+69
+00:02:18,000 --> 00:02:20,000
+easier way to exploit the other
+
+70
+00:02:20,000 --> 00:02:22,000
+pods or the underlying worker nodes
+
+71
+00:02:22,000 --> 00:02:24,000
+as well. So, secure
+
+72
+00:02:24,000 --> 00:02:26,000
+workload configuration is very important.
+
+73
+00:02:26,000 --> 00:02:28,000
+Within here, the first
+
+74
+00:02:28,000 --> 00:02:30,000
+important area is that the application
+
+75
+00:02:30,000 --> 00:02:32,000
+process should not run as a root
+
+76
+00:02:32,000 --> 00:02:34,000
+user. So, if you see over here
+
+77
+00:02:34,000 --> 00:02:36,000
+in the security context, you have run
+
+78
+00:02:36,000 --> 00:02:38,000
+as user zero. Zero is
+
+79
+00:02:38,000 --> 00:02:40,000
+associated with the root user.
+
+80
+00:02:40,000 --> 00:02:42,000
+Ideally, you should not be running as a root
+
+81
+00:02:42,000 --> 00:02:44,000
+user unless and until it is required.
+
+82
+00:02:44,000 --> 00:02:46,000
+So, the right hand side is a much
+
+83
+00:02:46,000 --> 00:02:48,000
+more better way for most of the applications
+
+84
+00:02:48,000 --> 00:02:52,000
+Here, you can specify run as user as say 1001
+
+85
+00:02:52,000 --> 00:02:54,000
+or any other different UID apart
+
+86
+00:02:54,000 --> 00:02:56,000
+from zero. So, this is one point
+
+87
+00:02:56,000 --> 00:02:58,000
+to note. Apart from that,
+
+88
+00:02:58,000 --> 00:03:00,000
+you can also have a read-only file system
+
+89
+00:03:00,000 --> 00:03:02,000
+that can be used. So, in the security
+
+90
+00:03:02,000 --> 00:03:04,000
+context, you can say read-only root file
+
+91
+00:03:04,000 --> 00:03:06,000
+system as true so that
+
+92
+00:03:06,000 --> 00:03:08,000
+the root file systems are not really
+
+93
+00:03:08,000 --> 00:03:10,000
+modifiable even if the attacker
+
+94
+00:03:10,000 --> 00:03:12,000
+gains access to the pod.
+
+95
+00:03:12,000 --> 00:03:14,000
+The next important area is
+
+96
+00:03:14,000 --> 00:03:16,000
+related to the privileged containers.
+
+97
+00:03:16,000 --> 00:03:18,000
+Ideally, privileged pods should not
+
+98
+00:03:18,000 --> 00:03:20,000
+be used unless and until it is very
+
+99
+00:03:20,000 --> 00:03:22,000
+much required. So, always ensure
+
+100
+00:03:22,000 --> 00:03:24,000
+that the security context of privileged
+
+101
+00:03:24,000 --> 00:03:26,000
+is true is not enabled
+
+102
+00:03:26,000 --> 00:03:28,000
+if it is not really required.
+
+103
+00:03:28,000 --> 00:03:30,000
+Along with this, it is
+
+104
+00:03:30,000 --> 00:03:32,000
+also essential that you have
+
+105
+00:03:32,000 --> 00:03:34,000
+the appropriate set of requests and limits
+
+106
+00:03:34,000 --> 00:03:36,000
+so that no single pod consumes
+
+107
+00:03:36,000 --> 00:03:38,000
+all of the resources as part of the worker node.
+
+108
+00:03:38,000 --> 00:03:40,000
+For example, here you have a request of
+
+109
+00:03:40,000 --> 00:03:42,000
+256 MI and the limit
+
+110
+00:03:42,000 --> 00:03:44,000
+as 512 MI for memory.
+
+111
+00:03:44,000 --> 00:03:46,000
+So, all of these constraints is very
+
+112
+00:03:46,000 --> 00:03:48,000
+important otherwise single pod can
+
+113
+00:03:48,000 --> 00:03:50,000
+take down the entire worker node as well.
+
+114
+00:03:50,000 --> 00:03:52,000
+So, when we discuss about the remediation
+
+115
+00:03:52,000 --> 00:03:54,000
+action for the insecure workload
+
+116
+00:03:54,000 --> 00:03:56,000
+configuration, here you have running
+
+117
+00:03:56,000 --> 00:03:58,000
+containers in pods as non-root users
+
+118
+00:03:58,000 --> 00:04:00,000
+not letting pods share the
+
+119
+00:04:00,000 --> 00:04:02,000
+host's PID, IPC, user
+
+120
+00:04:02,000 --> 00:04:04,000
+or network namespaces then you
+
+121
+00:04:04,000 --> 00:04:06,000
+can also make use of OPA to
+
+122
+00:04:06,000 --> 00:04:08,000
+disallow pods that don't meet the security
+
+123
+00:04:08,000 --> 00:04:10,000
+requirements and you can use the pod
+
+124
+00:04:10,000 --> 00:04:12,000
+security standards to minimize
+
+125
+00:04:12,000 --> 00:04:14,000
+the privileges of the pod as well.
+
+126
+00:04:14,000 --> 00:04:16,000
+Along with this, the next important
+
+127
+00:04:16,000 --> 00:04:18,000
+area that you have to be very aware is
+
+128
+00:04:18,000 --> 00:04:20,000
+related to the RBAC configurations.
+
+129
+00:04:20,000 --> 00:04:22,000
+In most of the organizations,
+
+130
+00:04:22,000 --> 00:04:24,000
+you will see that the RBAC related
+
+131
+00:04:24,000 --> 00:04:26,000
+rules are not designed properly
+
+132
+00:04:26,000 --> 00:04:28,000
+and in many of the cases, you have
+
+133
+00:04:28,000 --> 00:04:30,000
+the extra permissions that are granted.
+
+134
+00:04:30,000 --> 00:04:32,000
+Whenever you grant extra permissions
+
+135
+00:04:32,000 --> 00:04:34,000
+and in case, if that pod
+
+136
+00:04:34,000 --> 00:04:36,000
+gets compromised, then it becomes
+
+137
+00:04:36,000 --> 00:04:38,000
+easier for the attacker to gain access
+
+138
+00:04:38,000 --> 00:04:40,000
+to the other resources as well.
+
+139
+00:04:40,000 --> 00:04:42,000
+So within here, make sure that you do
+
+140
+00:04:42,000 --> 00:04:44,000
+not unnecessarily give the cluster
+
+141
+00:04:44,000 --> 00:04:46,000
+admin access to any entities
+
+142
+00:04:46,000 --> 00:04:48,000
+like the service accounts or the users.
+
+143
+00:04:48,000 --> 00:04:50,000
+This is very important. Only grant
+
+144
+00:04:50,000 --> 00:04:52,000
+access what is required. Do not
+
+145
+00:04:52,000 --> 00:04:56,000
+unnecessarily grant the cluster admin access. The next
+
+146
+00:04:56,000 --> 00:04:58,000
+important area is related to
+
+147
+00:04:58,000 --> 00:05:00,000
+the network security. Note that
+
+148
+00:05:00,000 --> 00:05:02,000
+in Kubernetes, networking is flat
+
+149
+00:05:02,000 --> 00:05:04,000
+by default. So what this means
+
+150
+00:05:04,000 --> 00:05:06,000
+any pod that is running as part of
+
+151
+00:05:06,000 --> 00:05:08,000
+the Kubernetes cluster will be able to connect
+
+152
+00:05:08,000 --> 00:05:10,000
+to any other pod as well.
+
+153
+00:05:10,000 --> 00:05:12,000
+So by default, there are no restrictions
+
+154
+00:05:12,000 --> 00:05:14,000
+that are in place. So this again
+
+155
+00:05:14,000 --> 00:05:16,000
+can be a security risk.
+
+156
+00:05:16,000 --> 00:05:18,000
+So let's consider that an application pod
+
+157
+00:05:18,000 --> 00:05:20,000
+is compromised. So you have a WordPress pod
+
+158
+00:05:20,000 --> 00:05:22,000
+this is compromised. Now since
+
+159
+00:05:22,000 --> 00:05:24,000
+you have a flat networking and in case
+
+160
+00:05:24,000 --> 00:05:26,000
+if you do not have right set of network policies,
+
+161
+00:05:26,000 --> 00:05:28,000
+then attacker using this WordPress
+
+162
+00:05:28,000 --> 00:05:30,000
+compromised pod, he can try
+
+163
+00:05:30,000 --> 00:05:32,000
+to connect to other pods that are running
+
+164
+00:05:32,000 --> 00:05:34,000
+as part of the Kubernetes cluster
+
+165
+00:05:34,000 --> 00:05:36,000
+and attack them as well. So this is
+
+166
+00:05:36,000 --> 00:05:38,000
+a disadvantage. So this is one of
+
+167
+00:05:38,000 --> 00:05:40,000
+the reasons why having the network policies
+
+168
+00:05:40,000 --> 00:05:42,000
+is very important.
+
+169
+00:05:42,000 --> 00:05:44,000
+You should be able to control how
+
+170
+00:05:44,000 --> 00:05:46,000
+the pods communicate to and
+
+171
+00:05:46,000 --> 00:05:48,000
+to whom do they talk to. So
+
+172
+00:05:48,000 --> 00:05:50,000
+make sure that you have the appropriate set of
+
+173
+00:05:50,000 --> 00:05:52,000
+pod selectors, namespace selectors
+
+174
+00:05:52,000 --> 00:05:54,000
+in place. Along with this
+
+175
+00:05:54,000 --> 00:05:56,000
+you can also make use of service mesh.
+
+176
+00:05:56,000 --> 00:05:58,000
+Service mesh allows us to enable
+
+177
+00:05:58,000 --> 00:06:00,000
+the zero trust networking model
+
+178
+00:06:00,000 --> 00:06:02,000
+and one more important area is that
+
+179
+00:06:02,000 --> 00:06:04,000
+it can allow the organizations
+
+180
+00:06:04,000 --> 00:06:06,000
+to have MTLS which is the encryption
+
+181
+00:06:06,000 --> 00:06:08,000
+when communication between different
+
+182
+00:06:08,000 --> 00:06:10,000
+pods. We have already discussed about service
+
+183
+00:06:10,000 --> 00:06:12,000
+mesh in the earlier video. So in case
+
+184
+00:06:12,000 --> 00:06:14,000
+if this is confusing, make sure that you revise
+
+185
+00:06:14,000 --> 00:06:16,000
+through the previous videos.
+
+186
+00:06:16,000 --> 00:06:18,000
+The next important area is the supply chain
+
+187
+00:06:18,000 --> 00:06:20,000
+security. A single container
+
+188
+00:06:20,000 --> 00:06:22,000
+again it can contain hundreds of
+
+189
+00:06:22,000 --> 00:06:24,000
+third party components and dependencies.
+
+190
+00:06:24,000 --> 00:06:26,000
+So it makes things much more
+
+191
+00:06:26,000 --> 00:06:28,000
+difficult in terms of trust and
+
+192
+00:06:28,000 --> 00:06:30,000
+in order to find the vulnerabilities
+
+193
+00:06:30,000 --> 00:06:32,000
+associated with each component.
+
+194
+00:06:32,000 --> 00:06:34,000
+So supply chain security again is very
+
+195
+00:06:34,000 --> 00:06:36,000
+important area. Within here, one
+
+196
+00:06:36,000 --> 00:06:38,000
+of the areas to cover is the build
+
+197
+00:06:38,000 --> 00:06:40,000
+attestation. So for the container image
+
+198
+00:06:40,000 --> 00:06:42,000
+you can have the sbomb and the provenance.
+
+199
+00:06:42,000 --> 00:06:44,000
+We have already discussed about both
+
+200
+00:06:44,000 --> 00:06:46,000
+of these. Then the second important
+
+201
+00:06:46,000 --> 00:06:48,000
+area is related to the image
+
+202
+00:06:48,000 --> 00:06:50,000
+signing. This again is very important
+
+203
+00:06:50,000 --> 00:06:52,000
+and it ensures the integrity
+
+204
+00:06:52,000 --> 00:06:54,000
+and the authenticity. Again we have
+
+205
+00:06:54,000 --> 00:06:56,000
+already discussed about image signing in the
+
+206
+00:06:56,000 --> 00:06:58,000
+earlier video. So make sure that you revise if
+
+207
+00:06:58,000 --> 00:07:00,000
+this is confusing. Then the
+
+208
+00:07:00,000 --> 00:07:02,000
+part number three is the image composition.
+
+209
+00:07:02,000 --> 00:07:04,000
+So always make sure that you use
+
+210
+00:07:04,000 --> 00:07:06,000
+a minimal or a distro-less
+
+211
+00:07:06,000 --> 00:07:08,000
+image that is hardened instead of
+
+212
+00:07:08,000 --> 00:07:10,000
+using a full-fledged image like ubuntu
+
+213
+00:07:10,000 --> 00:07:12,000
+or debian. Apart from that
+
+214
+00:07:12,000 --> 00:07:14,000
+you also have to be aware of the software
+
+215
+00:07:14,000 --> 00:07:16,000
+vulnerabilities that are part of the
+
+216
+00:07:16,000 --> 00:07:18,000
+packages. Regularly scan
+
+217
+00:07:18,000 --> 00:07:20,000
+the packages for vulnerabilities and
+
+218
+00:07:20,000 --> 00:07:24,000
+update the container image on a regular basis. Great.
+
+219
+00:07:24,000 --> 00:07:26,000
+So these are some of the important areas
+
+220
+00:07:26,000 --> 00:07:28,000
+related to the OASP top 10
+
+221
+00:07:28,000 --> 00:07:30,000
+Kubernetes Risk. You can also go through the
+
+222
+00:07:30,000 --> 00:07:32,000
+website and read all of these things and
+
+223
+00:07:32,000 --> 00:07:34,000
+many more in detail if you wish to.
+
+224
+00:07:34,000 --> 00:07:38,000
+So that's the overview and with this we'll conclude today's video.

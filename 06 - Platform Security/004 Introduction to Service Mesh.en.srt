@@ -1,0 +1,719 @@
+1
+00:00:00,000 --> 00:00:02,039
+Hi everyone and welcome back.
+
+2
+00:00:02,039 --> 00:00:08,340
+In today's video, at a high level overview, we are going to discuss about the basics of service mesh.
+
+3
+00:00:08,340 --> 00:00:13,500
+Now in the previous few videos, we had a great introduction about monolithic architectures
+
+4
+00:00:13,500 --> 00:00:20,180
+and microservices and we also discussed about the challenges related to the microservices architecture.
+
+5
+00:00:20,180 --> 00:00:26,000
+Now, whenever you have a monolithic application and that application is broken down into dozens
+
+6
+00:00:26,000 --> 00:00:32,520
+or hundreds of services, then managing the communication between these services becomes a major huddle.
+
+7
+00:00:32,520 --> 00:00:37,319
+And there are many challenges that are introduced in such cases.
+
+8
+00:00:37,319 --> 00:00:42,720
+One can be the secure communication, then can be the network isolation between services,
+
+9
+00:00:42,720 --> 00:00:45,979
+service discovery is a concern, as well as the monitoring.
+
+10
+00:00:45,979 --> 00:00:47,200
+So these are the major ones.
+
+11
+00:00:47,200 --> 00:00:52,080
+There are many others that are also available but if we go ahead and discuss about each
+
+12
+00:00:52,080 --> 00:00:55,900
+challenge in detail, then we'll require a separate course.
+
+13
+00:00:55,900 --> 00:01:00,459
+So we are going ahead and keeping things at an overview at this stage.
+
+14
+00:01:00,459 --> 00:01:07,139
+Now one of the ways in which you can overcome majority of the challenges is through service mesh.
+
+15
+00:01:07,139 --> 00:01:13,339
+At a high level overview, service mesh provides traffic management, observability, reliability
+
+16
+00:01:13,339 --> 00:01:15,980
+and security for the microservices.
+
+17
+00:01:15,980 --> 00:01:21,660
+And this is extensively used in organizations where microservices are used, so it is important
+
+18
+00:01:21,660 --> 00:01:24,260
+for us to understand about service mesh.
+
+19
+00:01:24,260 --> 00:01:29,739
+Now in the service mesh kind of an architecture, the microservices, they communicate and handle
+
+20
+00:01:29,739 --> 00:01:34,919
+request via a proxy component which is dynamically injected into each pod.
+
+21
+00:01:34,919 --> 00:01:38,779
+So let us understand this through a diagram where you have a control plane, this is a
+
+22
+00:01:38,779 --> 00:01:43,660
+service mesh control plane and then you can have multiple set of instances or multiple
+
+23
+00:01:43,660 --> 00:01:45,379
+set of pods that are running.
+
+24
+00:01:45,379 --> 00:01:50,480
+So when you have a service mesh introduced, then for each pod there is a proxy.
+
+25
+00:01:50,480 --> 00:01:56,360
+So you see there is a sidecar proxy that is injected over here and using this sidecar
+
+26
+00:01:56,360 --> 00:01:59,000
+proxy, lot of things can be controlled.
+
+27
+00:01:59,000 --> 00:02:05,959
+For example, instance A wants to communicate with instance C. So it will go to the sidecar proxy.
+
+28
+00:02:05,959 --> 00:02:10,679
+Through the sidecar proxy, the communication can happen between instance A and instance
+
+29
+00:02:10,679 --> 00:02:17,039
+C. So in such cases, since sidecar proxy is introduced at each pod level, there is great
+
+30
+00:02:17,039 --> 00:02:20,679
+level of control and flexibility that you can achieve.
+
+31
+00:02:20,679 --> 00:02:25,160
+For example, at a service mesh control plane level, you can have a policy which states
+
+32
+00:02:25,160 --> 00:02:30,759
+that instance A should not be able to communicate to instance C. So this will be relayed to
+
+33
+00:02:30,759 --> 00:02:35,720
+the sidecar proxy and wherever instance A tries to communicate to the instance C, at
+
+34
+00:02:35,720 --> 00:02:39,199
+a sidecar proxy level itself, the traffic can be blocked.
+
+35
+00:02:39,199 --> 00:02:43,839
+So wide range of flexibility is available in such cases.
+
+36
+00:02:43,919 --> 00:02:48,039
+Now before we proceed further, let's discuss about few important points to note.
+
+37
+00:02:48,039 --> 00:02:52,759
+The first important point is, the core of a service mesh is the sidecar proxy that we
+
+38
+00:02:52,759 --> 00:02:53,839
+were discussing.
+
+39
+00:02:53,839 --> 00:02:55,279
+This is very important.
+
+40
+00:02:55,279 --> 00:02:59,600
+Using the sidecar proxy, you will be able to control wide variety of things.
+
+41
+00:02:59,600 --> 00:03:02,440
+Second is, a lightweight network proxy like Envoy.
+
+42
+00:03:02,440 --> 00:03:09,800
+Envoy is very popular and this is deployed alongside each instance of your application services.
+
+43
+00:03:09,800 --> 00:03:10,800
+So this is second point.
+
+44
+00:03:10,800 --> 00:03:16,240
+Third point states that, all the network traffic to and from your application is intercepted
+
+45
+00:03:16,240 --> 00:03:21,919
+by Envoy and based on this, various rules can be applied as well as the control plane
+
+46
+00:03:21,919 --> 00:03:26,639
+can observe the network traffic without application needed to be aware of it.
+
+47
+00:03:26,639 --> 00:03:28,039
+Now let's do one thing.
+
+48
+00:03:28,039 --> 00:03:32,000
+Before we proceed further, let's go ahead and look into it at a high level overview
+
+49
+00:03:32,000 --> 00:03:36,559
+so that we understand what exactly this sidecar proxy is all about.
+
+50
+00:03:36,559 --> 00:03:40,600
+Now for today's demo, let's go ahead and create a quick pod.
+
+51
+00:03:40,600 --> 00:03:45,360
+Now again note that this is a demo video and currently I do not have any pods that are running.
+
+52
+00:03:45,360 --> 00:03:52,580
+So when I say kubectl run nginx, image as nginx, alright.
+
+53
+00:03:52,580 --> 00:03:58,960
+Now when you run kubectl get pods over here, we have nginx pod that is starting.
+
+54
+00:03:58,960 --> 00:04:04,960
+Now one interesting thing that you will see in the ready over here, it is 1 out of 2 and
+
+55
+00:04:04,960 --> 00:04:08,800
+if I run this again, you see it is 2 out of 2.
+
+56
+00:04:08,800 --> 00:04:13,080
+Now the question that comes is I am just running a single container of nginx.
+
+57
+00:04:13,080 --> 00:04:16,440
+Why it is showing 2 containers here? Why?
+
+58
+00:04:16,440 --> 00:04:19,000
+Because there is a sidecar proxy that is injected.
+
+59
+00:04:19,000 --> 00:04:27,320
+For example, when I say kubectl describe pod nginx, so when you go a bit up over here,
+
+60
+00:04:27,320 --> 00:04:30,399
+so you have the one primary container of nginx.
+
+61
+00:04:30,399 --> 00:04:37,200
+If you go a bit up, you see you have a stoproxy over here and let's go a bit up, you see you
+
+62
+00:04:37,200 --> 00:04:40,160
+have a storelated component that is available.
+
+63
+00:04:40,160 --> 00:04:45,679
+Alright, so I hope at a high level overview you understood the concept of sidecar proxy.
+
+64
+00:04:45,679 --> 00:04:52,079
+So even though you launch any random pod, the sidecar proxy will get injected dynamically
+
+65
+00:04:52,079 --> 00:04:55,079
+so you don't really have to worry about it.
+
+66
+00:04:55,079 --> 00:05:00,440
+Now one of the challenges that a service mesh solution provides is related to the secure
+
+67
+00:05:00,440 --> 00:05:02,059
+network connectivity.
+
+68
+00:05:02,059 --> 00:05:06,880
+So using the service mesh, as we know that we have a sidecar proxy like Envoy that gets
+
+69
+00:05:07,559 --> 00:05:12,720
+deployed, so by intercepting all of the traffic from the application, the sidecar proxy can
+
+70
+00:05:12,720 --> 00:05:15,320
+enforce security policies centrally.
+
+71
+00:05:15,320 --> 00:05:19,820
+So for example, you have a application 1, you have a application 2, both of them wants
+
+72
+00:05:19,820 --> 00:05:25,079
+to communicate and they want to communicate over the secure channel, something like encrypted
+
+73
+00:05:25,079 --> 00:05:26,880
+communication and so on.
+
+74
+00:05:26,880 --> 00:05:32,640
+So you don't really have to hardcode the certificates and all of the logic at an application level.
+
+75
+00:05:32,640 --> 00:05:38,320
+Everything can be done as part of the sidecar proxy and then you have a MTLS as well as
+
+76
+00:05:38,320 --> 00:05:40,600
+authentication that can take place.
+
+77
+00:05:40,600 --> 00:05:45,640
+So this is one of the great advantages of service mesh.
+
+78
+00:05:45,640 --> 00:05:49,119
+Second important part is related to the service discovery.
+
+79
+00:05:49,119 --> 00:05:55,040
+Various service mesh based tools like Consul, they provide a dedicated service discovery
+
+80
+00:05:55,040 --> 00:06:00,859
+feature and it maintains a registry with list of IP addresses of all of the services.
+
+81
+00:06:00,859 --> 00:06:05,820
+For example, you have the payment service, these are the IP addresses, messaging service,
+
+82
+00:06:05,820 --> 00:06:07,299
+these are the IP addresses.
+
+83
+00:06:07,299 --> 00:06:13,220
+Now generally in larger environment specifically where containers are involved, the containers are ephemeral.
+
+84
+00:06:13,220 --> 00:06:18,459
+So today there might be some IP addresses, tomorrow when it scales up, there'll be more IP addresses.
+
+85
+00:06:18,459 --> 00:06:23,459
+Day after tomorrow when it scales down, you will have new set of IP addresses again.
+
+86
+00:06:23,459 --> 00:06:28,899
+So in such case, the latest IP addresses can be maintained at a registry level and you
+
+87
+00:06:28,899 --> 00:06:33,739
+can connect to the registry to find the latest IP addresses of a specific service.
+
+88
+00:06:33,739 --> 00:06:37,859
+So service discovery feature again is quite useful.
+
+89
+00:06:37,859 --> 00:06:41,140
+Now at an overview, let me quickly show you how it might look like.
+
+90
+00:06:41,140 --> 00:06:45,220
+Now again, it might differ based on service mesh solutions.
+
+91
+00:06:45,220 --> 00:06:50,100
+So depending upon the service mesh solution that you use, the features and the way in
+
+92
+00:06:50,100 --> 00:06:52,700
+which you can approach things can be different.
+
+93
+00:06:52,700 --> 00:06:55,220
+However, here let me quickly show you.
+
+94
+00:06:55,220 --> 00:07:00,420
+So if you see in services, you have various services like console, you have demo service
+
+95
+00:07:00,420 --> 00:07:02,299
+one, you have backend service etc.
+
+96
+00:07:02,299 --> 00:07:06,859
+Similar to this, in larger environments, you can have hundreds of services.
+
+97
+00:07:06,859 --> 00:07:07,859
+Let's take an example.
+
+98
+00:07:07,859 --> 00:07:13,859
+So we were discussing about this online Botech based website where each feature is part of
+
+99
+00:07:13,859 --> 00:07:15,679
+a specific microservice.
+
+100
+00:07:15,679 --> 00:07:20,179
+So you have cart, you have email, you have conversion, payments etc.
+
+101
+00:07:20,179 --> 00:07:24,179
+Now one thing that we were discussing is that when you look into the complete application,
+
+102
+00:07:24,179 --> 00:07:29,940
+there are so many microservices, in fact, there are in total of 11 microservices that are available.
+
+103
+00:07:29,940 --> 00:07:32,980
+You have shipping, currency payment, email checkout etc.
+
+104
+00:07:32,980 --> 00:07:38,100
+So each microservice will have its own set of IP address and if it is running as part
+
+105
+00:07:38,100 --> 00:07:43,179
+of containers, the IP address will also change when the containers scale up and scale down.
+
+106
+00:07:43,179 --> 00:07:47,100
+So in such case, the service discovery feature is very important.
+
+107
+00:07:47,100 --> 00:07:49,640
+For example, let's say that you have a demo service.
+
+108
+00:07:49,640 --> 00:07:54,559
+So let's consider that it is one of the services may be currency payment service etc.
+
+109
+00:07:54,559 --> 00:07:59,119
+So when you open the service over here, you will get the IP address as you can see along
+
+110
+00:07:59,119 --> 00:08:01,600
+with the port in which the service is running.
+
+111
+00:08:01,600 --> 00:08:03,640
+So this proves to be very important.
+
+112
+00:08:03,640 --> 00:08:07,160
+Similarly, it shows you the backend service, the console service.
+
+113
+00:08:07,160 --> 00:08:10,480
+So in larger environments, you can have hundreds of services.
+
+114
+00:08:10,480 --> 00:08:15,720
+The next important challenge that service mesh solves is related to network isolation.
+
+115
+00:08:15,720 --> 00:08:21,799
+So a service mesh can enable a zero network trust model and you can define the policies
+
+116
+00:08:21,799 --> 00:08:23,959
+based on the service identity.
+
+117
+00:08:23,959 --> 00:08:29,760
+For example, you can say that payment system should not be able to communicate with the QA system.
+
+118
+00:08:29,760 --> 00:08:35,080
+So you can create the fine grained access policies based on what exactly needs to be
+
+119
+00:08:35,080 --> 00:08:37,520
+communicated between the services.
+
+120
+00:08:37,520 --> 00:08:42,599
+So if payment system does not need to communicate, you can block it as part of the access policies
+
+121
+00:08:42,840 --> 00:08:47,840
+And similarly, if video system needs to communicate with the rating system and QA system, the
+
+122
+00:08:47,840 --> 00:08:50,159
+access policies can allow things accordingly.
+
+123
+00:08:50,159 --> 00:08:55,679
+So wide range of flexibility is available depending upon the service mesh solution that you use.
+
+124
+00:08:55,679 --> 00:08:59,239
+The next important part is related to monitoring.
+
+125
+00:08:59,239 --> 00:09:05,280
+Now since you have a sidecar proxy that gets introduced, service mesh is in a unique position
+
+126
+00:09:05,280 --> 00:09:10,799
+to generate detailed telemetry data for the entire application and this proves to be useful.
+
+127
+00:09:10,799 --> 00:09:16,840
+So again, monitoring is one of the key aspects of a service mesh solution whatever you use.
+
+128
+00:09:16,840 --> 00:09:21,520
+For example, over here, again this is not a detailed monitoring but here it shows you
+
+129
+00:09:21,520 --> 00:09:23,760
+the monitoring aspect of a service.
+
+130
+00:09:23,760 --> 00:09:25,799
+For example, here there are so many services.
+
+131
+00:09:25,799 --> 00:09:30,320
+It can happen that some of the services like email service is not working at this stage.
+
+132
+00:09:30,320 --> 00:09:35,840
+So in such cases, if someone has placed the order, they'll not get the order confirmation email.
+
+133
+00:09:35,840 --> 00:09:41,359
+So as a DevOps or as a SRE, it is very important for you to monitor the health check of each
+
+134
+00:09:41,359 --> 00:09:45,440
+of the service and you should be notified when things are not really working.
+
+135
+00:09:45,440 --> 00:09:51,200
+So here you see two services are working but one service of backend service is not really working.
+
+136
+00:09:51,200 --> 00:09:56,320
+It will show you the IP address and it is also showing you all service check are failing.
+
+137
+00:09:56,320 --> 00:09:59,599
+If you open this, it is also showing you the output.
+
+138
+00:09:59,599 --> 00:10:04,119
+So lot of customization is something that you will be able to do depending upon the
+
+139
+00:10:04,119 --> 00:10:07,080
+service mesh solution that you use.
+
+140
+00:10:07,080 --> 00:10:12,619
+Now that at a high level overview, we have started to understand what challenges service mesh can solve.
+
+141
+00:10:12,619 --> 00:10:17,000
+In the industry, it is important for us to understand what are the popular service mesh
+
+142
+00:10:17,000 --> 00:10:18,000
+solutions that are available.
+
+143
+00:10:18,000 --> 00:10:23,700
+In total, there are three very popular service mesh solutions that are available. One is the STO.
+
+144
+00:10:23,700 --> 00:10:25,640
+Then you have the HashiCorp console.
+
+145
+00:10:25,640 --> 00:10:27,719
+You also have the Linkerd.
+
+146
+00:10:27,719 --> 00:10:32,119
+Depending upon the requirement, many of the organizations might choose to use one of them
+
+147
+00:10:32,280 --> 00:10:35,440
+but the most popular one is this first one of STO.
+
+148
+00:10:35,440 --> 00:10:40,239
+In our organization that I used to work with, personally, we used to use HashiCorp console
+
+149
+00:10:40,239 --> 00:10:45,799
+but again it depends on case to case basis on which service mesh solution proves to be
+
+150
+00:10:45,799 --> 00:10:48,679
+the right one for your organization.
+
+151
+00:10:48,679 --> 00:10:55,119
+Now before we conclude, let's also look into the website associated with some of the solution. First is STO.
+
+152
+00:10:55,119 --> 00:11:00,159
+Now again if you see, this is the service mesh and again this is very feature rich.
+
+153
+00:11:00,200 --> 00:11:05,719
+There are lot of organizations that are using this and I would say that in case if you want
+
+154
+00:11:05,719 --> 00:11:11,880
+to learn service mesh in detail and if you want to choose one solution, go with the first one of STO.
+
+155
+00:11:11,880 --> 00:11:14,760
+Alright, this is one thing that needs to be noted.
+
+156
+00:11:14,760 --> 00:11:18,239
+Second again popular one is the HashiCorp console.
+
+157
+00:11:18,239 --> 00:11:24,719
+Again this is again depends upon the use case to use case basis but console is also quite useful.
+
+158
+00:11:24,719 --> 00:11:28,440
+Again if you look into the architecture of console over here, you will see that you have
+
+159
+00:11:28,440 --> 00:11:31,299
+a proxy that is introduced over here.
+
+160
+00:11:31,299 --> 00:11:36,880
+Now depends on the solution, Envoy is one of the very popular proxy that gets used by
+
+161
+00:11:36,880 --> 00:11:39,080
+many of the service mesh solutions.
+
+162
+00:11:39,080 --> 00:11:43,119
+So this is one thing that you have to keep a note of. Great!
+
+163
+00:11:43,119 --> 00:11:45,960
+So that's a very high level overview about service mesh.
+
+164
+00:11:45,960 --> 00:11:49,640
+Now before we conclude, one thing that we have to keep a note, again this is a very
+
+165
+00:11:49,640 --> 00:11:55,280
+big advantage of service mesh, is that whenever you use any service mesh solution, lot of
+
+166
+00:11:55,280 --> 00:12:00,880
+functionality, for example, encryption between the services, you don't really have to touch
+
+167
+00:12:00,880 --> 00:12:03,039
+your application or the container.
+
+168
+00:12:03,039 --> 00:12:04,880
+It is completely separate.
+
+169
+00:12:04,880 --> 00:12:11,159
+For example, the encryption part is handled completely at a side proxy level or for example
+
+170
+00:12:11,159 --> 00:12:14,820
+we are discussing about the network isolation.
+
+171
+00:12:14,820 --> 00:12:19,359
+So network isolation also you don't really have to touch your backend application.
+
+172
+00:12:19,359 --> 00:12:24,400
+Backend application remains untouched, everything is handled at a sidecar proxy level.
+
+173
+00:12:24,400 --> 00:12:27,760
+So monitoring also is handled at a sidecar proxy level.
+
+174
+00:12:27,760 --> 00:12:33,280
+You have MTLS, you have authentication, everything is taken care at a sidecar proxy level so
+
+175
+00:12:33,280 --> 00:12:39,059
+that your application can remain untouched and things are much more better in this way.
+
+176
+00:12:39,059 --> 00:12:42,280
+So that's a very high level overview about service mesh.
+
+177
+00:12:42,280 --> 00:12:46,960
+Maybe once we start to work with any of the solutions, maybe STO, maybe console, then
+
+178
+00:12:46,960 --> 00:12:50,799
+things will start to make better sense once you explore them practically.
+
+179
+00:12:50,880 --> 00:12:55,840
+However, with today's video, I wanted to keep it very simple and at an overview and with
+
+180
+00:12:55,840 --> 00:12:57,359
+this will conclude today's video.

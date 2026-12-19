@@ -1,0 +1,574 @@
+1
+00:00:00,000 --> 00:00:02,039
+Hi everyone and welcome back.
+大家好，欢迎回来。
+
+2
+00:00:02,039 --> 00:00:05,760
+In today's video, we are going to discuss about the topic of automation and tooling.
+在今天的视频中，我们要讨论自动化和工具这个主题。
+
+3
+00:00:05,760 --> 00:00:08,359
+So with this, let's get started.
+那么，我们就开始吧。
+
+4
+00:00:08,359 --> 00:00:12,680
+Now before we discuss about various tools that can be used, it is important for us to
+在讨论可以使用的各种工具之前，我们先要
+
+5
+00:00:12,680 --> 00:00:17,559
+understand the overall stages as part of the cloud-native security lifecycle.
+理解云原生安全生命周期中的整体阶段。
+
+6
+00:00:17,559 --> 00:00:20,079
+Now there are four primary phases over here.
+这里有四个主要阶段。
+
+7
+00:00:20,079 --> 00:00:24,600
+One is Develop, second is the Distribute phase, then you have the Deploy phase, and then you
+一个是开发，第二个是分发阶段，然后是部署阶段，然后你
+
+8
+00:00:24,600 --> 00:00:25,920
+have the Runtime phase.
+有运行时阶段。
+
+9
+00:00:25,920 --> 00:00:31,360
+Runtime is the last phase where your actual application is running within the Kubernetes cluster.
+运行时是最后一个阶段，你的实际应用程序会在 Kubernetes 集群中运行。
+
+10
+00:00:31,360 --> 00:00:37,040
+Now when we discuss about security, the model emphasizes shifting lift, which is injecting
+现在当我们讨论安全时，这个模型强调左移，也就是把
+
+11
+00:00:37,040 --> 00:00:42,400
+security early and throughout the lifecycle rather than separate intervention at the end.
+安全尽早注入并贯穿整个生命周期，而不是在最后单独介入。
+
+12
+00:00:42,400 --> 00:00:48,040
+So generally what happens is that the security is not really a focus on the Develop stage,
+所以通常情况是，在开发阶段，安全并不是真正的重点，
+
+13
+00:00:48,040 --> 00:00:50,799
+Distribute stage, and maybe Deploy stage.
+在分发阶段，可能也包括部署阶段。
+
+14
+00:00:50,799 --> 00:00:53,419
+It is only a focus at a Runtime phase.
+只有在运行时阶段才会重点关注安全。
+
+15
+00:00:53,419 --> 00:00:55,119
+So this is not the right way.
+所以这不是正确的方式。
+
+16
+00:00:55,119 --> 00:01:00,279
+It has to be from the Develop stage itself where the security has to be kept in mind
+必须从开发阶段开始，就要把安全牢记在心，
+
+17
+00:01:00,279 --> 00:01:04,959
+and throughout the stages, various security considerations, various security tools should
+并且在各个阶段中，应该使用各种安全考虑事项和各种安全工具，
+
+18
+00:01:04,959 --> 00:01:10,099
+be used to ensure end-to-end security for your infrastructure and the application.
+来确保基础设施和应用程序的端到端安全。
+
+19
+00:01:10,099 --> 00:01:12,400
+Now the first one is the Development phase.
+现在第一个是开发阶段。
+
+20
+00:01:12,400 --> 00:01:17,480
+So this is the initial phase where the artifacts like maybe infrastructure code, application
+这是初始阶段，像基础设施代码、应用程序
+
+21
+00:01:17,480 --> 00:01:20,480
+code or maybe container manifests are created.
+代码，或者容器清单被创建出来。
+
+22
+00:01:20,480 --> 00:01:25,639
+So the primary aim from security point of view is to prevent misconfiguration and vulnerabilities
+所以从安全角度来看，主要目标是防止错误配置和漏洞
+
+23
+00:01:25,639 --> 00:01:28,680
+from becoming part of the permanent code base.
+成为永久代码库的一部分。
+
+24
+00:01:28,680 --> 00:01:32,959
+So within here, you can use various aspects, for example, pre-commit hook where you can
+在这里，你可以使用各种方式，例如预提交钩子，你可以在其中
+
+25
+00:01:32,959 --> 00:01:39,440
+use static analysis, IAC scans, then vulnerability scans, workload manifest scans, and so on.
+使用静态分析、IAC 扫描、漏洞扫描、工作负载清单扫描等等。
+
+26
+00:01:39,440 --> 00:01:45,519
+And then before the code is committed to your version control, you can perform various static analysis.
+然后，在代码提交到版本控制之前，你可以执行各种静态分析。
+
+27
+00:01:45,519 --> 00:01:48,440
+If everything works, then it may be committed.
+如果一切正常，就可以提交。
+
+28
+00:01:48,440 --> 00:01:52,000
+So as part of the development phase, various tools can be used.
+因此，在开发阶段可以使用各种工具。
+
+29
+00:01:52,000 --> 00:01:56,680
+For example, when we discuss about IAC and manifest scanning, in such case, the Chekhov
+例如，当我们讨论 IAC 和清单扫描时，这种情况下，Chekhov
+
+30
+00:01:56,680 --> 00:01:57,980
+is very popular.
+非常流行。
+
+31
+00:01:57,980 --> 00:02:00,319
+You have Terascan, Kubelinter, and so on.
+还有 Terascan、Kubelinter 等等。
+
+32
+00:02:00,319 --> 00:02:05,080
+When we discuss about the static analysis, then SonarQube is also very popular.
+说到静态分析，SonarQube 也很流行。
+
+33
+00:02:05,080 --> 00:02:07,199
+And you also have to discuss about secret scanning.
+还必须讨论一下密钥扫描。
+
+34
+00:02:07,199 --> 00:02:10,619
+You don't really want the credentials to be committed as part of Git.
+你肯定不希望凭据作为 Git 的一部分被提交。
+
+35
+00:02:10,619 --> 00:02:14,600
+So in such cases, GitLeaks is also a very popular tool.
+所以在这些情况下，GitLeaks 也是一个非常流行的工具。
+
+36
+00:02:14,600 --> 00:02:16,320
+So we were discussing about Chekhov.
+所以我们刚才在讨论 Chekhov。
+
+37
+00:02:16,320 --> 00:02:21,119
+Chekhov is again very popular, even we used to use it in our organization, and it scans
+Chekhov 也很流行，甚至我们以前在自己的组织里也用过它，它会扫描
+
+38
+00:02:21,119 --> 00:02:25,880
+your cloud infrastructure configuration to find misconfiguration before they are deployed.
+你的云基础设施配置，在部署之前发现错误配置。
+
+39
+00:02:25,880 --> 00:02:28,000
+So this is also quite useful.
+所以这也相当有用。
+
+40
+00:02:28,000 --> 00:02:32,080
+And good thing is, it supports wide variety of infrastructure as code solutions.
+而且好处是，它支持多种多样的数据代码基础设施解决方案。
+
+41
+00:02:32,080 --> 00:02:36,639
+For example, for platforms like Terraform, CloudFormation, Kubernetes, Helm, and so on,
+比如，对于像 Terraform、CloudFormation、Kubernetes、Helm 等平台，
+
+42
+00:02:36,639 --> 00:02:38,600
+this can be used.
+都可以使用它。
+
+43
+00:02:38,600 --> 00:02:40,559
+Then the second one is SonarQube.
+然后第二个是 SonarQube。
+
+44
+00:02:40,559 --> 00:02:42,559
+Lot of organization makes use of that.
+很多组织都在使用它。
+
+45
+00:02:42,559 --> 00:02:46,080
+So this is primarily for code quality and security.
+所以它主要用于代码质量和安全。
+
+46
+00:02:46,080 --> 00:02:51,679
+So it can find various security issues as part of the code during the development phase itself.
+它可以在开发阶段就从代码中发现各种安全问题。
+
+47
+00:02:51,679 --> 00:02:55,000
+So you can go ahead and write much more secure code over here.
+这样你就能在这里编写更安全的代码。
+
+48
+00:02:55,000 --> 00:02:56,800
+Then one more tool is GitLeaks.
+然后还有一个工具是 GitLeaks。
+
+49
+00:02:56,800 --> 00:03:03,600
+So even GitLeaks is used for detecting secrets like password, API keys, tokens in the Git repositories.
+GitLeaks 也用于检测 Git 仓库中的密码、API 密钥、令牌等机密信息。
+
+50
+00:03:03,600 --> 00:03:07,080
+So this is very useful as part of the development phase itself.
+所以它在开发阶段就非常有用。
+
+51
+00:03:07,080 --> 00:03:11,440
+The second phase is the distribute phase, and it involves building artifacts such as
+第二个阶段是分发阶段，它涉及构建一些制品，比如
+
+52
+00:03:11,440 --> 00:03:16,800
+containers or VM images from definitions that are created in the development phase.
+基于开发阶段创建的定义来构建容器或虚拟机镜像。
+
+53
+00:03:16,800 --> 00:03:22,020
+So as part of this, once the artifacts like container or VM images are built, then in
+作为这个阶段的一部分，一旦容器或虚拟机镜像这类制品构建完成，那么
+
+54
+00:03:22,020 --> 00:03:27,320
+such case, various aspects like container image vulnerability scan can be used, and
+在这种情况下，可以使用容器镜像漏洞扫描等各种措施，并且
+
+55
+00:03:27,320 --> 00:03:32,139
+you can also go ahead and sign the images as part of this phase.
+你也可以在这个阶段对镜像进行签名。
+
+56
+00:03:32,139 --> 00:03:36,600
+So some of the important tools that you can use, for example, in vulnerability scan, TreeView
+你可以使用一些重要工具，比如在漏洞扫描方面，TreeView
+
+57
+00:03:36,600 --> 00:03:38,399
+is very commonly used.
+非常常用。
+
+58
+00:03:38,399 --> 00:03:41,300
+You can also generate the software build of materials.
+你还可以生成软件物料清单。
+
+59
+00:03:41,300 --> 00:03:45,259
+So in this case, also there are multiple tools that are available.
+在这方面，也有多种工具可用。
+
+60
+00:03:45,259 --> 00:03:50,100
+Image signing is very common where you cryptographically sign the images to ensure the integrity.
+镜像签名也很常见，你会通过加密方式对镜像进行签名，以确保其完整性。
+
+61
+00:03:50,100 --> 00:03:55,300
+So here, Cosign is also a very popular tool that can be used, and in Kubernetes, the right
+所以在这里，Cosign 也是一个非常常用且可以使用的工具，而在 Kubernetes 中，正确的
+
+62
+00:03:55,300 --> 00:03:58,259
+set of admission controllers can be enabled.
+一组准入控制器可以被启用。
+
+63
+00:03:58,259 --> 00:04:01,100
+So one of the tools that we were discussing is TreeView.
+我们讨论过的工具之一是 TreeView。
+
+64
+00:04:01,100 --> 00:04:06,179
+So TreeView allows you to find the vulnerabilities and misconfigurations within various aspects
+TreeView 可以让你在多个方面发现漏洞和错误配置，
+
+65
+00:04:06,179 --> 00:04:08,119
+including the container images.
+其中包括容器镜像。
+
+66
+00:04:08,119 --> 00:04:10,740
+So this can be very useful.
+所以这可能非常有用。
+
+67
+00:04:10,740 --> 00:04:13,300
+Then we were also discussing about Cosign.
+然后我们还讨论了 Cosign。
+
+68
+00:04:13,300 --> 00:04:18,500
+Cosign allows you to sign the container images, and this will allow you to verify before the
+Cosign 可以让你对容器镜像进行签名，这样你就能在
+
+69
+00:04:18,500 --> 00:04:22,619
+container images are deployed as part of the production environments to ensure that there
+容器镜像作为生产环境的一部分被部署之前进行验证，以确保没有
+
+70
+00:04:22,619 --> 00:04:24,820
+are no tampering or changes that has happened.
+发生任何篡改或更改。
+
+71
+00:04:24,820 --> 00:04:30,220
+Alright, I have also added the image related to the signing process and how it can be verified.
+好的，我还添加了与签名过程以及如何验证签名相关的图片。
+
+72
+00:04:30,220 --> 00:04:33,559
+Again, we have already discussed about this in the earlier set of videos.
+同样，我们已经在之前的视频中讨论过这个内容。
+
+73
+00:04:33,559 --> 00:04:37,260
+So this is primarily like a revision slide.
+所以这主要是一张复习幻灯片。
+
+74
+00:04:37,260 --> 00:04:38,859
+Then you have the deploy phase.
+接下来是部署阶段。
+
+75
+00:04:38,859 --> 00:04:43,059
+In the deploy phase, it can act as a final pre-flight check to ensure that only compliant
+在部署阶段，它可以作为最后的飞行前检查，确保只有合规的、
+
+76
+00:04:43,059 --> 00:04:46,380
+and authorized workloads enter the production environments.
+经过授权的工作负载才能进入生产环境。
+
+77
+00:04:46,380 --> 00:04:51,500
+For example, before you go ahead and deploy the pods, you have to verify the image signatures,
+例如，在继续部署 Pod 之前，你必须验证镜像签名，
+
+78
+00:04:51,500 --> 00:04:55,380
+whether they are successfully validated or there are any tampering.
+确认它们是否成功通过验证，或者是否存在任何篡改。
+
+79
+00:04:55,380 --> 00:04:57,220
+So this is also very important.
+所以这也非常重要。
+
+80
+00:04:57,220 --> 00:05:02,220
+You can also ensure container runtime policies like privileged limits are met.
+你还可以确保满足容器运行时策略，比如特权限制。
+
+81
+00:05:02,220 --> 00:05:06,619
+Then binary authorization is very important where you can enforce the policies that only
+然后，二进制授权非常重要，你可以在其中强制执行策略，只允许
+
+82
+00:05:06,619 --> 00:05:09,420
+allow signed and vetted artifacts to be deployed.
+经过签名和审查的制品被部署。
+
+83
+00:05:09,420 --> 00:05:13,579
+And also at the admission controller level, you can go ahead and control lot of things
+此外，在准入控制器层面，你可以控制很多事情，
+
+84
+00:05:13,579 --> 00:05:18,739
+to enforce built-in security policies are present at the time of deployment.
+以确保在部署时存在并执行内置的安全策略。
+
+85
+00:05:18,739 --> 00:05:23,739
+For example, in the deploy phase, if the admission controllers are enabled with the appropriate
+例如，在部署阶段，如果准入控制器启用了相应的
+
+86
+00:05:23,739 --> 00:05:29,100
+mutating and validating plugins enabled, then you can use various tools like KeyVerno.
+变更和验证插件，那么你可以使用像 KeyVerno 这样的各种工具。
+
+87
+00:05:29,100 --> 00:05:35,100
+KeyVerno can verify the image signature and if it matches the one, then the pod is approved
+KeyVerno 可以验证镜像签名，如果匹配，那么这个 Pod 就会被批准
+
+88
+00:05:35,100 --> 00:05:36,640
+and it can be created.
+并且可以被创建。
+
+89
+00:05:36,640 --> 00:05:40,140
+If there are any signature mismatches, then the pod can be rejected.
+如果出现签名不匹配，那么这个 Pod 就会被拒绝。
+
+90
+00:05:40,140 --> 00:05:45,579
+So all of this can be automated and various tools like KeyVerno can help over here.
+所以所有这些都可以自动化，像 KeyVerno 这样的各种工具在这里能提供帮助。
+
+91
+00:05:45,579 --> 00:05:48,000
+Then the last phase is the runtime phase.
+然后最后一个阶段是运行时阶段。
+
+92
+00:05:48,000 --> 00:05:52,459
+So runtime phase covers the actual execution of the application and it consists of three
+运行时阶段涵盖应用程序的实际执行，它由三个
+
+93
+00:05:52,459 --> 00:05:56,279
+critical areas, compute, access, and storage.
+关键领域组成：计算、访问和存储。
+
+94
+00:05:56,279 --> 00:06:01,380
+So as part of runtime phase, one of the very important tool that must be used is related
+在运行时阶段中，必须使用的一个非常重要的工具与
+
+95
+00:06:01,380 --> 00:06:05,380
+to threat detection where you can monitor the system calls and kernel events for the
+威胁检测有关，你可以在其中监控系统调用和内核事件，以发现
+
+96
+00:06:05,380 --> 00:06:07,260
+anomalous behavior.
+异常行为。
+
+97
+00:06:07,260 --> 00:06:11,540
+In such case, Falco is a very important tool and is used quite extensively.
+在这种情况下，Falco 是一个非常重要的工具，并且使用得非常广泛。
+
+98
+00:06:11,540 --> 00:06:12,779
+This is one point.
+这是一点。
+
+99
+00:06:12,779 --> 00:06:17,540
+Then in network security, you have to enforce micro-segmentation and zero-trust networking.
+然后在网络安全方面，你必须实施微隔离和零信任网络。
+
+100
+00:06:17,540 --> 00:06:21,579
+So in this, Seleum, Calico, Istio, and others can be used.
+在这方面，可以使用 Seleum、Calico、Istio 等工具。
+
+101
+00:06:21,579 --> 00:06:26,279
+Then in secrets management, you have to ensure that the secrets are injected into running
+然后在密钥管理中，你必须确保密钥被注入到正在运行的
+
+102
+00:06:26,279 --> 00:06:28,380
+workloads and they are not hard-coded.
+工作负载中，而不是被硬编码。
+
+103
+00:06:28,380 --> 00:06:32,299
+So in such case, HashiCorp Vault is very useful.
+所以在这种情况下，HashiCorp Vault 非常有用。
+
+104
+00:06:32,299 --> 00:06:37,260
+So we were discussing about Falco, again in the course also we have already discussed about Falco.
+我们刚才讨论了 Falco，课程中其实也已经讲过 Falco。
+
+105
+00:06:37,260 --> 00:06:39,980
+So it allows you to detect the threats in real time.
+它可以让你实时检测威胁。
+
+106
+00:06:39,980 --> 00:06:41,799
+So this is also very important.
+所以这也非常重要。
+
+107
+00:06:41,799 --> 00:06:47,140
+It is essential that you create right set of Falco rules that can monitor various threats.
+你必须创建一套合适的 Falco 规则，来监控各种威胁。
+
+108
+00:06:47,140 --> 00:06:52,420
+Then from the perspective of security, the HashiCorp Vault is very important or any other
+然后从安全角度来看，HashiCorp Vault 非常重要，或者其他任何
+
+109
+00:06:52,420 --> 00:06:57,320
+tools is also fine as long as the secrets are not directly hard-coded anywhere.
+工具也可以，只要密钥没有在任何地方直接硬编码。
+
+110
+00:06:57,320 --> 00:07:02,279
+So this is also an important area that you have to keep a note of. Great!
+所以这也是一个你需要记住的重要领域。很好！
+
+111
+00:07:02,279 --> 00:07:05,839
+So these are some of the tools that can be used as part of the overall security from
+这些就是一些可以用于整体安全的工具，覆盖从
+
+112
+00:07:05,839 --> 00:07:08,000
+the development phase to the runtime phase.
+开发阶段到运行时阶段。
+
+113
+00:07:08,000 --> 00:07:12,279
+Again, there are a plethora of tools that can be used, we were only able to cover some
+同样，可用的工具非常多，我们这里只能介绍一些
+
+114
+00:07:12,279 --> 00:07:14,880
+of the important ones just for reference.
+重要的工具，供大家参考。
+
+115
+00:07:14,880 --> 00:07:17,600
+So that's the overview and with this we'll conclude today's video.
+以上就是概览，今天就到这里，我们下个视频再见。

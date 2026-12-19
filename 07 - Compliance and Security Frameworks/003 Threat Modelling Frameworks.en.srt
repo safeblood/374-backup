@@ -1,0 +1,331 @@
+1
+00:00:00,000 --> 00:00:01,879
+Hi everyone and welcome back.
+
+2
+00:00:01,879 --> 00:00:06,280
+In today's video, at an overview, we are going to discuss about the Threat Modeling Framework.
+
+3
+00:00:06,280 --> 00:00:10,800
+Now at an overview, Threat Modeling is often described as art of thinking like a thief
+
+4
+00:00:10,800 --> 00:00:12,359
+to protect your house.
+
+5
+00:00:12,359 --> 00:00:17,079
+Now house can be your server, it can be Kubernetes cluster, it can be your actual house also.
+
+6
+00:00:17,079 --> 00:00:19,639
+So this part is important to note.
+
+7
+00:00:19,639 --> 00:00:24,639
+Now note that once you map your house and you spot the entry points and you understand
+
+8
+00:00:24,639 --> 00:00:29,079
+the architecture, then you can think like a buggler to find the weak spots and fix them
+
+9
+00:00:29,079 --> 00:00:30,399
+based on the risk.
+
+10
+00:00:30,399 --> 00:00:32,599
+So what is the advantage over here?
+
+11
+00:00:32,599 --> 00:00:37,240
+Advantage is before the thief actually tries to spot the entry points, he'll not be able
+
+12
+00:00:37,240 --> 00:00:41,279
+to find one because you have already fixed all of the potential loopholes.
+
+13
+00:00:41,279 --> 00:00:44,560
+And this is what the Threat Modeling allows us to do.
+
+14
+00:00:44,560 --> 00:00:47,840
+Now when we discuss about Threat Modeling, there is one very important model that you
+
+15
+00:00:47,840 --> 00:00:50,159
+should be aware of which is the Stride Model.
+
+16
+00:00:50,159 --> 00:00:54,860
+Now Microsoft uses the Stride Model which categorizes different type of threats and
+
+17
+00:00:54,860 --> 00:00:57,959
+it simplifies the overall security conversations.
+
+18
+00:00:57,959 --> 00:01:02,479
+So when we discuss about major areas, you have the spoofing of identity where you can
+
+19
+00:01:02,479 --> 00:01:08,279
+make use of fake user credentials, then tampering, then repudiation, information disclosure,
+
+20
+00:01:08,279 --> 00:01:12,000
+denial of service, as well as escalating the privileges.
+
+21
+00:01:12,000 --> 00:01:15,400
+So these are the major areas that you must consider.
+
+22
+00:01:15,400 --> 00:01:19,800
+Now I have also added the details about each of these important category.
+
+23
+00:01:19,800 --> 00:01:24,500
+For example, when we discuss about tampering, it involves malicious modification of data.
+
+24
+00:01:24,500 --> 00:01:29,260
+So in case if this is the risk, then what are the solutions that you are going to implement
+
+25
+00:01:29,260 --> 00:01:31,260
+to overcome such risk?
+
+26
+00:01:31,260 --> 00:01:36,019
+So in such cases, maybe for container images, you can go with image signing process and
+
+27
+00:01:36,019 --> 00:01:38,059
+cosign can help in such cases.
+
+28
+00:01:38,059 --> 00:01:40,540
+Let's take an example of denial of service.
+
+29
+00:01:40,540 --> 00:01:43,099
+We know denial of service attacks, these are very common.
+
+30
+00:01:43,099 --> 00:01:49,220
+So what are you going to use to protect your application against the DOS attacks or DDoS attacks?
+
+31
+00:01:49,220 --> 00:01:50,620
+Maybe you can use rate limiting.
+
+32
+00:01:50,620 --> 00:01:55,900
+Maybe you can use some form of a WAF, maybe shield and any other products, offerings,
+
+33
+00:01:55,900 --> 00:01:58,239
+maybe CDNs, etc. that can help.
+
+34
+00:01:58,239 --> 00:02:03,379
+So once you understand about various threats that are involved, then you can optimize the
+
+35
+00:02:03,379 --> 00:02:07,980
+solutions accordingly, even before the application is released.
+
+36
+00:02:07,980 --> 00:02:09,460
+Now let me give you an overview.
+
+37
+00:02:09,460 --> 00:02:12,619
+So this is the Microsoft Threat Modeling tool Threats over here.
+
+38
+00:02:12,619 --> 00:02:15,580
+As we're discussing, the Threat Modeling tool helps you answer various questions.
+
+39
+00:02:15,580 --> 00:02:20,300
+For example, how can attacker change the authentication data or what is the impact if an attacker
+
+40
+00:02:20,300 --> 00:02:22,339
+can read the user profile data.
+
+41
+00:02:22,339 --> 00:02:26,539
+So there are multiple set of scenarios that you'll have to identify and fix.
+
+42
+00:02:26,539 --> 00:02:29,779
+So when we discuss about the stride model over here, as we're discussing, there are
+
+43
+00:02:29,779 --> 00:02:35,220
+various categories, spoofing, tampering, repudiation, information disclosure, denial of service
+
+44
+00:02:35,220 --> 00:02:37,259
+and elevation of privileges.
+
+45
+00:02:37,259 --> 00:02:41,500
+So at an overview, you should be aware of the basics of Threat Modeling and what the
+
+46
+00:02:41,500 --> 00:02:43,679
+stride model is all about.
+
+47
+00:02:43,679 --> 00:02:48,139
+So if you see over here, it categorizes different type of threats and simplifies the overall
+
+48
+00:02:48,139 --> 00:02:50,279
+security conversations.
+
+49
+00:02:50,279 --> 00:02:54,559
+Once you identify the threats, because identifying the threat and categorizing the threats are
+
+50
+00:02:54,559 --> 00:02:58,460
+very important, then you will be able to implement the appropriate solutions.
+
+51
+00:02:58,460 --> 00:03:02,300
+If you do not really know the threats, then you will not be able to create a solution
+
+52
+00:03:02,300 --> 00:03:06,320
+and this is what the Threat Modeling framework allows us to do.
+
+53
+00:03:06,320 --> 00:03:11,320
+Along with that, there is one more important area of MITRE ATT&CK that you have to be aware of.
+
+54
+00:03:11,320 --> 00:03:16,000
+This is primarily a globally accessible knowledge base that maps the real-world tactics, techniques
+
+55
+00:03:16,000 --> 00:03:18,479
+and procedures used by the attackers.
+
+56
+00:03:18,479 --> 00:03:23,440
+For example, as part of the initial attacks, what are the type of things attackers would try to do?
+
+57
+00:03:23,440 --> 00:03:29,119
+They would try to exploit the public facing application or external remote services and so on.
+
+58
+00:03:29,119 --> 00:03:35,039
+In terms of execution, they would try to deploy a container or schedule a task or a job and various others.
+
+59
+00:03:35,039 --> 00:03:38,440
+So for each major category, there are multiple set of techniques.
+
+60
+00:03:38,440 --> 00:03:41,199
+These are some of the common techniques that attacker use.
+
+61
+00:03:41,199 --> 00:03:46,160
+So once you understand these techniques, then you can also go ahead and create appropriate
+
+62
+00:03:46,160 --> 00:03:48,559
+set of solutions to block them.
+
+63
+00:03:48,559 --> 00:03:50,240
+Now let us also understand this.
+
+64
+00:03:50,240 --> 00:03:53,520
+So again, as we are discussing, there are multiple high-level categories and for each
+
+65
+00:03:53,520 --> 00:03:55,720
+one of them, there are multiple techniques.
+
+66
+00:03:55,720 --> 00:03:59,559
+Now for each technique also, there are various sub-details that are available.
+
+67
+00:03:59,559 --> 00:04:03,559
+For example, in the execution, as we see, there is a deploy container.
+
+68
+00:04:03,559 --> 00:04:07,360
+If you see this over here, it gives you the description, for example, adversaries may
+
+69
+00:04:07,360 --> 00:04:12,399
+deploy a container into environment to facilitate execution or evade defenses.
+
+70
+00:04:12,399 --> 00:04:16,000
+Now here also, there are multiple procedure examples that you will see.
+
+71
+00:04:16,000 --> 00:04:17,000
+Docky is one of them.
+
+72
+00:04:17,000 --> 00:04:22,320
+For example, if we open this, it gives you an overview which says Docky is a backdoor
+
+73
+00:04:22,320 --> 00:04:28,920
+that uses a unique Dogecoin based domain generation algorithm and it was first observed in July 2020.
+
+74
+00:04:28,920 --> 00:04:33,720
+And here also, Docky was used in conjunction with ngrok mining botnet in a campaign that
+
+75
+00:04:33,720 --> 00:04:36,239
+targeted Docker servers and cloud platforms.
+
+76
+00:04:36,239 --> 00:04:41,619
+Alright, so here you will be able to see lot of detailed information and once you understand
+
+77
+00:04:41,619 --> 00:04:46,660
+all of this, then it allows you to create a great set of mitigation steps and miter
+
+78
+00:04:46,660 --> 00:04:48,940
+attack is very very useful.
+
+79
+00:04:48,940 --> 00:04:53,320
+Generally, if you are working in the cyber security area, while designing the appropriate
+
+80
+00:04:53,320 --> 00:04:57,339
+defensive techniques, this knowledge base is extremely important.
+
+81
+00:04:57,339 --> 00:05:01,619
+For each of the technique, you have to design the appropriate defense mechanism and that
+
+82
+00:05:01,619 --> 00:05:07,220
+will help you in great terms, in long term security of your organization's infrastructure.
+
+83
+00:05:07,220 --> 00:05:10,500
+So that's a very high-level overview and with this, we'll conclude today's video.

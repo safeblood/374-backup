@@ -1,0 +1,575 @@
+1
+00:00:00,000 --> 00:00:05,059
+Hi everyone and welcome to the part two of the important pointers for the KCSA exams.
+
+2
+00:00:05,059 --> 00:00:07,559
+So with this, let's get started.
+
+3
+00:00:07,559 --> 00:00:11,800
+Now the first thing that you have to remember over here is the list of verbs that are available
+
+4
+00:00:11,800 --> 00:00:15,359
+that you can add when you create a RBAC set of rules.
+
+5
+00:00:15,359 --> 00:00:20,120
+For example, you have various verbs like get, list, watch, create, update, patch, delete
+
+6
+00:00:20,120 --> 00:00:21,739
+and delete collection.
+
+7
+00:00:21,739 --> 00:00:27,219
+At an overview, you have to keep a note on what are the verbs that are available as part of RBAC.
+
+8
+00:00:27,219 --> 00:00:30,840
+The next thing that you have to be aware of is related to reclaim policy.
+
+9
+00:00:30,840 --> 00:00:33,580
+Primarily, there are two types of reclaim policy.
+
+10
+00:00:33,580 --> 00:00:36,479
+One is the delete, second is the retain.
+
+11
+00:00:36,479 --> 00:00:41,040
+Along with that, you also have to be aware at a high level overview where exactly can you define it.
+
+12
+00:00:41,040 --> 00:00:43,880
+So in the storage class, you can define the reclaim policy.
+
+13
+00:00:43,880 --> 00:00:48,700
+For example, here you have retain or in a persistent volume also you can define the
+
+14
+00:00:48,700 --> 00:00:52,099
+policy over here like persistent volume reclaim policy.
+
+15
+00:00:52,099 --> 00:00:53,099
+Here you have recycle.
+
+16
+00:00:53,099 --> 00:00:54,340
+Recycle was deprecated.
+
+17
+00:00:54,340 --> 00:00:57,299
+So primarily, now you have retain and delete.
+
+18
+00:00:57,299 --> 00:01:02,000
+Along with that, you have to be aware on what are the best ways to mount a secret to a pod.
+
+19
+00:01:02,000 --> 00:01:05,180
+So primarily, there can be multiple ways to mount the secret.
+
+20
+00:01:05,180 --> 00:01:09,580
+For example, you can mount secret as volumes inside the pod or you can mount secrets as
+
+21
+00:01:09,580 --> 00:01:11,139
+environment variables.
+
+22
+00:01:11,139 --> 00:01:16,019
+So in case in exams, you see that among this way which is a much more better way to mount
+
+23
+00:01:16,019 --> 00:01:20,220
+a secret, the answer would be through the volumes based approach.
+
+24
+00:01:20,220 --> 00:01:24,339
+Now one of the disadvantages related to the environment variable based approach is that
+
+25
+00:01:24,339 --> 00:01:28,680
+sometimes the environment variables are leaked as part of the application logs.
+
+26
+00:01:28,680 --> 00:01:33,500
+So when you mount a secret as environment variable, it is not that secure when compared
+
+27
+00:01:33,500 --> 00:01:36,500
+to mounting secrets as volumes.
+
+28
+00:01:36,500 --> 00:01:40,379
+Along with that, you have to be aware of the basics of Linux namespaces.
+
+29
+00:01:40,379 --> 00:01:44,620
+For example, you have various namespace like PID which is the process, you have the network
+
+30
+00:01:44,620 --> 00:01:51,180
+IPC UTS mount and associated with the namespace, you can also add the configuration in pod.
+
+31
+00:01:51,180 --> 00:01:57,099
+For example, for PID namespace, you can add host PID as true in case if you want to use it.
+
+32
+00:01:57,099 --> 00:02:01,059
+For network namespace, if you want to use, you can use host network as true and so on.
+
+33
+00:02:01,059 --> 00:02:06,860
+Now at a overview, Linux namespaces, it allows you to partition the system resources allowing
+
+34
+00:02:06,860 --> 00:02:12,339
+the group of processes to be isolated instances of the global resource for various areas like
+
+35
+00:02:12,460 --> 00:02:16,860
+the network, the UTS, the file system and so on.
+
+36
+00:02:16,860 --> 00:02:21,619
+Along with this, you also have to be aware on the security implications of the host network.
+
+37
+00:02:21,619 --> 00:02:26,179
+So whenever you enable host network as true as part of the pod spec, it tells Kubernetes
+
+38
+00:02:26,179 --> 00:02:32,460
+to run the pod inside the node's network namespace instead of giving the pod its own isolated network.
+
+39
+00:02:32,460 --> 00:02:37,220
+So when you have host network as true, the isolation layer is removed and the pod will
+
+40
+00:02:37,220 --> 00:02:39,619
+have the direct access to the host network.
+
+41
+00:02:39,619 --> 00:02:42,160
+So this can lead to security issues also.
+
+42
+00:02:42,160 --> 00:02:46,559
+So unless and until this is not required, avoid setting the host network as true for
+
+43
+00:02:46,559 --> 00:02:48,600
+the production environments.
+
+44
+00:02:48,600 --> 00:02:52,679
+Now just for reference, I have also added the advantage and disadvantage related to
+
+45
+00:02:52,679 --> 00:02:54,300
+setting host network as true.
+
+46
+00:02:54,300 --> 00:02:59,279
+So make sure that you are aware of this, specifically make sure that you are aware of the disadvantage.
+
+47
+00:02:59,279 --> 00:03:05,039
+Apart from this, you also have to be aware of the basics of the OASP top 10 Kubernetes RISC.
+
+48
+00:03:05,039 --> 00:03:06,440
+You should know on what these are.
+
+49
+00:03:06,440 --> 00:03:11,880
+At a very high level overview, there are no complicated questions, but you have to be aware of this.
+
+50
+00:03:11,880 --> 00:03:14,839
+Along with this, you also have to be aware of the build attestation.
+
+51
+00:03:14,839 --> 00:03:17,259
+We have already discussed about this in course.
+
+52
+00:03:17,259 --> 00:03:19,759
+As part of this, you have two primary areas.
+
+53
+00:03:19,759 --> 00:03:22,380
+One is the SBOM and second is the provenance.
+
+54
+00:03:22,380 --> 00:03:25,559
+You need to understand the difference between both of them.
+
+55
+00:03:25,559 --> 00:03:27,919
+Provenance basically is how an image was built.
+
+56
+00:03:27,919 --> 00:03:33,539
+It can give us great proof related to build time, related to the docker file that was used and so on.
+
+57
+00:03:33,539 --> 00:03:38,460
+And SBOM is basically the list of software artifacts that a image contains.
+
+58
+00:03:38,460 --> 00:03:42,179
+Along with this, you also have to be aware of the system masters group in Kubernetes.
+
+59
+00:03:42,179 --> 00:03:47,300
+It is a built-in group that grants absolute power like a super admin access to the resources
+
+60
+00:03:47,300 --> 00:03:49,220
+in your Kubernetes environments.
+
+61
+00:03:49,220 --> 00:03:53,380
+So it is highly recommended to not use the certificates that are tied to the system masters
+
+62
+00:03:53,380 --> 00:03:54,860
+group for daily work.
+
+63
+00:03:54,860 --> 00:03:59,679
+Instead, it is recommended to use individual user accounts with specific cluster role binding
+
+64
+00:03:59,679 --> 00:04:01,759
+and the cluster role.
+
+65
+00:04:01,759 --> 00:04:03,380
+This is much more better.
+
+66
+00:04:03,380 --> 00:04:07,539
+Apart from that, related to authentication, note that Kubernetes has a native support
+
+67
+00:04:07,539 --> 00:04:11,460
+for JWT and OpenID Connect which is the OIDC.
+
+68
+00:04:11,460 --> 00:04:15,979
+And the second point is also important which states that integration with other authentication
+
+69
+00:04:15,979 --> 00:04:21,059
+protocols, for example LDAP, SAML, Kerberos, although it is supported, but for integration
+
+70
+00:04:21,059 --> 00:04:27,980
+to work, you need to go ahead and use an authentication proxy or by integrating it with authentication webhook.
+
+71
+00:04:27,980 --> 00:04:32,119
+However, when we discuss about OIDC, then you do not really need the authentication
+
+72
+00:04:32,119 --> 00:04:33,880
+proxy or authentication webhook.
+
+73
+00:04:33,880 --> 00:04:36,480
+This is one point that you have to keep a note.
+
+74
+00:04:36,480 --> 00:04:41,559
+Along with this, you also have to be aware of the security context and the importance related to it.
+
+75
+00:04:41,559 --> 00:04:46,399
+For example, in the security context, you can say run as user, run as group, and so on.
+
+76
+00:04:46,399 --> 00:04:51,339
+Apart from this, make sure that you know that the root user has a UID of 0.
+
+77
+00:04:51,339 --> 00:04:54,959
+So when you say run as user 0, it means run as root.
+
+78
+00:04:54,959 --> 00:05:00,920
+If you say run as user 1000, this means run as normal user and do not run it as root.
+
+79
+00:05:00,920 --> 00:05:04,880
+So this part, this numbering part, you have to be aware of it.
+
+80
+00:05:04,880 --> 00:05:08,279
+Along with this, you also have to be aware at a overview about AppArmor.
+
+81
+00:05:08,279 --> 00:05:13,920
+Specifically, there are two steps that you need to be aware for end-to-end workflow to work.
+
+82
+00:05:13,920 --> 00:05:18,119
+First is, once you have the AppArmor profile, you have to load the profiles on all of the
+
+83
+00:05:18,119 --> 00:05:23,640
+nodes and then you also have to add the AppArmor profile in the pod spec, something similar
+
+84
+00:05:23,640 --> 00:05:25,880
+to what you see in the screenshot.
+
+85
+00:05:25,880 --> 00:05:30,359
+Sometimes you might see question in exams where it would state that there is AppArmor
+
+86
+00:05:30,359 --> 00:05:35,239
+profile in pod that is already added but still, the effect is not really coming into picture.
+
+87
+00:05:35,239 --> 00:05:39,559
+Then most probably it would mean that in the worker node, the profiles are not really loaded.
+
+88
+00:05:39,559 --> 00:05:44,040
+So in such case, you'll have to load the profile also in the worker node where the pod is running.
+
+89
+00:05:44,040 --> 00:05:47,519
+So these two steps are very important.
+
+90
+00:05:47,519 --> 00:05:51,739
+Along with this, you also have to be aware of the NSA CISA Hardening Guidance.
+
+91
+00:05:51,739 --> 00:05:56,040
+So it is a comprehensive technical report designed to help organizations secure their
+
+92
+00:05:56,040 --> 00:05:58,179
+containerized environments.
+
+93
+00:05:58,179 --> 00:06:02,339
+And one of the areas as part of this states that three common source of compromise in
+
+94
+00:06:02,339 --> 00:06:09,260
+Kubernetes environments are the supply chain risk, malicious threat actors, and the insider threats.
+
+95
+00:06:09,260 --> 00:06:14,299
+Apart from this, you have to be aware of the cloud metadata and the disadvantages that it offers.
+
+96
+00:06:14,299 --> 00:06:18,260
+This primarily is applicable whenever you have a Kubernetes environment deployed in
+
+97
+00:06:18,260 --> 00:06:20,660
+a cloud, for example, AWS.
+
+98
+00:06:20,660 --> 00:06:22,459
+And again, this is very common.
+
+99
+00:06:22,459 --> 00:06:26,619
+So generally what happens is, whenever you create a servers in AWS, you will have the
+
+100
+00:06:26,619 --> 00:06:28,940
+cloud metadata that would be accessible.
+
+101
+00:06:28,940 --> 00:06:32,739
+So in case if pods are running on the VMs in the cloud environment, they'll also have
+
+102
+00:06:32,739 --> 00:06:37,440
+access to the sensitive cloud metadata service, which should ideally be avoided.
+
+103
+00:06:37,440 --> 00:06:42,299
+So in such case, if you want to block the access to the cloud metadata service, then
+
+104
+00:06:42,299 --> 00:06:45,619
+the best way is to use the network policies.
+
+105
+00:06:45,619 --> 00:06:51,859
+So you can directly block the IP address of the cloud metadata as part of the network policies.
+
+106
+00:06:51,859 --> 00:06:55,220
+Along with this, at a high level overview, you have to understand about the infrastructure
+
+107
+00:06:55,339 --> 00:06:58,059
+as code and the benefit that it provides.
+
+108
+00:06:58,059 --> 00:07:04,579
+And also note that infrastructure as code is recommended method over manual provisioning of resources.
+
+109
+00:07:04,579 --> 00:07:05,820
+Infrastructure as code can be anything.
+
+110
+00:07:05,820 --> 00:07:10,720
+It can be cloud formation, it can be Ansible, it can be Terraform, and so on.
+
+111
+00:07:10,720 --> 00:07:14,100
+The main aim is you have to understand it at a high level overview what infrastructure
+
+112
+00:07:14,100 --> 00:07:19,739
+as code means and also that it is a recommended way over manual provisioning of resources
+
+113
+00:07:19,739 --> 00:07:21,700
+in Kubernetes environments.
+
+114
+00:07:21,899 --> 00:07:26,760
+Apart from that, you have to keep a note related to the client certificates as part of Kubelet.
+
+115
+00:07:26,760 --> 00:07:31,220
+So whenever a client, for example, Kube API server wants to connect to the Kubelet, it
+
+116
+00:07:31,220 --> 00:07:38,019
+must present its own set of TLS certificate and the Kubelet will verify it against the client CA file.
+
+117
+00:07:38,019 --> 00:07:43,059
+Now you don't really have to remember in detail on what is the exact option over here.
+
+118
+00:07:43,059 --> 00:07:47,660
+The main aim here is to understand that in order to authenticate with the Kubelet, the
+
+119
+00:07:47,660 --> 00:07:52,459
+appropriate entity must supply its own set of client TLS certificates.
+
+120
+00:07:52,459 --> 00:07:55,459
+This is the only thing that you have to keep a note.
+
+121
+00:07:55,459 --> 00:07:59,859
+Along with this, one important point to note is that a denial of service has more effect
+
+122
+00:07:59,859 --> 00:08:04,260
+when the attacker gain access to the worker node compared to the attacker executing a
+
+123
+00:08:04,260 --> 00:08:06,100
+malicious code in the pod.
+
+124
+00:08:06,100 --> 00:08:10,820
+So for example, let's say a question states that which will have more effect for denial of service.
+
+125
+00:08:10,820 --> 00:08:16,100
+If attacker gain access to the worker node or if attacker executes malicious code in the pod.
+
+126
+00:08:16,220 --> 00:08:20,940
+Within these two options, the first one has more effect where attacker gains access to
+
+127
+00:08:20,940 --> 00:08:22,779
+the worker node.
+
+128
+00:08:22,779 --> 00:08:27,500
+Second is you have to be aware on the basic definition related to the privilege escalation.
+
+129
+00:08:27,500 --> 00:08:32,179
+At an overview, it is the act of user or a process gaining higher level of permissions
+
+130
+00:08:32,179 --> 00:08:35,179
+than what they were originally granted.
+
+131
+00:08:35,179 --> 00:08:39,539
+Apart from this, you also have to be aware on the basics of pipeline attestation.
+
+132
+00:08:39,539 --> 00:08:44,559
+It is the process of generating and verifying the cryptographic proof which are the attestation
+
+133
+00:08:44,559 --> 00:08:51,359
+that a software artifact was built in a secure trusted environment and has passed the necessary security gates.
+
+134
+00:08:51,359 --> 00:08:55,239
+Along with this, you have to be aware on the difference between the static code analysis
+
+135
+00:08:55,239 --> 00:08:57,020
+and the vulnerability scanning.
+
+136
+00:08:57,020 --> 00:09:01,840
+The static code analysis primarily happens at the code layer where the actual source
+
+137
+00:09:01,840 --> 00:09:09,039
+code, the YAML files are analyzed for security related bad practices, hard coded secrets and so on.
+
+138
+00:09:09,039 --> 00:09:12,880
+Vulnerability scanning generally, it works at a container layer where a vulnerability
+
+139
+00:09:13,359 --> 00:09:17,520
+scanner tool can look into the docker image or it can look into the bill of materials
+
+140
+00:09:17,520 --> 00:09:23,239
+and compare them against the database of known vulnerabilities such as CVE and based on that,
+
+141
+00:09:23,239 --> 00:09:24,919
+you will get the appropriate results.
+
+142
+00:09:24,919 --> 00:09:29,119
+So you have to understand the difference between both of them. Great!
+
+143
+00:09:29,119 --> 00:09:32,400
+So these are some of the important pointers that you have to be aware associated with
+
+144
+00:09:32,400 --> 00:09:35,559
+the KCSA exams and with this, we'll conclude today's video.

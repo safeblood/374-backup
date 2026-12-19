@@ -1,0 +1,583 @@
+1
+00:00:00,000 --> 00:00:01,639
+Hi everyone and welcome back.
+
+2
+00:00:01,639 --> 00:00:05,960
+In today's video we are going to discuss about AppArmor at a very high level overview.
+
+3
+00:00:05,960 --> 00:00:10,380
+Now before we discuss about AppArmor, let's quickly revise about the Discretionary Access
+
+4
+00:00:10,380 --> 00:00:13,020
+Control at a high level overview.
+
+5
+00:00:13,020 --> 00:00:19,000
+Using the DAC, it allows restricting access to the objects based on the identity of the subjects.
+
+6
+00:00:19,000 --> 00:00:21,200
+For example, here you have multiple set of files.
+
+7
+00:00:21,200 --> 00:00:26,719
+Now on each file you have certain permissions like for example, this is a user, this is a group.
+
+8
+00:00:26,719 --> 00:00:32,639
+And on top of that, you can also specify that the user or a group or even others, they should
+
+9
+00:00:32,639 --> 00:00:37,720
+have what kind of permission, whether read, write, read, write, execute and others.
+
+10
+00:00:37,720 --> 00:00:41,080
+So all of these things you can add as part of the DAC.
+
+11
+00:00:41,080 --> 00:00:47,759
+Now although DAC is being used quite extensively nowadays in Linux, it comes with its own set of shortcoming.
+
+12
+00:00:47,759 --> 00:00:52,680
+One of the major shortcoming here is that DAC allows the programs to inherit the full
+
+13
+00:00:52,680 --> 00:00:55,240
+permissions of the user that is running them.
+
+14
+00:00:55,240 --> 00:01:00,119
+So let's consider that a user has access to sensitive files as part of the server and
+
+15
+00:01:00,119 --> 00:01:02,959
+that same user is running a new program.
+
+16
+00:01:02,959 --> 00:01:09,279
+So that program will have full privilege that the user has and the program, even if it includes
+
+17
+00:01:09,279 --> 00:01:14,360
+the malware, can access to these sensitive files as well, even though originally there
+
+18
+00:01:14,360 --> 00:01:16,080
+was no need for that.
+
+19
+00:01:16,080 --> 00:01:21,239
+So let's take a sample use case that will allow us to understand it in a much more better terms.
+
+20
+00:01:21,239 --> 00:01:26,360
+So let's assume that you have a cleanup program and this cleanup program generally runs every
+
+21
+00:01:26,360 --> 00:01:28,519
+day and what it does?
+
+22
+00:01:28,519 --> 00:01:34,800
+It does a basic operation on a server like it deletes the old log files to clean up the resources.
+
+23
+00:01:34,800 --> 00:01:36,599
+A very simple program here.
+
+24
+00:01:36,599 --> 00:01:40,760
+Now although it has been working perfectly well, one of the issues that you have seen
+
+25
+00:01:40,760 --> 00:01:45,559
+suddenly is that during the time when the cleanup program runs, there is a burst in
+
+26
+00:01:45,559 --> 00:01:48,279
+network activity on that server.
+
+27
+00:01:48,279 --> 00:01:52,980
+So you have realized that the binary file is connecting to the internet and it is also
+
+28
+00:01:52,980 --> 00:01:54,480
+sending the traffic.
+
+29
+00:01:54,480 --> 00:02:00,599
+Now is cleanup program designed to connect to the internet and send the traffic? Answer is no.
+
+30
+00:02:00,599 --> 00:02:03,639
+It is primarily designed to clean up the resources.
+
+31
+00:02:03,639 --> 00:02:08,279
+Now generally whenever you have a program that sends a burst of network traffic, the
+
+32
+00:02:08,279 --> 00:02:13,360
+chances are that it is sending all of your server data back to the attacker's server.
+
+33
+00:02:13,360 --> 00:02:18,800
+Now when we discuss about the discretionary access control, can we use that to control
+
+34
+00:02:18,800 --> 00:02:20,399
+this specific part?
+
+35
+00:02:20,399 --> 00:02:21,759
+The answer is no.
+
+36
+00:02:21,759 --> 00:02:26,600
+If the cleanup program has the permission, it can go ahead and delete the log files and
+
+37
+00:02:26,600 --> 00:02:28,160
+it can do much more than that.
+
+38
+00:02:28,160 --> 00:02:33,919
+It can connect to the internet and maybe fetch malware, maybe send the server data etc.
+
+39
+00:02:33,919 --> 00:02:39,479
+And this is the reason why you have a better approach of mandatory access control.
+
+40
+00:02:39,479 --> 00:02:45,479
+Now in this specific approach, you can confine a specific process and you can regulate it
+
+41
+00:02:45,479 --> 00:02:50,360
+centrally based on certain set of predefined security policies.
+
+42
+00:02:50,360 --> 00:02:53,000
+So at an overview, here you have two concepts.
+
+43
+00:02:53,000 --> 00:02:55,479
+One is confined which is restricted.
+
+44
+00:02:55,479 --> 00:02:58,360
+Second is unconfined which is not restricted.
+
+45
+00:02:58,360 --> 00:03:04,199
+Whenever a process is confined, you can say what exactly it is allowed to do and only
+
+46
+00:03:04,199 --> 00:03:09,179
+that much will be allowed even if the process is running with the root privilege.
+
+47
+00:03:09,179 --> 00:03:15,419
+So let's take an example where you have a process X, it is running as part of the confined profile.
+
+48
+00:03:15,419 --> 00:03:20,820
+Now confined processes are generally restricted even if they are running with the root user,
+
+49
+00:03:20,820 --> 00:03:26,339
+they are restricted and everything that the process intends to do as part of the server
+
+50
+00:03:26,339 --> 00:03:28,899
+must be listed in the profile.
+
+51
+00:03:28,899 --> 00:03:33,740
+So in case if the capability that process X is trying to achieve is not part of the
+
+52
+00:03:33,740 --> 00:03:37,339
+profile, the process will not be able to run that.
+
+53
+00:03:37,339 --> 00:03:41,880
+For example, for this confined profile, there are certain areas that are allowed.
+
+54
+00:03:41,880 --> 00:03:46,619
+For example, allow read operation, allow write operation, allow restart operation.
+
+55
+00:03:46,619 --> 00:03:48,619
+So only this much will be allowed.
+
+56
+00:03:48,619 --> 00:03:54,619
+If tomorrow suddenly process tries to connect to a internet and download certain data, even
+
+57
+00:03:54,619 --> 00:03:59,800
+though if a process X is running with the root privilege, this will not be allowed.
+
+58
+00:03:59,800 --> 00:04:05,419
+Now this part of mandatory access control that we are discussing can be achieved using AppArmor.
+
+59
+00:04:05,419 --> 00:04:09,380
+So let's go ahead and have a quick demo to understand it further.
+
+60
+00:04:09,380 --> 00:04:14,979
+Now for today's demo, I have a script that is available called as app.sh and if you look
+
+61
+00:04:14,979 --> 00:04:20,380
+into what exactly it does, a very simple script, what it does, it creates a new file called
+
+62
+00:04:20,380 --> 00:04:26,380
+as file.txt in the temp folder, it echoes that new file has been created, it removes
+
+63
+00:04:26,380 --> 00:04:30,339
+that file and it echoes that the new file has been removed.
+
+64
+00:04:30,339 --> 00:04:35,880
+So if I go ahead and if I run this, you get an output something similar to this.
+
+65
+00:04:35,880 --> 00:04:37,100
+This is one part.
+
+66
+00:04:37,100 --> 00:04:42,380
+Now as we're discussing, AppArmor allows us to achieve a mandatory access control.
+
+67
+00:04:42,380 --> 00:04:50,040
+Now in the server, if I quickly do a systemctl status AppArmor, you see currently it is running.
+
+68
+00:04:50,040 --> 00:04:55,160
+Now along with that, similar to how we were discussing that a process or a program can
+
+69
+00:04:55,160 --> 00:05:01,320
+be associated with a confined profile and for that profile only the approved capabilities
+
+70
+00:05:01,320 --> 00:05:02,679
+will be allowed.
+
+71
+00:05:02,679 --> 00:05:07,799
+Now for this specific script over here, the appropriate profile is created.
+
+72
+00:05:07,799 --> 00:05:16,040
+For example, if you quickly do a ls on etc AppArmor.d, you will see that you have certain
+
+73
+00:05:16,040 --> 00:05:17,600
+restrictions here.
+
+74
+00:05:17,600 --> 00:05:22,679
+So in fact, let's quickly do cat etc AppArmor.d.
+
+75
+00:05:22,679 --> 00:05:25,160
+Let's look into it from here.
+
+76
+00:05:25,160 --> 00:05:27,500
+You see, this is how it really looks like.
+
+77
+00:05:27,500 --> 00:05:31,000
+So there are certain set of operations that are allowed.
+
+78
+00:05:31,000 --> 00:05:35,940
+Apart from these operations, the script even though when you run it with the root user
+
+79
+00:05:35,940 --> 00:05:39,420
+will not be able to perform any other operations.
+
+80
+00:05:39,420 --> 00:05:44,559
+For example, bash, you have rm which is allowed, you have touch which is allowed and so on.
+
+81
+00:05:44,559 --> 00:05:46,019
+So now let's do one thing.
+
+82
+00:05:46,019 --> 00:05:49,119
+Let's go ahead and modify this specific file.
+
+83
+00:05:49,119 --> 00:05:51,260
+I'll say ping on google.com.
+
+84
+00:05:51,260 --> 00:05:56,380
+So now suddenly this program or this script is trying to connect towards the internet.
+
+85
+00:05:56,380 --> 00:06:00,839
+Now as a root user, so currently I am logged in with a root user.
+
+86
+00:06:00,839 --> 00:06:08,859
+As a root user, when I try to run this specific program, you see the allowed operations were successful.
+
+87
+00:06:08,859 --> 00:06:14,739
+However, this part of ping towards the internet, this we are getting permission denied even
+
+88
+00:06:14,739 --> 00:06:18,260
+though when we are running it with the root user.
+
+89
+00:06:18,260 --> 00:06:22,579
+Now one more thing that we have to keep a note of is that there are three primary modes
+
+90
+00:06:22,579 --> 00:06:24,700
+when it comes to AppArmor.
+
+91
+00:06:24,700 --> 00:06:28,859
+One is Enforce, second is Complain, third is Unconfined.
+
+92
+00:06:28,859 --> 00:06:35,100
+Enforce means it actively enforces the defined AppArmor security profile, whatever it may be.
+
+93
+00:06:35,100 --> 00:06:39,459
+Complain is where the violations are locked but the application will run normally without
+
+94
+00:06:39,459 --> 00:06:45,140
+restriction and Unconfined is where the application runs without AppArmor restrictions.
+
+95
+00:06:45,140 --> 00:06:47,260
+This also is quite simple to understand.
+
+96
+00:06:47,260 --> 00:06:52,140
+Now generally in production environments, when you first enable the AppArmor, you will
+
+97
+00:06:52,140 --> 00:06:54,899
+not directly use the Enforce mode.
+
+98
+00:06:54,899 --> 00:06:58,279
+You will be using the Complain mode to see what are the violations.
+
+99
+00:06:58,279 --> 00:07:04,179
+You will design the right set of profile and once everything is tested, you can move it to Enforce.
+
+100
+00:07:04,179 --> 00:07:13,100
+Now for example, if I do a aa-status, you will see that some are part of the Unconfined,
+
+101
+00:07:13,100 --> 00:07:15,579
+some are part of the Enforce mode.
+
+102
+00:07:15,619 --> 00:07:22,899
+Now our script that we are discussing, root AppArmor App.sh, it is part of Enforcement
+
+103
+00:07:22,899 --> 00:07:28,339
+and this is the reason why when we modified our program to connect towards the internet
+
+104
+00:07:28,339 --> 00:07:34,019
+or use some other binaries as part of the system which was not allowed by the AppArmor
+
+105
+00:07:34,019 --> 00:07:37,339
+profile, it got blocked immediately.
+
+106
+00:07:37,339 --> 00:07:44,940
+Now one specific thing that I wanted to share is that when we do a App.sh, here the blockage
+
+107
+00:07:44,940 --> 00:07:51,140
+that came through AppArmor is not because it is trying to connect to the internet like google.com.
+
+108
+00:07:51,140 --> 00:07:58,980
+The issue here is that this program suddenly is using a ping utility which it is not supposed to do.
+
+109
+00:07:58,980 --> 00:08:06,100
+For example, even if you try to do ping on say 127.0.0.1 which is the localhost and when
+
+110
+00:08:06,100 --> 00:08:10,420
+you run it, you get an issue of permission denied. Why?
+
+111
+00:08:10,420 --> 00:08:15,260
+Because this program was not supposed to run the ping and this is the reason why the permission
+
+112
+00:08:15,260 --> 00:08:16,619
+denied message came.
+
+113
+00:08:16,619 --> 00:08:21,820
+So in case if you wanted to run ping, then you can add the appropriate AppArmor profile
+
+114
+00:08:21,820 --> 00:08:27,459
+to say that now my updated application requires ping, so allow to run it.
+
+115
+00:08:27,459 --> 00:08:30,299
+Now discussing about Mandatory Access Controls.
+
+116
+00:08:30,299 --> 00:08:35,179
+In today's video, we had discussed about the AppArmor at a very high level overview but
+
+117
+00:08:35,179 --> 00:08:38,340
+in the industry there are other options that are available.
+
+118
+00:08:38,340 --> 00:08:41,260
+For example, one of the common one being SELinux.
+
+119
+00:08:41,260 --> 00:08:45,539
+SELinux is quite popular when it comes to the Red Hat based systems and when you want
+
+120
+00:08:45,539 --> 00:08:48,020
+to implement the Mandatory Access Control.
+
+121
+00:08:48,020 --> 00:08:54,219
+Again, from what I have seen, SELinux is a little bit more complicated when we discuss about AppArmor.
+
+122
+00:08:54,219 --> 00:08:56,979
+So this is one point that you have to keep a note of.
+
+123
+00:08:56,979 --> 00:09:00,500
+Now one more thing that I wanted to share before we conclude this video is generally
+
+124
+00:09:00,500 --> 00:09:06,380
+in the organizations you will see Mandatory Access Control not been implemented quite extensively.
+
+125
+00:09:06,380 --> 00:09:11,000
+Now the reason is because in most of the organizations you will see there are limited
+
+126
+00:09:11,000 --> 00:09:13,380
+number of security engineers that are available.
+
+127
+00:09:13,380 --> 00:09:17,619
+For example, in organization that I used to work with, we used to only have two security
+
+128
+00:09:17,619 --> 00:09:22,500
+engineers, me and my manager and only two people used to take care of everything from
+
+129
+00:09:22,500 --> 00:09:28,580
+Linux Hardening to AWS Hardening to Vulnerability Assessment, Patch Management, SIEM, then Docker
+
+130
+00:09:28,580 --> 00:09:30,900
+Security, Kubernetes Security, etc.
+
+131
+00:09:30,900 --> 00:09:36,299
+So we hardly used to get any time and on top of that, if you implement something like
+
+132
+00:09:36,419 --> 00:09:43,099
+SELinux and if you really want to do it properly, properly means the confinement or an enforcement
+
+133
+00:09:43,099 --> 00:09:45,580
+mode, then it takes a lot of time.
+
+134
+00:09:45,580 --> 00:09:49,700
+Otherwise, you will notice that if you have not written the rules correctly, then the
+
+135
+00:09:49,700 --> 00:09:53,539
+application in production environments will stop working properly.
+
+136
+00:09:53,539 --> 00:09:58,539
+So generally, this is the reason why since it takes a lot of time and you really need
+
+137
+00:09:58,539 --> 00:10:02,299
+to understand what exactly the application is supposed to do.
+
+138
+00:10:02,299 --> 00:10:06,260
+If you don't really know what application is supposed to do, then you will not be able
+
+139
+00:10:06,260 --> 00:10:13,059
+to write the correct set of rules, both at a SELinux level as well as AppArmor level.
+
+140
+00:10:13,059 --> 00:10:17,260
+And this is the reason why, generally from what I have seen, in production environments,
+
+141
+00:10:17,260 --> 00:10:20,900
+mandatory access controls are not used quite extensively.
+
+142
+00:10:20,900 --> 00:10:27,239
+However, in very secure systems, maybe with defense, etc, SELinux you will see been implemented
+
+143
+00:10:27,239 --> 00:10:29,780
+quite extensively in such environments.
+
+144
+00:10:29,780 --> 00:10:33,859
+But in most of them, this is something that many of the organizations avoid due to lack
+
+145
+00:10:33,859 --> 00:10:35,940
+of time and resources.
+
+146
+00:10:35,940 --> 00:10:38,700
+That's a high level overview and with this we'll conclude today's video.
