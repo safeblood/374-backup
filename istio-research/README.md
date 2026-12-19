@@ -11,3 +11,7 @@
 - 实机实验回显：`videos/standalone/istio/research/lab/out_01_env.txt`–`out_13_retry_circuit_config.txt`（kind + Istio 1.32.2：minimal → ambient → waypoint + 配置探针）；集群 `kind-istio-lab` 仍在运行（含 Ambient/waypoint 现场），清理用 `lab/09_cleanup.sh`。
 
 - Ambient `DISABLE` 核实笔记：`videos/standalone/istio/research/disable-ambient-verification.md`（官方文档说“不支持/被忽略”，源码 PR #45593 与实测为“等同 PERMISSIVE”）。
+
+- 收官实验 E13–E16：`research/lab/out_15_retry_runtime.txt`–`out_18_original_dst.txt`（运行时重试/熔断/指标/原始目的地）；辅助脚本 `flaky_server.py`。
+
+- 5 项缺口补齐笔记：`videos/standalone/istio/research/gap-verification-2026-12-19.md`。
