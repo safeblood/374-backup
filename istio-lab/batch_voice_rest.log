@@ -1,0 +1,1515 @@
+=== kcsa-p1-02-cluster-components tts
+zh：待合成 51 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p01b2 4.82
+synth p01c 4.121
+synth p01b3 2.72
+synth p01b 2.345
+synth p02b 1.183
+synth p01c2 4.958
+synth p02b3 5.007
+synth p02b4 4.458
+synth p02b2 2.37
+synth p02c2 3.246
+synth p03b2 2.083
+synth p03c2 2.62
+synth p03b 4.032
+synth p02c 4.595
+synth p05b 3.345
+synth p04c 4.408
+synth p05c2 4.145
+synth p05c 2.445
+synth p05b2 4.208
+synth p06c 3.82
+retry p03c Azure 合成未完成：ResultReason.Canceled Timeout while synthesizing. Current RTF: 4.52991 (threshold 2), frame interval 3001ms (threshold 3000ms). USP state: ReceivingData. Received audio size: 5040 bytes.
+synth p07c 3.171
+synth p06c2 2.295
+synth p05c3 2.433
+synth p03c 4.558
+synth p07c2 3.432
+synth p07c3 4.358
+synth p08b 5.632
+synth p08c2 1.782
+synth p09b 2.27
+synth p08c 4.358
+synth p09b2 2.933
+synth p09c 5.282
+synth p10c 4.445
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 51 (synthesized 33, cached 18)  speech 169.8s  6.44 chars/s
+总长 209.3 s = 3:29
+场景        起点    终点    时长  章节
+  open         0.0    15.1   15.1s 
+  q1          15.1    39.2   24.1s 
+  q2          39.2    65.5   26.3s 
+  q3          65.5    83.9   18.3s 
+  q4          83.9    97.0   13.1s 
+  q5          97.0   119.0   22.1s 
+  q6         119.0   136.1   17.1s 
+  q7         136.1   154.6   18.4s 
+  q8         154.6   172.4   17.9s 
+  q9         172.4   188.0   15.5s 
+  q10        188.0   201.3   13.3s 
+  end        201.3   209.3    8.0s A 答案速查
+TTS_RC=0
+=== kcsa-p1-02-cluster-components audio
+■ zh  音效事件 22 {"chime":10,"pop":10,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  q4=2  q5=2  q6=2  q7=2  q8=2  q9=2  q10=2  end=2
+  open        0.0-  15.1  music  -36.1 dB (under voice  -36.5)  voice  -20.9 dB  sfx -180.0 dB
+  q1         15.1-  39.2  music  -35.1 dB (under voice  -36.1)  voice  -21.3 dB  sfx  -49.3 dB
+  q2         39.2-  65.5  music  -35.0 dB (under voice  -36.1)  voice  -21.1 dB  sfx  -49.7 dB
+  q3         65.5-  83.9  music  -34.6 dB (under voice  -36.1)  voice  -21.2 dB  sfx  -48.1 dB
+  q4         83.9-  97.0  music  -34.2 dB (under voice  -36.1)  voice  -22.0 dB  sfx  -46.6 dB
+  q5         97.0- 119.0  music  -34.8 dB (under voice  -36.1)  voice  -20.1 dB  sfx  -48.9 dB
+  q6        119.0- 136.1  music  -32.7 dB (under voice  -36.5)  voice  -21.3 dB  sfx  -47.8 dB
+  q7        136.1- 154.6  music  -35.1 dB (under voice  -36.5)  voice  -20.8 dB  sfx  -48.1 dB
+  q8        154.6- 172.4  music  -34.3 dB (under voice  -36.5)  voice  -20.8 dB  sfx  -48.0 dB
+  q9        172.4- 188.0  music  -35.1 dB (under voice  -36.5)  voice  -21.7 dB  sfx  -47.4 dB
+  q10       188.0- 201.3  music  -34.8 dB (under voice  -36.5)  voice  -21.8 dB  sfx  -46.7 dB
+  end       201.3- 209.3  music  -31.8 dB (under voice  -37.4)  voice  -23.7 dB  sfx  -37.3 dB
+total 209.30s  music=tools/music.py  voice -21.6 dB  music -34.3 dB  sfx -35.9 dB (22 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -36.1 dB    -6.6 /  -1.1 / -32.0         —         -36.5 dB
+q1           -35.1 dB    -6.2 /  -1.2 / -29.6         —         -36.1 dB
+q2           -35.0 dB    -6.4 /  -1.1 / -29.4         —         -36.1 dB
+q3           -34.6 dB    -6.8 /  -1.0 / -29.2         —         -36.1 dB
+q4           -34.2 dB    -5.6 /  -1.4 / -29.7         —         -36.2 dB
+q5           -34.8 dB    -6.4 /  -1.1 / -29.4         —         -36.2 dB
+q6           -32.7 dB    -7.7 /  -0.8 / -30.9         —         -36.5 dB
+q7           -35.1 dB    -7.6 /  -0.8 / -31.1         —         -36.6 dB
+q8           -34.3 dB    -6.9 /  -1.0 / -31.1         —         -36.5 dB
+q9           -35.1 dB    -8.6 /  -0.6 / -31.2         —         -36.6 dB
+q10          -34.8 dB    -6.5 /  -1.1 / -31.1         —         -36.7 dB
+end          -31.8 dB    -7.1 /  -1.0 / -31.9       -28.7 dB     -37.3 dB
+成片混音：峰值 0.967，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.4 dB
+I:         -18.3 LUFS LRA:         5.4 LU Peak:       -0.2 dBFS
+AUDIO_RC=0
+=== kcsa-p1-03-security-fundamentals tts
+zh：待合成 105 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p01c 3.045
+synth p02c 3.47
+synth p01b 4.933
+synth p01b2 4.883
+synth p03b3 3.808
+synth p03b2 3.996
+synth p03b4 2.583
+synth p03b 4.72
+synth p04b 1.857
+synth p03c 4.321
+synth p04b2 5.058
+synth p04b3 2.758
+synth p04b4 2.77
+synth p04c 4.095
+synth p04b5 2.808
+synth p05b 4.683
+synth p04c2 3.433
+synth p05b2 2.52
+synth p05b3 4.645
+synth p05c 2.833
+synth p06b 1.995
+synth p05c2 3.671
+synth p05c4 3.808
+synth p05c3 4.52
+synth p06b2 3.608
+synth p06c 3.758
+synth p07b2 1.808
+synth p07c 3.045
+synth p08b2 1.945
+synth p07b 4.895
+synth p08b 2.432
+synth p08c 4.246
+synth p08c2 3.171
+synth p08b3 3.358
+synth p09b 4.496
+synth p09b2 3.383
+synth p09b3 3.108
+synth p09c 3.421
+synth p10b 3.77
+synth p10b2 2.32
+synth p10c 3.108
+synth p11c 3.033
+synth p11c2 4.195
+synth p11b2 2.908
+synth p12b 4.92
+synth p12b2 2.733
+synth p12c2 2.183
+synth p11b 4.746
+synth p12c 5.108
+synth p14c 4.52
+synth p13c 4.845
+synth p14c2 4.608
+synth p13b 5.808
+synth p15b2 3.945
+synth p15c 5.595
+synth p16b 3.608
+synth p15c2 2.108
+synth p16b2 4.233
+synth p15b 5.27
+synth p17c 5.508
+synth p18b2 1.695
+synth p18b 4.808
+synth p16c 3.646
+synth p20b 1.708
+synth p18c 2.671
+synth p19c 3.045
+synth p20b2 4.733
+synth p21c 3.82
+synth p20c 3.758
+synth p22c2 2.708
+synth p22c3 3.733
+synth p22c 4.795
+synth p21c2 5.333
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 105 (synthesized 73, cached 32)  speech 352.6s  6.56 chars/s
+总长 438.0 s = 7:18
+场景        起点    终点    时长  章节
+  open         0.0    14.7   14.7s 
+  q1          14.7    32.1   17.3s 
+  q2          32.1    50.0   17.9s 
+  q3          50.0    74.5   24.5s 
+  q4          74.5   102.9   28.4s 
+  q5         102.9   135.1   32.2s 
+  q6         135.1   149.2   14.1s 
+  q7         149.2   163.8   14.6s 
+  q8         163.8   184.1   20.3s 
+  q9         184.1   203.4   19.4s 
+  q10        203.4   217.5   14.1s 
+  q11        217.5   237.4   19.9s 
+  q12        237.4   257.6   20.1s 
+  q13        257.6   275.4   17.8s 
+  q14        275.4   293.4   18.0s 
+  q15        293.4   315.4   22.0s 
+  q16        315.4   332.1   16.6s 
+  q17        332.1   346.9   14.8s 
+  q18        346.9   361.2   14.3s 
+  q19        361.2   376.1   14.9s 
+  q20        376.1   391.4   15.3s 
+  q21        391.4   410.8   19.5s 
+  q22        410.8   429.8   19.0s 
+  end        429.8   438.0    8.2s A 答案速查
+TTS_RC=0
+=== kcsa-p1-03-security-fundamentals audio
+■ zh  音效事件 46 {"chime":22,"pop":22,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  q4=2  q5=2  q6=2  q7=2  q8=2  q9=2  q10=2  q11=2  q12=2  q13=2  q14=2  q15=2  q16=2  q17=2  q18=2  q19=2  q20=2  q21=2  q22=3  end=1
+  open        0.0-  14.7  music  -35.8 dB (under voice  -36.5)  voice  -20.8 dB  sfx -180.0 dB
+  q1         14.7-  32.1  music  -34.8 dB (under voice  -36.1)  voice  -20.6 dB  sfx  -47.9 dB
+  q2         32.1-  50.0  music  -30.4 dB (under voice  -36.0)  voice  -21.9 dB  sfx  -48.0 dB
+  q3         50.0-  74.5  music  -35.1 dB (under voice  -36.1)  voice  -21.7 dB  sfx  -49.4 dB
+  q4         74.5- 102.9  music  -35.3 dB (under voice  -36.1)  voice  -20.9 dB  sfx  -50.0 dB
+  q5        102.9- 135.1  music  -35.3 dB (under voice  -36.1)  voice  -20.9 dB  sfx  -50.5 dB
+  q6        135.1- 149.2  music  -34.8 dB (under voice  -36.5)  voice  -21.8 dB  sfx  -47.0 dB
+  q7        149.2- 163.8  music  -34.8 dB (under voice  -36.5)  voice  -21.1 dB  sfx  -47.1 dB
+  q8        163.8- 184.1  music  -35.3 dB (under voice  -36.5)  voice  -20.7 dB  sfx  -48.5 dB
+  q9        184.1- 203.4  music  -35.4 dB (under voice  -36.5)  voice  -21.4 dB  sfx  -48.3 dB
+  q10       203.4- 217.5  music  -34.6 dB (under voice  -36.6)  voice  -20.8 dB  sfx  -47.0 dB
+  q11       217.5- 237.4  music  -35.5 dB (under voice  -36.5)  voice  -20.9 dB  sfx  -48.5 dB
+  q12       237.4- 257.6  music  -35.1 dB (under voice  -36.5)  voice  -21.0 dB  sfx  -48.5 dB
+  q13       257.6- 275.4  music  -33.3 dB (under voice  -36.5)  voice  -21.2 dB  sfx  -48.0 dB
+  q14       275.4- 293.4  music  -35.3 dB (under voice  -36.6)  voice  -20.8 dB  sfx  -48.0 dB
+  q15       293.4- 315.4  music  -35.5 dB (under voice  -36.5)  voice  -21.0 dB  sfx  -48.9 dB
+  q16       315.4- 332.1  music  -35.0 dB (under voice  -36.5)  voice  -21.7 dB  sfx  -47.7 dB
+  q17       332.1- 346.9  music  -33.1 dB (under voice  -36.5)  voice  -22.0 dB  sfx  -47.2 dB
+  q18       346.9- 361.2  music  -34.7 dB (under voice  -36.4)  voice  -21.6 dB  sfx  -47.0 dB
+  q19       361.2- 376.1  music  -31.5 dB (under voice  -36.4)  voice  -19.9 dB  sfx  -47.2 dB
+  q20       376.1- 391.4  music  -35.1 dB (under voice  -36.5)  voice  -22.4 dB  sfx  -47.3 dB
+  q21       391.4- 410.8  music  -35.1 dB (under voice  -36.5)  voice  -21.1 dB  sfx  -48.4 dB
+  q22       410.8- 429.8  music  -35.3 dB (under voice  -36.6)  voice  -20.9 dB  sfx  -48.3 dB
+  end       429.8- 438.0  music  -31.8 dB (under voice  -37.1)  voice  -22.0 dB  sfx  -37.4 dB
+total 438.04s  music=tools/music.py  voice -21.6 dB  music -34.2 dB  sfx -36.7 dB (46 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -35.8 dB    -6.6 /  -1.1 / -32.0         —         -36.5 dB
+q1           -34.8 dB    -6.9 /  -1.0 / -29.5         —         -36.1 dB
+q2           -30.4 dB    -7.0 /  -1.0 / -29.1         —         -36.1 dB
+q3           -35.1 dB    -6.4 /  -1.1 / -29.5         —         -36.2 dB
+q4           -35.3 dB    -6.3 /  -1.2 / -29.5         —         -36.0 dB
+q5           -35.3 dB    -6.3 /  -1.2 / -29.5         —         -36.1 dB
+q6           -34.8 dB    -6.6 /  -1.1 / -31.2         —         -36.6 dB
+q7           -34.8 dB    -8.0 /  -0.8 / -31.0         —         -36.8 dB
+q8           -35.3 dB    -7.1 /  -0.9 / -31.1         —         -36.6 dB
+q9           -35.4 dB    -7.2 /  -0.9 / -31.1         —         -36.5 dB
+q10          -34.7 dB    -9.1 /  -0.6 / -31.1         —         -36.6 dB
+q11          -35.5 dB    -7.2 /  -0.9 / -31.0         —         -36.5 dB
+q12          -35.2 dB    -7.1 /  -0.9 / -31.2         —         -36.6 dB
+q13          -33.3 dB    -7.4 /  -0.9 / -31.1         —         -36.6 dB
+q14          -35.3 dB    -8.3 /  -0.7 / -31.1         —         -36.6 dB
+q15          -35.5 dB    -8.0 /  -0.8 / -31.1         —         -36.6 dB
+q16          -35.0 dB    -8.1 /  -0.7 / -31.0         —         -36.7 dB
+q17          -33.1 dB    -7.1 /  -1.0 / -31.2         —         -36.6 dB
+q18          -34.7 dB    -7.5 /  -0.9 / -31.0         —         -36.6 dB
+q19          -31.5 dB    -7.2 /  -0.9 / -31.0         —         -36.5 dB
+q20          -35.1 dB    -6.8 /  -1.0 / -31.0         —         -36.6 dB
+q21          -35.1 dB    -7.6 /  -0.8 / -31.2         —         -36.7 dB
+q22          -35.3 dB    -8.1 /  -0.7 / -31.1         —         -36.5 dB
+end          -31.8 dB    -6.1 /  -1.2 / -31.4       -28.2 dB     -37.2 dB
+成片混音：峰值 0.968，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.3 dB
+I:         -18.4 LUFS LRA:         6.2 LU Peak:       -0.2 dBFS
+AUDIO_RC=0
+=== kcsa-p1-04-platform-security tts
+zh：待合成 33 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p01c2 2.383
+synth p01c 4.908
+synth p02c 4.083
+synth p02b 5.208
+synth p04b 3.57
+synth p03c 3.82
+synth p03c2 3.408
+synth p05c 3.646
+synth p06b 4.282
+synth p05c2 3.683
+synth p04b2 4.033
+synth p04c 2.496
+synth p06c 2.807
+synth p07b 4.02
+synth p06b2 4.645
+synth p07b2 2.083
+synth p06b3 2.945
+synth p07c2 3.695
+synth p07c 3.408
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 33 (synthesized 19, cached 14)  speech 108.8s  6.00 chars/s
+总长 136.9 s = 2:16
+场景        起点    终点    时长  章节
+  open         0.0    13.7   13.7s 
+  q1          13.7    28.2   14.5s 
+  q2          28.2    44.2   16.1s 
+  q3          44.2    59.6   15.3s 
+  q4          59.6    74.6   15.1s 
+  q5          74.6    90.8   16.2s 
+  q6          90.8   110.6   19.8s 
+  q7         110.6   128.8   18.3s 
+  end        128.8   136.9    8.1s A 答案速查
+TTS_RC=0
+=== kcsa-p1-04-platform-security audio
+■ zh  音效事件 16 {"chime":7,"pop":7,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  q4=2  q5=2  q6=2  q7=2  end=2
+  open        0.0-  13.7  music  -35.4 dB (under voice  -36.6)  voice  -21.1 dB  sfx -180.0 dB
+  q1         13.7-  28.2  music  -34.5 dB (under voice  -36.0)  voice  -20.2 dB  sfx  -47.1 dB
+  q2         28.2-  44.2  music  -32.8 dB (under voice  -36.0)  voice  -21.7 dB  sfx  -47.5 dB
+  q3         44.2-  59.6  music  -34.4 dB (under voice  -36.0)  voice  -20.7 dB  sfx  -47.3 dB
+  q4         59.6-  74.6  music  -34.5 dB (under voice  -36.0)  voice  -21.4 dB  sfx  -47.2 dB
+  q5         74.6-  90.8  music  -34.7 dB (under voice  -36.0)  voice  -20.6 dB  sfx  -47.6 dB
+  q6         90.8- 110.6  music  -35.3 dB (under voice  -36.5)  voice  -21.6 dB  sfx  -48.4 dB
+  q7        110.6- 128.8  music  -34.9 dB (under voice  -36.5)  voice  -21.5 dB  sfx  -48.1 dB
+  end       128.8- 136.9  music  -32.0 dB (under voice  -37.3)  voice  -23.3 dB  sfx  -37.3 dB
+total 136.92s  music=tools/music.py  voice -21.6 dB  music -34.1 dB  sfx -35.5 dB (16 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -35.4 dB    -6.5 /  -1.1 / -32.0         —         -36.5 dB
+q1           -34.5 dB    -6.7 /  -1.1 / -29.2         —         -36.2 dB
+q2           -32.8 dB    -6.2 /  -1.2 / -29.4         —         -36.2 dB
+q3           -34.4 dB    -6.5 /  -1.1 / -29.2         —         -36.2 dB
+q4           -34.6 dB    -6.4 /  -1.1 / -29.3         —         -36.3 dB
+q5           -34.7 dB    -6.3 /  -1.2 / -29.2         —         -36.0 dB
+q6           -35.3 dB    -7.1 /  -0.9 / -31.1         —         -36.5 dB
+q7           -34.9 dB    -7.5 /  -0.9 / -31.2         —         -36.7 dB
+end          -32.0 dB    -6.0 /  -1.3 / -31.0       -28.7 dB     -37.2 dB
+成片混音：峰值 0.969，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.5 dB
+I:         -18.5 LUFS LRA:         6.7 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-p1-05-compliance-frameworks tts
+zh：待合成 23 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p01c 2.295
+synth p02c 5.27
+synth p03b2 4.082
+synth p03b4 1.883
+synth p03b 3.658
+synth p03b3 3.383
+synth p03c3 3.383
+synth p03c 3.658
+synth p03c4 1.883
+synth p03c2 4.082
+synth p04c 3.358
+synth p04b 2.808
+synth p04b2 4.433
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 23 (synthesized 13, cached 10)  speech 75.0s  7.48 chars/s
+总长 107.2 s = 1:47
+场景        起点    终点    时长  章节
+  open         0.0    14.3   14.3s 
+  q1          14.3    25.0   10.7s 
+  q2          25.0    45.5   20.5s 
+  q3          45.5    77.6   32.1s 
+  q4          77.6    99.2   21.5s 
+  end         99.2   107.2    8.0s A 答案速查
+TTS_RC=0
+=== kcsa-p1-05-compliance-frameworks audio
+■ zh  音效事件 10 {"chime":4,"pop":4,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  q4=2  end=2
+  open        0.0-  14.3  music  -35.9 dB (under voice  -36.5)  voice  -21.4 dB  sfx -180.0 dB
+  q1         14.3-  25.0  music  -33.9 dB (under voice  -36.0)  voice  -20.4 dB  sfx  -45.8 dB
+  q2         25.0-  45.5  music  -30.9 dB (under voice  -36.1)  voice  -21.0 dB  sfx  -48.6 dB
+  q3         45.5-  77.6  music  -35.3 dB (under voice  -36.1)  voice  -20.9 dB  sfx  -50.5 dB
+  q4         77.6-  99.2  music  -31.7 dB (under voice  -36.1)  voice  -21.3 dB  sfx  -48.8 dB
+  end        99.2- 107.2  music  -31.9 dB (under voice  -37.4)  voice  -24.3 dB  sfx  -37.3 dB
+total 107.17s  music=tools/music.py  voice -21.6 dB  music -32.8 dB  sfx -34.5 dB (10 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -35.9 dB    -6.5 /  -1.1 / -32.0         —         -36.6 dB
+q1           -33.9 dB    -5.9 /  -1.3 / -29.0         —         -36.2 dB
+q2           -30.9 dB    -5.9 /  -1.3 / -29.9         —         -36.1 dB
+q3           -35.3 dB    -6.3 /  -1.2 / -29.5         —         -36.2 dB
+q4           -31.7 dB    -6.2 /  -1.2 / -29.4         —         -36.2 dB
+end          -31.9 dB    -6.0 /  -1.3 / -31.3       -28.6 dB     -37.3 dB
+成片混音：峰值 0.965，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.8 dB
+I:         -18.8 LUFS LRA:         9.1 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-p1-06-threat-model tts
+zh：待合成 15 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p02b 2.246
+synth p01b 4.108
+synth p01c 4.733
+synth p02b2 4.033
+synth p02b4 2.72
+synth p02c 4.882
+synth p01b2 5.108
+synth p02b3 3.32
+synth p02c2 5.033
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 15 (synthesized 9, cached 6)  speech 56.6s  6.08 chars/s
+总长 69.5 s = 1:09
+场景        起点    终点    时长  章节
+  open         0.0    14.6   14.6s 
+  q1          14.6    33.6   19.0s 
+  q2          33.6    61.5   27.9s 
+  end         61.5    69.5    7.9s A 答案速查
+TTS_RC=0
+=== kcsa-p1-06-threat-model audio
+■ zh  音效事件 6 {"chime":2,"pop":2,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  end=2
+  open        0.0-  14.6  music  -35.7 dB (under voice  -36.5)  voice  -21.0 dB  sfx -180.0 dB
+  q1         14.6-  33.6  music  -35.0 dB (under voice  -36.1)  voice  -21.4 dB  sfx  -48.3 dB
+  q2         33.6-  61.5  music  -35.2 dB (under voice  -36.0)  voice  -21.0 dB  sfx  -49.9 dB
+  end        61.5-  69.5  music  -32.0 dB (under voice  -37.1)  voice  -21.6 dB  sfx  -37.2 dB
+total 69.46s  music=tools/music.py  voice -21.5 dB  music -34.6 dB  sfx -33.1 dB (6 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -35.8 dB    -6.6 /  -1.1 / -32.0         —         -36.5 dB
+q1           -35.0 dB    -6.7 /  -1.1 / -29.5         —         -36.0 dB
+q2           -35.2 dB    -6.3 /  -1.2 / -29.4         —         -36.3 dB
+end          -32.0 dB   -13.0 /  -0.2 / -31.1       -28.8 dB     -36.8 dB
+成片混音：峰值 0.965，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.3 dB
+I:         -18.4 LUFS LRA:         5.6 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-p2-01-overview tts
+zh：待合成 18 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p01c2 1.846
+synth p01c 3.958
+synth p01b 3.457
+synth p01b2 3.345
+synth p02c 3.733
+synth p02c2 5.233
+synth p02c3 2.195
+synth p03b 4.483
+synth p03b2 2.02
+synth p03c 3.282
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 18 (synthesized 10, cached 8)  speech 59.1s  5.84 chars/s
+总长 74.4 s = 1:14
+场景        起点    终点    时长  章节
+  open         0.0    14.1   14.1s 
+  q1          14.1    31.5   17.4s 
+  q2          31.5    51.6   20.1s 
+  q3          51.6    66.4   14.8s 
+  end         66.4    74.4    8.0s A 答案速查
+TTS_RC=0
+=== kcsa-p2-01-overview audio
+■ zh  音效事件 8 {"chime":3,"pop":3,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  end=2
+  open        0.0-  14.1  music  -35.6 dB (under voice  -36.5)  voice  -20.8 dB  sfx -180.0 dB
+  q1         14.1-  31.5  music  -34.7 dB (under voice  -36.1)  voice  -21.1 dB  sfx  -47.9 dB
+  q2         31.5-  51.6  music  -34.9 dB (under voice  -36.0)  voice  -21.2 dB  sfx  -48.5 dB
+  q3         51.6-  66.4  music  -34.4 dB (under voice  -36.0)  voice  -21.1 dB  sfx  -47.2 dB
+  end        66.4-  74.4  music  -31.8 dB (under voice  -37.3)  voice  -22.8 dB  sfx  -37.3 dB
+total 74.40s  music=tools/music.py  voice -21.5 dB  music -34.2 dB  sfx -34.0 dB (8 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -35.6 dB    -6.5 /  -1.1 / -32.0         —         -36.6 dB
+q1           -34.7 dB    -6.9 /  -1.0 / -29.4         —         -36.1 dB
+q2           -34.9 dB    -6.4 /  -1.1 / -29.3         —         -36.1 dB
+q3           -34.4 dB    -5.7 /  -1.4 / -29.7         —         -36.1 dB
+end          -31.8 dB    -5.9 /  -1.3 / -31.2       -28.6 dB     -37.2 dB
+成片混音：峰值 0.964，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.3 dB
+I:         -18.4 LUFS LRA:         5.9 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-p2-02-cluster-components tts
+zh：待合成 37 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p01b2 3.233
+synth p01c2 2.457
+synth p01c 4.045
+synth p03b 3.32
+synth p01b 4.095
+synth p03b2 2.658
+synth p03c 2.758
+synth p03c2 3.945
+synth p03c3 2.658
+synth p04b 4.333
+synth p04b3 3.557
+synth p02c 4.445
+synth p04b2 1.845
+synth p04c 3.557
+synth p05b 4.233
+synth p05b2 2.57
+synth p06b2 3.158
+synth p06b 4.108
+synth p06c 2.158
+synth p06c2 5.395
+synth p05c 4.921
+synth p06b3 4.033
+synth p07c2 4.321
+synth p07c 3.558
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 37 (synthesized 24, cached 13)  speech 122.3s  6.59 chars/s
+总长 148.9 s = 2:28
+场景        起点    终点    时长  章节
+  open         0.0    15.1   15.1s 
+  q1          15.1    33.5   18.5s 
+  q2          33.5    45.4   11.9s 
+  q3          45.4    66.0   20.5s 
+  q4          66.0    84.2   18.3s 
+  q5          84.2   100.7   16.5s 
+  q6         100.7   125.0   24.3s 
+  q7         125.0   140.8   15.8s 
+  end        140.8   148.9    8.1s A 答案速查
+TTS_RC=0
+=== kcsa-p2-02-cluster-components audio
+■ zh  音效事件 16 {"chime":7,"pop":7,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  q4=2  q5=2  q6=2  q7=2  end=2
+  open        0.0-  15.1  music  -36.0 dB (under voice  -36.5)  voice  -20.9 dB  sfx -180.0 dB
+  q1         15.1-  33.5  music  -34.8 dB (under voice  -36.1)  voice  -20.5 dB  sfx  -48.1 dB
+  q2         33.5-  45.4  music  -34.0 dB (under voice  -36.0)  voice  -21.4 dB  sfx  -46.2 dB
+  q3         45.4-  66.0  music  -34.6 dB (under voice  -36.2)  voice  -21.0 dB  sfx  -48.6 dB
+  q4         66.0-  84.2  music  -34.8 dB (under voice  -36.1)  voice  -21.3 dB  sfx  -48.1 dB
+  q5         84.2- 100.7  music  -34.6 dB (under voice  -36.0)  voice  -21.0 dB  sfx  -47.6 dB
+  q6        100.7- 125.0  music  -35.6 dB (under voice  -36.5)  voice  -21.0 dB  sfx  -49.3 dB
+  q7        125.0- 140.8  music  -35.0 dB (under voice  -36.5)  voice  -21.8 dB  sfx  -47.4 dB
+  end       140.8- 148.9  music  -31.9 dB (under voice  -37.4)  voice  -23.4 dB  sfx  -37.3 dB
+total 148.87s  music=tools/music.py  voice -21.6 dB  music -34.5 dB  sfx -35.5 dB (16 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -36.0 dB    -6.6 /  -1.1 / -32.0         —         -36.5 dB
+q1           -34.8 dB    -6.6 /  -1.1 / -29.5         —         -36.1 dB
+q2           -34.0 dB    -5.6 /  -1.4 / -29.6         —         -36.4 dB
+q3           -34.6 dB    -6.5 /  -1.1 / -29.5         —         -36.2 dB
+q4           -34.8 dB    -6.8 /  -1.0 / -29.3         —         -36.3 dB
+q5           -34.6 dB    -6.1 /  -1.2 / -29.6         —         -36.2 dB
+q6           -35.6 dB    -7.5 /  -0.9 / -31.1         —         -36.5 dB
+q7           -35.0 dB    -6.7 /  -1.0 / -31.1         —         -36.7 dB
+end          -31.9 dB    -5.9 /  -1.3 / -31.2       -28.5 dB     -37.3 dB
+成片混音：峰值 0.968，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.3 dB
+I:         -18.2 LUFS LRA:         5.1 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-p2-03-security-fundamentals tts
+zh：待合成 110 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p01b3 1.745
+synth p01c2 2.97
+synth p01b 3.12
+synth p01b2 5.145
+synth p01c 4.921
+synth p02b 2.896
+synth p02b2 3.671
+synth p02c 2.983
+synth p02c2 2.32
+synth p03b 3.82
+synth p04c 3.158
+synth p03c2 3.582
+synth p03c 3.558
+synth p03b2 3.496
+synth p05c 5.433
+synth p04c2 2.807
+synth p07c2 3.358
+synth p06c 2.483
+synth p07c 3.82
+synth p08c 2.483
+synth p09b2 3.421
+synth p09b 2.07
+synth p10b 2.945
+synth p10b2 3.22
+synth p09b3 3.833
+synth p11b2 2.021
+synth p11b 3.97
+synth p10c 4.608
+synth p11b3 4.058
+synth p11c 3.383
+synth p12b 3.183
+synth p09c 4.533
+synth p12b2 2.145
+synth p12c 3.27
+synth p12c2 2.295
+retry p11c2 Azure 合成未完成：ResultReason.Canceled Timeout while synthesizing. Current RTF: 2.0024 (threshold 2), frame interval 4105ms (threshold 3000ms). USP state: ReceivingData. Received audio size: 23040 bytes.
+synth p13b2 3.833
+synth p13b 2.283
+synth p13c2 1.758
+synth p13c 5.207
+synth p11c2 4.97
+synth p13b3 1.745
+synth p14c 4.72
+synth p15b2 3.82
+synth p14b 4.72
+synth p14b2 2.108
+synth p15b 2.958
+synth p16c 4.245
+synth p16c2 4.057
+synth p17b2 5.145
+synth p17c 4.921
+synth p17c2 2.97
+synth p15c 4.07
+synth p17b3 1.745
+synth p17b 3.12
+synth p18c 3.695
+synth p19c 4.82
+synth p19b 2.658
+synth p20c 2.533
+synth p21c 2.97
+synth p19b2 2.871
+synth p22c 3.595
+synth p22c2 2.233
+synth p21c2 2.458
+synth p24b 3.608
+synth p24b2 2.408
+synth p23c 5.245
+synth p25b 3.807
+synth p25b2 2.708
+synth p25c 4.208
+synth p24c 4.608
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 110 (synthesized 70, cached 40)  speech 354.6s  6.75 chars/s
+总长 438.6 s = 7:18
+场景        起点    终点    时长  章节
+  open         0.0    14.8   14.8s 
+  q1          14.8    37.7   22.9s 
+  q2          37.7    54.5   16.8s 
+  q3          54.5    73.8   19.3s 
+  q4          73.8    89.0   15.2s 
+  q5          89.0   103.6   14.7s 
+  q6         103.6   113.2    9.5s 
+  q7         113.2   131.6   18.4s 
+  q8         131.6   141.0    9.4s 
+  q9         141.0   159.9   18.9s 
+  q10        159.9   175.5   15.6s 
+  q11        175.5   199.2   23.7s 
+  q12        199.2   215.3   16.1s 
+  q13        215.3   235.5   20.2s 
+  q14        235.5   252.0   16.5s 
+  q15        252.0   267.9   15.9s 
+  q16        267.9   285.9   18.0s 
+  q17        285.9   309.1   23.2s 
+  q18        309.1   325.8   16.7s 
+  q19        325.8   341.1   15.3s 
+  q20        341.1   356.3   15.2s 
+  q21        356.3   370.0   13.7s 
+  q22        370.0   384.6   14.5s 
+  q23        384.6   399.0   14.4s 
+  q24        399.0   414.6   15.7s 
+  q25        414.6   430.4   15.7s 
+  end        430.4   438.6    8.2s A 答案速查
+TTS_RC=0
+=== kcsa-p2-03-security-fundamentals audio
+■ zh  音效事件 52 {"chime":25,"pop":25,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  q4=2  q5=2  q6=2  q7=2  q8=2  q9=2  q10=2  q11=2  q12=2  q13=2  q14=2  q15=2  q16=2  q17=2  q18=2  q19=2  q20=2  q21=2  q22=2  q23=2  q24=2  q25=2  end=2
+  open        0.0-  14.8  music  -35.8 dB (under voice  -36.5)  voice  -20.5 dB  sfx -180.0 dB
+  q1         14.8-  37.7  music  -35.1 dB (under voice  -36.0)  voice  -20.8 dB  sfx  -49.1 dB
+  q2         37.7-  54.5  music  -34.7 dB (under voice  -36.1)  voice  -21.4 dB  sfx  -47.7 dB
+  q3         54.5-  73.8  music  -34.8 dB (under voice  -36.1)  voice  -21.4 dB  sfx  -48.3 dB
+  q4         73.8-  89.0  music  -34.4 dB (under voice  -36.0)  voice  -21.0 dB  sfx  -47.3 dB
+  q5         89.0- 103.6  music  -34.7 dB (under voice  -36.1)  voice  -21.5 dB  sfx  -47.1 dB
+  q6        103.6- 113.2  music  -34.1 dB (under voice  -36.4)  voice  -20.6 dB  sfx  -45.3 dB
+  q7        113.2- 131.6  music  -35.2 dB (under voice  -36.5)  voice  -20.5 dB  sfx  -48.1 dB
+  q8        131.6- 141.0  music  -34.3 dB (under voice  -36.4)  voice  -21.1 dB  sfx  -45.2 dB
+  q9        141.0- 159.9  music  -34.9 dB (under voice  -36.6)  voice  -21.0 dB  sfx  -48.2 dB
+  q10       159.9- 175.5  music  -35.0 dB (under voice  -36.5)  voice  -21.1 dB  sfx  -47.4 dB
+  q11       175.5- 199.2  music  -35.5 dB (under voice  -36.5)  voice  -21.4 dB  sfx  -49.2 dB
+  q12       199.2- 215.3  music  -35.0 dB (under voice  -36.4)  voice  -20.8 dB  sfx  -47.5 dB
+  q13       215.3- 235.5  music  -35.4 dB (under voice  -36.5)  voice  -21.9 dB  sfx  -48.5 dB
+  q14       235.5- 252.0  music  -35.0 dB (under voice  -36.5)  voice  -20.5 dB  sfx  -47.6 dB
+  q15       252.0- 267.9  music  -35.1 dB (under voice  -36.4)  voice  -20.9 dB  sfx  -47.5 dB
+  q16       267.9- 285.9  music  -35.1 dB (under voice  -36.5)  voice  -21.2 dB  sfx  -48.0 dB
+  q17       285.9- 309.1  music  -35.5 dB (under voice  -36.5)  voice  -20.7 dB  sfx  -49.1 dB
+  q18       309.1- 325.8  music  -32.1 dB (under voice  -36.5)  voice  -21.6 dB  sfx  -47.7 dB
+  q19       325.8- 341.1  music  -35.0 dB (under voice  -36.4)  voice  -21.2 dB  sfx  -47.3 dB
+  q20       341.1- 356.3  music  -31.9 dB (under voice  -36.4)  voice  -21.4 dB  sfx  -47.3 dB
+  q21       356.3- 370.0  music  -35.0 dB (under voice  -36.4)  voice  -20.8 dB  sfx  -46.8 dB
+  q22       370.0- 384.6  music  -34.8 dB (under voice  -36.5)  voice  -20.7 dB  sfx  -47.1 dB
+  q23       384.6- 399.0  music  -34.1 dB (under voice  -36.5)  voice  -22.6 dB  sfx  -47.1 dB
+  q24       399.0- 414.6  music  -35.1 dB (under voice  -36.5)  voice  -21.7 dB  sfx  -47.4 dB
+  q25       414.6- 430.4  music  -35.1 dB (under voice  -36.5)  voice  -21.5 dB  sfx  -47.4 dB
+  end       430.4- 438.6  music  -31.7 dB (under voice  -37.2)  voice  -22.2 dB  sfx  -37.4 dB
+total 438.59s  music=tools/music.py  voice -21.6 dB  music -34.4 dB  sfx -36.8 dB (52 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -35.8 dB    -6.6 /  -1.1 / -32.0         —         -36.5 dB
+q1           -35.2 dB    -6.3 /  -1.2 / -29.6         —         -36.1 dB
+q2           -34.7 dB    -6.4 /  -1.1 / -29.5         —         -36.1 dB
+q3           -34.8 dB    -6.7 /  -1.0 / -29.4         —         -36.3 dB
+q4           -34.4 dB    -5.8 /  -1.3 / -29.3         —         -36.1 dB
+q5           -34.7 dB    -7.1 /  -0.9 / -29.3         —         -36.3 dB
+q6           -34.1 dB    -7.8 /  -0.8 / -31.2         —         -36.6 dB
+q7           -35.2 dB    -7.0 /  -1.0 / -31.2         —         -36.6 dB
+q8           -34.3 dB    -9.2 /  -0.6 / -30.9         —         -36.5 dB
+q9           -35.0 dB    -7.7 /  -0.8 / -31.2         —         -36.7 dB
+q10          -35.0 dB    -8.4 /  -0.7 / -31.0         —         -36.7 dB
+q11          -35.5 dB    -7.6 /  -0.8 / -31.1         —         -36.6 dB
+q12          -35.0 dB    -7.2 /  -0.9 / -31.0         —         -36.5 dB
+q13          -35.4 dB    -7.2 /  -0.9 / -31.1         —         -36.6 dB
+q14          -35.0 dB    -8.1 /  -0.7 / -31.2         —         -36.6 dB
+q15          -35.1 dB    -7.4 /  -0.9 / -31.0         —         -36.5 dB
+q16          -35.2 dB    -7.2 /  -0.9 / -31.2         —         -36.6 dB
+q17          -35.5 dB    -7.5 /  -0.9 / -31.1         —         -36.5 dB
+q18          -32.1 dB    -7.0 /  -1.0 / -31.1         —         -36.6 dB
+q19          -35.0 dB    -7.7 /  -0.8 / -31.0         —         -36.7 dB
+q20          -31.9 dB    -7.1 /  -1.0 / -31.3         —         -36.6 dB
+q21          -35.0 dB    -6.7 /  -1.0 / -31.1         —         -36.5 dB
+q22          -34.8 dB    -8.9 /  -0.6 / -31.0         —         -36.6 dB
+q23          -34.1 dB    -7.0 /  -1.0 / -31.2         —         -36.6 dB
+q24          -35.1 dB    -7.9 /  -0.8 / -31.0         —         -36.6 dB
+q25          -35.1 dB    -7.3 /  -0.9 / -31.2         —         -36.5 dB
+end          -31.7 dB    -6.5 /  -1.1 / -31.4       -28.5 dB     -37.2 dB
+成片混音：峰值 0.965，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.4 dB
+I:         -18.5 LUFS LRA:         5.2 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-p2-04-platform-security tts
+zh：待合成 34 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p02c 1.971
+synth p01b2 3.182
+synth p01c 1.932
+synth p02c2 2.008
+synth p02c3 2.957
+synth p03c2 3.771
+synth p04b 3.22
+synth p03c 3.171
+synth p04b2 2.746
+synth p01b 3.483
+synth p04c 2.345
+synth p05b 3.483
+synth p04c2 5.095
+synth p05b2 3.182
+synth p06c 5.295
+synth p05c 1.932
+synth p07b2 4.146
+synth p07c 4.595
+synth p07c2 2.096
+synth p07b 5.37
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 34 (synthesized 20, cached 14)  speech 110.2s  5.81 chars/s
+总长 138.7 s = 2:18
+场景        起点    终点    时长  章节
+  open         0.0    13.6   13.6s 
+  q1          13.6    26.8   13.2s 
+  q2          26.8    43.1   16.3s 
+  q3          43.1    60.2   17.1s 
+  q4          60.2    78.9   18.7s 
+  q5          78.9    92.4   13.5s 
+  q6          92.4   109.4   17.0s 
+  q7         109.4   130.6   21.2s 
+  end        130.6   138.7    8.1s A 答案速查
+TTS_RC=0
+=== kcsa-p2-04-platform-security audio
+■ zh  音效事件 16 {"chime":7,"pop":7,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  q4=2  q5=2  q6=2  q7=2  end=2
+  open        0.0-  13.6  music  -35.5 dB (under voice  -36.7)  voice  -21.0 dB  sfx -180.0 dB
+  q1         13.6-  26.8  music  -34.2 dB (under voice  -36.1)  voice  -20.5 dB  sfx  -46.7 dB
+  q2         26.8-  43.1  music  -34.7 dB (under voice  -36.1)  voice  -20.7 dB  sfx  -47.6 dB
+  q3         43.1-  60.2  music  -34.7 dB (under voice  -36.0)  voice  -21.9 dB  sfx  -47.8 dB
+  q4         60.2-  78.9  music  -34.7 dB (under voice  -36.1)  voice  -21.2 dB  sfx  -48.2 dB
+  q5         78.9-  92.4  music  -34.3 dB (under voice  -36.1)  voice  -20.4 dB  sfx  -46.8 dB
+  q6         92.4- 109.4  music  -33.1 dB (under voice  -36.5)  voice  -21.4 dB  sfx  -47.8 dB
+  q7        109.4- 130.6  music  -35.4 dB (under voice  -36.5)  voice  -21.3 dB  sfx  -48.7 dB
+  end       130.6- 138.7  music  -32.0 dB (under voice  -37.4)  voice  -23.5 dB  sfx  -37.3 dB
+total 138.65s  music=tools/music.py  voice -21.6 dB  music -34.1 dB  sfx -35.5 dB (16 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -35.5 dB    -6.5 /  -1.1 / -32.0         —         -36.5 dB
+q1           -34.3 dB    -6.3 /  -1.2 / -29.1         —         -36.2 dB
+q2           -34.7 dB    -6.7 /  -1.1 / -29.3         —         -36.4 dB
+q3           -34.7 dB    -6.4 /  -1.1 / -29.2         —         -36.2 dB
+q4           -34.8 dB    -5.9 /  -1.3 / -29.4         —         -36.0 dB
+q5           -34.3 dB    -7.3 /  -0.9 / -29.5         —         -36.2 dB
+q6           -33.1 dB    -7.1 /  -0.9 / -31.1         —         -36.6 dB
+q7           -35.4 dB    -7.5 /  -0.9 / -31.2         —         -36.6 dB
+end          -32.0 dB    -6.2 /  -1.2 / -31.2       -28.6 dB     -37.3 dB
+成片混音：峰值 0.969，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.4 dB
+I:         -18.3 LUFS LRA:         5.8 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-p2-05-compliance-frameworks tts
+zh：待合成 25 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p02b2 3.932
+synth p02b3 3.32
+synth p02b 3.62
+synth p02c 3.62
+synth p02b4 1.658
+synth p02c2 3.932
+synth p01c 3.07
+synth p02c4 1.658
+synth p03b 5.507
+synth p03c 2.658
+synth p03c2 4.358
+synth p04b2 1.532
+synth p04b3 4.77
+retry p02c3 Azure 合成未完成：ResultReason.Canceled Timeout while synthesizing. Current RTF: 2.01931 (threshold 2), frame interval 5340ms (threshold 3000ms). USP state: ReceivingData. Received audio size: 19440 bytes.
+synth p04c 4.27
+synth p02c3 3.32
+synth p04b 5.957
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 25 (synthesized 16, cached 9)  speech 86.4s  6.86 chars/s
+总长 114.0 s = 1:54
+场景        起点    终点    时长  章节
+  open         0.0    14.3   14.3s 
+  q1          14.3    32.3   18.0s 
+  q2          32.3    63.5   31.2s 
+  q3          63.5    84.2   20.8s 
+  q4          84.2   106.0   21.8s 
+  end        106.0   114.0    8.0s A 答案速查
+TTS_RC=0
+=== kcsa-p2-05-compliance-frameworks audio
+■ zh  音效事件 10 {"chime":4,"pop":4,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  q4=2  end=2
+  open        0.0-  14.3  music  -35.9 dB (under voice  -36.5)  voice  -21.0 dB  sfx -180.0 dB
+  q1         14.3-  32.3  music  -31.3 dB (under voice  -36.1)  voice  -22.2 dB  sfx  -48.0 dB
+  q2         32.3-  63.5  music  -35.3 dB (under voice  -36.1)  voice  -20.6 dB  sfx  -50.4 dB
+  q3         63.5-  84.2  music  -32.9 dB (under voice  -36.0)  voice  -21.6 dB  sfx  -48.6 dB
+  q4         84.2- 106.0  music  -35.0 dB (under voice  -36.1)  voice  -20.9 dB  sfx  -48.8 dB
+  end       106.0- 114.0  music  -31.8 dB (under voice  -37.4)  voice  -23.9 dB  sfx  -37.3 dB
+total 114.01s  music=tools/music.py  voice -21.6 dB  music -33.5 dB  sfx -34.5 dB (10 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -35.9 dB    -6.5 /  -1.1 / -32.0         —         -36.6 dB
+q1           -31.3 dB    -5.9 /  -1.3 / -29.7         —         -36.0 dB
+q2           -35.3 dB    -6.3 /  -1.2 / -29.4         —         -36.1 dB
+q3           -32.9 dB    -6.5 /  -1.1 / -29.3         —         -36.1 dB
+q4           -35.0 dB    -6.6 /  -1.1 / -29.4         —         -36.1 dB
+end          -31.8 dB    -6.8 /  -1.0 / -31.0       -28.5 dB     -37.4 dB
+成片混音：峰值 0.966，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.5 dB
+I:         -18.4 LUFS LRA:         8.9 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-p2-06-threat-model tts
+zh：待合成 7 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p01c 3.883
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 7 (synthesized 1, cached 6)  speech 24.2s  6.74 chars/s
+总长 33.6 s = 0:33
+场景        起点    终点    时长  章节
+  open         0.0    14.4   14.4s 
+  q1          14.4    25.6   11.2s 
+  end         25.6    33.6    7.9s A 答案速查
+TTS_RC=0
+=== kcsa-p2-06-threat-model audio
+■ zh  音效事件 4 {"chime":1,"pop":1,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  end=2
+  open        0.0-  14.4  music  -35.7 dB (under voice  -36.4)  voice  -20.9 dB  sfx -180.0 dB
+  q1         14.4-  25.6  music  -34.1 dB (under voice  -35.9)  voice  -20.8 dB  sfx  -46.0 dB
+  end        25.6-  33.6  music  -31.8 dB (under voice  -37.0)  voice  -23.6 dB  sfx  -37.2 dB
+total 33.56s  music=tools/music.py  voice -21.5 dB  music -33.9 dB  sfx -31.7 dB (4 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -35.7 dB    -6.5 /  -1.1 / -32.0         —         -36.4 dB
+q1           -34.1 dB    -6.1 /  -1.2 / -29.0         —         -35.8 dB
+end          -31.8 dB    -6.1 /  -1.2 / -30.6       -28.7 dB     -37.2 dB
+成片混音：峰值 0.968，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.6 dB
+I:         -18.4 LUFS LRA:         8.6 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-p3-01-overview tts
+zh：待合成 28 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p01c2 3.083
+synth p01c 3.12
+synth p02c 3.358
+synth p03b 3.457
+synth p02c2 2.432
+synth p03b2 3.595
+synth p03c 4.033
+synth p03c2 1.846
+synth p04b 4.87
+synth p04b2 3.683
+synth p04c2 2.208
+synth p05c 2.483
+synth p04c 4.057
+synth p06b 4.946
+synth p06c 2.671
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 28 (synthesized 15, cached 13)  speech 89.7s  6.14 chars/s
+总长 116.3 s = 1:56
+场景        起点    终点    时长  章节
+  open         0.0    14.2   14.2s 
+  q1          14.2    29.1   14.9s 
+  q2          29.1    42.5   13.4s 
+  q3          42.5    60.7   18.2s 
+  q4          60.7    80.7   20.0s 
+  q5          80.7    95.8   15.1s 
+  q6          95.8   108.3   12.4s 
+  end        108.3   116.3    8.0s A 答案速查
+TTS_RC=0
+=== kcsa-p3-01-overview audio
+■ zh  音效事件 14 {"chime":6,"pop":6,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  q4=2  q5=2  q6=2  end=2
+  open        0.0-  14.2  music  -35.8 dB (under voice  -36.6)  voice  -21.1 dB  sfx -180.0 dB
+  q1         14.2-  29.1  music  -34.4 dB (under voice  -36.1)  voice  -21.0 dB  sfx  -47.2 dB
+  q2         29.1-  42.5  music  -34.3 dB (under voice  -36.2)  voice  -20.3 dB  sfx  -46.7 dB
+  q3         42.5-  60.7  music  -34.6 dB (under voice  -36.1)  voice  -21.0 dB  sfx  -48.1 dB
+  q4         60.7-  80.7  music  -35.1 dB (under voice  -36.1)  voice  -20.8 dB  sfx  -48.5 dB
+  q5         80.7-  95.8  music  -31.7 dB (under voice  -36.1)  voice  -21.0 dB  sfx  -47.3 dB
+  q6         95.8- 108.3  music  -34.4 dB (under voice  -36.5)  voice  -22.6 dB  sfx  -46.4 dB
+  end       108.3- 116.3  music  -32.0 dB (under voice  -37.4)  voice  -23.4 dB  sfx  -37.3 dB
+total 116.32s  music=tools/music.py  voice -21.6 dB  music -33.8 dB  sfx -35.2 dB (14 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -35.8 dB    -6.5 /  -1.1 / -32.0         —         -36.6 dB
+q1           -34.4 dB    -7.0 /  -1.0 / -29.3         —         -36.1 dB
+q2           -34.3 dB    -6.3 /  -1.2 / -29.3         —         -36.0 dB
+q3           -34.6 dB    -6.4 /  -1.1 / -29.3         —         -36.1 dB
+q4           -35.1 dB    -6.1 /  -1.2 / -29.4         —         -36.1 dB
+q5           -31.7 dB    -5.6 /  -1.4 / -29.6         —         -36.1 dB
+q6           -34.4 dB    -6.5 /  -1.1 / -31.1         —         -36.7 dB
+end          -32.0 dB    -6.0 /  -1.2 / -31.2       -28.6 dB     -37.1 dB
+成片混音：峰值 0.965，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.5 dB
+I:         -18.4 LUFS LRA:         6.2 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-p3-02-cluster-components tts
+zh：待合成 14 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p01b 2.695
+synth p01b2 3.745
+synth p01c 2.308
+synth p03c 4.645
+synth p02c 4.146
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 14 (synthesized 5, cached 9)  speech 47.9s  6.24 chars/s
+总长 64.5 s = 1:04
+场景        起点    终点    时长  章节
+  open         0.0    15.1   15.1s 
+  q1          15.1    28.6   13.5s 
+  q2          28.6    40.1   11.4s 
+  q3          40.1    56.5   16.4s 
+  end         56.5    64.5    8.0s A 答案速查
+TTS_RC=0
+=== kcsa-p3-02-cluster-components audio
+■ zh  音效事件 8 {"chime":3,"pop":3,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=3  end=1
+  open        0.0-  15.1  music  -36.0 dB (under voice  -36.5)  voice  -21.1 dB  sfx -180.0 dB
+  q1         15.1-  28.6  music  -34.5 dB (under voice  -35.9)  voice  -20.1 dB  sfx  -46.8 dB
+  q2         28.6-  40.1  music  -33.6 dB (under voice  -36.1)  voice  -22.3 dB  sfx  -46.1 dB
+  q3         40.1-  56.5  music  -32.7 dB (under voice  -36.1)  voice  -21.0 dB  sfx  -47.6 dB
+  end        56.5-  64.5  music  -32.0 dB (under voice  -37.4)  voice  -23.0 dB  sfx  -37.3 dB
+total 64.53s  music=tools/music.py  voice -21.6 dB  music -33.6 dB  sfx -34.0 dB (8 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -36.1 dB    -6.6 /  -1.1 / -32.0         —         -36.5 dB
+q1           -34.5 dB    -7.2 /  -0.9 / -29.3         —         -36.1 dB
+q2           -33.6 dB    -7.3 /  -0.9 / -29.2         —         -36.3 dB
+q3           -32.7 dB    -5.9 /  -1.3 / -29.4         —         -36.1 dB
+end          -32.0 dB    -6.6 /  -1.1 / -31.7       -28.7 dB     -37.4 dB
+成片混音：峰值 0.968，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.7 dB
+I:         -18.6 LUFS LRA:         8.3 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-p3-03-security-fundamentals tts
+zh：待合成 89 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p01b2 1.908
+synth p01c 4.545
+synth p01b 4.257
+synth p02b2 3.832
+synth p02b 3.22
+synth p02c2 3.595
+synth p02b3 2.045
+synth p02c 3.782
+synth p03b 3.532
+synth p03b2 3.22
+synth p03c 2.521
+synth p06b 3.058
+synth p05c 5.12
+synth p03c2 3.22
+synth p04c 2.658
+synth p06b2 4.008
+synth p06c 2.72
+synth p06b3 3.746
+synth p06c2 4.758
+synth p06c3 2.72
+synth p07b2 2.108
+synth p07b 4.483
+synth p08b2 3.432
+synth p08b 3.333
+synth p07c 4.333
+synth p08c 3.47
+synth p08b3 2.221
+synth p09b2 4.195
+synth p09b 1.995
+synth p08c2 4.458
+synth p08c3 4.358
+synth p10b 3.02
+synth p09c 4.633
+synth p10b2 3.246
+synth p11c 4.345
+synth p10c2 2.045
+synth p12b2 2.77
+synth p12b 3.182
+synth p10c 4.42
+synth p12c2 2.733
+synth p12c 4.145
+synth p14b 1.183
+synth p14b2 4.158
+synth p13c 4.746
+synth p15c 2.408
+synth p14c 4.496
+synth p14b3 2.07
+synth p16b 4.095
+synth p16b2 2.308
+synth p17c 2.158
+synth p17c2 3.408
+synth p17b 5.808
+synth p18b 4.446
+synth p18c 3.483
+synth p18b2 4.908
+synth p18c2 4.283
+synth p19b2 3.595
+synth p19c 4.42
+synth p19b 2.57
+synth p19c2 3.858
+synth p16c 3.77
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 89 (synthesized 61, cached 28)  speech 294.5s  6.75 chars/s
+总长 372.5 s = 6:12
+场景        起点    终点    时长  章节
+  open         0.0    14.7   14.7s 
+  q1          14.7    30.6   15.9s 
+  q2          30.6    52.2   21.5s 
+  q3          52.2    69.6   17.4s 
+  q4          69.6    80.0   10.4s 
+  q5          80.0    94.5   14.6s 
+  q6          94.5   121.0   26.5s 
+  q7         121.0   136.8   15.8s 
+  q8         136.8   163.6   26.8s 
+  q9         163.6   179.5   15.8s 
+  q10        179.5   197.3   17.9s 
+  q11        197.3   218.4   21.1s 
+  q12        218.4   236.4   17.9s 
+  q13        236.4   256.9   20.5s 
+  q14        256.9   274.0   17.1s 
+  q15        274.0   290.8   16.8s 
+  q16        290.8   306.0   15.2s 
+  q17        306.0   322.4   16.4s 
+  q18        322.4   344.8   22.4s 
+  q19        344.8   364.5   19.7s 
+  end        364.5   372.5    8.0s A 答案速查
+TTS_RC=0
+=== kcsa-p3-03-security-fundamentals audio
+■ zh  音效事件 40 {"chime":19,"pop":19,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  q4=2  q5=2  q6=2  q7=2  q8=2  q9=2  q10=2  q11=2  q12=2  q13=2  q14=2  q15=2  q16=2  q17=2  q18=2  q19=2  end=2
+  open        0.0-  14.7  music  -35.8 dB (under voice  -36.5)  voice  -21.3 dB  sfx -180.0 dB
+  q1         14.7-  30.6  music  -34.2 dB (under voice  -36.0)  voice  -20.6 dB  sfx  -47.5 dB
+  q2         30.6-  52.2  music  -35.1 dB (under voice  -36.0)  voice  -21.0 dB  sfx  -48.8 dB
+  q3         52.2-  69.6  music  -34.6 dB (under voice  -36.0)  voice  -21.6 dB  sfx  -47.9 dB
+  q4         69.6-  80.0  music  -34.1 dB (under voice  -36.0)  voice  -20.6 dB  sfx  -45.6 dB
+  q5         80.0-  94.5  music  -34.4 dB (under voice  -36.1)  voice  -21.8 dB  sfx  -47.1 dB
+  q6         94.5- 121.0  music  -35.5 dB (under voice  -36.5)  voice  -21.7 dB  sfx  -49.7 dB
+  q7        121.0- 136.8  music  -35.1 dB (under voice  -36.5)  voice  -21.3 dB  sfx  -47.4 dB
+  q8        136.8- 163.6  music  -35.6 dB (under voice  -36.5)  voice  -20.7 dB  sfx  -49.8 dB
+  q9        163.6- 179.5  music  -35.1 dB (under voice  -36.5)  voice  -20.7 dB  sfx  -47.5 dB
+  q10       179.5- 197.3  music  -35.2 dB (under voice  -36.5)  voice  -21.2 dB  sfx  -48.0 dB
+  q11       197.3- 218.4  music  -31.7 dB (under voice  -36.6)  voice  -20.8 dB  sfx  -48.7 dB
+  q12       218.4- 236.3  music  -35.2 dB (under voice  -36.5)  voice  -20.8 dB  sfx  -48.0 dB
+  q13       236.3- 256.9  music  -31.8 dB (under voice  -36.5)  voice  -21.3 dB  sfx  -48.6 dB
+  q14       256.9- 274.0  music  -35.2 dB (under voice  -36.6)  voice  -21.8 dB  sfx  -47.8 dB
+  q15       274.0- 290.8  music  -31.8 dB (under voice  -36.4)  voice  -21.0 dB  sfx  -47.7 dB
+  q16       290.8- 306.0  music  -34.6 dB (under voice  -36.6)  voice  -21.0 dB  sfx  -47.3 dB
+  q17       306.0- 322.4  music  -35.1 dB (under voice  -36.5)  voice  -20.0 dB  sfx  -47.6 dB
+  q18       322.4- 344.8  music  -35.5 dB (under voice  -36.5)  voice  -21.3 dB  sfx  -49.0 dB
+  q19       344.8- 364.5  music  -35.3 dB (under voice  -36.5)  voice  -21.5 dB  sfx  -48.4 dB
+  end       364.5- 372.5  music  -32.1 dB (under voice  -37.0)  voice  -24.8 dB  sfx  -37.3 dB
+total 372.47s  music=tools/music.py  voice -21.6 dB  music -34.1 dB  sfx -36.6 dB (40 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -35.8 dB    -6.6 /  -1.1 / -32.0         —         -36.5 dB
+q1           -34.2 dB    -7.1 /  -1.0 / -29.4         —         -36.2 dB
+q2           -35.1 dB    -6.4 /  -1.1 / -29.3         —         -36.2 dB
+q3           -34.6 dB    -6.0 /  -1.3 / -29.6         —         -36.2 dB
+q4           -34.1 dB    -7.9 /  -0.8 / -28.9         —         -36.1 dB
+q5           -34.5 dB    -6.7 /  -1.0 / -29.6         —         -36.0 dB
+q6           -35.5 dB    -7.7 /  -0.8 / -31.1         —         -36.5 dB
+q7           -35.1 dB    -8.1 /  -0.7 / -31.1         —         -36.7 dB
+q8           -35.6 dB    -7.6 /  -0.8 / -31.2         —         -36.6 dB
+q9           -35.1 dB    -7.6 /  -0.8 / -31.1         —         -36.6 dB
+q10          -35.2 dB    -8.1 /  -0.7 / -31.0         —         -36.6 dB
+q11          -31.7 dB    -8.4 /  -0.7 / -31.3         —         -36.6 dB
+q12          -35.3 dB    -7.0 /  -1.0 / -31.0         —         -36.6 dB
+q13          -31.8 dB    -7.9 /  -0.8 / -31.1         —         -36.5 dB
+q14          -35.2 dB    -7.6 /  -0.8 / -31.1         —         -36.5 dB
+q15          -31.8 dB    -7.6 /  -0.8 / -31.1         —         -36.7 dB
+q16          -34.6 dB    -6.8 /  -1.0 / -31.2         —         -36.6 dB
+q17          -35.1 dB    -8.5 /  -0.7 / -31.0         —         -36.6 dB
+q18          -35.5 dB    -7.7 /  -0.8 / -31.1         —         -36.5 dB
+q19          -35.3 dB    -7.8 /  -0.8 / -31.0         —         -36.6 dB
+end          -32.1 dB   -12.4 /  -0.3 / -31.3       -28.7 dB     -37.0 dB
+成片混音：峰值 0.966，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.4 dB
+I:         -18.5 LUFS LRA:         6.5 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-p3-04-platform-security tts
+zh：待合成 38 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p02b2 2.02
+synth p02c 2.045
+synth p03c2 4.233
+synth p01c 4.321
+synth p02b 4.483
+synth p03c 1.37
+synth p04b2 4.032
+synth p04c 3.82
+synth p05b 4.945
+synth p04c2 3.258
+synth p05c2 3.07
+synth p04b 4.182
+synth p06c 4.483
+synth p05c 5.883
+synth p05b2 4.371
+synth p07c 4.996
+synth p07b2 4.958
+synth p07b 4.246
+synth p07c2 3.432
+synth p08c 3.021
+synth p08b 5.058
+synth p08b2 4.07
+synth p08c2 3.258
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 38 (synthesized 23, cached 15)  speech 132.6s  5.93 chars/s
+总长 161.1 s = 2:41
+场景        起点    终点    时长  章节
+  open         0.0    13.6   13.6s 
+  q1          13.6    25.5   12.0s 
+  q2          25.5    38.8   13.2s 
+  q3          38.8    51.9   13.1s 
+  q4          51.9    72.4   20.5s 
+  q5          72.4    95.9   23.5s 
+  q6          95.9   109.6   13.8s 
+  q7         109.6   132.5   22.8s 
+  q8         132.5   153.1   20.6s 
+  end        153.1   161.1    8.0s A 答案速查
+TTS_RC=0
+=== kcsa-p3-04-platform-security audio
+■ zh  音效事件 18 {"chime":8,"pop":8,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  q4=2  q5=2  q6=2  q7=2  q8=3  end=1
+  open        0.0-  13.6  music  -35.6 dB (under voice  -36.6)  voice  -20.8 dB  sfx -180.0 dB
+  q1         13.6-  25.5  music  -34.3 dB (under voice  -36.1)  voice  -20.9 dB  sfx  -46.2 dB
+  q2         25.5-  38.8  music  -34.4 dB (under voice  -36.0)  voice  -21.9 dB  sfx  -46.7 dB
+  q3         38.8-  51.9  music  -34.6 dB (under voice  -36.0)  voice  -21.9 dB  sfx  -46.6 dB
+  q4         51.9-  72.4  music  -34.8 dB (under voice  -36.1)  voice  -20.7 dB  sfx  -48.6 dB
+  q5         72.4-  95.9  music  -35.2 dB (under voice  -36.1)  voice  -20.8 dB  sfx  -49.2 dB
+  q6         95.9- 109.6  music  -34.9 dB (under voice  -36.4)  voice  -20.6 dB  sfx  -46.9 dB
+  q7        109.6- 132.5  music  -35.4 dB (under voice  -36.5)  voice  -21.2 dB  sfx  -49.1 dB
+  q8        132.5- 153.1  music  -35.4 dB (under voice  -36.5)  voice  -21.5 dB  sfx  -48.6 dB
+  end       153.1- 161.1  music  -32.1 dB (under voice  -37.2)  voice  -22.4 dB  sfx  -37.3 dB
+total 161.12s  music=tools/music.py  voice -21.5 dB  music -34.6 dB  sfx -35.7 dB (18 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -35.6 dB    -6.5 /  -1.1 / -32.0         —         -36.5 dB
+q1           -34.3 dB    -5.9 /  -1.3 / -29.1         —         -36.1 dB
+q2           -34.4 dB    -7.1 /  -0.9 / -29.4         —         -36.0 dB
+q3           -34.6 dB    -6.8 /  -1.0 / -29.4         —         -36.4 dB
+q4           -34.8 dB    -6.4 /  -1.1 / -29.5         —         -36.2 dB
+q5           -35.2 dB    -6.5 /  -1.1 / -29.4         —         -36.2 dB
+q6           -34.9 dB    -6.9 /  -1.0 / -31.0         —         -36.5 dB
+q7           -35.4 dB    -7.4 /  -0.9 / -31.2         —         -36.6 dB
+q8           -35.4 dB    -7.2 /  -0.9 / -31.1         —         -36.6 dB
+end          -32.1 dB    -7.5 /  -0.8 / -31.0       -28.8 dB     -37.3 dB
+成片混音：峰值 0.968，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.1 dB
+I:         -18.2 LUFS LRA:         5.7 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-p3-05-compliance-frameworks tts
+zh：待合成 50 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p01b3 3.32
+synth p01b 3.62
+synth p01b4 1.658
+synth p01c2 3.932
+synth p01c 3.62
+synth p01c3 3.32
+synth p01b2 3.932
+synth p02b 5.032
+synth p02b2 1.445
+synth p02c 4.47
+synth p01c4 1.658
+synth p03c 3.171
+synth p03c2 4.095
+synth p04b 2.096
+synth p04c 2.921
+synth p05b 4.207
+synth p05c 2.733
+synth p06b 4.945
+synth p05b2 2.371
+synth p06c 3.521
+synth p06c2 2.57
+synth p06b2 5.008
+synth p08b 1.695
+synth p07c 5.533
+synth p08c 3.871
+synth p08b2 5.058
+synth p10b 2.195
+synth p09c 5.683
+synth p09b2 5.308
+synth p09b 1.658
+synth p10b3 1.733
+synth p10b2 5.158
+synth p10c 5.258
+synth p10c2 4.845
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 50 (synthesized 34, cached 16)  speech 167.9s  6.40 chars/s
+总长 220.9 s = 3:40
+场景        起点    终点    时长  章节
+  open         0.0    14.5   14.5s 
+  q1          14.5    45.3   30.8s 
+  q2          45.3    69.0   23.7s 
+  q3          69.0    90.5   21.6s 
+  q4          90.5   102.3   11.7s 
+  q5         102.3   117.1   14.9s 
+  q6         117.1   138.4   21.2s 
+  q7         138.4   152.4   14.0s 
+  q8         152.4   170.7   18.3s 
+  q9         170.7   188.4   17.7s 
+  q10        188.4   212.8   24.5s 
+  end        212.8   220.9    8.0s A 答案速查
+TTS_RC=0
+=== kcsa-p3-05-compliance-frameworks audio
+■ zh  音效事件 22 {"chime":10,"pop":10,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  q4=2  q5=2  q6=2  q7=2  q8=2  q9=2  q10=2  end=2
+  open        0.0-  14.5  music  -35.8 dB (under voice  -36.5)  voice  -21.0 dB  sfx -180.0 dB
+  q1         14.5-  45.3  music  -35.2 dB (under voice  -36.2)  voice  -20.7 dB  sfx  -50.3 dB
+  q2         45.3-  69.0  music  -31.2 dB (under voice  -36.1)  voice  -21.6 dB  sfx  -49.2 dB
+  q3         69.0-  90.5  music  -32.2 dB (under voice  -36.1)  voice  -21.5 dB  sfx  -48.8 dB
+  q4         90.5- 102.3  music  -32.1 dB (under voice  -36.0)  voice  -21.9 dB  sfx  -46.2 dB
+  q5        102.3- 117.1  music  -34.0 dB (under voice  -36.1)  voice  -20.7 dB  sfx  -47.2 dB
+  q6        117.1- 138.4  music  -35.4 dB (under voice  -36.5)  voice  -20.8 dB  sfx  -48.7 dB
+  q7        138.4- 152.4  music  -34.6 dB (under voice  -36.5)  voice  -20.3 dB  sfx  -46.9 dB
+  q8        152.4- 170.7  music  -33.2 dB (under voice  -36.5)  voice  -21.4 dB  sfx  -48.1 dB
+  q9        170.7- 188.4  music  -35.1 dB (under voice  -36.6)  voice  -21.0 dB  sfx  -47.9 dB
+  q10       188.4- 212.8  music  -35.4 dB (under voice  -36.5)  voice  -21.8 dB  sfx  -49.4 dB
+  end       212.8- 220.9  music  -32.1 dB (under voice  -37.4)  voice  -23.8 dB  sfx  -37.3 dB
+total 220.88s  music=tools/music.py  voice -21.6 dB  music -33.5 dB  sfx -35.9 dB (22 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -35.8 dB    -6.5 /  -1.1 / -32.0         —         -36.6 dB
+q1           -35.2 dB    -6.3 /  -1.2 / -29.5         —         -36.1 dB
+q2           -31.2 dB    -5.9 /  -1.3 / -29.5         —         -36.3 dB
+q3           -32.2 dB    -6.5 /  -1.1 / -29.5         —         -36.1 dB
+q4           -32.1 dB    -7.1 /  -0.9 / -29.5         —         -36.1 dB
+q5           -34.0 dB    -6.0 /  -1.3 / -29.6         —         -36.3 dB
+q6           -35.5 dB    -8.0 /  -0.8 / -31.1         —         -36.6 dB
+q7           -34.6 dB    -7.5 /  -0.9 / -31.0         —         -36.5 dB
+q8           -33.2 dB    -7.6 /  -0.8 / -31.1         —         -36.6 dB
+q9           -35.1 dB    -8.4 /  -0.7 / -31.1         —         -36.5 dB
+q10          -35.4 dB    -7.8 /  -0.8 / -31.1         —         -36.7 dB
+end          -32.1 dB    -6.4 /  -1.1 / -31.5       -28.5 dB     -37.2 dB
+成片混音：峰值 0.967，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.6 dB
+I:         -18.7 LUFS LRA:         8.7 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-p3-06-threat-model tts
+zh：待合成 17 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p03b2 3.808
+synth p03b 2.545
+synth p01c 5.52
+synth p03c 4.67
+synth p02c 4.645
+synth p03c3 1.771
+synth p03c2 3.633
+synth p03b3 4.421
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 17 (synthesized 8, cached 9)  speech 63.2s  6.36 chars/s
+总长 78.3 s = 1:18
+场景        起点    终点    时长  章节
+  open         0.0    14.5   14.5s 
+  q1          14.5    29.7   15.2s 
+  q2          29.7    43.6   13.9s 
+  q3          43.6    70.2   26.6s 
+  end         70.2    78.3    8.0s A 答案速查
+TTS_RC=0
+=== kcsa-p3-06-threat-model audio
+■ zh  音效事件 8 {"chime":3,"pop":3,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  end=2
+  open        0.0-  14.5  music  -35.8 dB (under voice  -36.5)  voice  -21.0 dB  sfx -180.0 dB
+  q1         14.5-  29.7  music  -34.5 dB (under voice  -36.1)  voice  -22.0 dB  sfx  -47.3 dB
+  q2         29.7-  43.6  music  -34.6 dB (under voice  -36.0)  voice  -21.1 dB  sfx  -46.9 dB
+  q3         43.6-  70.2  music  -35.2 dB (under voice  -36.0)  voice  -20.6 dB  sfx  -49.7 dB
+  end        70.2-  78.3  music  -31.9 dB (under voice  -37.2)  voice  -22.9 dB  sfx  -37.3 dB
+total 78.29s  music=tools/music.py  voice -21.5 dB  music -34.4 dB  sfx -34.0 dB (8 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -35.8 dB    -6.5 /  -1.1 / -32.0         —         -36.6 dB
+q1           -34.5 dB    -7.1 /  -1.0 / -29.3         —         -36.0 dB
+q2           -34.6 dB    -6.0 /  -1.3 / -29.4         —         -36.1 dB
+q3           -35.2 dB    -6.3 /  -1.2 / -29.5         —         -36.1 dB
+end          -31.9 dB    -7.6 /  -0.8 / -30.7       -28.7 dB     -37.1 dB
+成片混音：峰值 0.965，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.3 dB
+I:         -18.3 LUFS LRA:         5.8 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-p4-02-cluster-components tts
+zh：待合成 34 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p01b2 2.295
+synth p01b 1.633
+synth p02b 4.545
+synth p02c 2.246
+synth p01c 4.257
+synth p01b3 4.595
+synth p02c2 3.983
+synth p03b 3.682
+synth p03b2 2.958
+synth p03c2 3.383
+synth p03c 3.133
+synth p02b2 2.07
+synth p04b2 2.82
+synth p04c 3.795
+synth p05b 4.845
+synth p04b 4.095
+synth p05c2 5.033
+synth p05b2 5.033
+synth p05c 4.645
+synth p06b 2.383
+synth p06b3 2.283
+synth p06c2 2.108
+synth p06b2 3.908
+synth p06c 5.132
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 34 (synthesized 24, cached 10)  speech 115.3s  7.01 chars/s
+总长 139.4 s = 2:19
+场景        起点    终点    时长  章节
+  open         0.0    15.1   15.1s 
+  q1          15.1    33.1   18.0s 
+  q2          33.1    51.2   18.1s 
+  q3          51.2    69.6   18.3s 
+  q4          69.6    85.4   15.8s 
+  q5          85.4   110.1   24.7s 
+  q6         110.1   131.4   21.3s 
+  end        131.4   139.4    8.0s A 答案速查
+TTS_RC=0
+=== kcsa-p4-02-cluster-components audio
+■ zh  音效事件 14 {"chime":6,"pop":6,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  q4=2  q5=2  q6=2  end=2
+  open        0.0-  15.1  music  -36.0 dB (under voice  -36.5)  voice  -20.9 dB  sfx -180.0 dB
+  q1         15.1-  33.1  music  -34.8 dB (under voice  -36.1)  voice  -21.7 dB  sfx  -48.0 dB
+  q2         33.1-  51.2  music  -34.7 dB (under voice  -36.1)  voice  -21.1 dB  sfx  -48.0 dB
+  q3         51.2-  69.6  music  -34.8 dB (under voice  -36.1)  voice  -20.7 dB  sfx  -48.1 dB
+  q4         69.6-  85.4  music  -34.8 dB (under voice  -36.1)  voice  -21.7 dB  sfx  -47.5 dB
+  q5         85.4- 110.1  music  -35.0 dB (under voice  -36.1)  voice  -20.5 dB  sfx  -49.4 dB
+  q6        110.1- 131.4  music  -35.3 dB (under voice  -36.5)  voice  -21.5 dB  sfx  -48.8 dB
+  end       131.4- 139.4  music  -32.0 dB (under voice  -37.5)  voice  -23.3 dB  sfx  -37.3 dB
+total 139.44s  music=tools/music.py  voice -21.6 dB  music -34.6 dB  sfx -35.2 dB (14 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -36.0 dB    -6.6 /  -1.1 / -32.0         —         -36.5 dB
+q1           -34.9 dB    -6.7 /  -1.0 / -29.5         —         -36.1 dB
+q2           -34.7 dB    -6.6 /  -1.1 / -29.2         —         -36.1 dB
+q3           -34.8 dB    -6.0 /  -1.3 / -29.6         —         -36.0 dB
+q4           -34.8 dB    -6.4 /  -1.1 / -29.5         —         -36.1 dB
+q5           -35.0 dB    -6.4 /  -1.1 / -29.4         —         -36.1 dB
+q6           -35.3 dB    -7.3 /  -0.9 / -31.2         —         -36.7 dB
+end          -32.0 dB    -6.4 /  -1.1 / -30.3       -28.7 dB     -37.3 dB
+成片混音：峰值 0.966，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.3 dB
+I:         -18.3 LUFS LRA:         5.2 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-p4-04-platform-security tts
+zh：待合成 30 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p01c 4.32
+synth p01c2 1.57
+synth p02c2 1.745
+synth p03b 3.12
+synth p02c 4.233
+synth p02b 5.383
+synth p03b2 3.783
+synth p03c 2.483
+synth p04b 1.658
+synth p04b2 4.308
+synth p03c2 3.845
+synth p04c 3.283
+synth p03c3 3.432
+synth p04c2 2.47
+synth p05b2 2.021
+synth p05b 4.908
+synth p05c 3.958
+synth p06c 4.72
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 30 (synthesized 18, cached 12)  speech 96.4s  6.22 chars/s
+总长 119.6 s = 1:59
+场景        起点    终点    时长  章节
+  open         0.0    13.6   13.6s 
+  q1          13.6    26.8   13.2s 
+  q2          26.8    42.8   16.0s 
+  q3          42.8    64.8   22.0s 
+  q4          64.8    81.5   16.7s 
+  q5          81.5    97.2   15.7s 
+  q6          97.2   111.6   14.3s 
+  end        111.6   119.6    8.0s A 答案速查
+TTS_RC=0
+=== kcsa-p4-04-platform-security audio
+■ zh  音效事件 14 {"chime":6,"pop":6,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  q4=2  q5=2  q6=2  end=2
+  open        0.0-  13.6  music  -35.5 dB (under voice  -36.6)  voice  -21.0 dB  sfx -180.0 dB
+  q1         13.6-  26.8  music  -34.2 dB (under voice  -36.1)  voice  -20.9 dB  sfx  -46.7 dB
+  q2         26.8-  42.8  music  -34.7 dB (under voice  -36.1)  voice  -20.5 dB  sfx  -47.5 dB
+  q3         42.8-  64.8  music  -35.0 dB (under voice  -36.1)  voice  -20.8 dB  sfx  -48.9 dB
+  q4         64.8-  81.5  music  -34.6 dB (under voice  -36.0)  voice  -21.9 dB  sfx  -47.7 dB
+  q5         81.5-  97.2  music  -34.3 dB (under voice  -36.1)  voice  -20.9 dB  sfx  -47.4 dB
+  q6         97.2- 111.6  music  -34.9 dB (under voice  -36.5)  voice  -21.8 dB  sfx  -47.0 dB
+  end       111.6- 119.6  music  -32.0 dB (under voice  -37.3)  voice  -23.3 dB  sfx  -37.3 dB
+total 119.60s  music=tools/music.py  voice -21.6 dB  music -34.3 dB  sfx -35.2 dB (14 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -35.5 dB    -6.5 /  -1.1 / -32.0         —         -36.5 dB
+q1           -34.2 dB    -6.3 /  -1.2 / -29.1         —         -36.3 dB
+q2           -34.7 dB    -6.7 /  -1.0 / -29.3         —         -36.2 dB
+q3           -35.0 dB    -6.6 /  -1.1 / -29.4         —         -36.1 dB
+q4           -34.6 dB    -6.6 /  -1.1 / -29.2         —         -36.1 dB
+q5           -34.3 dB    -5.9 /  -1.3 / -29.7         —         -36.3 dB
+q6           -34.9 dB    -8.1 /  -0.7 / -31.0         —         -36.6 dB
+end          -32.0 dB    -7.5 /  -0.9 / -31.0       -28.5 dB     -37.2 dB
+成片混音：峰值 0.969，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.3 dB
+I:         -18.2 LUFS LRA:         6.0 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-p4-05-compliance-frameworks tts
+zh：待合成 60 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p01c 2.958
+synth p02c2 3.983
+synth p02c 4.033
+synth p01b 5.058
+synth p02c3 4.683
+synth p04b 5.67
+synth p03b 4.67
+retry p03b2 Azure 合成未完成：ResultReason.Canceled Timeout while synthesizing. Current RTF: 3.38604 (threshold 2), frame interval 3045ms (threshold 3000ms). USP state: ReceivingData. Received audio size: 12960 bytes.
+synth p05b 2.958
+synth p03c 5.158
+synth p03b2 2.308
+synth p06c 4.382
+synth p04c 4.333
+synth p07c 3.308
+synth p05b2 3.095
+synth p05c 4.833
+synth p08b4 1.883
+synth p08b 3.832
+synth p08b3 3.383
+synth p08c 3.832
+synth p08c3 3.383
+synth p08c4 1.883
+synth p08b2 4.082
+synth p08c2 4.082
+synth p09b 4.832
+synth p09c 4.27
+synth p09c3 2.595
+synth p09c2 2.708
+synth p11b2 3.12
+synth p10c 3.521
+synth p12c 4.696
+synth p14b 3.521
+synth p11c 4.246
+synth p13c 3.457
+synth p14c 1.608
+synth p14b2 4.433
+synth p11b 5.12
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 60 (synthesized 36, cached 24)  speech 205.9s  6.43 chars/s
+总长 279.6 s = 4:39
+场景        起点    终点    时长  章节
+  open         0.0    14.4   14.4s 
+  q1          14.4    35.1   20.7s 
+  q2          35.1    56.9   21.8s 
+  q3          56.9    73.8   16.9s 
+  q4          73.8    88.6   14.8s 
+  q5          88.6   104.4   15.8s 
+  q6         104.4   128.5   24.1s 
+  q7         128.5   140.4   11.9s 
+  q8         140.4   172.7   32.3s 
+  q9         172.7   192.4   19.7s 
+  q10        192.4   215.0   22.6s 
+  q11        215.0   232.4   17.4s 
+  q12        232.4   245.5   13.1s 
+  q13        245.5   257.0   11.6s 
+  q14        257.0   271.5   14.5s 
+  end        271.5   279.6    8.1s A 答案速查
+TTS_RC=0
+=== kcsa-p4-05-compliance-frameworks audio
+■ zh  音效事件 30 {"chime":14,"pop":14,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  q4=2  q5=2  q6=2  q7=2  q8=2  q9=2  q10=2  q11=2  q12=2  q13=2  q14=2  end=2
+  open        0.0-  14.4  music  -35.8 dB (under voice  -36.5)  voice  -21.1 dB  sfx -180.0 dB
+  q1         14.4-  35.1  music  -30.8 dB (under voice  -36.1)  voice  -21.8 dB  sfx  -48.6 dB
+  q2         35.1-  56.9  music  -35.0 dB (under voice  -36.1)  voice  -21.3 dB  sfx  -48.9 dB
+  q3         56.9-  73.8  music  -34.6 dB (under voice  -36.1)  voice  -21.5 dB  sfx  -47.8 dB
+  q4         73.8-  88.6  music  -34.7 dB (under voice  -36.0)  voice  -21.2 dB  sfx  -47.2 dB
+  q5         88.6- 104.4  music  -34.5 dB (under voice  -36.1)  voice  -20.1 dB  sfx  -47.4 dB
+  q6        104.4- 128.5  music  -30.7 dB (under voice  -36.5)  voice  -21.1 dB  sfx  -49.3 dB
+  q7        128.5- 140.4  music  -34.7 dB (under voice  -36.5)  voice  -21.6 dB  sfx  -46.2 dB
+  q8        140.4- 172.7  music  -35.7 dB (under voice  -36.6)  voice  -20.4 dB  sfx  -50.6 dB
+  q9        172.7- 192.4  music  -35.3 dB (under voice  -36.5)  voice  -20.9 dB  sfx  -48.4 dB
+  q10       192.4- 215.0  music  -30.9 dB (under voice  -36.5)  voice  -21.8 dB  sfx  -49.0 dB
+  q11       215.0- 232.4  music  -35.2 dB (under voice  -36.6)  voice  -22.2 dB  sfx  -47.9 dB
+  q12       232.4- 245.5  music  -34.5 dB (under voice  -36.5)  voice  -21.5 dB  sfx  -46.6 dB
+  q13       245.5- 257.0  music  -34.6 dB (under voice  -36.4)  voice  -20.0 dB  sfx  -46.1 dB
+  q14       257.0- 271.5  music  -35.0 dB (under voice  -36.5)  voice  -21.5 dB  sfx  -47.1 dB
+  end       271.5- 279.6  music  -31.8 dB (under voice  -37.3)  voice  -24.4 dB  sfx  -37.3 dB
+total 279.65s  music=tools/music.py  voice -21.6 dB  music -33.3 dB  sfx -36.3 dB (30 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -35.8 dB    -6.5 /  -1.1 / -32.0         —         -36.6 dB
+q1           -30.8 dB    -5.8 /  -1.3 / -29.6         —         -36.2 dB
+q2           -35.0 dB    -6.4 /  -1.1 / -29.4         —         -36.1 dB
+q3           -34.6 dB    -6.9 /  -1.0 / -29.3         —         -36.1 dB
+q4           -34.7 dB    -5.8 /  -1.3 / -29.3         —         -36.0 dB
+q5           -34.5 dB    -7.0 /  -1.0 / -29.3         —         -36.2 dB
+q6           -30.7 dB    -8.3 /  -0.7 / -31.2         —         -36.7 dB
+q7           -34.7 dB    -7.0 /  -1.0 / -31.0         —         -36.7 dB
+q8           -35.7 dB    -7.6 /  -0.8 / -31.1         —         -36.6 dB
+q9           -35.3 dB    -7.5 /  -0.9 / -31.2         —         -36.7 dB
+q10          -30.9 dB    -6.9 /  -1.0 / -31.2         —         -36.6 dB
+q11          -35.2 dB    -7.6 /  -0.8 / -31.1         —         -36.6 dB
+q12          -34.5 dB    -7.2 /  -0.9 / -31.0         —         -36.5 dB
+q13          -34.6 dB    -9.1 /  -0.6 / -31.0         —         -36.6 dB
+q14          -35.0 dB    -8.4 /  -0.7 / -31.1         —         -36.7 dB
+end          -31.8 dB    -9.6 /  -0.5 / -31.7       -28.3 dB     -37.3 dB
+成片混音：峰值 0.967，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.6 dB
+I:         -18.7 LUFS LRA:         9.4 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-p4-06-threat-model tts
+zh：待合成 25 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p01b3 4.82
+synth p01b2 4.295
+synth p01b6 4.408
+synth p01b5 4.558
+synth p01b4 4.257
+synth p01c 4.508
+synth p01b 5.421
+synth p01b7 1.97
+synth p01c3 3.958
+synth p02b 3.058
+synth p01c2 4.383
+synth p02c2 2.021
+synth p02b2 3.432
+synth p02c 4.508
+synth p03b2 3.458
+synth p03c 3.832
+synth p03b 5.332
+synth p03c2 1.82
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 25 (synthesized 18, cached 7)  speech 92.2s  6.36 chars/s
+总长 109.0 s = 1:49
+场景        起点    终点    时长  章节
+  open         0.0    14.5   14.5s 
+  q1          14.5    63.4   48.9s 
+  q2          63.4    81.4   18.0s 
+  q3          81.4   101.0   19.6s 
+  end        101.0   109.0    8.0s A 答案速查
+TTS_RC=0
+=== kcsa-p4-06-threat-model audio
+■ zh  音效事件 8 {"chime":3,"pop":3,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  end=2
+  open        0.0-  14.5  music  -35.8 dB (under voice  -36.5)  voice  -21.1 dB  sfx -180.0 dB
+  q1         14.5-  63.4  music  -35.6 dB (under voice  -36.1)  voice  -21.0 dB  sfx  -52.4 dB
+  q2         63.4-  81.4  music  -34.7 dB (under voice  -36.1)  voice  -21.0 dB  sfx  -48.0 dB
+  q3         81.4- 101.0  music  -34.9 dB (under voice  -36.1)  voice  -21.4 dB  sfx  -48.4 dB
+  end       101.0- 109.0  music  -32.1 dB (under voice  -37.2)  voice  -23.0 dB  sfx  -37.3 dB
+total 109.01s  music=tools/music.py  voice -21.6 dB  music -34.8 dB  sfx -34.0 dB (8 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -35.8 dB    -6.5 /  -1.1 / -32.0         —         -36.6 dB
+q1           -35.6 dB    -6.3 /  -1.2 / -29.4         —         -36.1 dB
+q2           -34.7 dB    -6.4 /  -1.1 / -29.3         —         -36.2 dB
+q3           -34.9 dB    -6.0 /  -1.3 / -29.6         —         -36.1 dB
+end          -32.1 dB    -7.6 /  -0.8 / -31.4       -28.7 dB     -37.2 dB
+成片混音：峰值 0.966，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.2 dB
+I:         -18.2 LUFS LRA:         5.6 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+=== kcsa-x-00-mixed-practice tts
+zh：待合成 26 句（Azure AI Speech，音色 zh-CN-YunyangNeural，语速 +0%，中性）
+synth p01c 4.121
+synth p03c 2.695
+synth p02c 1.958
+synth p04b2 2.008
+synth p04c 1.995
+synth p04b3 5.382
+synth p04b 5.22
+synth p05c 4.733
+synth p04c2 5.645
+synth p06b2 4.632
+synth p06c 4.921
+synth p06b 2.371
+zh  engine=azure region=eastasia voice=zh-CN-YunyangNeural rate=+0% style=中性/1.3  cues 26 (synthesized 12, cached 14)  speech 89.7s  6.05 chars/s
+总长 125.3 s = 2:05
+场景        起点    终点    时长  章节
+  open         0.0    14.8   14.8s 
+  q1          14.8    36.7   21.9s 
+  q2          36.7    47.7   11.0s 
+  q3          47.7    63.0   15.3s 
+  q4          63.0    88.6   25.6s 
+  q5          88.6   100.3   11.7s 
+  q6         100.3   117.2   16.9s 
+  end        117.2   125.3    8.0s A 答案速查
+TTS_RC=0
+=== kcsa-x-00-mixed-practice audio
+■ zh  音效事件 14 {"chime":6,"pop":6,"whoosh":1,"thud":1}
+  各场景音效数（不含打字声 key）: open=0  q1=2  q2=2  q3=2  q4=2  q5=2  q6=2  end=2
+  open        0.0-  14.8  music  -35.8 dB (under voice  -36.5)  voice  -21.3 dB  sfx -180.0 dB
+  q1         14.8-  36.7  music  -30.5 dB (under voice  -36.0)  voice  -21.2 dB  sfx  -48.9 dB
+  q2         36.7-  47.7  music  -33.9 dB (under voice  -36.0)  voice  -20.7 dB  sfx  -45.9 dB
+  q3         47.7-  63.0  music  -32.0 dB (under voice  -36.0)  voice  -21.2 dB  sfx  -47.3 dB
+  q4         63.0-  88.6  music  -35.2 dB (under voice  -36.1)  voice  -21.4 dB  sfx  -49.5 dB
+  q5         88.6- 100.3  music  -34.1 dB (under voice  -36.0)  voice  -20.3 dB  sfx  -46.2 dB
+  q6        100.3- 117.2  music  -35.1 dB (under voice  -36.5)  voice  -21.0 dB  sfx  -47.7 dB
+  end       117.2- 125.3  music  -31.7 dB (under voice  -37.3)  voice  -23.2 dB  sfx  -37.3 dB
+total 125.25s  music=tools/music.py  voice -21.6 dB  music -33.0 dB  sfx -35.2 dB (14 events)  peak 0.97
+章          配乐电平   低/中/高（占比 dB）      章节卡处   旁白之下
+open         -35.8 dB    -6.6 /  -1.1 / -32.0         —         -36.5 dB
+q1           -30.5 dB    -5.7 /  -1.4 / -29.6         —         -36.1 dB
+q2           -33.9 dB    -7.1 /  -1.0 / -29.0         —         -36.3 dB
+q3           -32.0 dB    -6.3 /  -1.2 / -29.6         —         -36.2 dB
+q4           -35.2 dB    -6.4 /  -1.1 / -29.3         —         -36.1 dB
+q5           -34.1 dB    -7.1 /  -1.0 / -29.4         —         -36.3 dB
+q6           -35.1 dB    -7.7 /  -0.8 / -31.1         —         -36.6 dB
+end          -31.7 dB    -6.5 /  -1.1 / -31.3       -28.3 dB     -37.3 dB
+成片混音：峰值 0.969，|x|>=0.999 的采样 0 个，旁白 -21.1 dB，整体 -22.7 dB
+I:         -18.8 LUFS LRA:         9.2 LU Peak:       -0.3 dBFS
+AUDIO_RC=0
+BATCH_VOICE_REST_DONE

@@ -24,7 +24,8 @@ def clean(s):
     s = re.sub(r"<br\s*/?>", " ", s)
     s = re.sub(r"</p>", " ", s)
     s = re.sub(r"<[^>]+>", "", s)
-    s = s.replace("*", "")
+    s = s.replace("*", "").replace("`", "")
+    s = re.sub(r"(?<=[A-Za-z0-9]):\s*", " ", s)
     s = re.sub(r"([\u4e00-\u9fff])([A-Za-z0-9])", r"\1 \2", s)
     s = re.sub(r"([A-Za-z0-9])([\u4e00-\u9fff])", r"\1 \2", s)
     s = re.sub(r"\s+", " ", s).strip()
@@ -119,7 +120,7 @@ def _split_long_clause(ch, maxw):
             buf = tk
         else:
             buf += tk
-        depth += tk.count("（") - tk.count("）")
+        depth += tk.count("（") + tk.count("(") - tk.count("）") - tk.count(")")
         if "“" in tk:
             quote = True
         if "”" in tk:
@@ -158,7 +159,10 @@ def _split_long_clause(ch, maxw):
             if end.strip() and end.strip()[-1] in POST_BREAK:
                 score += 0.5
             rest = "".join(toks[j:])
+            head = "".join(toks[i:j])
             if width(rest) < 9:
+                score -= 25
+            if width(head) < 8:
                 score -= 25
             if best is None or score > best[0]:
                 best = (score, j)
@@ -173,6 +177,27 @@ def _split_long_clause(ch, maxw):
     return [x for x in out if x.strip()]
 
 
+def split_clauses(t):
+    """按逗号/顿号/冒号/分号拆子句，括号与引号内部不拆。"""
+    out, buf, depth, quote = [], "", 0, False
+    for ch in t:
+        buf += ch
+        if ch in "（(":
+            depth += 1
+        elif ch in "）)":
+            depth = max(0, depth - 1)
+        elif ch == "“":
+            quote = True
+        elif ch == "”":
+            quote = False
+        if ch in "，、：；,;:" and depth == 0 and not quote:
+            out.append(buf.strip())
+            buf = ""
+    if buf.strip():
+        out.append(buf.strip())
+    return [x for x in out if x]
+
+
 def caption_chunks(text, maxw=28.8, prefix=""):
     """把第一句拆成若干条完整口播字幕（每条宽度 <= maxw+prefix+1），只在逗号等自然停顿、
     或中文词边界处断，不拆词、不截断半句；非末条以逗号收尾，送去 TTS 时自然停顿。"""
@@ -180,7 +205,7 @@ def caption_chunks(text, maxw=28.8, prefix=""):
     t = sents[0] if sents else clean(text)
     if not t:
         return []
-    clauses = re.findall(r"[^，、：；,;:]+[，、：；,;:]?", t)
+    clauses = split_clauses(t)
     chunks, cur = [], ""
     for cl in clauses:
         cl = cl.strip()
@@ -233,6 +258,16 @@ def note_of(text, limit=110):
     return out.rstrip("，、：；,;: ") + "…"
 
 
+def pick_meaningful(text, meta_re, minlen=8):
+    """从反馈/解析中取第一句有信息量的完整句，跳过「这是正确的」类空话。"""
+    sents = split_sentences(text)
+    for sn in sents:
+        body = sn.strip()
+        if len(body) >= minlen and not meta_re.match(body):
+            return body
+    return (sents[0] if sents else clean(text))
+
+
 def load_questions():
     qs = {}
     for f in sorted(ZH.glob("*.json")):
@@ -276,6 +311,7 @@ def build_gid_info(group, qs):
         corr_fb = strip_lead_fb(fbs[ans_idx[0]]) if ans_idx and ans_idx[0] < len(fbs) and fbs[ans_idx[0]] else ""
         if not good_fb(corr_fb):
             corr_fb = exp_clean if len(exp_clean) >= 8 else (corr_fb or "见选项解析")
+        corr_fb = pick_meaningful(corr_fb, meta_re)
         wrong_fb = ""
         cands = []
         for k, fb in enumerate(fbs):
@@ -287,9 +323,10 @@ def build_gid_info(group, qs):
             wrong_fb = cands[0]
         if not wrong_fb:
             wrong_fb = exp_clean if len(exp_clean) >= 8 else "注意区分干扰项"
+        wrong_fb = pick_meaningful(wrong_fb, meta_re)
         qnum = i
         why_cues = caption_chunks(corr_fb)
-        wrong_cues = caption_chunks(wrong_fb, maxw=25.8, prefix="易错：")
+        wrong_cues = caption_chunks(wrong_fb)
         c1 = f"第 {qnum} 题，答案选 {ans}"
         items.append({
             "qid": qid, "qnum": qnum, "ans": ans, "stem": clean(p.get("question")),
@@ -330,7 +367,7 @@ def gen_script(info):
         all_cues = it["why_cues"] + it["wrong_cues"]
         natural = 0.6 + _est(it["c1"]) + 0.22 + sum(_est(c) + 0.22 for c in all_cues) + 0.4
         need = 1.9 + width(it["stem"]) * 0.18
-        qtail = round(max(0.4, need - natural + 0.35), 2)
+        qtail = round(max(0.4, need - natural + 0.75) + 0.5, 2)
         a("    {")
         a("      id: 'q%d', chap: null, lead: 0.6, tail: %.2f," % (k, qtail))
         a("      cues: [")
