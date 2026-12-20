@@ -1,0 +1,498 @@
+[
+  {
+    "gid": "t1-01",
+    "test": 1,
+    "sec_no": "01",
+    "sec_en": "Overview of Cloud Native Security",
+    "sec_zh": "云原生安全概览",
+    "zh": "Practice Test 1 云原生安全概览",
+    "questions": 5,
+    "qids": [
+      "T1-Q01",
+      "T1-Q03",
+      "T1-Q15",
+      "T1-Q23",
+      "T1-Q36"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t1-01-云原生安全概览.md"
+  },
+  {
+    "gid": "t1-02",
+    "test": 1,
+    "sec_no": "02",
+    "sec_en": "Kubernetes Cluster Component Security",
+    "sec_zh": "Kubernetes 集群组件安全",
+    "zh": "Practice Test 1 Kubernetes 集群组件安全",
+    "questions": 10,
+    "qids": [
+      "T1-Q04",
+      "T1-Q11",
+      "T1-Q16",
+      "T1-Q25",
+      "T1-Q29",
+      "T1-Q30",
+      "T1-Q38",
+      "T1-Q43",
+      "T1-Q47",
+      "T1-Q49"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t1-02-Kubernetes 集群组件安全.md"
+  },
+  {
+    "gid": "t1-03",
+    "test": 1,
+    "sec_no": "03",
+    "sec_en": "Kubernetes Security Fundamentals",
+    "sec_zh": "Kubernetes 安全基础",
+    "zh": "Practice Test 1 Kubernetes 安全基础",
+    "questions": 22,
+    "qids": [
+      "T1-Q02",
+      "T1-Q05",
+      "T1-Q06",
+      "T1-Q07",
+      "T1-Q10",
+      "T1-Q12",
+      "T1-Q14",
+      "T1-Q17",
+      "T1-Q18",
+      "T1-Q19",
+      "T1-Q20",
+      "T1-Q22",
+      "T1-Q27",
+      "T1-Q31",
+      "T1-Q32",
+      "T1-Q33",
+      "T1-Q34",
+      "T1-Q39",
+      "T1-Q40",
+      "T1-Q44",
+      "T1-Q46",
+      "T1-Q48"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t1-03-Kubernetes 安全基础.md"
+  },
+  {
+    "gid": "t1-04",
+    "test": 1,
+    "sec_no": "04",
+    "sec_en": "Platform Security",
+    "sec_zh": "平台安全",
+    "zh": "Practice Test 1 平台安全",
+    "questions": 7,
+    "qids": [
+      "T1-Q08",
+      "T1-Q09",
+      "T1-Q13",
+      "T1-Q21",
+      "T1-Q24",
+      "T1-Q41",
+      "T1-Q50"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t1-04-平台安全.md"
+  },
+  {
+    "gid": "t1-05",
+    "test": 1,
+    "sec_no": "05",
+    "sec_en": "Compliance and Security Frameworks",
+    "sec_zh": "合规与安全框架",
+    "zh": "Practice Test 1 合规与安全框架",
+    "questions": 4,
+    "qids": [
+      "T1-Q26",
+      "T1-Q28",
+      "T1-Q35",
+      "T1-Q45"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t1-05-合规与安全框架.md"
+  },
+  {
+    "gid": "t1-06",
+    "test": 1,
+    "sec_no": "06",
+    "sec_en": "Kubernetes Threat Model",
+    "sec_zh": "Kubernetes 威胁模型",
+    "zh": "Practice Test 1 Kubernetes 威胁模型",
+    "questions": 2,
+    "qids": [
+      "T1-Q37",
+      "T1-Q42"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t1-06-Kubernetes 威胁模型.md"
+  },
+  {
+    "gid": "t2-01",
+    "test": 2,
+    "sec_no": "01",
+    "sec_en": "Overview of Cloud Native Security",
+    "sec_zh": "云原生安全概览",
+    "zh": "Practice Test 2 云原生安全概览",
+    "questions": 3,
+    "qids": [
+      "T2-Q01",
+      "T2-Q16",
+      "T2-Q38"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t2-01-云原生安全概览.md"
+  },
+  {
+    "gid": "t2-02",
+    "test": 2,
+    "sec_no": "02",
+    "sec_en": "Kubernetes Cluster Component Security",
+    "sec_zh": "Kubernetes 集群组件安全",
+    "zh": "Practice Test 2 Kubernetes 集群组件安全",
+    "questions": 7,
+    "qids": [
+      "T2-Q02",
+      "T2-Q08",
+      "T2-Q09",
+      "T2-Q15",
+      "T2-Q18",
+      "T2-Q24",
+      "T2-Q39"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t2-02-Kubernetes 集群组件安全.md"
+  },
+  {
+    "gid": "t2-03",
+    "test": 2,
+    "sec_no": "03",
+    "sec_en": "Kubernetes Security Fundamentals",
+    "sec_zh": "Kubernetes 安全基础",
+    "zh": "Practice Test 2 Kubernetes 安全基础",
+    "questions": 25,
+    "qids": [
+      "T2-Q03",
+      "T2-Q04",
+      "T2-Q05",
+      "T2-Q06",
+      "T2-Q10",
+      "T2-Q11",
+      "T2-Q12",
+      "T2-Q13",
+      "T2-Q14",
+      "T2-Q19",
+      "T2-Q20",
+      "T2-Q25",
+      "T2-Q26",
+      "T2-Q28",
+      "T2-Q29",
+      "T2-Q30",
+      "T2-Q32",
+      "T2-Q36",
+      "T2-Q41",
+      "T2-Q42",
+      "T2-Q43",
+      "T2-Q44",
+      "T2-Q46",
+      "T2-Q47",
+      "T2-Q48"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t2-03-Kubernetes 安全基础.md"
+  },
+  {
+    "gid": "t2-04",
+    "test": 2,
+    "sec_no": "04",
+    "sec_en": "Platform Security",
+    "sec_zh": "平台安全",
+    "zh": "Practice Test 2 平台安全",
+    "questions": 7,
+    "qids": [
+      "T2-Q07",
+      "T2-Q22",
+      "T2-Q27",
+      "T2-Q33",
+      "T2-Q37",
+      "T2-Q49",
+      "T2-Q50"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t2-04-平台安全.md"
+  },
+  {
+    "gid": "t2-05",
+    "test": 2,
+    "sec_no": "05",
+    "sec_en": "Compliance and Security Frameworks",
+    "sec_zh": "合规与安全框架",
+    "zh": "Practice Test 2 合规与安全框架",
+    "questions": 4,
+    "qids": [
+      "T2-Q17",
+      "T2-Q21",
+      "T2-Q31",
+      "T2-Q34"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t2-05-合规与安全框架.md"
+  },
+  {
+    "gid": "t2-06",
+    "test": 2,
+    "sec_no": "06",
+    "sec_en": "Kubernetes Threat Model",
+    "sec_zh": "Kubernetes 威胁模型",
+    "zh": "Practice Test 2 Kubernetes 威胁模型",
+    "questions": 1,
+    "qids": [
+      "T2-Q23"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t2-06-Kubernetes 威胁模型.md"
+  },
+  {
+    "gid": "t3-01",
+    "test": 3,
+    "sec_no": "01",
+    "sec_en": "Overview of Cloud Native Security",
+    "sec_zh": "云原生安全概览",
+    "zh": "Practice Test 3 云原生安全概览",
+    "questions": 6,
+    "qids": [
+      "T3-Q20",
+      "T3-Q22",
+      "T3-Q28",
+      "T3-Q29",
+      "T3-Q40",
+      "T3-Q41"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t3-01-云原生安全概览.md"
+  },
+  {
+    "gid": "t3-02",
+    "test": 3,
+    "sec_no": "02",
+    "sec_en": "Kubernetes Cluster Component Security",
+    "sec_zh": "Kubernetes 集群组件安全",
+    "zh": "Practice Test 3 Kubernetes 集群组件安全",
+    "questions": 3,
+    "qids": [
+      "T3-Q06",
+      "T3-Q11",
+      "T3-Q34"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t3-02-Kubernetes 集群组件安全.md"
+  },
+  {
+    "gid": "t3-03",
+    "test": 3,
+    "sec_no": "03",
+    "sec_en": "Kubernetes Security Fundamentals",
+    "sec_zh": "Kubernetes 安全基础",
+    "zh": "Practice Test 3 Kubernetes 安全基础",
+    "questions": 19,
+    "qids": [
+      "T3-Q02",
+      "T3-Q03",
+      "T3-Q04",
+      "T3-Q08",
+      "T3-Q12",
+      "T3-Q13",
+      "T3-Q15",
+      "T3-Q19",
+      "T3-Q23",
+      "T3-Q24",
+      "T3-Q31",
+      "T3-Q32",
+      "T3-Q33",
+      "T3-Q36",
+      "T3-Q38",
+      "T3-Q39",
+      "T3-Q44",
+      "T3-Q45",
+      "T3-Q49"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t3-03-Kubernetes 安全基础.md"
+  },
+  {
+    "gid": "t3-04",
+    "test": 3,
+    "sec_no": "04",
+    "sec_en": "Platform Security",
+    "sec_zh": "平台安全",
+    "zh": "Practice Test 3 平台安全",
+    "questions": 8,
+    "qids": [
+      "T3-Q01",
+      "T3-Q07",
+      "T3-Q14",
+      "T3-Q21",
+      "T3-Q27",
+      "T3-Q30",
+      "T3-Q42",
+      "T3-Q43"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t3-04-平台安全.md"
+  },
+  {
+    "gid": "t3-05",
+    "test": 3,
+    "sec_no": "05",
+    "sec_en": "Compliance and Security Frameworks",
+    "sec_zh": "合规与安全框架",
+    "zh": "Practice Test 3 合规与安全框架",
+    "questions": 10,
+    "qids": [
+      "T3-Q05",
+      "T3-Q09",
+      "T3-Q10",
+      "T3-Q16",
+      "T3-Q18",
+      "T3-Q25",
+      "T3-Q26",
+      "T3-Q35",
+      "T3-Q37",
+      "T3-Q50"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t3-05-合规与安全框架.md"
+  },
+  {
+    "gid": "t3-06",
+    "test": 3,
+    "sec_no": "06",
+    "sec_en": "Kubernetes Threat Model",
+    "sec_zh": "Kubernetes 威胁模型",
+    "zh": "Practice Test 3 Kubernetes 威胁模型",
+    "questions": 3,
+    "qids": [
+      "T3-Q46",
+      "T3-Q47",
+      "T3-Q48"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t3-06-Kubernetes 威胁模型.md"
+  },
+  {
+    "gid": "t4-02",
+    "test": 4,
+    "sec_no": "02",
+    "sec_en": "Kubernetes Cluster Component Security",
+    "sec_zh": "Kubernetes 集群组件安全",
+    "zh": "Practice Test 4 Kubernetes 集群组件安全",
+    "questions": 6,
+    "qids": [
+      "T4-Q24",
+      "T4-Q27",
+      "T4-Q36",
+      "T4-Q39",
+      "T4-Q40",
+      "T4-Q41"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t4-02-Kubernetes 集群组件安全.md"
+  },
+  {
+    "gid": "t4-03",
+    "test": 4,
+    "sec_no": "03",
+    "sec_en": "Kubernetes Security Fundamentals",
+    "sec_zh": "Kubernetes 安全基础",
+    "zh": "Practice Test 4 Kubernetes 安全基础",
+    "questions": 27,
+    "qids": [
+      "T4-Q02",
+      "T4-Q05",
+      "T4-Q06",
+      "T4-Q07",
+      "T4-Q08",
+      "T4-Q10",
+      "T4-Q13",
+      "T4-Q14",
+      "T4-Q19",
+      "T4-Q29",
+      "T4-Q30",
+      "T4-Q31",
+      "T4-Q32",
+      "T4-Q33",
+      "T4-Q34",
+      "T4-Q35",
+      "T4-Q38",
+      "T4-Q45",
+      "T4-Q46",
+      "T4-Q48",
+      "T4-Q49",
+      "T4-Q50",
+      "T4-Q52",
+      "T4-Q53",
+      "T4-Q54",
+      "T4-Q55",
+      "T4-Q58"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t4-03-Kubernetes 安全基础.md"
+  },
+  {
+    "gid": "t4-04",
+    "test": 4,
+    "sec_no": "04",
+    "sec_en": "Platform Security",
+    "sec_zh": "平台安全",
+    "zh": "Practice Test 4 平台安全",
+    "questions": 6,
+    "qids": [
+      "T4-Q01",
+      "T4-Q09",
+      "T4-Q11",
+      "T4-Q17",
+      "T4-Q18",
+      "T4-Q51"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t4-04-平台安全.md"
+  },
+  {
+    "gid": "t4-05",
+    "test": 4,
+    "sec_no": "05",
+    "sec_en": "Compliance and Security Frameworks",
+    "sec_zh": "合规与安全框架",
+    "zh": "Practice Test 4 合规与安全框架",
+    "questions": 14,
+    "qids": [
+      "T4-Q03",
+      "T4-Q12",
+      "T4-Q20",
+      "T4-Q21",
+      "T4-Q22",
+      "T4-Q23",
+      "T4-Q26",
+      "T4-Q28",
+      "T4-Q37",
+      "T4-Q42",
+      "T4-Q43",
+      "T4-Q44",
+      "T4-Q47",
+      "T4-Q56"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t4-05-合规与安全框架.md"
+  },
+  {
+    "gid": "t4-06",
+    "test": 4,
+    "sec_no": "06",
+    "sec_en": "Kubernetes Threat Model",
+    "sec_zh": "Kubernetes 威胁模型",
+    "zh": "Practice Test 4 Kubernetes 威胁模型",
+    "questions": 3,
+    "qids": [
+      "T4-Q15",
+      "T4-Q16",
+      "T4-Q57"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\t4-06-Kubernetes 威胁模型.md"
+  },
+  {
+    "gid": "x-00",
+    "test": null,
+    "sec_no": "00",
+    "sec_en": "Mixed Practice (Unsectioned)",
+    "sec_zh": "综合练习题（未标章节）",
+    "zh": "跨卷 综合练习题（未标章节）",
+    "questions": 6,
+    "qids": [
+      "T2-Q35",
+      "T2-Q40",
+      "T2-Q45",
+      "T3-Q17",
+      "T4-Q04",
+      "T4-Q25"
+    ],
+    "file": "D:\\kcsa-practice-exam\\01 - Practice Test 1\\translation-work\\nlm-media\\chapter\\sources\\x-00-综合练习题（未标章节）.md"
+  }
+]

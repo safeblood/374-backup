@@ -1,0 +1,24 @@
+GEN t1-02 kcsa-p1-02-cluster-components 10 题 APPROVAL True zh fffb39da35c508833c53bbf0cb980d316c1d25865945f3654d7307eb45470f71
+GEN t1-03 kcsa-p1-03-security-fundamentals 22 题 APPROVAL True zh 216f2408da62719d203702276f9775698cf82f322249d828f73df20d87565eaf
+GEN t1-04 kcsa-p1-04-platform-security 7 题 APPROVAL True zh 085a194c4477d5b1477011b95c41aaf712fea280ba0c3e4b8fbbc5c3f06a4cb6
+GEN t1-05 kcsa-p1-05-compliance-frameworks 4 题 APPROVAL True zh 326562e8127530a85115e3f9005c2b072e490f94c19e2d8a6f2fb22f85a8b4dc
+GEN t1-06 kcsa-p1-06-threat-model 2 题 APPROVAL True zh cff0c866e399da1f1527d42150d797076e02ab8da0d1f3b08673fae7a1f59e7a
+GEN t2-01 kcsa-p2-01-overview 3 题 APPROVAL True zh 9db3694e29fa10ffdc539dbeef08fd5e57420744451de131eb175a30ee228e77
+GEN t2-02 kcsa-p2-02-cluster-components 7 题 APPROVAL True zh 63183fb2e2e5b9699090b65430e74b22be2b58b53fff739682a78dbc25a3dde4
+GEN t2-03 kcsa-p2-03-security-fundamentals 25 题 APPROVAL True zh 244c55defef036eb4fdada4b4512630f2d6f96a3a65b8708533444bd2c5b00e2
+GEN t2-04 kcsa-p2-04-platform-security 7 题 APPROVAL True zh 5096e193e2bbf42fcdb0b05347ee8b81c0592e297f1669f7b242e65c2010b4cb
+GEN t2-05 kcsa-p2-05-compliance-frameworks 4 题 APPROVAL True zh 4238b0f07864473f1daa57f3b1e2bc728db9470f332564c3cb39d7d139f79bd6
+GEN t2-06 kcsa-p2-06-threat-model 1 题 APPROVAL True zh a7a4a4418efd7ab0b4ad425162aff405ed078790c913ae9c275c58a9a523ff35
+GEN t3-01 kcsa-p3-01-overview 6 题 APPROVAL True zh adf8661ac2cfe6b532024b0d710f4be67950323ac589da9c64a22ff35d6972bc
+GEN t3-02 kcsa-p3-02-cluster-components 3 题 APPROVAL True zh d256e3fb5ad5341a125d16c80ce88cebe1a75cf5e320783847684134a0c26aef
+GEN t3-03 kcsa-p3-03-security-fundamentals 19 题 APPROVAL True zh e6e2d5e0d1e6c50ec7431534e28c8bfe4ebe06ac914d8a4783764215cec9e40a
+GEN t3-04 kcsa-p3-04-platform-security 8 题 APPROVAL True zh 40c7962192a9d79b10811fac6fc6b2d4740800fabc0b57fe118060804a548dbc
+GEN t3-05 kcsa-p3-05-compliance-frameworks 10 题 APPROVAL True zh 6081fd92b36ee4d461a4f9eb2fa9158ff564ef25791a9a7a51c8fb39481ff96f
+GEN t3-06 kcsa-p3-06-threat-model 3 题 APPROVAL True zh 2d96d0b20367164ed932204a21f0b73e02a4c273acd2c19e763d57856092b0ac
+GEN t4-02 kcsa-p4-02-cluster-components 6 题 APPROVAL True zh 056324c2b0c8ca8252f6c168b4df616d5c4a48131428c99d3f548c7f88898bbd
+GEN t4-03 kcsa-p4-03-security-fundamentals 27 题 APPROVAL True zh 25fd59b3f42e935982f1897a7995ef9b446c143668e7bc1cd9b69ee7f0b47cc7
+GEN t4-04 kcsa-p4-04-platform-security 6 题 APPROVAL True zh c5de66c54224aefa46643723987827694502ef8f18f0ff80dbcfdf73dd640792
+GEN t4-05 kcsa-p4-05-compliance-frameworks 14 题 APPROVAL True zh 35ad07040a054db85cb6b5100521fcde9c1d0a2fd4ba181c5affb6f964d397e0
+GEN t4-06 kcsa-p4-06-threat-model 3 题 APPROVAL True zh ef51128ebcbcef3ca1abf71030cbfbc9f635099767b8dfa4e79f0e1d4105a333
+GEN x-00 kcsa-x-00-mixed-practice 6 题 APPROVAL True zh 3dce3d263d5272e628fa030e90e99dee81dd5b1e10bf5b7436ed1c4e1e8564fe
+TOTAL 23

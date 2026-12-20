@@ -1,0 +1,92 @@
+url: https://member.bilibili.com/platform/upload/video/frame
+file set: istio-zh-1080p60.mp4
+upload_done: True
+原标题: istio-zh-1080p60
+输入后: Istio 是怎么接管微服务调用的：从 Sidecar 到 Ambient
+✓ title: Istio 是怎么接管微服务调用的：从 Sidecar 到 Ambient
+tag added: Kubernetes
+tag added: 云原生
+tag added: 服务网格
+tag added: Service Mesh
+tag added: Istio
+tag added: Ambient
+tag added: Envoy
+tag added: 微服务
+tag added: mTLS
+tag added: 后端架构
+  组件法勾授权声明(自制): {"ok": true}
+  主下拉选「内容无需标注」: ✗ {"found": true, "value": "内容为自制：未经作者允许，禁止转载", "auth": true, "text": "* 创作声明"}
+  声明状态(组件法后): {"found": true, "value": "内容为自制：未经作者允许，禁止转载", "auth": true, "text": "* 创作声明"}
+✓ 创作声明: 内容为自制
+分区下拉: {"ok": true, "idx": 0, "labels": ["科技数码"]}
+  分区选项 知识 -> clicked
+  分区现为: ['知识'] -> ok
+✓ 分区: 知识
+desc set: 416 chars
+tag cleanup round 1 removed: 4
+tag cleanup round 2 removed: 3
+tag cleanup round 3 removed: 2
+tag cleanup round 4 removed: 1
+tags now: Kubernetes,Envoy,mTLS,后端架构
+tag re-added: 云原生
+tag re-added: 服务网格
+tag re-added: Service Mesh
+tag re-added: Istio
+tag re-added: Ambient
+tag re-added: 微服务
+点主封面缩略图 (585,134)
+「双比例同步改动」未勾选（保持）
+  点 title -> 面板状态: [{"cls": "active", "t": "首页推荐封面（4:3）双比例同步"}, {"cls": "inactive", "t": "个人空间封面（16:9）"}]
+「双比例同步改动」未勾选（保持）
+已上传 4:3: cover-zh-4x3.jpg
+  点 title -> 面板状态: [{"cls": "inactive", "t": "首页推荐封面（4:3）"}, {"cls": "active", "t": "个人空间封面（16:9）双比例同"}]
+「双比例同步改动」未勾选（保持）
+已上传 16:9: cover-zh-16x9.jpg
+✓ 封面已上传
+√ 分段章节: 已生成并保存 9 个章节到稿件
+SHOT .bili_chapters_live.png
+SHOT D:\kcsa-practice-exam\istio-lab\bili-run\.bili_upload.png
+GATE: 审查截图后，创建文件 D:\kcsa-practice-exam\istio-lab\bili-run\.bili_go.txt 再继续
+go received
+final click(real) 存草稿
+draft confirm dialog: True
+confirm: 确定
+now: https://member.bilibili.com/platform/upload/video/frame
+SHOT .bili_final.png
+----- inputs -----
+[1] <text> ph='' val='' class=''
+----- buttons/clickable text -----
+  '主站' class='cc-header-v2__main-site'
+  '成为UP主的第2419天' class='cc-header-v2__days'
+  '成为UP主的第' class=''
+  '2419' class='cc-header-v2__days-num'
+  '天' class=''
+  '发布' class='nav-v2-upload cc-nav-v2__upload'
+  '首页' class='nav-v2-item cc-nav-v2__entry nav-v'
+  '内容管理' class='nav-v2-item__label'
+  '视频管理' class='nav-v2-item nav-v2-item--level-2 i'
+  '视频字幕管理' class='nav-v2-item nav-v2-item--level-2'
+  '视频合集管理' class='nav-v2-item nav-v2-item--level-2'
+  '图文管理' class='nav-v2-item nav-v2-item--level-2'
+  '申诉管理' class='nav-v2-item nav-v2-item--level-2'
+  '必火推广' class='nav-v2-item nav-v2-item--level-2'
+  '数据中心' class='nav-v2-item cc-nav-v2__entry nav-v'
+  '粉丝互动' class='nav-v2-item__label'
+  '创作变现' class='nav-v2-item__label'
+  '付费课程' class='nav-v2-item__label'
+  '创作实验室' class='nav-v2-item__label'
+  '花生AI' class='nav-v2-item nav-v2-item--level-2'
+  'TOY' class='nav-v2-item nav-v2-item--level-2'
+  '账号经营服务' class='nav-v2-item__label'
+  '创作设置' class='nav-v2-item cc-nav-v2__entry nav-v'
+  '万元现金奖池！花生首届视频创作大赛，' class=''
+  '去参赛>>' class='highLight'
+  '合集管理' class='link-top-item'
+  '互动视频管理' class='link-top-item'
+  '全部稿件 850' class='txt-item'
+  '草稿 1' class='txt-item current'
+  '1' class=''
+⚠ 草稿已存。B 站草稿重载会把「分区」退回自动检测、「创作声明」清空，封面副图也可能丢。发布前跑一次：
+  opencli bili-fix --edit <草稿标题词干> \
+    --partition '知识' --declaration '内容为自制' \
+    --cover43 <4x3.jpg> --cover169 <16x9.jpg>

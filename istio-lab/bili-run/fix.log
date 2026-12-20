@@ -1,0 +1,26 @@
+edit page: https://member.bilibili.com/platform/upload/video/frame?type=draft&draftId=4295725
+分区下拉: {"ok": true, "idx": 0, "labels": ["知识"]}
+  分区选项 知识 -> clicked
+  分区现为: ['知识'] -> ok
+✓ 分区: 知识
+  组件法勾授权声明(自制): {"ok": true}
+  主下拉选「内容无需标注」: ✗ {"found": true, "value": "内容为自制：未经作者允许，禁止转载", "auth": true, "text": "* 创作声明"}
+  声明状态(组件法后): {"found": true, "value": "内容为自制：未经作者允许，禁止转载", "auth": true, "text": "* 创作声明"}
+✓ 创作声明: 内容为自制
+点主封面缩略图 (585,489)
+「双比例同步改动」未勾选（保持）
+  点 title -> 面板状态: [{"cls": "active", "t": "首页推荐封面（4:3）双比例同步"}, {"cls": "inactive", "t": "个人空间封面（16:9）"}]
+「双比例同步改动」未勾选（保持）
+已上传 4:3: cover-zh-4x3.jpg
+  点 title -> 面板状态: [{"cls": "inactive", "t": "首页推荐封面（4:3）"}, {"cls": "active", "t": "个人空间封面（16:9）双比例同"}]
+「双比例同步改动」未勾选（保持）
+已上传 16:9: cover-zh-16x9.jpg
+✓ 封面
+SHOT .bili_fix.png
+改后（保存前）: {"title": "Istio 是怎么接管微服务调用的：从 Sidecar 到 Ambient", "controllers": ["知识"], "declaration": "内容为自制：未经作者允许，禁止转载", "auth": true, "source": "", "tags": ["Kubernetes", "Envoy", "mTLS", "后端架构", "云原生", "服务网格", "Service Mesh", "Istio", "Ambient", "微服务"], "covers": ["url(\"https://archive.biliimg.com/bfs/archive/fa83f3b274d594f449df111403c82b3f4d2bbd62.jpg\")"]}
+点 存草稿 -> clicked:存草稿
+now: https://member.bilibili.com/platform/upload-manager/article?group=draft
+edit page: https://member.bilibili.com/platform/upload/video/frame?type=draft&draftId=4295725
+SHOT .bili_fix_verify.png
+重载复查: {"title": "Istio 是怎么接管微服务调用的：从 Sidecar 到 Ambient", "controllers": ["知识"], "declaration": "内容为自制：未经作者允许，禁止转载", "auth": true, "source": "", "tags": ["Kubernetes", "Envoy", "mTLS", "后端架构", "云原生", "服务网格", "Service Mesh", "Istio", "Ambient", "微服务"], "covers": ["url(\"https://archive.biliimg.com/bfs/archive/fa83f3b274d594f449df111403c82b3f4d2bbd62.jpg\")"]}
+✓ 复查通过：所有字段在重载后仍生效

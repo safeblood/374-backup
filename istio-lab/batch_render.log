@@ -1,0 +1,270 @@
+=== kcsa-p2-06-threat-model render 13:04:49
+■ zh  页面就绪 4 个  fps=60 mb=1 scale=1 threads=4 gpu=false encoder=libx264  0.00–32.33s 共 1940 帧
+frames 451/1940  30.0 fps  eta 50s
+frames 925/1940  30.8 fps  eta 33s
+frames 1415/1940  31.4 fps  eta 17s
+frames 1855/1940  30.9 fps  eta 3s
+done 1940 frames in 70s -> out/zh/video.mp4 (exit 0) total=32.33s  verified frames=1940
+RENDER_RC=0
+=== kcsa-p2-06-threat-model finish 13:06:11
+■ zh
+  画面 1940 帧 = 32.33s，声音 32.33s，时间线 32.33s
+  AAC 编码后真峰值超标，降低限幅上限并重做全部音轨版本
+  最终 MP4 响度：增益 2.7 dB → I=-16.9 LUFS  TP=-1.5 dBFS（目标 -16±1.5 / ≤ -1）
+  codec_name=h264  width=1920  height=1080  r_frame_rate=60/1  codec_name=aac  r_frame_rate=0/0  duration=32.333000
+  画面基本不动 ≥3 秒的段落（不含字幕条）：
+    ! 1.4s（0:01）起，持续 8.8s
+    ! 10.2s（0:10）起，持续 4.7s
+    ! 20.4s（0:20）起，持续 4.1s
+    ! 28.1s（0:28）起，持续 4.3s
+  空画面检查：323 帧（32.3 秒）；画面占比 中位 7.0%，最小 0.00%
+    空画面（占比 < 0.6%，持续 ≥ 0.3 秒）：
+          0.0 –     0.8  （0.8 秒）
+    内容很少（占比 < 2%，持续 ≥ 1.2 秒）：
+         27.8 –    32.3  （4.5 秒）  最小 1.23%
+交付物（out/）：
+  kcsa-p2-06-threat-model-zh-1080p60-no-music.mp4          2.6 MB
+  kcsa-p2-06-threat-model-zh-1080p60-voice-only.mp4        2.5 MB
+  kcsa-p2-06-threat-model-zh-1080p60.mp4                   2.8 MB
+  kcsa-p2-06-threat-model-zh.srt                           0.0 MB
+FINISH_RC=0
+=== kcsa-p1-06-threat-model render 13:06:53
+■ zh  页面就绪 4 个  fps=60 mb=1 scale=1 threads=4 gpu=false encoder=libx264  0.00–50.30s 共 3018 帧
+frames 485/3018  32.3 fps  eta 78s
+frames 967/3018  32.2 fps  eta 64s
+frames 1501/3018  33.3 fps  eta 45s
+frames 2031/3018  33.8 fps  eta 29s
+frames 2574/3018  34.3 fps  eta 13s
+frames 3009/3018  33.3 fps  eta 0s
+done 3018 frames in 93s -> out/zh/video.mp4 (exit 0) total=50.30s  verified frames=3018
+RENDER_RC=0
+=== kcsa-p1-06-threat-model finish 13:08:35
+■ zh
+  画面 3018 帧 = 50.30s，声音 50.30s，时间线 50.30s
+  最终 MP4 响度：增益 2.9 dB → I=-16.6 LUFS  TP=-1.1 dBFS（目标 -16±1.5 / ≤ -1）
+  codec_name=h264  width=1920  height=1080  r_frame_rate=60/1  codec_name=aac  r_frame_rate=0/0  duration=50.300000
+  画面基本不动 ≥3 秒的段落（不含字幕条）：
+    ! 1.4s（0:01）起，持续 8.9s
+    ! 10.3s（0:10）起，持续 4.7s
+    ! 17.9s（0:17）起，持续 7.1s
+    ! 25.1s（0:25）起，持续 3.5s
+    ! 31.4s（0:31）起，持续 6.4s
+    ! 37.7s（0:37）起，持续 4.8s
+    ! 46.0s（0:45）起，持续 4.3s
+  空画面检查：503 帧（50.3 秒）；画面占比 中位 13.3%，最小 0.00%
+    空画面（占比 < 0.6%，持续 ≥ 0.3 秒）：
+          0.0 –     0.8  （0.8 秒）
+    内容很少（占比 < 2%，持续 ≥ 1.2 秒）：无
+交付物（out/）：
+  kcsa-p1-06-threat-model-zh-1080p60-no-music.mp4          4.3 MB
+  kcsa-p1-06-threat-model-zh-1080p60-voice-only.mp4        4.3 MB
+  kcsa-p1-06-threat-model-zh-1080p60.mp4                   4.6 MB
+  kcsa-p1-06-threat-model-zh.srt                           0.0 MB
+FINISH_RC=0
+=== kcsa-p4-06-threat-model render 13:09:11
+■ zh  页面就绪 4 个  fps=60 mb=1 scale=1 threads=4 gpu=false encoder=libx264  0.00–57.72s 共 3463 帧
+frames 475/3463  31.7 fps  eta 94s
+frames 955/3463  31.8 fps  eta 79s
+frames 1465/3463  32.5 fps  eta 61s
+frames 1977/3463  32.9 fps  eta 45s
+frames 2505/3463  33.4 fps  eta 29s
+frames 3030/3463  33.7 fps  eta 13s
+frames 3450/3463  32.8 fps  eta 0s
+done 3463 frames in 108s -> out/zh/video.mp4 (exit 0) total=57.72s  verified frames=3463
+RENDER_RC=0
+=== kcsa-p4-06-threat-model finish 13:11:08
+■ zh
+  画面 3463 帧 = 57.72s，声音 57.72s，时间线 57.72s
+  AAC 编码后真峰值超标，降低限幅上限并重做全部音轨版本
+  最终 MP4 响度：增益 2.6 dB → I=-16.7 LUFS  TP=-1.4 dBFS（目标 -16±1.5 / ≤ -1）
+  codec_name=h264  width=1920  height=1080  r_frame_rate=60/1  codec_name=aac  r_frame_rate=0/0  duration=57.716667
+  画面基本不动 ≥3 秒的段落（不含字幕条）：
+    ! 1.4s（0:01）起，持续 8.8s
+    ! 10.3s（0:10）起，持续 4.7s
+    ! 17.5s（0:17）起，持续 3.9s
+    ! 21.4s（0:21）起，持续 5.4s
+    ! 29.3s（0:29）起，持续 3.3s
+    ! 32.6s（0:32）起，持续 4.0s
+    ! 39.3s（0:39）起，持续 5.2s
+    ! 44.5s（0:44）起，持续 5.3s
+    ! 53.4s（0:53）起，持续 4.3s
+  空画面检查：577 帧（57.7 秒）；画面占比 中位 13.5%，最小 0.00%
+    空画面（占比 < 0.6%，持续 ≥ 0.3 秒）：
+          0.0 –     0.8  （0.8 秒）
+    内容很少（占比 < 2%，持续 ≥ 1.2 秒）：无
+交付物（out/）：
+  kcsa-p4-06-threat-model-zh-1080p60-no-music.mp4          5.1 MB
+  kcsa-p4-06-threat-model-zh-1080p60-voice-only.mp4        5.0 MB
+  kcsa-p4-06-threat-model-zh-1080p60.mp4                   5.4 MB
+  kcsa-p4-06-threat-model-zh.srt                           0.0 MB
+FINISH_RC=0
+=== kcsa-p2-01-overview render 13:12:16
+■ zh  页面就绪 4 个  fps=60 mb=1 scale=1 threads=4 gpu=false encoder=libx264  0.00–58.40s 共 3504 帧
+frames 465/3504  31.0 fps  eta 98s
+frames 927/3504  30.9 fps  eta 83s
+frames 1415/3504  31.4 fps  eta 66s
+frames 1930/3504  32.2 fps  eta 49s
+frames 2463/3504  32.8 fps  eta 32s
+frames 3003/3504  33.3 fps  eta 15s
+frames 3353/3504  31.9 fps  eta 5s
+done 3504 frames in 118s -> out/zh/video.mp4 (exit 0) total=58.40s  verified frames=3504
+RENDER_RC=0
+=== kcsa-p2-01-overview finish 13:14:24
+■ zh
+  画面 3504 帧 = 58.40s，声音 58.40s，时间线 58.40s
+  AAC 编码后真峰值超标，降低限幅上限并重做全部音轨版本
+  最终 MP4 响度：增益 2.7 dB → I=-16.9 LUFS  TP=-1.5 dBFS（目标 -16±1.5 / ≤ -1）
+  codec_name=h264  width=1920  height=1080  r_frame_rate=60/1  codec_name=aac  r_frame_rate=0/0  duration=58.398000
+  画面基本不动 ≥3 秒的段落（不含字幕条）：
+    ! 1.4s（0:01）起，持续 8.4s
+    ! 9.8s（0:09）起，持续 4.7s
+    ! 16.9s（0:16）起，持续 3.6s
+    ! 20.5s（0:20）起，持续 5.6s
+    ! 29.2s（0:29）起，持续 9.0s
+    ! 41.0s（0:41）起，持续 9.4s
+    ! 54.0s（0:54）起，持续 4.4s
+  空画面检查：584 帧（58.4 秒）；画面占比 中位 16.2%，最小 0.00%
+    空画面（占比 < 0.6%，持续 ≥ 0.3 秒）：
+          0.0 –     0.8  （0.8 秒）
+    内容很少（占比 < 2%，持续 ≥ 1.2 秒）：无
+交付物（out/）：
+  kcsa-p2-01-overview-zh-1080p60-no-music.mp4              5.6 MB
+  kcsa-p2-01-overview-zh-1080p60-voice-only.mp4            5.5 MB
+  kcsa-p2-01-overview-zh-1080p60.mp4                       5.9 MB
+  kcsa-p2-01-overview-zh.srt                               0.0 MB
+FINISH_RC=0
+=== kcsa-p3-06-threat-model render 13:15:36
+■ zh  页面就绪 4 个  fps=60 mb=1 scale=1 threads=4 gpu=false encoder=libx264  0.00–60.35s 共 3621 帧
+frames 428/3621  28.5 fps  eta 112s
+frames 864/3621  28.8 fps  eta 96s
+frames 1392/3621  30.9 fps  eta 72s
+frames 1903/3621  31.7 fps  eta 54s
+frames 2425/3621  32.3 fps  eta 37s
+frames 2922/3621  32.5 fps  eta 22s
+frames 3431/3621  32.7 fps  eta 6s
+done 3621 frames in 118s -> out/zh/video.mp4 (exit 0) total=60.35s  verified frames=3621
+Error: [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":54,"threshold":50,"scope":"turn","targets":["C:\\Users\\83773\\ft\\videos\\standalone\\kcsa-p3-06-threat-model\\out\\zh\\video.mp4.segs"],"targetCount":1}
+    at checkBulkDeleteGuard (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:299:15)
+    at tryTrash (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:674:5)
+    at tryRm (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:896:20)
+    at Object.wrappedRmSync [as rmSync] (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:901:15)
+    at render (C:\Users\83773\ft\kit\tools\render.js:146:6)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async C:\Users\83773\ft\kit\tools\render.js:162:29
+制作锁未能释放：[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":50,"threshold":50,"scope":"turn","targets":["C:\\Users\\83773\\ft\\videos\\standalone\\kcsa-p3-06-threat-model\\.ft-work.lock"],"targetCount":1}
+RENDER_RC=1
+FAIL_RENDER kcsa-p3-06-threat-model
+=== kcsa-p3-02-cluster-components render 13:17:42
+■ zh  页面就绪 4 个  fps=60 mb=1 scale=1 threads=4 gpu=false encoder=libx264  0.00–61.57s 共 3694 帧
+frames 453/3694  30.2 fps  eta 107s
+frames 939/3694  31.3 fps  eta 88s
+frames 1463/3694  32.5 fps  eta 69s
+frames 1993/3694  33.2 fps  eta 51s
+frames 2512/3694  33.5 fps  eta 35s
+frames 3031/3694  33.7 fps  eta 20s
+frames 3489/3694  33.2 fps  eta 6s
+done 3694 frames in 118s -> out/zh/video.mp4 (exit 0) total=61.57s  verified frames=3694
+Error: [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":54,"threshold":50,"scope":"turn","targets":["C:\\Users\\83773\\ft\\videos\\standalone\\kcsa-p3-02-cluster-components\\out\\zh\\video.mp4.segs"],"targetCount":1}
+    at checkBulkDeleteGuard (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:299:15)
+    at tryTrash (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:674:5)
+    at tryRm (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:896:20)
+    at Object.wrappedRmSync [as rmSync] (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:901:15)
+    at render (C:\Users\83773\ft\kit\tools\render.js:146:6)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async C:\Users\83773\ft\kit\tools\render.js:162:29
+制作锁未能释放：[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":50,"threshold":50,"scope":"turn","targets":["C:\\Users\\83773\\ft\\videos\\standalone\\kcsa-p3-02-cluster-components\\.ft-work.lock"],"targetCount":1}
+RENDER_RC=1
+FAIL_RENDER kcsa-p3-02-cluster-components
+=== kcsa-p1-05-compliance-frameworks render 13:19:51
+■ zh  页面就绪 4 个  fps=60 mb=1 scale=1 threads=4 gpu=false encoder=libx264  0.00–84.28s 共 5057 帧
+frames 388/5057  25.9 fps  eta 181s
+frames 738/5057  24.6 fps  eta 176s
+frames 1162/5057  25.8 fps  eta 151s
+frames 1581/5057  26.3 fps  eta 132s
+frames 1985/5057  26.4 fps  eta 116s
+frames 2411/5057  26.8 fps  eta 99s
+frames 2855/5057  27.2 fps  eta 81s
+frames 3273/5057  27.3 fps  eta 65s
+frames 3696/5057  27.4 fps  eta 50s
+frames 4111/5057  27.4 fps  eta 35s
+frames 4576/5057  27.7 fps  eta 17s
+frames 5010/5057  27.8 fps  eta 2s
+done 5057 frames in 191s -> out/zh/video.mp4 (exit 0) total=84.28s  verified frames=5057
+Error: [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":54,"threshold":50,"scope":"turn","targets":["C:\\Users\\83773\\ft\\videos\\standalone\\kcsa-p1-05-compliance-frameworks\\out\\zh\\video.mp4.segs"],"targetCount":1}
+    at checkBulkDeleteGuard (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:299:15)
+    at tryTrash (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:674:5)
+    at tryRm (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:896:20)
+    at Object.wrappedRmSync [as rmSync] (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:901:15)
+    at render (C:\Users\83773\ft\kit\tools\render.js:146:6)
+    at async C:\Users\83773\ft\kit\tools\render.js:162:29
+制作锁未能释放：[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":50,"threshold":50,"scope":"turn","targets":["C:\\Users\\83773\\ft\\videos\\standalone\\kcsa-p1-05-compliance-frameworks\\.ft-work.lock"],"targetCount":1}
+RENDER_RC=1
+FAIL_RENDER kcsa-p1-05-compliance-frameworks
+=== kcsa-p2-05-compliance-frameworks render 13:23:12
+■ zh  页面就绪 4 个  fps=60 mb=1 scale=1 threads=4 gpu=false encoder=libx264  0.00–84.62s 共 5077 帧
+frames 369/5077  24.6 fps  eta 192s
+frames 728/5077  24.3 fps  eta 179s
+frames 1184/5077  26.3 fps  eta 148s
+frames 1641/5077  27.3 fps  eta 126s
+frames 2085/5077  27.8 fps  eta 108s
+frames 2504/5077  27.8 fps  eta 93s
+frames 2938/5077  28.0 fps  eta 76s
+frames 3353/5077  27.9 fps  eta 62s
+frames 3817/5077  28.3 fps  eta 45s
+frames 4285/5077  28.6 fps  eta 28s
+frames 4736/5077  28.7 fps  eta 12s
+frames 5043/5077  28.0 fps  eta 1s
+frames 5077/5077  26.0 fps  eta 0s
+done 5077 frames in 203s -> out/zh/video.mp4 (exit 0) total=84.62s  verified frames=5077
+Error: [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":54,"threshold":50,"scope":"turn","targets":["C:\\Users\\83773\\ft\\videos\\standalone\\kcsa-p2-05-compliance-frameworks\\out\\zh\\video.mp4.segs"],"targetCount":1}
+    at checkBulkDeleteGuard (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:299:15)
+    at tryTrash (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:674:5)
+    at tryRm (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:896:20)
+    at Object.wrappedRmSync [as rmSync] (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:901:15)
+    at render (C:\Users\83773\ft\kit\tools\render.js:146:6)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async C:\Users\83773\ft\kit\tools\render.js:162:29
+制作锁未能释放：[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":50,"threshold":50,"scope":"turn","targets":["C:\\Users\\83773\\ft\\videos\\standalone\\kcsa-p2-05-compliance-frameworks\\.ft-work.lock"],"targetCount":1}
+RENDER_RC=1
+FAIL_RENDER kcsa-p2-05-compliance-frameworks
+=== kcsa-p4-04-platform-security render 13:26:51
+■ zh  页面就绪 4 个  fps=60 mb=1 scale=1 threads=4 gpu=false encoder=libx264  0.00–93.89s 共 5633 帧
+frames 364/5633  24.2 fps  eta 217s
+frames 722/5633  24.0 fps  eta 204s
+frames 1170/5633  26.0 fps  eta 172s
+frames 1624/5633  27.0 fps  eta 148s
+frames 2075/5633  27.6 fps  eta 129s
+frames 2524/5633  28.0 fps  eta 111s
+frames 2973/5633  28.3 fps  eta 94s
+frames 3418/5633  28.5 fps  eta 78s
+frames 3842/5633  28.4 fps  eta 63s
+frames 4282/5633  28.5 fps  eta 47s
+frames 4748/5633  28.8 fps  eta 31s
+frames 5204/5633  28.9 fps  eta 15s
+frames 5580/5633  28.6 fps  eta 2s
+done 5633 frames in 210s -> out/zh/video.mp4 (exit 0) total=93.89s  verified frames=5633
+Error: [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":54,"threshold":50,"scope":"turn","targets":["C:\\Users\\83773\\ft\\videos\\standalone\\kcsa-p4-04-platform-security\\out\\zh\\video.mp4.segs"],"targetCount":1}
+    at checkBulkDeleteGuard (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:299:15)
+    at tryTrash (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:674:5)
+    at tryRm (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:896:20)
+    at Object.wrappedRmSync [as rmSync] (C:\Program Files\WorkBuddy\versions\5.13.2\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:901:15)
+    at render (C:\Users\83773\ft\kit\tools\render.js:146:6)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async C:\Users\83773\ft\kit\tools\render.js:162:29
+RENDER_RC=1
+FAIL_RENDER kcsa-p4-04-platform-security
+=== kcsa-p4-02-cluster-components render 13:30:39
+■ zh  页面就绪 4 个  fps=60 mb=1 scale=1 threads=4 gpu=false encoder=libx264  0.00–95.68s 共 5741 帧
+frames 316/5741  21.0 fps  eta 258s
+frames 657/5741  21.9 fps  eta 232s
+frames 1040/5741  23.1 fps  eta 204s
+frames 1455/5741  24.2 fps  eta 177s
+frames 1887/5741  25.1 fps  eta 153s
+frames 2335/5741  25.9 fps  eta 131s
+frames 2787/5741  26.5 fps  eta 111s
+frames 3207/5741  26.7 fps  eta 95s
+frames 3633/5741  26.9 fps  eta 78s
+frames 4063/5741  27.1 fps  eta 62s
+frames 4490/5741  27.2 fps  eta 46s
+frames 4931/5741  27.4 fps  eta 30s
+frames 5367/5741  27.5 fps  eta 14s

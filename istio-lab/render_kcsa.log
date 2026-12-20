@@ -1,0 +1,34 @@
+■ zh  页面就绪 4 个  fps=60 mb=1 scale=1 threads=4 gpu=false encoder=libx264  0.00–247.09s 共 14826 帧
+frames 439/14826  29.2 fps  eta 492s
+frames 868/14826  28.9 fps  eta 483s
+frames 1394/14826  31.0 fps  eta 434s
+frames 1969/14826  32.8 fps  eta 392s
+frames 2466/14826  32.9 fps  eta 376s
+frames 2994/14826  33.3 fps  eta 356s
+frames 3556/14826  33.8 fps  eta 333s
+frames 4100/14826  34.1 fps  eta 314s
+frames 4673/14826  34.6 fps  eta 293s
+frames 5205/14826  34.7 fps  eta 277s
+frames 5754/14826  34.9 fps  eta 260s
+frames 6231/14826  34.6 fps  eta 248s
+frames 6692/14826  34.3 fps  eta 237s
+frames 7140/14826  34.0 fps  eta 226s
+frames 7535/14826  33.5 fps  eta 218s
+frames 7998/14826  33.3 fps  eta 205s
+frames 8397/14826  32.9 fps  eta 195s
+frames 8823/14826  32.7 fps  eta 184s
+frames 9316/14826  32.7 fps  eta 169s
+frames 9755/14826  32.5 fps  eta 156s
+frames 10199/14826  32.4 fps  eta 143s
+frames 10645/14826  32.2 fps  eta 130s
+frames 11082/14826  32.1 fps  eta 117s
+frames 11519/14826  32.0 fps  eta 103s
+frames 11972/14826  31.9 fps  eta 89s
+frames 12488/14826  32.0 fps  eta 73s
+frames 13041/14826  32.2 fps  eta 55s
+frames 13606/14826  32.4 fps  eta 38s
+frames 14092/14826  32.4 fps  eta 23s
+frames 14437/14826  32.1 fps  eta 12s
+frames 14614/14826  31.4 fps  eta 7s
+frames 14807/14826  30.8 fps  eta 1s
+done 14826 frames in 485s -> out/zh/video.mp4 (exit 0) total=247.09s  verified frames=14826
